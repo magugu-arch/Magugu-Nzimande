@@ -24,6 +24,9 @@ module.exports = defineConfig([
       '.preview-shots/**',
       // A separate Next.js project with its own ESLint config, dependencies and CI job.
       'soweto-towers/**',
+      // A self-contained web prototype: its src/js files are concatenated into one script by its
+      // own build, and it has its own end-to-end tests (pirates-one/tests).
+      'pirates-one/**',
     ],
   },
   {

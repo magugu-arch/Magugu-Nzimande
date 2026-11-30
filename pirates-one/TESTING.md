@@ -1,0 +1,80 @@
+# Test record
+
+Run on 2026-11-30 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
+
+**55 of 55 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+
+Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
+
+| Area | Check | Result | Detail |
+|---|---|---|---|
+| Navigation | all 21 routes render at 320px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 390px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 768px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 1280px with no sideways scroll | Pass |  |
+| Navigation | five primary tabs | Pass | Home / Match Centre / Matchday / Passport / More |
+| Navigation | back button returns from Fan Zone to More | Pass |  |
+| Navigation | Match tab is marked current on Match Centre | Pass |  |
+| Brand | supplied crest is shown in the header | Pass |  |
+| Content | every visible photo has a loaded image | Pass |  |
+| Content | no page errors on start | Pass |  |
+| Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
+| Home | kick-off countdown ticks | Pass | 05:10:36:10 → 05:10:36:09 |
+| Ticketing | handoff sheet opens and says no entry code is shown | Pass |  |
+| Ticketing | no QR code or barcode anywhere in the app | Pass |  |
+| Interaction | bottom sheet closes on a downward flick | Pass |  |
+| Interaction | Escape closes the sheet | Pass |  |
+| Ticketing | handoff is a demo and never counted as a purchase | Pass | Demo: this would open the official seller. Nothing was bought. |
+| Match Centre | sample replay advances the score and clock | Pass | 1–0 |
+| Match Centre | replay is labelled as not a live score | Pass |  |
+| Match Centre | delayed feed keeps the last confirmed score and says so | Pass | 1–0 → 1–0 |
+| Match Centre | unpublished line-ups show an empty state, not a guessed team | Pass |  |
+| Match Centre | leaving the live screen pauses the replay | Pass |  |
+| Match Centre | women’s team filter shows women’s fixtures | Pass |  |
+| Matchday | planner saves locally | Pass |  |
+| Matchday | shared plan excludes ticket, seat, location and budget | Pass | Matchday plan: Pirates v Harbour Town FC, Sat, 05 Dec (sample fixture). Crew of 3. Getting |
+| Matchday | venue map is labelled illustrative | Pass |  |
+| Matchday | venue facts show “Not confirmed” instead of invented details | Pass | 16 unconfirmed facts |
+| Consent | all marketing consent is off by default | Pass |  |
+| Consent | WhatsApp marketing is disabled until the club has an approved account | Pass |  |
+| Consent | a guest turning on marketing is asked to create an account first (switch stays off) | Pass |  |
+| Consent | opt-in and withdrawal are both recorded with wording version and source | Pass |  |
+| Consent | withdrawal takes effect immediately | Pass |  |
+| Passport | attendance award is idempotent (same key never pays twice) | Pass | 6 → 6 transactions |
+| Passport | reversal is a new entry and the original stays (append-only) | Pass |  |
+| Passport | every transaction carries source, rule version, idempotency key and time | Pass |  |
+| Passport | unverified membership is not shown as active | Pass |  |
+| Fan Moments | cannot submit without rights and consent confirmations | Pass |  |
+| Fan Moments | new submission is private and pending review, not in the public gallery | Pass |  |
+| Fan Moments | photos showing a minor go to the safeguarding check | Pass |  |
+| Console | non-moderators cannot approve (buttons disabled) | Pass |  |
+| Console | a minor’s photo cannot be approved before guardian permission | Pass |  |
+| Console | approved moment appears in the public gallery | Pass |  |
+| Console | moderation decision is in the audit trail with a reason | Pass |  |
+| Console | the author cannot approve their own notice | Pass |  |
+| Console | a second person’s approval publishes the notice to supporters | Pass |  |
+| Console | partner role sees only aggregates, with small groups hidden | Pass |  |
+| Fan Zone | no betting language beyond the “no betting” rule | Pass |  |
+| Fan Zone | quiz marks the correct answer | Pass |  |
+| Help | money and safety questions route to a person | Pass |  |
+| Help | unknown questions get “I don’t know”, not a guess | Pass |  |
+| Accessibility | reduced motion turns off hero parallax | Pass |  |
+| Accessibility | every visible button and link has a name | Pass |  |
+| Accessibility | no text smaller than 11.5px on Home | Pass |  |
+| Offline | offline banner explains cached information is not live | Pass |  |
+| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 30226 characters |
+
+## Hosted site build
+
+Served over http://localhost, the hosted build (`site/`):
+
+- serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
+- registers its service worker, which controls the page after the first reload
+- reloads with the network switched off: the app opens, the offline banner shows, and all 62 photos load from the cache
+- has no page errors and no failed requests
+
+## Not tested here
+
+- Real devices (iPhone Safari, Android Chrome), VoiceOver and TalkBack
+- Safari (WebKit) and Firefox engines
+- Load, peak traffic and security scans: these belong to the production build, which has a backend

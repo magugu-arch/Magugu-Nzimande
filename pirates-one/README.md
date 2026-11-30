@@ -1,0 +1,127 @@
+# Pirates One: concept prototype
+
+**The Buccaneers. One home.** A supporter-first app concept for Orlando Pirates,
+built from LegacyLeverage's product and delivery brief and the Pirates One
+photography prompt library.
+
+> Concept prototype. **Not an official Orlando Pirates product** and not
+> connected to any club system. Fixtures, players, results, tickets, points,
+> venues and partners are fictional and labelled SAMPLE in the app. The 60
+> photographs are AI-generated concept art. Working name, design and features
+> need club approval before any public use.
+
+## What's here
+
+| Path | What it is |
+| --- | --- |
+| `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
+| `photos/` | The 60 concept photographs as WebP, plus `photos.json` (titles, alt text, where each is used, review flags) |
+| `tests/e2e.js` | 55 end-to-end checks; results in [TESTING.md](./TESTING.md) |
+| `brand/` | Club-supplied crest and kit photo. **Not in git** (see below) |
+| `dist/` | Build output. **Not in git** (it embeds the brand files) |
+
+## Opening it
+
+- **`dist/Pirates_One.html`**: one self-contained file (about 4.3 MB) with every
+  photo, font and brand file inside. Works offline. Open it in Chrome or Safari,
+  or send it as a document. With JavaScript off (iPhone Files, WhatsApp previews)
+  every screen still reads, because the views are prerendered into the file.
+- **`dist/site/`**: the hosted build. Upload the folder to any web host to get a
+  link that installs to the home screen and keeps working offline (web app
+  manifest and service worker). It stays `noindex` until the club approves a
+  public release.
+
+## Building
+
+Requires Python 3 with Pillow, and Node with Playwright (for prerendering and tests).
+
+```sh
+cd src
+# 1. Photos (once, or when the masters change). Masters are the 1K PNGs from the prompt library.
+python3 -I prepare_photos.py <masters_dir> --crest <crest.webp> --kit <kit.jpg>
+# 2. Single file
+python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
+# 3. Hosted site
+python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/ && node prerender.js ../dist/site/index.html
+# 4. Tests
+cd .. && node tests/e2e.js dist/Pirates_One.html
+```
+
+### Brand files stay out of this repository
+
+This repository is public. The Orlando Pirates crest and the kit product photo
+(which shows a real person and sponsor marks) are club property, and the brief
+says not to publish club marks without approval. So `brand/` and `dist/` are
+git-ignored. Put the supplied files in place with `prepare_photos.py --crest
+--kit` before building. Without them the app shows a labelled placeholder
+brand slot, and the kit tile and asset entries disappear.
+
+The crest is used exactly as supplied (never redrawn). The kit photo is
+cropped to the jersey and shorts, with no face, and appears only in the shop.
+
+## Design
+
+- Monochrome-led concept palette with one restrained red, all as tokens in
+  `:root` (`src/styles.css`) so the club's CI can replace them without touching
+  components. The values are placeholders, not the club's approved colours.
+- Type: Barlow Condensed for headlines and scores, the device's system font for
+  text (Inter where there is no good system face). Body text 17 px, nothing
+  under 11.5 px.
+- Motion follows Apple's fluid-interface guidance: press feedback on touch-down,
+  springs with damping ratio and response, bottom sheets dragged 1:1 and
+  released with the finger's velocity (projected, interruptible, rubber-banded),
+  a spring-driven tab indicator, symmetric push and pop transitions, and hero
+  parallax. All of it respects Reduce Motion, Reduce Transparency and Increase
+  Contrast.
+
+## Status
+
+**Working in the prototype**
+- Five tabs (Home, Match Centre, Matchday, Passport, More) and 21 screens on phone, tablet and desktop
+- Match Centre: fixtures and results for men, women and academy, squad, a sample live-match replay with timeline, line-ups and stats, and delayed-feed and no-line-up states
+- Matchday: ticket handoff (no entry codes, ever), linked-ticket summary, private planner with safe sharing, crew invites, multi-venue guide with an illustrative map
+- Passport: append-only ledger with idempotency keys, rule versions, reversals and audit; attendance stamps; membership shown only when confirmed
+- Fan Zone (no betting), Fan Moments (private until reviewed, safeguarding route for minors), community, TV and audio, shop and partner handoffs, Ask Pirates (routes money and safety to a person)
+- Guest browsing; consent by channel and purpose, off by default, with a versioned record; data requests
+- Club console preview: roles, moderation with reasons, guardian permission, second-person publishing, aggregate-only partner reports, event log and audit trail
+- Offline banner, installable hosted build, no-JS reading
+
+**Mocked (sample data)**: match data, ticketing, membership, shop, partners, CMS
+content, venue records, accounts (this device only), points and rewards.
+
+**Waiting on the club**: approval to use the crest, the CI manual (colours,
+typefaces, logo rules), licensed match data, ticketing, membership and CMS
+providers, venue records, privacy policy and consent wording, photography
+rights and safeguarding sign-off.
+
+**Not tested**: real devices, Safari (WebKit) and Firefox, screen readers on
+device. See [TESTING.md](./TESTING.md).
+
+## From concept to production
+
+The brief's production architecture (TypeScript monorepo: Expo and React Native
+for mobile, Next.js for supporter web and the staff console, shared packages,
+PostgreSQL, server-side permissions) is the next stage. This prototype proves
+the experience first. Its sample data maps one-to-one onto the brief's provider
+interfaces:
+
+| Prototype data (`src/js/10-data.js`) | Production provider |
+| --- | --- |
+| `FIXTURES`, `RESULTS`, `REPLAY`, `SQUAD` | `MatchDataProvider` (licensed feed) |
+| ticket handoff, linked ticket | `TicketingProvider` (official seller) |
+| `VENUES`, venue guide facts | `VenueProvider` (versioned venue records) |
+| membership card states | `MembershipProvider` |
+| `STORIES`, `MEDIA`, `NOTICES` | CMS adapter |
+| Passport ledger | Server-side append-only ledger |
+
+## Photo review flags
+
+`photos/photos.json` and the in-app asset library flag 7 images. Four need
+regenerating before approval: 006 (shirt reads as a national-team jersey), and
+015, 022 and 045 (sleeve stripes resemble a sportswear mark). Three (018, 052
+and 053) show children: AI images, but any real-person version needs the club's
+safeguarding check and guardian consent.
+
+## Licences
+
+Barlow Condensed and Inter: SIL Open Font License 1.1 (`src/fonts/`).
