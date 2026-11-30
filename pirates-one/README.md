@@ -16,20 +16,28 @@ photography prompt library.
 | --- | --- |
 | `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
 | `photos/` | The 60 concept photographs as WebP, plus `photos.json` (titles, alt text, where each is used, review flags) |
-| `tests/e2e.js` | 55 end-to-end checks; results in [TESTING.md](./TESTING.md) |
+| `tests/e2e.js` | 66 end-to-end checks; results in [TESTING.md](./TESTING.md) |
 | `brand/` | Club-supplied crest and kit photo. **Not in git** (see below) |
 | `dist/` | Build output. **Not in git** (it embeds the brand files) |
 
 ## Opening it
 
-- **`dist/Pirates_One.html`**: one self-contained file (about 4.3 MB) with every
-  photo, font and brand file inside. Works offline. Open it in Chrome or Safari,
-  or send it as a document. With JavaScript off (iPhone Files, WhatsApp previews)
-  every screen still reads, because the views are prerendered into the file.
-- **`dist/site/`**: the hosted build. Upload the folder to any web host to get a
-  link that installs to the home screen and keeps working offline (web app
-  manifest and service worker). It stays `noindex` until the club approves a
-  public release.
+**`dist/Pirates_One.html`** is the whole app in one file (about 4.6 MB): all 60
+photos, the crest and kit, both fonts and the metadata for every image (title,
+alt text, where it is used, its generation prompt, camera and lens, size,
+source file and review flags) are embedded. It loads nothing from the internet.
+
+| Where | What happens |
+| --- | --- |
+| Android | Send the file on WhatsApp as a document. Tapping it opens it in Chrome, fully interactive, even offline. |
+| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 62 images. Buttons don’t respond. For the tappable app on iPhone, use a hosted link (below). |
+| Computer | Open the file in any browser. On wide screens a side panel lists every screen. |
+
+**`dist/site/`** is the hosted version: upload the folder to any web host for a
+link that opens on any phone, installs to the home screen and keeps working
+offline (web app manifest and service worker). It also carries
+`Pirates_One.html`, offered by a **Download the app file** button in About. It
+stays `noindex` until the club approves a public release.
 
 ## Building
 
@@ -41,8 +49,10 @@ cd src
 python3 -I prepare_photos.py <masters_dir> --crest <crest.webp> --kit <kit.jpg>
 # 2. Single file
 python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
-# 3. Hosted site
-python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/ && node prerender.js ../dist/site/index.html
+# 3. Hosted site (also writes the single file into site/ for the download button)
+python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/
+node prerender.js ../dist/site/index.html && node prerender.js ../dist/site/Pirates_One.html
+# Optional: --app-url <link> on the single-file build adds "open the app link" to its static preview
 # 4. Tests
 cd .. && node tests/e2e.js dist/Pirates_One.html
 ```
@@ -116,11 +126,13 @@ interfaces:
 
 ## Photo review flags
 
-`photos/photos.json` and the in-app asset library flag 7 images. Four need
-regenerating before approval: 006 (shirt reads as a national-team jersey), and
-015, 022 and 045 (sleeve stripes resemble a sportswear mark). Three (018, 052
-and 053) show children: AI images, but any real-person version needs the club's
-safeguarding check and guardian consent.
+`photos/photos.json` and the in-app asset library (tap any photo) flag 12
+images. Ten have brand details to fix before approval: 006 (a national-team
+style jersey); 015, 022, 028, 045 and 055 (stripes that resemble a sportswear
+mark); 010 and 053 (small chest or jacket logos); 051 (tonal stripes on boots);
+054 (sign-like lettering on a building). Three (018, 052 and 053) show
+children: AI images, but any real-person version needs the club's safeguarding
+check and guardian consent.
 
 ## Licences
 

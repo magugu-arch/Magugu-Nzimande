@@ -2,7 +2,7 @@
 
 Run on 2026-11-30 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
 
-**55 of 55 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+**66 of 66 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
 
 Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 
@@ -19,7 +19,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Content | every visible photo has a loaded image | Pass |  |
 | Content | no page errors on start | Pass |  |
 | Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
-| Home | kick-off countdown ticks | Pass | 05:10:36:10 → 05:10:36:09 |
+| Home | kick-off countdown ticks | Pass | 05:10:21:46 → 05:10:21:45 |
 | Ticketing | handoff sheet opens and says no entry code is shown | Pass |  |
 | Ticketing | no QR code or barcode anywhere in the app | Pass |  |
 | Interaction | bottom sheet closes on a downward flick | Pass |  |
@@ -62,16 +62,31 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | every visible button and link has a name | Pass |  |
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
-| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 30226 characters |
+| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 28626 characters |
+| File | one self-contained file under 6 MB | Pass | 4.55 MB |
+| File | no external scripts, styles, fonts or images (works offline) | Pass |  |
+| File | metadata for all 60 photos is embedded (title, alt text, use, prompt, camera, size, source) | Pass | 60/60 complete |
+| File | brand files are embedded with notes | Pass |  |
+| File | all 60 photos are embedded as data | Pass | 60 embedded |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with a screen index | Pass | 21 screens, 21 index links, 28626 characters |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 62 images show and nothing scrolls sideways | Pass | 62 images |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a screen index | Pass | 21 screens, 21 index links, 28626 characters |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): all 62 images show and nothing scrolls sideways | Pass | 62 images |
+| Phones | Android Chrome (opened from WhatsApp): interactive app, all routes, photo metadata sheet | Pass |  |
+| Phones | iPhone Safari (hosted link): interactive app, all routes, photo metadata sheet | Pass |  |
+
+Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone and WhatsApp document previews are tested with JavaScript off, which is how Apple's Quick Look shows HTML.
 
 ## Hosted site build
 
-Served over http://localhost, the hosted build (`site/`):
+Served over http://localhost on a Pixel 7 profile, the hosted build (`site/`):
 
+- passes the same 66 checks (its photos are files in `img/` rather than embedded)
 - serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
 - registers its service worker, which controls the page after the first reload
-- reloads with the network switched off: the app opens, the offline banner shows, and all 62 photos load from the cache
-- has no page errors and no failed requests
+- downloads the single app file from About (`Pirates_One.html`, 4.55 MB)
+- reloads with the network switched off: the app opens, the offline banner shows, and the photos load from the cache
+- has no page errors
 
 ## Not tested here
 

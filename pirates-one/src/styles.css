@@ -171,6 +171,19 @@ p { margin: 0; }
 .view.on { display: block; }
 html:not(.js) .view { display: block; border-top: 1px solid var(--line); }
 html:not(.js) .tabbar, html:not(.js) .js-only { display: none !important; }
+/* Static preview (JavaScript off: iPhone Files and WhatsApp document previews) */
+.nojs-note { display: none; }
+html:not(.js) .nojs-note { display: block; padding: 20px var(--pad); background: var(--ink-2); border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text-2); }
+.nojs-toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.nojs-toc a { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text); text-decoration: none; font: 600 14px/1 var(--font-ui); }
+html:not(.js) .view { padding-bottom: 28px; }
+html:not(.js) .view::before { content: attr(aria-label); display: block; position: relative; z-index: 3; padding: 14px var(--pad); background: var(--white); color: var(--black); font: 800 22px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+html:not(.js) .hero { margin-top: 0; }
+html:not(.js) .countdown, html:not(.js) .appbar .concept-pill + .iconbtn { display: none; }
+html:not(.js) .view:not(:last-child) .footnote { display: none; }
+html:not(.js) .appbar { position: relative; }
+html:not(.js) .seg .thumb { display: none; }
+html:not(.js) .seg button[aria-selected="true"] { background: var(--white); }
 .view.enter-push { animation: pushIn .42s var(--ease-out) both; }
 .view.enter-pop { animation: popIn .42s var(--ease-out) both; }
 .view.enter-fade { animation: fadeIn .28s ease-out both; }

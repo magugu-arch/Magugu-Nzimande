@@ -46,6 +46,7 @@ const store = {
 
 /* ---------- Embedded photography (CSS-backed so it shows without JS) ---------- */
 const MANIFEST = JSON.parse($('#asset-manifest').textContent);
+const BUILD = JSON.parse($('#build-config').textContent); // { mode: 'single' | 'site', appUrl, download, built }
 const PHOTOS = Object.fromEntries(MANIFEST.photos.map((p) => [p.id, p]));
 const RATIO = { '16:9': 'r169', '3:2': 'r32', '4:5': 'r45', '3:4': 'r34', '1:1': 'r11' };
 /** Photo element. `alt: false` makes it decorative (the visible text carries the meaning). */

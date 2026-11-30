@@ -14,7 +14,11 @@
    "use": "Home hero",
    "flag": "",
    "source": "OP1_HOME_001_THE-BUCCANEERS-NATIONAL-APP-HERO_16x9_v01.png",
-   "bytes": 34342
+   "bytes": 34342,
+   "placement": "Home screen hero; app launch; web landing page",
+   "camera": "Sony A1 II",
+   "lens": "FE 24–70mm f/2.8 GM II at 28mm · 1/1000 sec · f/2.8 · ISO 800",
+   "prompt": "Create a cinematic, premium editorial photograph at a major South African football venue just before kick-off. Show a broad, emotionally powerful view of a mixed-age group of adult supporters in coordinated but unbranded black-and-white clothing, standing together in anticipation, with the stadium bowl and floodlights softly visible behind them. Make the lead supporter feel close and human while preserving generous darker negative space on the left for a headline. The atmosphere should communicate belonging, heritage, confidence and anticipation without relying on a crest or slogan. Do not depict an identifiable real venue or actual match. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "002",
@@ -27,7 +31,11 @@
    "use": "Home · stories",
    "flag": "",
    "source": "OP1_HOME_002_ONE-CLUB-MANY-GENERATIONS_4x5_v01.png",
-   "bytes": 47216
+   "bytes": 47216,
+   "placement": "Home feature tile; supporter identity story",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 50mm f/1.2L · 1/500 sec · f/2 · ISO 640",
+   "prompt": "Photograph three generations of South African family supporters sharing a quiet pre-match moment at home. An older adult, a middle-aged adult and a young adult sit together reviewing a phone with its screen turned away, smiling naturally as they prepare to follow their club. Use a warm, contemporary home that feels lived-in and authentic, not luxurious or staged. Keep faces expressive and hands anatomically natural. The image should express football belonging passed between generations. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "003",
@@ -40,7 +48,11 @@
    "use": "Home · stories",
    "flag": "",
    "source": "OP1_HOME_003_THE-SUPPORTER-IN-EVERYDAY-LIFE_4x5_v01.png",
-   "bytes": 33260
+   "bytes": 33260,
+   "placement": "Home editorial card; daily club connection",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 85mm f/1.2 S · 1/640 sec · f/1.8 · ISO 400",
+   "prompt": "Create an intimate documentary portrait of an adult South African supporter in a calm city café during a quiet moment, checking a smartphone with the display angled away and unreadable. The person wears refined, plain dark clothing with no logos. Capture a subtle expression of connection and anticipation, with a softly blurred urban background. This is a credible everyday moment, not a posed technology advertisement. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "004",
@@ -53,7 +65,11 @@
    "use": "Home · stories · Matchday timeline",
    "flag": "",
    "source": "OP1_HOME_004_A-MATCH-BEGINS-AT-HOME_3x2_v01.png",
-   "bytes": 54966
+   "bytes": 54966,
+   "placement": "Home featured story; match-preparation editorial",
+   "camera": "Sony A1 II",
+   "lens": "FE 35mm f/1.4 GM · 1/400 sec · f/2 · ISO 800",
+   "prompt": "Photograph a small group of adult friends preparing for a football match in a South African living room. One person checks a phone, another folds a plain black-and-white scarf, and another pours refreshments. The scene should feel spontaneous, with natural conversation, tactile fabrics and soft window light. Keep all clothing unbranded and leave any phone screen blank or out of view. Avoid alcohol branding, readable text and staged advertising smiles. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "005",
@@ -66,7 +82,11 @@
    "use": "Home · family and next generation",
    "flag": "",
    "source": "OP1_HOME_005_THE-NEXT-GENERATION-OF-SUPPORTERS_4x5_v01.png",
-   "bytes": 44460
+   "bytes": 44460,
+   "placement": "Home youth/family editorial; safe supporter culture",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 85mm f/1.2L · 1/800 sec · f/2 · ISO 500",
+   "prompt": "Create a respectful portrait of a teenager with a parent or guardian at a community football viewing space. They share a genuine smile while looking toward an unseen screen or pitch, wearing plain neutral clothing. Frame the young person with dignity and agency, with the adult visibly present and supportive. Do not imply an official youth programme or show identifiable school insignia. Keep the setting safe and welcoming. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "006",
@@ -79,7 +99,11 @@
    "use": "Home · Buccaneers abroad",
    "flag": "His green-and-gold shirt reads as a national-team jersey, not black-and-white supporter styling. Regenerate before approval.",
    "source": "OP1_HOME_006_THE-FAR-AWAY-BUCCANEER_16x9_v01.png",
-   "bytes": 42962
+   "bytes": 42962,
+   "placement": "Home international supporter tile; away supporter story",
+   "camera": "Fujifilm GFX100 II",
+   "lens": "GF 45mm f/2.8 · 1/500 sec · f/2.8 · ISO 640",
+   "prompt": "Photograph an adult South African supporter living overseas, seated in a contemporary apartment at evening, watching a football match on a softly defocused television while messaging family on a phone. A subtle city view through the window suggests life abroad without showing a recognisable landmark. The subject should look connected and quietly emotional, not lonely or sentimental. No readable broadcast graphics, team marks or phone content. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "007",
@@ -92,7 +116,11 @@
    "use": "Home · the club and the city",
    "flag": "",
    "source": "OP1_HOME_007_THE-CLUB-IS-PART-OF-THE-CITY_16x9_v01.png",
-   "bytes": 64900
+   "bytes": 64900,
+   "placement": "Website banner; brand-world editorial",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 24–70mm f/2.8 S at 35mm · 1/1000 sec · f/3.2 · ISO 500",
+   "prompt": "Create a cinematic wide editorial photograph of a contemporary South African city street on a bright matchday. A diverse group of adult supporters in understated black-and-white clothing move together toward an event in the distance, carrying plain scarves and small bags. The city should feel recognisably South African through architecture, street textures and light, but avoid identifiable landmarks, logos, street names or official signage. Preserve open space in the upper-left for copy. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "008",
@@ -105,7 +133,11 @@
    "use": "Home · editorial portrait",
    "flag": "",
    "source": "OP1_HOME_008_A-QUIET-MOMENT-BEFORE-THE-NOISE_3x4_v01.png",
-   "bytes": 39946
+   "bytes": 39946,
+   "placement": "Editorial portrait; welcome/onboarding story",
+   "camera": "Leica SL3",
+   "lens": "APO-Summicron-SL 75mm f/2 ASPH · 1/500 sec · f/2.2 · ISO 400",
+   "prompt": "Make a close, understated portrait of an adult supporter seated alone before a match, hands resting around a folded plain scarf, looking toward the pitch with focused anticipation. Use natural side light, rich but restrained shadows and realistic skin texture. The photograph should feel reflective and cinematic, balancing the energy of football with an individual supporter’s personal connection. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "009",
@@ -118,7 +150,11 @@
    "use": "Match Centre header",
    "flag": "",
    "source": "OP1_MATCHCENTRE_009_FLOODLIGHTS-AND-ANTICIPATION_16x9_v01.png",
-   "bytes": 47788
+   "bytes": 47788,
+   "placement": "Match Centre header; next-fixture feature",
+   "camera": "Sony A1 II",
+   "lens": "FE 70–200mm f/2.8 GM OSS II at 135mm · 1/1600 sec · f/2.8 · ISO 2500",
+   "prompt": "Capture a high-impact, cinematic stadium atmosphere at dusk as the floodlights come alive. Frame a packed stand of adult supporters rising in anticipation, with a small area of pitch visible at the bottom. Use a long-lens perspective with layered crowd depth, realistic stadium haze and natural light fall-off. No readable banners, crests, sponsor boards or identifiable stadium architecture. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "010",
@@ -129,9 +165,13 @@
    "height": 671,
    "alt": "Player in a black kit dribbles past an opponent in white on a floodlit pitch",
    "use": "Match Centre · live match",
-   "flag": "",
+   "flag": "A small logo on the chest of the player in black resembles a sportswear mark. Check at full size, then retouch or regenerate.",
    "source": "OP1_MATCHCENTRE_010_THE-GAME-IN-MOTION_16x9_v01.png",
-   "bytes": 51404
+   "bytes": 51404,
+   "placement": "Match Centre live-match feature; football action card",
+   "camera": "Canon EOS R1",
+   "lens": "RF 400mm f/2.8L IS USM · 1/2500 sec · f/2.8 · ISO 3200",
+   "prompt": "Create a world-class sports photograph of an intense professional men’s football match, captured from pitch-side at the instant an adult player controls the ball under pressure. Show believable athletic movement, realistic kit folds, grass detail and stadium depth. Players must be fictional, non-identifiable adults in plain unbranded dark and light kits; do not imitate a real player, real match or club strip. Keep the ball and primary action sharply focused with a natural background fall-off. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "011",
@@ -144,7 +184,11 @@
    "use": "Home next-match card · fixture detail",
    "flag": "",
    "source": "OP1_MATCHCENTRE_011_THE-TEAM-WALKOUT_16x9_v01.png",
-   "bytes": 32586
+   "bytes": 32586,
+   "placement": "Match Centre pre-match story; fixture-day banner",
+   "camera": "Sony A9 III",
+   "lens": "FE 50mm f/1.2 GM · 1/1600 sec · f/2 · ISO 2500",
+   "prompt": "Photograph a line of adult professional footballers walking from a stadium tunnel toward a floodlit pitch, seen from behind and slightly to the side. Their posture communicates focus and unity. Use plain dark training or match clothing with no names, numbers, badges, sponsors or readable lettering. Strong backlight and a small amount of natural atmospheric haze create a dramatic but believable walkout moment. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "012",
@@ -157,7 +201,11 @@
    "use": "Match Centre · squad",
    "flag": "",
    "source": "OP1_MATCHCENTRE_012_THE-TEAM-HUDDLE_3x2_v01.png",
-   "bytes": 37554
+   "bytes": 37554,
+   "placement": "Squad/team editorial; pre-match feature",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 70–200mm f/2.8 VR S at 105mm · 1/1000 sec · f/2.8 · ISO 2000",
+   "prompt": "Create a close documentary sports photograph of a group of adult professional footballers forming a tight team huddle on the pitch before kick-off. Focus on joined hands, shoulders and determined expressions at the edge of the circle. Plain unbranded training tops only; no visible club crest, sponsor, shirt numbers or identifiable real athletes. Compose with authentic emotion and realistic anatomy, avoiding theatrical exaggeration. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "013",
@@ -170,7 +218,11 @@
    "use": "Match Centre · key moment",
    "flag": "",
    "source": "OP1_MATCHCENTRE_013_THE-DECISIVE-SAVE_16x9_v01.png",
-   "bytes": 41576
+   "bytes": 41576,
+   "placement": "Match Centre event image; goalkeeper story",
+   "camera": "Canon EOS R1",
+   "lens": "RF 100–300mm f/2.8L IS USM · 1/3200 sec · f/2.8 · ISO 3200",
+   "prompt": "Capture a dramatic but credible professional football moment: an adult goalkeeper dives full stretch toward a ball in the air, with the goal frame and crowd softly visible. Keep the goalkeeper and ball crisp, with motion in the background. Use a fictional athlete and plain unbranded kit, with no real club colours, crest, sponsor or identifiable player likeness. Do not imply a specific real fixture or result. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "014",
@@ -183,7 +235,11 @@
    "use": "Match Centre · goal moment",
    "flag": "",
    "source": "OP1_MATCHCENTRE_014_THE-GOAL-CELEBRATION-FROM-THE-STANDS_16x9_v01.png",
-   "bytes": 64962
+   "bytes": 64962,
+   "placement": "Match Centre result/recap; fan atmosphere",
+   "camera": "Sony A1 II",
+   "lens": "FE 24–70mm f/2.8 GM II at 24mm · 1/1000 sec · f/2.8 · ISO 3200",
+   "prompt": "Photograph the emotional moment after a goal from within the supporter stand, looking across raised arms and joyful adult faces toward the pitch in the distance. A few hands hold plain black-and-white scarves. Capture authentic spontaneous excitement, not staged cheering. No pitch invasions, flares, dangerous behaviour, readable banners, team crests or sponsor signage. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "015",
@@ -196,7 +252,11 @@
    "use": "Match Centre · player profile",
    "flag": "Three stripes on the sleeve resemble a sportswear brand mark. Regenerate before approval.",
    "source": "OP1_MATCHCENTRE_015_CAPTAINS-FOCUS_4x5_v01.png",
-   "bytes": 31176
+   "bytes": 31176,
+   "placement": "Player profile feature; leadership editorial",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 135mm f/1.8L IS USM · 1/1000 sec · f/2 · ISO 1000",
+   "prompt": "Create a premium editorial portrait of a fictional adult professional football captain standing near the touchline after training, looking thoughtful and composed. Use a plain unbranded dark training top, no number, crest or sponsor. The background is a softly blurred training ground in late-afternoon light. This is a placeholder portrait only and must not resemble or be presented as a real Orlando Pirates player. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "016",
@@ -209,7 +269,11 @@
    "use": "Match Centre · club news",
    "flag": "",
    "source": "OP1_MATCHCENTRE_016_TRAINING-GROUND-INTENSITY_3x2_v01.png",
-   "bytes": 35360
+   "bytes": 35360,
+   "placement": "Club training news; football editorial",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 70–200mm f/2.8 VR S at 120mm · 1/2000 sec · f/2.8 · ISO 800",
+   "prompt": "Photograph adult professional footballers during a demanding training drill on a well-kept outdoor pitch. One player accelerates toward the ball while teammates move through the drill in the middle distance. Show sweat, grass, movement and concentration with true sports-photo timing. Use generic unbranded dark training clothing and anonymous adult athletes; no visible club marks, sponsor logos, coaches’ names or identifying details. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "017",
@@ -222,7 +286,11 @@
    "use": "Match Centre · women's team",
    "flag": "",
    "source": "OP1_MATCHCENTRE_017_WOMENS-FOOTBALL-IN-ACTION_16x9_v01.png",
-   "bytes": 48748
+   "bytes": 48748,
+   "placement": "Women’s team hub; match preview and results",
+   "camera": "Canon EOS R1",
+   "lens": "RF 70–200mm f/2.8L IS USM at 135mm · 1/2500 sec · f/2.8 · ISO 1600",
+   "prompt": "Create a premium sports photograph of adult women footballers competing in a fast, physical but fair match. Capture a player striking or controlling the ball, with teammates and crowd naturally layered behind her. Athletes are fictional adults in plain unbranded kits, with no crest, sponsor or identifying numbers. Show the quality, athleticism and importance of women’s football as a first-class part of the club experience. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "018",
@@ -235,7 +303,11 @@
    "use": "Match Centre · academy",
    "flag": "Shows children. Club safeguarding and guardian consent are needed before any real-person production.",
    "source": "OP1_MATCHCENTRE_018_ACADEMY-DEVELOPMENT_3x2_v01.png",
-   "bytes": 74024
+   "bytes": 74024,
+   "placement": "Academy hub; youth pathway story",
+   "camera": "Sony A1 II",
+   "lens": "FE 35mm f/1.4 GM · 1/1000 sec · f/2.8 · ISO 800",
+   "prompt": "Photograph a respectful academy training scene with young players seen mainly in profile or from behind, practising passing under the guidance of an adult coach. The coach is supportive and attentive; the environment is safe, well organised and positive. Do not show names, school insignia, readable team badges or identifiable real minors. Keep the moment documentary rather than promotional and avoid implying a verified club programme. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "019",
@@ -248,7 +320,11 @@
    "use": "Matchday · tickets",
    "flag": "",
    "source": "OP1_MATCHDAY_019_TICKET-JOURNEY-PHONE-IN-HAND_4x5_v01.png",
-   "bytes": 29726
+   "bytes": 29726,
+   "placement": "Tickets landing page; official seller handoff explainer",
+   "camera": "Sony A1 II",
+   "lens": "FE 90mm f/2.8 Macro G OSS · 1/250 sec · f/3.2 · ISO 500",
+   "prompt": "Create a premium close-up editorial photograph of an adult supporter holding a modern smartphone while preparing to access a football ticket. The screen must be completely blank, softly defocused or turned away; do not generate a barcode, QR code, ticket number, seat number or interface text. Include realistic glass reflections and natural hand anatomy. The real official ticketing interface will be composited separately. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "020",
@@ -261,7 +337,11 @@
    "use": "Matchday · planner",
    "flag": "",
    "source": "OP1_MATCHDAY_020_THE-MATCHDAY-PLANNER-AT-HOME_3x2_v01.png",
-   "bytes": 49782
+   "bytes": 49782,
+   "placement": "Matchday planner; family and group planning",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 35mm f/1.4L VCM · 1/320 sec · f/2.8 · ISO 640",
+   "prompt": "Photograph three adult friends planning a football outing around a kitchen or dining table. They discuss a phone and a simple paper notebook, with keys and a plain scarf nearby. Capture warm natural interaction and a sense of organisation. No readable writing, map details, ticket information, logos or brand marks. Keep the phone display out of focus and the shared plan free of personal data. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "021",
@@ -274,7 +354,11 @@
    "use": "Matchday · bring your crew",
    "flag": "",
    "source": "OP1_MATCHDAY_021_BRING-YOUR-CREW_16x9_v01.png",
-   "bytes": 54982
+   "bytes": 54982,
+   "placement": "Matchday group invitations; social sharing feature",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 35mm f/1.2 S · 1/500 sec · f/2 · ISO 800",
+   "prompt": "Create a cinematic, wide documentary photograph of a group of adult friends arriving together at a generic South African football venue. They greet one another with genuine smiles and relaxed gestures, wearing unbranded everyday black, white and neutral clothing. The scene communicates friendship and shared matchday anticipation. Do not identify a real venue, show readable directions or imply a specific group-ticket arrangement. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "022",
@@ -287,7 +371,11 @@
    "use": "Matchday · getting there",
    "flag": "Stripes on one shirt's shoulder resemble a sportswear brand mark. Regenerate before approval.",
    "source": "OP1_MATCHDAY_022_GETTING-THERE-PUBLIC-TRANSPORT_16x9_v01.png",
-   "bytes": 63732
+   "bytes": 63732,
+   "placement": "Matchday travel guide; transport information card",
+   "camera": "Sony A1 II",
+   "lens": "FE 24–70mm f/2.8 GM II at 35mm · 1/1000 sec · f/3.2 · ISO 640",
+   "prompt": "Photograph adult football supporters walking together along a clean, busy South African public transport approach on matchday. Include believable buses, commuter movement and city textures in the background without readable route numbers, transport operator logos or directional signage. Keep the supporters as the focus and communicate a calm, well-planned journey. Do not imply a particular shuttle, parking or transport service. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "023",
@@ -300,7 +388,11 @@
    "use": "Matchday · accessibility",
    "flag": "",
    "source": "OP1_MATCHDAY_023_ACCESSIBLE-MATCHDAY-ARRIVAL_3x2_v01.png",
-   "bytes": 57188
+   "bytes": 57188,
+   "placement": "Accessibility guide; inclusive venue information",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 50mm f/1.2L · 1/500 sec · f/2.8 · ISO 800",
+   "prompt": "Create a dignified editorial photograph of an adult wheelchair user arriving at a contemporary sports venue with a friend. Show a clear, step-free public approach and welcoming open space, with the person actively leading their own journey. Use natural eye-level framing and avoid pity or tokenism. Do not invent official accessibility markings, staff uniforms, venue-specific infrastructure or the identity of a real stadium. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "024",
@@ -313,7 +405,11 @@
    "use": "Matchday · venue guide",
    "flag": "",
    "source": "OP1_MATCHDAY_024_VENUE-EXTERIOR-ARRIVAL-POINT_16x9_v01.png",
-   "bytes": 102376
+   "bytes": 102376,
+   "placement": "Venue Guide; venue information screen",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 14–24mm f/2.8 S at 18mm · 1/500 sec · f/5.6 · ISO 200",
+   "prompt": "Create a high-end architectural editorial photograph of a plausible modern South African football venue exterior from the public approach, with people entering naturally. The building should feel credible and contemporary but must not resemble a specific identifiable stadium. Include step-free circulation and clear architectural geometry without any readable signage, club crest, sponsor board, street name or invented venue label. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "025",
@@ -326,7 +422,11 @@
    "use": "Matchday · entry",
    "flag": "",
    "source": "OP1_MATCHDAY_025_THE-ENTRY-EXPERIENCE_3x2_v01.png",
-   "bytes": 48838
+   "bytes": 48838,
+   "placement": "Venue Guide; entry and gate information",
+   "camera": "Sony A9 III",
+   "lens": "FE 50mm f/1.2 GM · 1/1000 sec · f/2.8 · ISO 1000",
+   "prompt": "Photograph a calm, organised football venue entrance with adult supporters moving through a broad entry area while a staff member offers directions from a neutral information point. Do not show an official uniform, actual gate number, readable sign, ticket scan code or identifiable venue. The mood should feel clear and reassuring, not crowded or security-heavy. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "026",
@@ -339,7 +439,11 @@
    "use": "Matchday · help and safety",
    "flag": "",
    "source": "OP1_MATCHDAY_026_A-HELPFUL-HUMAN-AT-THE-VENUE_4x5_v01.png",
-   "bytes": 35580
+   "bytes": 35580,
+   "placement": "Help and safety; supporter assistance",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 85mm f/1.2L · 1/500 sec · f/2 · ISO 800",
+   "prompt": "Create a respectful documentary portrait of an adult venue support worker listening attentively to an adult supporter at an information desk. Their body language is calm, equal and helpful. Use generic smart-casual clothing with no badges, uniforms, name tags or logos. Keep desk screens blurred and papers blank. This image should communicate human help for ticket, access and matchday questions. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "027",
@@ -352,7 +456,11 @@
    "use": "Matchday · inside the venue",
    "flag": "",
    "source": "OP1_MATCHDAY_027_INSIDE-THE-CONCOURSE_16x9_v01.png",
-   "bytes": 74110
+   "bytes": 74110,
+   "placement": "Venue Guide; facilities and services directory",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 24–70mm f/2.8 S at 28mm · 1/250 sec · f/4 · ISO 1600",
+   "prompt": "Photograph a clean, contemporary football stadium concourse with adult supporters moving between seating areas and service points. Include architectural depth, natural crowd flow and warm practical lighting. No readable stall names, food prices, gate labels, sponsor boards, directional text or identifiable venue details. Make the scene useful as a generic facilities-directory background. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "028",
@@ -363,9 +471,13 @@
    "height": 1050,
    "alt": "Vendor hands food across a counter to a supporter, the pitch behind",
    "use": "Matchday · food and drink",
-   "flag": "",
+   "flag": "Three white stripes on the customer’s jacket shoulder resemble a sportswear brand mark. Regenerate before approval.",
    "source": "OP1_MATCHDAY_028_FOOD-AND-REFRESHMENT-SERVICE_4x5_v01.png",
-   "bytes": 56644
+   "bytes": 56644,
+   "placement": "Venue Guide; food and drink directory",
+   "camera": "Sony A1 II",
+   "lens": "FE 50mm f/1.2 GM · 1/400 sec · f/2.2 · ISO 1000",
+   "prompt": "Create a cinematic editorial photograph of a friendly food counter serving supporters at a football venue. Focus on the respectful interaction between an adult vendor and an adult customer, with neatly presented refreshments in the foreground. All packaging, menus and aprons must be plain and unbranded. Do not generate readable prices, menu items, food-safety claims or sponsor marks. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "029",
@@ -378,7 +490,11 @@
    "use": "Matchday · family",
    "flag": "",
    "source": "OP1_MATCHDAY_029_FAMILY-MEETING-POINT_3x2_v01.png",
-   "bytes": 55596
+   "bytes": 55596,
+   "placement": "Family matchday guide; plan and meet-up feature",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 35mm f/1.4L VCM · 1/400 sec · f/2.8 · ISO 800",
+   "prompt": "Photograph a family group with adult guardians and children at a spacious, clearly visible meeting point in a generic sports venue. The family is relaxed and together, with the adults actively supervising the children. Use a natural eye-level angle and avoid showing real location pins, exact meeting-point signage or identifiable minors. Keep it warm, calm and reassuring. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "030",
@@ -391,7 +507,11 @@
    "use": "Matchday · after the final whistle",
    "flag": "",
    "source": "OP1_MATCHDAY_030_AFTER-THE-FINAL-WHISTLE_16x9_v01.png",
-   "bytes": 41994
+   "bytes": 41994,
+   "placement": "Post-match home screen; matchday recap",
+   "camera": "Sony A1 II",
+   "lens": "FE 70–200mm f/2.8 GM OSS II at 135mm · 1/800 sec · f/2.8 · ISO 3200",
+   "prompt": "Capture a wide cinematic photograph of adult supporters leaving a football venue after a match, talking animatedly and walking together into the evening. The stadium lights glow in the background, while the foreground faces show a mix of satisfaction, reflection and connection. No identifiable team result, scoreboard, venue signage, crest or sponsor graphics. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "031",
@@ -404,7 +524,11 @@
    "use": "Profile",
    "flag": "",
    "source": "OP1_PASSPORT_031_A-SUPPORTER-PROFILE-PORTRAIT_4x5_v01.png",
-   "bytes": 40124
+   "bytes": 40124,
+   "placement": "Profile; account and identity area",
+   "camera": "Leica SL3",
+   "lens": "APO-Summicron-SL 75mm f/2 ASPH · 1/500 sec · f/2.2 · ISO 400",
+   "prompt": "Create a polished but natural editorial portrait of an adult South African football supporter looking directly toward camera in a calm, contemporary environment. Plain neutral clothing, relaxed posture and a subtle confident expression. Leave enough space around the head and shoulders for a circular profile crop. No official kit, crest, name, membership number or identity document. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "032",
@@ -417,7 +541,11 @@
    "use": "Passport · membership",
    "flag": "",
    "source": "OP1_PASSPORT_032_DIGITAL-MEMBERSHIP-THE-PERSONAL-MOMENT_4x5_v01.png",
-   "bytes": 28406
+   "bytes": 28406,
+   "placement": "Membership overview; membership card preview",
+   "camera": "Sony A1 II",
+   "lens": "FE 90mm f/2.8 Macro G OSS · 1/250 sec · f/3.5 · ISO 500",
+   "prompt": "Photograph a close editorial moment of an adult member holding a smartphone in one hand and a plain unmarked card sleeve in the other. The phone screen must be blank or defocused, with no membership number, barcode, QR code, expiry date or digital card text. Use realistic light on glass and skin, with a premium tactile finish. Actual membership UI and card artwork will be added separately. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "033",
@@ -430,7 +558,11 @@
    "use": "Passport hero",
    "flag": "",
    "source": "OP1_PASSPORT_033_PASSPORT-PROGRESS-EARNED-THROUGH-ATTENDA_1x1_v01.png",
-   "bytes": 76972
+   "bytes": 76972,
+   "placement": "Buccaneer Passport; loyalty progress card",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 100mm f/2.8L Macro IS USM · 1/250 sec · f/4 · ISO 400",
+   "prompt": "Create a refined still-life photograph that symbolises a supporter’s football journey: a plain black notebook, a simple metal token, a folded unbranded scarf and a smartphone with a blank screen arranged on a dark textured surface. Use dramatic soft side lighting and crisp material detail. Do not include readable writing, points, stamps, ticket stubs, badges, crests or QR codes. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "034",
@@ -443,7 +575,11 @@
    "use": "Passport · rewards",
    "flag": "",
    "source": "OP1_PASSPORT_034_A-MEANINGFUL-REWARD-MOMENT_3x2_v01.png",
-   "bytes": 28816
+   "bytes": 28816,
+   "placement": "Passport rewards; benefits and redemption feature",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 50mm f/1.2 S · 1/320 sec · f/2.2 · ISO 640",
+   "prompt": "Photograph an adult supporter receiving a small, tasteful unbranded gift from a retail staff member at a neutral counter. The exchange should feel genuine and earned, not like a staged luxury promotion. Keep all packaging and screens blank, with no sponsor marks, prices or product claims. The image is a generic reward concept; the actual reward terms and eligible partners will be supplied by the club. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "035",
@@ -456,7 +592,11 @@
    "use": "Official Shop",
    "flag": "",
    "source": "OP1_PASSPORT_035_THE-SUPPORTER-SHOP-BROWSING_4x5_v01.png",
-   "bytes": 60500
+   "bytes": 60500,
+   "placement": "Official Shop entry; retail editorial tile",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 50mm f/1.2L · 1/400 sec · f/2 · ISO 500",
+   "prompt": "Create a premium editorial retail photograph of an adult supporter browsing a carefully arranged display of plain black-and-white football apparel and scarves in a contemporary sports retail environment. Products must be generic and completely unbranded, without logos, crests, sponsor marks, price tags or readable labels. Use refined commercial lighting and realistic fabric textures. Official product photography and approved club marks are composited later. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "036",
@@ -469,7 +609,11 @@
    "use": "Official Shop · scarf",
    "flag": "",
    "source": "OP1_PASSPORT_036_THE-DETAIL-OF-A-SUPPORTER-SCARF_1x1_v01.png",
-   "bytes": 48074
+   "bytes": 48074,
+   "placement": "Official Shop product tile; merchandise detail",
+   "camera": "Fujifilm GFX100 II",
+   "lens": "GF 110mm f/2 · 1/250 sec · f/4 · ISO 160",
+   "prompt": "Create a luxury-level product photograph of a folded black-and-white football scarf on a dark charcoal studio surface. Show high-quality woven fabric, precise stitching and natural drape. The scarf must be completely plain: no words, crests, numbers, sponsor marks, patterns that imitate an existing official product or branded label. Leave a clean background for approved product naming and price to be added in layout. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "037",
@@ -482,7 +626,11 @@
    "use": "Official Shop · handoff",
    "flag": "",
    "source": "OP1_PASSPORT_037_SHOP-HANDOFF-ON-MOBILE_4x5_v01.png",
-   "bytes": 38336
+   "bytes": 38336,
+   "placement": "Official Shop; product-to-store journey",
+   "camera": "Sony A1 II",
+   "lens": "FE 90mm f/2.8 Macro G OSS · 1/250 sec · f/3.2 · ISO 640",
+   "prompt": "Photograph an adult supporter browsing a product on a smartphone beside a plain folded football scarf on a café table. The device screen must be completely blank or softly out of focus; do not generate product names, prices, checkout fields, bank details or payment confirmation. Focus on realistic hands, screen reflections and fabric. The real official store interface will be applied separately. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "038",
@@ -495,7 +643,11 @@
    "use": "Passport · recognition",
    "flag": "",
    "source": "OP1_PASSPORT_038_SUPPORTER-RECOGNITION_3x2_v01.png",
-   "bytes": 45390
+   "bytes": 45390,
+   "placement": "Membership and rewards editorial; loyalty message",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 85mm f/1.2 S · 1/500 sec · f/2 · ISO 500",
+   "prompt": "Create an intimate photograph of an adult supporter receiving warm recognition from another adult at a club community event. Their eye contact and natural smiles communicate belonging and appreciation. Use a modest, contemporary environment with people softly out of focus behind them. No medals, official membership cards, branded uniforms, stage signage or invented club ceremony. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "039",
@@ -508,7 +660,11 @@
    "use": "Fan Zone",
    "flag": "",
    "source": "OP1_FANZONE_039_THE-FAN-ZONE-WITH-FRIENDS_4x5_v01.png",
-   "bytes": 52306
+   "bytes": 52306,
+   "placement": "Fan Zone landing page; polls and quizzes",
+   "camera": "Sony A1 II",
+   "lens": "FE 35mm f/1.4 GM · 1/500 sec · f/2 · ISO 800",
+   "prompt": "Photograph a small group of adult friends enjoying a football quiz or light-hearted prediction game at home before a match. They lean toward a smartphone and laugh, with the screen turned away and no visible question text or scores. Plain clothing, natural expressions and warm domestic light. The image should read as football entertainment, not gambling or wagering. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "040",
@@ -521,7 +677,11 @@
    "use": "Community · watch parties",
    "flag": "",
    "source": "OP1_FANZONE_040_A-WATCH-PARTY-TOGETHER_16x9_v01.png",
-   "bytes": 59076
+   "bytes": 59076,
+   "placement": "Fan Zone; watch and listen; away supporter story",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 24–70mm f/2.8L at 28mm · 1/500 sec · f/2.8 · ISO 1600",
+   "prompt": "Create a cinematic wide documentary photograph of adult supporters watching a football match together in a community viewing space. Capture spontaneous reactions, shared anticipation and the atmosphere of people connected by football. Keep the television screen defocused with no readable broadcast, score or team marks. No alcohol promotion, betting content, venue branding or sponsor marks. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "041",
@@ -534,7 +694,11 @@
    "use": "Fan Moments",
    "flag": "",
    "source": "OP1_FANZONE_041_CAPTURE-YOUR-FAN-MOMENT_4x5_v01.png",
-   "bytes": 38764
+   "bytes": 38764,
+   "placement": "Fan Moments upload; supporter-created content",
+   "camera": "Sony A9 III",
+   "lens": "FE 35mm f/1.4 GM · 1/1000 sec · f/2.2 · ISO 2500",
+   "prompt": "Photograph an adult supporter in the stands capturing a joyful matchday moment on a smartphone, with the phone held safely and the screen angled away. Other supporters celebrate softly in the background. Keep the subject’s face and device natural and believable. Do not depict pitch invasion, dangerous behaviour, readable screen content, identifiable faces of bystanders in sharp focus or any club marks. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "042",
@@ -547,7 +711,11 @@
    "use": "Community",
    "flag": "",
    "source": "OP1_FANZONE_042_THE-COMMUNITY-AROUND-THE-CLUB_16x9_v01.png",
-   "bytes": 97046
+   "bytes": 97046,
+   "placement": "Bucs Community; branch and supporter group feature",
+   "camera": "Fujifilm GFX100 II",
+   "lens": "GF 32–64mm f/4 at 45mm · 1/500 sec · f/4 · ISO 400",
+   "prompt": "Create a warm, cinematic wide photograph of a local South African community football gathering in a public park. Adult supporters of different ages talk, share refreshments and watch a small informal football game in the distance. Include authentic community architecture and landscape without identifying a specific branch, town or club event. All clothing and equipment must be unbranded; avoid banners, flags, readable signs or sponsor material. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "043",
@@ -560,7 +728,11 @@
    "use": "Fan Zone · quiz",
    "flag": "",
    "source": "OP1_FANZONE_043_A-FAMILY-FOOTBALL-QUIZ_4x5_v01.png",
-   "bytes": 47288
+   "bytes": 47288,
+   "placement": "Fan Zone quizzes; family-friendly engagement",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 50mm f/1.2L · 1/400 sec · f/2 · ISO 640",
+   "prompt": "Photograph an adult guardian and a school-age child enjoying a simple football trivia activity together at home. The adult supports the child while the child points toward a blank tablet screen. Keep the child’s depiction safe, age-appropriate and naturally supervised. No readable questions, personal information, school uniform or identifiable app interface. The scene should communicate shared learning and family fun. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "044",
@@ -573,7 +745,11 @@
    "use": "Ask Pirates · help",
    "flag": "",
    "source": "OP1_FANZONE_044_ASK-PIRATES-HUMAN-SUPPORT_4x5_v01.png",
-   "bytes": 42622
+   "bytes": 42622,
+   "placement": "Ask Pirates / Help; contact and support entry",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 85mm f/1.2 S · 1/500 sec · f/2 · ISO 640",
+   "prompt": "Create a professional, reassuring portrait of an adult customer-support adviser wearing a headset in a calm, modern service environment. The adviser is listening carefully and smiling naturally, with computer screens blurred and no readable text. No company logos, staff badges, personal data or fabricated call-centre branding. The image should suggest that important questions can reach a real person. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "045",
@@ -586,7 +762,11 @@
    "use": "Community · accessible community",
    "flag": "Stripes on one jacket's sleeve resemble a sportswear brand mark. Regenerate before approval.",
    "source": "OP1_FANZONE_045_ACCESSIBLE-SUPPORTER-COMMUNITY_3x2_v01.png",
-   "bytes": 64942
+   "bytes": 64942,
+   "placement": "Community and accessibility feature; inclusion story",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 35mm f/1.4L VCM · 1/500 sec · f/2.8 · ISO 800",
+   "prompt": "Photograph a diverse group of adult supporters, including a wheelchair user, sharing a relaxed conversation at a football community event. Frame everyone at eye level with equal dignity and participation. Show authentic connection rather than a staged inclusion campaign. No visible medical details, official venue claims, logos, uniforms or readable banners. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "046",
@@ -599,7 +779,11 @@
    "use": "Community · branches",
    "flag": "",
    "source": "OP1_FANZONE_046_BRANCH-ORGANISER-SHARING-VERIFIED-INFORM_3x2_v01.png",
-   "bytes": 43042
+   "bytes": 43042,
+   "placement": "Bucs Community; event and branch announcements",
+   "camera": "Sony A1 II",
+   "lens": "FE 50mm f/1.2 GM · 1/400 sec · f/2.2 · ISO 800",
+   "prompt": "Create a documentary photograph of an adult community organiser speaking with a small group of adult supporters around a table, using a tablet to discuss an upcoming football gathering. The tablet screen must be blank or defocused. The group appears engaged and respectful. Do not create branch names, phone numbers, event dates, maps, badges or official club insignia. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "047",
@@ -612,7 +796,11 @@
    "use": "Community · community code",
    "flag": "",
    "source": "OP1_FANZONE_047_A-SAFE-COMMUNITY-CONVERSATION_4x5_v01.png",
-   "bytes": 46922
+   "bytes": 46922,
+   "placement": "Community guidelines; reporting and moderation explainer",
+   "camera": "Leica SL3",
+   "lens": "APO-Summicron-SL 50mm f/2 ASPH · 1/320 sec · f/2.8 · ISO 500",
+   "prompt": "Photograph two adult supporters speaking calmly with a community moderator at a neutral table in a bright public setting. The moderator listens attentively while the supporters explain a concern. Keep all screens and papers blank. The image should communicate respectful dialogue, clear boundaries and human moderation, without implying a real complaint or dispute. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "048",
@@ -625,7 +813,11 @@
    "use": "Matchday · help on the day",
    "flag": "",
    "source": "OP1_FANZONE_048_CLUB-HELP-ON-MATCHDAY_3x2_v01.png",
-   "bytes": 42294
+   "bytes": 42294,
+   "placement": "Help and safety; support and lost-property route",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 35mm f/1.2 S · 1/400 sec · f/2.8 · ISO 1000",
+   "prompt": "Create a calm editorial photograph of an adult supporter receiving assistance from a venue information worker at a neutral help point. The worker gestures toward an off-frame direction while maintaining eye contact. No emergency, distress, identifiable uniforms, logos, venue map, readable signage or personal details. Make the scene feel practical, clear and reassuring. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "049",
@@ -638,7 +830,11 @@
    "use": "Pirates TV",
    "flag": "",
    "source": "OP1_MEDIA_049_PIRATES-TV-INTERVIEW-PORTRAIT_16x9_v01.png",
-   "bytes": 14716
+   "bytes": 14716,
+   "placement": "Pirates TV; player/coach interview editorial",
+   "camera": "Sony A1 II",
+   "lens": "FE 85mm f/1.4 GM II · 1/250 sec · f/2 · ISO 800",
+   "prompt": "Photograph a cinematic interview setup with a fictional adult football professional seated in a simple studio, speaking to an off-camera interviewer. Use a neutral dark background, soft key light and a professional microphone just inside frame. Wardrobe is plain and unbranded; the subject must not resemble a real player or coach. No lower-thirds, names, crests, sponsor marks or readable screens. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "050",
@@ -651,7 +847,11 @@
    "use": "Pirates Audio",
    "flag": "",
    "source": "OP1_MEDIA_050_PIRATES-AUDIO-PODCAST-CONVERSATION_3x2_v01.png",
-   "bytes": 32782
+   "bytes": 32782,
+   "placement": "Pirates TV/Audio; podcast and audio editorial",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 35mm f/1.4L VCM · 1/250 sec · f/2.8 · ISO 1000",
+   "prompt": "Create a warm, premium editorial photograph of two adult football voices recording a podcast in a small professional studio. They are engaged in conversation across microphones, with headphones and sound treatment visible. Keep equipment realistic and the room understated. No logos, programme titles, sponsor marks, readable notes or recognisable public figures. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "051",
@@ -662,9 +862,13 @@
    "height": 1050,
    "alt": "Close-up of football boots being laced on the grass before a match",
    "use": "Pirates TV · the story behind the match",
-   "flag": "",
+   "flag": "Tonal stripes on the side of the boots resemble a sportswear brand mark. Retouch or regenerate.",
    "source": "OP1_MEDIA_051_THE-STORY-BEHIND-THE-MATCH_4x5_v01.png",
-   "bytes": 59632
+   "bytes": 59632,
+   "placement": "Editorial feature; training, preparation and club culture",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 105mm f/2.8 VR S Macro · 1/500 sec · f/3.2 · ISO 800",
+   "prompt": "Create an evocative close editorial photograph of a pair of adult football boots beside a training-ground touchline, with a softly blurred pitch and players in the background. Emphasise grass, leather, laces and early morning light. Boots and clothing must be unbranded, without numbers or logos. The photograph should feel like a considered behind-the-scenes story rather than a product advertisement. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "052",
@@ -677,7 +881,11 @@
    "use": "Club Impact · women and girls",
    "flag": "Shows children. Club safeguarding and guardian consent are needed before any real-person production.",
    "source": "OP1_MEDIA_052_WOMEN-AND-GIRLS-IN-COMMUNITY-FOOTBALL_16x9_v01.png",
-   "bytes": 80024
+   "bytes": 80024,
+   "placement": "Club Impact; women’s football and participation story",
+   "camera": "Canon EOS R1",
+   "lens": "RF 70–200mm f/2.8L IS USM at 100mm · 1/2000 sec · f/2.8 · ISO 1000",
+   "prompt": "Photograph adult women coaches and players leading a welcoming community football session for girls. Show active participation, supportive instruction and a safe, well-organised pitch. Young participants should be seen in natural group activity, with no close-up identifiable child faces. No school names, club marks, sponsor banners or claims about a named programme. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "053",
@@ -688,9 +896,13 @@
    "height": 688,
    "alt": "Coach leads a group of children in a football drill",
    "use": "Club Impact · development",
-   "flag": "Shows children. Club safeguarding and guardian consent are needed before any real-person production.",
+   "flag": "Shows children: club safeguarding and guardian consent are needed before any real-person production. A small logo on the coach’s jacket also resembles a sportswear mark.",
    "source": "OP1_MEDIA_053_COMMUNITY-FOOTBALL-DEVELOPMENT_3x2_v01.png",
-   "bytes": 73132
+   "bytes": 73132,
+   "placement": "Club Impact; grassroots and development feature",
+   "camera": "Sony A1 II",
+   "lens": "FE 70–200mm f/2.8 GM OSS II at 100mm · 1/1600 sec · f/2.8 · ISO 800",
+   "prompt": "Create an honest documentary photograph of an adult coach mentoring a group of young football participants on a modest community pitch. The coach demonstrates a simple ball-control exercise while participants listen and practise. Keep youth faces non-identifiable through distance and angle, and show no school or team insignia. The tone is optimistic and respectful, with no poverty stereotypes or invented programme branding. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "054",
@@ -701,9 +913,13 @@
    "height": 671,
    "alt": "Staff hand drinks to supporters at a matchday kiosk",
    "use": "Partner World",
-   "flag": "",
+   "flag": "Lettering on the building behind reads like signage. Retouch before approval.",
    "source": "OP1_MEDIA_054_PARTNER-EXPERIENCE-A-USEFUL-ACTIVATION_16x9_v01.png",
-   "bytes": 50678
+   "bytes": 50678,
+   "placement": "Partner World; approved sponsor activation tile",
+   "camera": "Fujifilm GFX100 II",
+   "lens": "GF 55mm f/1.7 · 1/500 sec · f/2.8 · ISO 400",
+   "prompt": "Photograph a premium, generic matchday service activation where an adult supporter interacts with a neutral information or refreshment point at a football venue. The scene should show practical value and positive human interaction, not an advertisement. All fixtures, uniforms, products, packaging and structures remain unbranded. Leave clean space for a club-approved sponsor identity and disclosure to be added later. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "055",
@@ -714,9 +930,13 @@
    "height": 671,
    "alt": "A large group of supporters in black and white smile together, mountains behind",
    "use": "Club Impact · supporter stories",
-   "flag": "",
+   "flag": "Stripes on the older man’s jacket shoulder resemble a sportswear brand mark. Regenerate before approval.",
    "source": "OP1_MEDIA_055_SUPPORTER-STORIES-ACROSS-THE-COUNTRY_16x9_v01.png",
-   "bytes": 62120
+   "bytes": 62120,
+   "placement": "Community campaign; national supporter feature",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 24–70mm f/2.8 S at 50mm · 1/800 sec · f/3.2 · ISO 500",
+   "prompt": "Create a cinematic environmental group portrait of adult South African football supporters in a recognisable but non-specific local setting, bringing together varied ages, styles and backgrounds. They stand naturally as a community, not in a rigid lineup, wearing unbranded dark, white and neutral clothing. The photograph should communicate a broad supporter family without implying measured audience demographics or a specific official event. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "056",
@@ -729,7 +949,11 @@
    "use": "Club console · publishing",
    "flag": "",
    "source": "OP1_MEDIA_056_EDITORIAL-PRODUCER-AT-WORK_3x2_v01.png",
-   "bytes": 35038
+   "bytes": 35038,
+   "placement": "Staff console and publishing; editorial operations",
+   "camera": "Canon EOS R5 Mark II",
+   "lens": "RF 35mm f/1.4L VCM · 1/250 sec · f/2.8 · ISO 800",
+   "prompt": "Photograph an adult sports content producer reviewing photographs and a draft story at a contemporary newsroom desk. Include a camera, laptop and headphones in the scene, with screens defocused and paperwork blank. The producer is focused and thoughtful. No identifiable media organisation, logos, player photos, publication headline or personal information. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "057",
@@ -742,7 +966,11 @@
    "use": "Club console · matchday operations",
    "flag": "",
    "source": "OP1_MEDIA_057_MATCHDAY-OPERATIONS-TEAM_16x9_v01.png",
-   "bytes": 49288
+   "bytes": 49288,
+   "placement": "Staff console; live match operations visual",
+   "camera": "Sony A1 II",
+   "lens": "FE 24–70mm f/2.8 GM II at 28mm · 1/100 sec · f/2.8 · ISO 1600",
+   "prompt": "Create a cinematic wide photograph of a small adult sports operations team monitoring a live football event from a modern control room. Show collaboration around large screens with abstract, non-readable shapes and generic visualisations only. No actual player data, precise maps, match statistics, personal details, security-sensitive information, club crest or readable text. The room should feel credible and operational, not science fiction. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "058",
@@ -755,7 +983,11 @@
    "use": "Club console · moderation",
    "flag": "",
    "source": "OP1_MEDIA_058_CONTENT-APPROVAL-AND-MODERATION_4x5_v01.png",
-   "bytes": 35816
+   "bytes": 35816,
+   "placement": "Staff console; CMS and Fan Moments review",
+   "camera": "Nikon Z8",
+   "lens": "NIKKOR Z 50mm f/1.2 S · 1/250 sec · f/2.2 · ISO 640",
+   "prompt": "Photograph an adult content moderator reviewing a tablet at a quiet office desk. The screen shows only soft, abstract, defocused image blocks with no legible posts, names, comments or personal information. A second colleague is present in the background, suggesting a careful review process. Keep the atmosphere calm and professional; no logos, company names or sensitive content. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "059",
@@ -768,7 +1000,11 @@
    "use": "Club console · campaigns",
    "flag": "",
    "source": "OP1_MEDIA_059_CAMPAIGN-PLANNING-AND-SUPPORTER-INSIGHT_16x9_v01.png",
-   "bytes": 45036
+   "bytes": 45036,
+   "placement": "Staff console; marketing campaigns and analytics",
+   "camera": "Sony A1 II",
+   "lens": "FE 35mm f/1.4 GM · 1/125 sec · f/2.8 · ISO 1000",
+   "prompt": "Create a realistic editorial photograph of an adult marketing team reviewing a campaign plan in a modern meeting room. A large display contains abstract, non-readable charts and neutral graphic shapes; no supporter names, precise metrics, email addresses or personal records. Team members discuss the work collaboratively. No partner logos, invented financial results or brand claims. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   },
   {
    "id": "060",
@@ -781,7 +1017,12 @@
    "use": "More · closing brand hero",
    "flag": "",
    "source": "OP1_MEDIA_060_A-CLUB-BUILT-AROUND-ITS-PEOPLE_16x9_v01.png",
-   "bytes": 71858
+   "bytes": 71858,
+   "placement": "Closing brand hero; About and Club Impact landing page",
+   "camera": "Fujifilm GFX100 II",
+   "lens": "GF 32–64mm f/4 at 40mm · 1/500 sec · f/4 · ISO 320",
+   "prompt": "Create a powerful, uplifting cinematic wide photograph of adult supporters gathered outside a generic South African football venue at golden hour, looking toward the stadium together. Include a wheelchair user, older supporters, younger adults and families in a natural, inclusive composition. Their clothing is plain and unbranded, mostly dark, white and neutral. The scene should express continuity, pride and community without invented club insignia, signs, sponsor claims or identifiable premises. Photorealistic high-end editorial sports and lifestyle photography, captured with the optical character and dynamic range of the specified professional camera and lens. Natural skin texture, believable anatomy and hands, accurate fabrics and materials, physically plausible lighting, authentic South African context, restrained cinematic colour grading, detailed but natural sharpness, realistic depth of field and a clean professional composition. No CGI, illustration, plastic skin, duplicated people, malformed hands, extra limbs, fake logos, club crests, sponsor marks, official uniforms, watermarks, readable text, invented statistics, personal data, identifiable ticket details, QR codes, barcodes or legible device screens. Do not imitate a real player, real match, real venue or official club asset. Keep devices and documents blank or defocused; the approved app interface, Orlando Pirates identity and any venue or partner marks will be composited separately after rights approval."
   }
- ]
+ ],
+ "settings": "GPT Image 2.5 · resolution 1k · quality high · aspect ratio as specified per asset"
 }

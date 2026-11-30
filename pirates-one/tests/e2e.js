@@ -5,7 +5,7 @@
 // second-person publishing, feed states, sheets, reduced motion and no-JS reading.
 //
 // Usage: node tests/e2e.js <path/to/Pirates_One.html> [--json out.json]
-const { chromium } = require('playwright');
+const { chromium, devices } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 
@@ -267,6 +267,52 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const n = await ctx.newPage(); await n.goto('file://' + file);
     const txt = await n.evaluate(() => document.body.innerText);
     check('No JavaScript', 'screens read fully with JavaScript off (prerendered)', /The Buccaneers/.test(txt) && /Your Passport/.test(txt) && /Asset library/.test(txt), `${txt.length} characters`);
+    await ctx.close();
+  }
+
+  /* The single file: self-contained, embedded metadata, phones and WhatsApp previews */
+  {
+    const html = fs.readFileSync(file, 'utf8');
+    const mb = fs.statSync(file).size / 1048576;
+    check('File', 'one self-contained file under 6 MB', mb < 6, `${mb.toFixed(2)} MB`);
+    const external = (html.match(/<(?:script|img|link|iframe)[^>]+(?:src|href)="https?:[^"]+"/g) || []).filter((t) => !/rel="canonical"/.test(t)).concat(html.match(/url\(["']?https?:/g) || []);
+    check('File', 'no external scripts, styles, fonts or images (works offline)', !external.length, external.slice(0, 3).join(' '));
+    const m = JSON.parse(html.match(/<script type="application\/json" id="asset-manifest">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
+    const full = m.photos.filter((p) => p.title && p.alt && p.use && p.prompt && p.camera && p.lens && p.width && p.height && p.source);
+    check('File', 'metadata for all 60 photos is embedded (title, alt text, use, prompt, camera, size, source)', m.photos.length === 60 && full.length === 60, `${full.length}/60 complete`);
+    if (/rel="manifest"/.test(html)) { // hosted build: photos are files beside the page, and the single file is offered for download
+      const dir = path.dirname(file);
+      const files = fs.readdirSync(path.join(dir, 'img')).filter((f) => f.endsWith('.webp')).length;
+      check('File', 'hosted build: 60 photos plus crest and kit sit beside the page', files === 62, `${files} files in img/`);
+      check('File', 'hosted build: the single app file is there to download', fs.existsSync(path.join(dir, 'Pirates_One.html')) && /download/.test(html));
+    } else {
+      check('File', 'brand files are embedded with notes', (m.brandFiles || []).length === 2 && /\.crest\{background-image:url\(data:image\/webp/.test(html) && /\.pkit\{background-image:url\(data:image\/webp/.test(html));
+      const photosInCss = (html.match(/\.p\d{3}\{background-image:url\(data:image\/webp;base64,/g) || []).length;
+      check('File', 'all 60 photos are embedded as data', photosInCss === 60, `${photosInCss} embedded`);
+    }
+  }
+  for (const [label, dev] of [['iPhone (Safari, Files and WhatsApp preview: JavaScript off)', { ...devices['iPhone 13'], javaScriptEnabled: false }], ['Android WhatsApp document (WebView: JavaScript off)', { ...devices['Pixel 7'], javaScriptEnabled: false }]]) {
+    const ctx = await browser.newContext(dev); const p = await ctx.newPage();
+    await p.goto('file://' + file); await wait(p, 700);
+    const r = await p.evaluate(() => ({
+      banner: getComputedStyle(document.querySelector('.nojs-note')).display !== 'none',
+      toc: document.querySelectorAll('.nojs-toc a').length,
+      labels: [...document.querySelectorAll('main > .view')].filter((v) => getComputedStyle(v, '::before').content.length > 2).length,
+      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+      assetImgs: [...document.querySelectorAll('#v-assets .ph, #v-assets .crest')].filter((e) => getComputedStyle(e).backgroundImage.startsWith('url(')).length,
+      text: document.body.innerText.length,
+    }));
+    check('Static preview', `${label}: every screen readable with a screen index`, r.banner && r.toc === 21 && r.labels === 21 && r.text > 20000, `${r.labels} screens, ${r.toc} index links, ${r.text} characters`);
+    check('Static preview', `${label}: all 62 images show and nothing scrolls sideways`, r.assetImgs === 62 && r.sw <= r.cw, `${r.assetImgs} images`);
+    await ctx.close();
+  }
+  for (const [label, dev] of [['Android Chrome (opened from WhatsApp)', devices['Pixel 7']], ['iPhone Safari (hosted link)', devices['iPhone 13']]]) {
+    const ctx = await browser.newContext(dev); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto('file://' + file); await wait(p, 600);
+    for (const r of ROUTES) await go(p, r);
+    await go(p, 'assets'); await act(p, '[data-act="asset"][data-id="001"]');
+    const sheet = await p.$eval('#sheetBody', (b) => b.innerText);
+    check('Phones', `${label}: interactive app, all routes, photo metadata sheet`, !errs.length && /Generation prompt/.test(sheet) && /Sony A1 II/.test(sheet), errs.join(' '));
     await ctx.close();
   }
 

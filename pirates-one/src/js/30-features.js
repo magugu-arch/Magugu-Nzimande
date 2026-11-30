@@ -558,6 +558,17 @@ const ACT = {
   },
   shopGo: () => { track('shop_handoff'); Sheet.close(); toast('Demo: this would open the club’s official store.'); },
   offer: () => { track('offer_viewed'); Sheet.open('Partner offer (sample)', `<div style="border-radius:18px;overflow:hidden">${ph('054', { ratio: 'r169' })}</div><div class="chips mt-16">${chip('Partner content', 'tbc', 'tag')}${SAMPLE}</div><p class="body mt-12">A placeholder partner offer. Terms, eligibility and validity come from the approved partner agreement. Viewing an offer never earns points and never shares your details with the partner.</p>`); },
+  asset: (el) => {
+    const p = MANIFEST.photos.find((x) => x.id === el.dataset.id);
+    const r = { '16:9': 'r169', '3:2': 'r32', '4:5': 'r45', '3:4': 'r34', '1:1': 'r11' }[p.ratio];
+    Sheet.open(`Photo ${p.id}`, `<div style="border-radius:18px;overflow:hidden">${ph(p.id, { ratio: r })}</div>
+      <div class="chips mt-16">${chip('AI concept photo', 'tbc')}${chip(p.ratio, 'tbc')}${p.flag ? chip('Review flag', 'warn', 'alert') : chip('No flags', 'ok', 'check')}</div>
+      <h3 class="h2 mt-12">${esc(p.title)}</h3>
+      ${p.flag ? `<div class="notice warn mt-12">${ic('alert')}<div><p class="body">${esc(p.flag)}</p></div></div>` : ''}
+      <dl class="kv mt-16" style="grid-template-columns:auto 1fr"><dt>Used in</dt><dd>${esc(p.use)}</dd><dt>Placement brief</dt><dd>${esc(p.placement)}</dd><dt>Section</dt><dd>${esc(p.section)}</dd><dt>Size in app</dt><dd>${p.width} × ${p.height} px · ${Math.round(p.bytes / 1024)} KB WebP</dd><dt>Camera</dt><dd>${esc(p.camera)}</dd><dt>Lens and exposure</dt><dd>${esc(p.lens)}</dd><dt>Master file</dt><dd style="word-break:break-all">${esc(p.source)}</dd></dl>
+      <p class="kicker mt-20">Alt text</p><p class="body mt-6">${esc(p.alt)}</p>
+      <details class="card mt-16"><summary class="h4" style="cursor:pointer">Generation prompt</summary><p class="meta mt-12">${esc(MANIFEST.model)} · ${esc(MANIFEST.settings)}</p><p class="body mt-8" style="font-size:15px">${esc(p.prompt)}</p></details>`);
+  },
   askChip: (el) => { $('#askQ').value = el.dataset.q; answer(el.dataset.q); },
   route: (el) => { const r = ROUTES[el.dataset.r]; track('help_route', { route: el.dataset.r }); Sheet.open(r[0], `<p class="body">${r[1]}</p><div class="notice mt-16">${ic('info')}<div><p><b>Not confirmed in this concept</b></p><p class="body mt-6">Phone numbers, emails and opening hours are supplied by the club. We don’t invent them.</p></div></div><p class="meta mt-16">Emergency: call 112 from a mobile, or 10111 for the police.</p>`); },
   signIn: () => needAccount('Create a demo account to try the features that need one. Browsing stays open to guests.'),

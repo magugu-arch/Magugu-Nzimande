@@ -34,7 +34,7 @@ META = {
     "007": ("Supporters in black and white walk through a sunny city street towards the stadium", "Home · the club and the city", ""),
     "008": ("Supporter in a black beanie sits quietly in the stands holding a grey scarf", "Home · editorial portrait", ""),
     "009": ("Supporters in dark jackets react in packed stands under floodlights at dusk", "Match Centre header", ""),
-    "010": ("Player in a black kit dribbles past an opponent in white on a floodlit pitch", "Match Centre · live match", ""),
+    "010": ("Player in a black kit dribbles past an opponent in white on a floodlit pitch", "Match Centre · live match", "A small logo on the chest of the player in black resembles a sportswear mark. Check at full size, then retouch or regenerate."),
     "011": ("Players in black walk down the tunnel towards the floodlit pitch", "Home next-match card · fixture detail", ""),
     "012": ("Players in black training tops huddle with their hands joined", "Match Centre · squad", ""),
     "013": ("Goalkeeper in green dives full stretch to tip the ball away", "Match Centre · key moment", ""),
@@ -52,7 +52,7 @@ META = {
     "025": ("Supporters ask for directions at an information point inside the entrance", "Matchday · entry", ""),
     "026": ("Staff member helps a supporter at a help desk", "Matchday · help and safety", ""),
     "027": ("Supporters walk through a wide, bright stadium concourse", "Matchday · inside the venue", ""),
-    "028": ("Vendor hands food across a counter to a supporter, the pitch behind", "Matchday · food and drink", ""),
+    "028": ("Vendor hands food across a counter to a supporter, the pitch behind", "Matchday · food and drink", "Three white stripes on the customer’s jacket shoulder resemble a sportswear brand mark. Regenerate before approval."),
     "029": ("Family with three children meet up in the concourse", "Matchday · family", ""),
     "030": ("Supporters leave the stadium together at dusk", "Matchday · after the final whistle", ""),
     "031": ("Smiling supporter in a cream jumper sits on a rooftop above the city", "Profile", ""),
@@ -75,11 +75,11 @@ META = {
     "048": ("Two staff members give directions to supporters in the concourse", "Matchday · help on the day", ""),
     "049": ("A guest gestures while speaking in a dark interview studio", "Pirates TV", ""),
     "050": ("Two hosts record a podcast with microphones and headphones", "Pirates Audio", ""),
-    "051": ("Close-up of football boots being laced on the grass before a match", "Pirates TV · the story behind the match", ""),
+    "051": ("Close-up of football boots being laced on the grass before a match", "Pirates TV · the story behind the match", "Tonal stripes on the side of the boots resemble a sportswear brand mark. Retouch or regenerate."),
     "052": ("Coach and girls train with footballs on a community pitch", "Club Impact · women and girls", "Shows children. Club safeguarding and guardian consent are needed before any real-person production."),
-    "053": ("Coach leads a group of children in a football drill", "Club Impact · development", "Shows children. Club safeguarding and guardian consent are needed before any real-person production."),
-    "054": ("Staff hand drinks to supporters at a matchday kiosk", "Partner World", ""),
-    "055": ("A large group of supporters in black and white smile together, mountains behind", "Club Impact · supporter stories", ""),
+    "053": ("Coach leads a group of children in a football drill", "Club Impact · development", "Shows children: club safeguarding and guardian consent are needed before any real-person production. A small logo on the coach’s jacket also resembles a sportswear mark."),
+    "054": ("Staff hand drinks to supporters at a matchday kiosk", "Partner World", "Lettering on the building behind reads like signage. Retouch before approval."),
+    "055": ("A large group of supporters in black and white smile together, mountains behind", "Club Impact · supporter stories", "Stripes on the older man’s jacket shoulder resemble a sportswear brand mark. Regenerate before approval."),
     "056": ("Editor reviews notes at a desk with a laptop and camera", "Club console · publishing", ""),
     "057": ("Operations team works in front of a wall of match screens", "Club console · matchday operations", ""),
     "058": ("Moderator reviews content on a tablet", "Club console · moderation", ""),
@@ -134,6 +134,9 @@ def main():
     files = sorted(pathlib.Path(a.masters).glob("OP1_*_v01.png"), key=lambda p: p.name.split("_")[2])
     if len(files) != 60:
         sys.exit(f"expected 60 masters, found {len(files)}")
+    old = {}
+    if (out / "photos.json").exists():  # keep prompt-library fields added after the first run
+        old = {x["id"]: x for x in json.loads((out / "photos.json").read_text("utf8"))["photos"]}
     photos = []
     for f in files:
         m = re.match(r"OP1_([A-Z]+)_(\d{3})_(.+)_(\d+x\d+)_v01\.png$", f.name)
@@ -146,7 +149,8 @@ def main():
         alt, use, flag = META[num]
         photos.append({"id": num, "title": TITLES[num], "section": SECTIONS[sec], "ratio": ratio.replace("x", ":"),
                        "width": im.width, "height": im.height, "alt": alt, "use": use, "flag": flag,
-                       "source": f.name, "bytes": (out / f"{num}.webp").stat().st_size})
+                       "source": f.name, "bytes": (out / f"{num}.webp").stat().st_size,
+                       **{k: old.get(num, {})[k] for k in ("placement", "camera", "lens", "prompt") if k in old.get(num, {})}})
     (out / "photos.json").write_text(json.dumps({
         "library": "Orlando Pirates One Cinematic Photography Prompt Library (60 assets)",
         "model": "GPT Image 2.5, 1K, high quality, via Higgsfield",

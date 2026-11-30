@@ -329,11 +329,11 @@ function vAssets() {
   const flagged = MANIFEST.photos.filter((p) => p.flag).length;
   return `
   ${pageHead('Concept assets', 'Asset library', `${MANIFEST.photos.length} AI-generated concept photographs from the Pirates One photography prompt library, plus the club-supplied crest and kit photo.`, `<div class="chips mt-12">${chip(`${MANIFEST.photos.length + (BRAND.crest ? 1 : 0) + (BRAND.kit ? 1 : 0)} assets`, 'tbc', 'image')}${chip(`${flagged} flagged for review`, 'warn', 'alert')}</div>`)}
-  <p class="meta wrap mt-12">${esc(MANIFEST.model)}. ${esc(MANIFEST.status)}</p>
+  <p class="meta wrap mt-12">${esc(MANIFEST.model)}. ${esc(MANIFEST.status)} Tap a photo for its prompt, camera settings and review notes.</p>
   <div class="assets mt-16">
     ${BRAND.crest ? `<div class="asset"><span class="ph contain dark" style="background-image:none;display:grid;place-items:center"><span class="crest" style="width:80%;height:80%" role="img" aria-label="Orlando Pirates crest"></span></span><div class="a-body"><span class="kicker">Brand · supplied</span><span class="h4">Club crest</span><span class="meta">Used as supplied. Not redrawn. Confirm approval with the club.</span></div></div>` : ''}
     ${BRAND.kit ? `<div class="asset"><span class="ph pkit contain" role="img" aria-label="Away kit product photo, cropped to the jersey and shorts"></span><div class="a-body"><span class="kicker">Product · supplied</span><span class="h4">Away kit</span><span class="meta">Cropped to the kit. Shop use only. Confirm rights.</span></div></div>` : ''}
-    ${MANIFEST.photos.map((p) => `<div class="asset">${ph(p.id, { ratio: false, alt: true })}<div class="a-body"><span class="kicker">${p.id} · ${p.ratio}</span><span class="h4">${esc(p.title)}</span><span class="meta">${esc(p.use)}</span>${p.flag ? `<span class="flag">${ic('alert')}<span>${esc(p.flag)}</span></span>` : ''}</div></div>`).join('')}
+    ${MANIFEST.photos.map((p) => `<button class="asset press" type="button" data-act="asset" data-id="${p.id}" style="text-align:left;width:100%">${ph(p.id, { ratio: false, alt: true })}<span class="a-body"><span class="kicker">${p.id} · ${p.ratio} · ${p.width}×${p.height}</span><span class="h4">${esc(p.title)}</span><span class="meta">${esc(p.use)}</span>${p.flag ? `<span class="flag">${ic('alert')}<span>${esc(p.flag)}</span></span>` : ''}</span></button>`).join('')}
   </div>`;
 }
 
@@ -346,6 +346,18 @@ function vAbout() {
     <div class="card"><h2 class="h3">Working in this prototype</h2>${li(['Five-tab navigation with a More area, on phones, tablets and desktop', 'Home, Match Centre with a sample live-match replay, and stale-feed states', 'Matchday: ticket handoff, private planner with safe sharing, illustrative venue guide', 'Passport: append-only ledger with idempotency keys, reversals and rule versions', 'Fan Zone, Fan Moments with moderation, community, media, shop handoff', 'Consent by channel and purpose, off by default, with a versioned record', 'Club console preview: roles, moderation, second-person publishing, audit trail', 'Offline banner, reduced motion, reduced transparency and high contrast support'])}</div>
     <div class="card"><h2 class="h3">Mocked (sample data)</h2>${li(['Fixtures, results, live events, line-ups and squad (fictional)', 'Ticketing, membership, shop and partner handoffs', 'Points, stamps and rewards', 'Venue maps and services (illustrative)', 'Accounts and sign-in (this device only)'])}</div>
     <div class="card"><h2 class="h3">Waiting on the club</h2>${li(['Approved crest use, CI manual, colour values and typefaces', 'Licensed match data, ticketing, membership and CMS providers', 'Venue records for each fixture', 'Privacy policy, consent wording and legal review', 'Photography rights, player likeness and safeguarding approvals'])}</div>
+    <div class="card" id="shareCard">${shareCard()}</div>
     <div class="card"><h2 class="h3">Credits</h2><p class="meta mt-8">Concept by LegacyLeverage Creative Agency. Photography: AI-generated with GPT Image 2.5 from the Pirates One prompt library. Type: Barlow Condensed and Inter (SIL Open Font License 1.1), or your device’s system font. Crest and kit photo supplied for the concept; use requires club approval.</p></div>
   </section>`;
+}
+
+/* ---------------- Share and download (About) ---------------- */
+function shareCard() {
+  const text = `Pirates One: the Orlando Pirates fan app concept (sample data, not an official club product)${BUILD.appUrl ? `\n${BUILD.appUrl}` : ''}`;
+  return `<h2 class="h3">Share and download</h2>
+    ${BUILD.download ? `<a class="btn block mt-12" href="${esc(BUILD.download)}" download>${ic('download')}Download the app file (works offline)</a>` : ''}
+    ${BUILD.appUrl ? `<a class="btn ghost block mt-8" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ic('share')}Share the link on WhatsApp</a>` : ''}
+    <p class="meta mt-12">${BUILD.mode === 'single'
+    ? 'This page is the whole app in one file: every photo, font and the metadata are inside it. Send it on WhatsApp as a document. On Android it opens in Chrome and works fully, even offline. On iPhone, WhatsApp and Files show a static preview of every screen.'
+    : 'The app file holds every photo, font and the metadata, so it works offline once saved. Send it on WhatsApp as a document, or share the link.'}</p>`;
 }

@@ -17,6 +17,8 @@ JavaScript off (iPhone Files, WhatsApp document previews).
 """
 import argparse
 import base64
+import datetime as dt
+import html
 import io
 import json
 import pathlib
@@ -71,18 +73,8 @@ def og_image(out: pathlib.Path, crest):
     og.save(out / "og-image.jpg", "JPEG", quality=84, optimize=True, progressive=True)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("out_dir")
-    ap.add_argument("--site", action="store_true", help="hosted build: index.html, img/, manifest, service worker, icons")
-    ap.add_argument("--out-name", default=None)
-    ap.add_argument("--site-url", default="https://example.com/pirates-one/")
-    a = ap.parse_args()
-    out = pathlib.Path(a.out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    site_url = a.site_url if a.site_url.endswith("/") else a.site_url + "/"
-    name = a.out_name or ("index.html" if a.site else "Pirates_One.html")
-
+def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download: str):
+    """Return (page, brand, crest_img). In site mode, copies images into out/img/."""
     meta = json.loads((PHOTOS / "photos.json").read_text("utf8"))
     photos = meta["photos"]
     if len(photos) != 60:
@@ -94,7 +86,7 @@ def main():
     css = []
 
     def url_for(path: pathlib.Path, rel: str, mime: str) -> str:
-        if a.site:
+        if site:
             dest = out / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, dest)
@@ -117,11 +109,22 @@ def main():
         f'@font-face{{font-family:"{fam}";src:url(data:font/woff2;base64,{b64((HERE / "fonts" / f).read_bytes())}) format("woff2");'
         f"font-style:normal;font-weight:{wt};font-display:swap}}" for fam, f, wt in faces)
 
+    keys = ("id", "title", "section", "ratio", "width", "height", "bytes", "alt", "use", "flag",
+            "placement", "camera", "lens", "prompt", "source")
     manifest = {
-        "library": meta["library"], "model": meta["model"], "status": meta["status"], "brand": brand,
-        "photos": [{k: p[k] for k in ("id", "title", "section", "ratio", "alt", "use", "flag")} for p in photos],
+        "library": meta["library"], "model": meta["model"], "settings": meta.get("settings", ""),
+        "status": meta["status"], "generated": dt.date.today().isoformat(), "count": len(photos), "brand": brand,
+        "photos": [{k: p.get(k, "") for k in keys} for p in photos],
     }
+    if brand["crest"]:
+        manifest["brandFiles"] = [
+            {"id": "crest", "title": "Club crest", "use": "Header, match cards, app icon", "note": "Supplied by the agency; used as supplied, not redrawn. Club approval needed."}]
+    if brand["kit"]:
+        manifest.setdefault("brandFiles", []).append(
+            {"id": "kit", "title": "Away kit product photo", "use": "Official Shop", "note": "Supplied by the agency; cropped to the kit, no face. Confirm rights."})
     manifest_json = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    build_json = json.dumps({"mode": "site" if site else "single", "appUrl": app_url, "download": download,
+                             "built": dt.date.today().isoformat()}).replace("</", "<\\/")
 
     js_files = sorted((HERE / "js").glob("*.js"))
     js = "(() => {\n'use strict';\n" + "\n".join(f.read_text("utf8") for f in js_files) + "\n})();"
@@ -132,12 +135,45 @@ def main():
     page = (head.replace("__FONTS__", fonts).replace("__ASSET_CSS__", "\n".join(css)).replace("__STYLES__", styles)
             .replace("__ICON_64__", b64(png_bytes(icon(64, crest_img))))
             .replace("__ICON_180__", b64(png_bytes(icon(180, crest_img))))
-            .replace("__PWA_LINKS__", '<link rel="manifest" href="manifest.webmanifest">' if a.site else "")
+            .replace("__PWA_LINKS__", '<link rel="manifest" href="manifest.webmanifest">' if site else "")
             .replace("__SITE_URL__", site_url)
-            + "\n" + body.replace("__ASSET_MANIFEST__", manifest_json).replace("__APP_JS__", js))
+            + "\n" + body.replace("__ASSET_MANIFEST__", manifest_json).replace("__BUILD__", build_json)
+            .replace("__APP_URL__", html.escape(app_url)).replace("__APP_LINK_HIDDEN__", "" if app_url else "hidden")
+            .replace("__APP_JS__", js))
+    if "example.com" in site_url:  # no hosting address given: drop web-address metadata rather than ship a placeholder
+        page = re.sub(r'\n<link rel="canonical"[^>]*>', "", page)
+        page = re.sub(r'\n<meta property="og:url"[^>]*>', "", page)
+        page = page.replace(site_url + "og-image.jpg", "og-image.jpg")
     left = sorted(set(re.findall(r"__[A-Z0-9_]+__", page)))
     if left:
         sys.exit(f"unfilled placeholders: {left}")
+    if "example.com" in page:
+        sys.exit("placeholder address left in the page")
+    return page, brand, crest_img
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out_dir")
+    ap.add_argument("--site", action="store_true", help="hosted build: index.html, img/, manifest, service worker, icons, plus the single file to download")
+    ap.add_argument("--out-name", default=None)
+    ap.add_argument("--site-url", default="https://example.com/pirates-one/", help="where the build is hosted (canonical and preview-image URLs)")
+    ap.add_argument("--app-url", default="", help="the shareable link to the hosted app, shown in the static preview and offered for sharing")
+    a = ap.parse_args()
+    out = pathlib.Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    site_url = a.site_url if a.site_url.endswith("/") else a.site_url + "/"
+    app_url = a.app_url or (site_url if a.site and "example.com" not in site_url else "")
+    single = "Pirates_One.html"
+    if a.site:
+        # The hosted build also carries the single file, so supporters can download it from the app.
+        page, brand, crest_img = render(out, False, site_url, app_url, "")
+        (out / single).write_text(page, "utf8")
+        page, brand, crest_img = render(out, True, site_url, app_url, single)
+        name = a.out_name or "index.html"
+    else:
+        page, brand, crest_img = render(out, False, site_url, app_url, "")
+        name = a.out_name or single
     (out / name).write_text(page, "utf8")
     og_image(out, crest_img)
     if a.site:
@@ -146,7 +182,8 @@ def main():
         icon(192, crest_img).save(out / "icon-192.png", optimize=True)
         icon(512, crest_img).save(out / "icon-512.png", optimize=True)
     size = (out / name).stat().st_size / 1048576
-    print(f"wrote {out / name} ({size:.2f} MB) · brand files: crest={brand['crest']} kit={brand['kit']}")
+    print(f"wrote {out / name} ({size:.2f} MB) · brand files: crest={brand['crest']} kit={brand['kit']}"
+          + (f" · plus {single} for download" if a.site else ""))
 
 
 if __name__ == "__main__":
