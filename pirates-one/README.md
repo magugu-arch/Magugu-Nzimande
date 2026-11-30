@@ -16,7 +16,7 @@ photography prompt library.
 | --- | --- |
 | `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
 | `photos/` | The 60 concept photographs as WebP, plus `photos.json` (titles, alt text, where each is used, review flags) |
-| `tests/e2e.js` | 66 end-to-end checks; results in [TESTING.md](./TESTING.md) |
+| `tests/e2e.js` | 73 end-to-end checks; results in [TESTING.md](./TESTING.md) |
 | `brand/` | Club-supplied crest and kit photo. **Not in git** (see below) |
 | `dist/` | Build output. **Not in git** (it embeds the brand files) |
 
@@ -80,9 +80,21 @@ cropped to the jersey and shorts, with no face, and appears only in the shop.
 - Motion follows Apple's fluid-interface guidance: press feedback on touch-down,
   springs with damping ratio and response, bottom sheets dragged 1:1 and
   released with the finger's velocity (projected, interruptible, rubber-banded),
-  a spring-driven tab indicator, symmetric push and pop transitions, and hero
-  parallax. All of it respects Reduce Motion, Reduce Transparency and Increase
-  Contrast.
+  a spring-driven tab indicator and symmetric push and pop transitions. All of
+  it respects Reduce Motion, Reduce Transparency and Increase Contrast.
+- Parallax depth (`src/js/35-motion.js`, one rAF loop, transform and opacity
+  only): hero photos sink at about a third of the scroll speed with a
+  settle-in zoom, hero text drifts slower and fades, every card photo drifts
+  inside its frame (up to 6%), story photos slide sideways as a rail scrolls,
+  and on desktop the hero leans toward the mouse on separate X and Y springs.
+  Blocks reveal as they arrive; the reveal is removed once played so taps stay
+  instant.
+- Premium finish: metallic hairline edges on cards (like the crest's chrome
+  ring), film grain and vignette on heroes, gradient display type, a lit
+  primary button, glass secondary buttons and countdown, a floating glass tab
+  bar, a sheen that travels across the match and membership cards, and a short
+  opening moment with the crest. In the static preview (JavaScript off) none
+  of the motion layers apply, so every screen still reads in full.
 
 ## Status
 

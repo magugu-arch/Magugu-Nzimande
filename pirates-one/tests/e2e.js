@@ -15,6 +15,8 @@ const ROUTES = ['home', 'match', 'live', 'matchday', 'planner', 'venue', 'passpo
 const results = [];
 const check = (area, name, ok, detail = '') => { results.push({ area, name, ok: !!ok, detail: String(detail) }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${area} · ${name}${detail ? ' · ' + detail : ''}`); };
 const wait = (p, ms) => p.waitForTimeout(ms);
+// Before a forced click (hidden switch inputs), let the block finish revealing, as a person would.
+const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(900); };
 
 (async () => {
   const browser = await chromium.launch();
@@ -57,7 +59,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     await go(p, 'match');
     check('Navigation', 'Match tab is marked current on Match Centre', await p.$eval('.tab[data-tab="match"]', (t) => t.getAttribute('aria-current') === 'page'));
     check('Brand', 'supplied crest is shown in the header', await p.$eval('.appbar .crest', (c) => getComputedStyle(c).backgroundImage.startsWith('url(')));
-    check('Content', 'every visible photo has a loaded image', await p.$$eval('.view.on .ph', (els) => els.every((e) => getComputedStyle(e).backgroundImage.startsWith('url('))));
+    check('Content', 'every visible photo has a loaded image', await p.$$eval('.view.on .ph', (els) => els.every((e) => getComputedStyle(e).backgroundImage.startsWith('url(') || getComputedStyle(e).getPropertyValue('--img').includes('url('))));
     check('Content', 'no page errors on start', !p.errors.length, p.errors.join(' '));
     await p.context().close();
   }
@@ -71,6 +73,42 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const cd = await p.$$eval('#cdHome b', (bs) => bs.map((b) => b.textContent).join(':'));
     check('Home', 'kick-off countdown ticks', cd !== '--:--:--:--' && cd !== c0, `${c0} → ${cd}`);
     await p.context().close();
+  }
+
+  /* Parallax and reveals */
+  {
+    const p = await phone();
+    await wait(p, 1500); // opening moment: about 1.6 s from start, then removed
+    const splashGone = !(await p.$('#splash'));
+    check('Motion', 'opening moment plays and gets out of the way', splashGone);
+    const plx = await p.$$eval('#v-home .ph.plx', (e) => e.length);
+    check('Motion', 'card and rail photos get a parallax layer', plx >= 15, `${plx} layers on Home`);
+    const read = () => p.evaluate(() => {
+      const el = [...document.querySelectorAll('#v-home .card.flush > .ph.plx, #v-home .tile > .ph.plx')].find((e) => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; });
+      return { py: el ? getComputedStyle(el).getPropertyValue('--py').trim() : null, id: el ? el.className : null };
+    });
+    await p.evaluate(() => window.scrollTo(0, 1400)); await wait(p, 300);
+    const a = await read();
+    await p.evaluate(() => window.scrollTo(0, 1520)); await wait(p, 300);
+    const b = await read();
+    check('Motion', 'photos drift inside their frames as cards scroll', a.py && b.py && a.py !== b.py, `${a.py} → ${b.py}`);
+    const hero = await p.evaluate(() => ({ op: +getComputedStyle(document.querySelector('#v-home .hero-copy')).opacity, tf: document.querySelector('#v-home .hero > .ph').style.transform }));
+    check('Motion', 'hero photo sinks and hero text fades as you scroll', hero.op < 0.2 && /translate3d\(/.test(hero.tf), `opacity ${hero.op}`);
+    await p.evaluate(() => window.scrollTo(0, 0)); await wait(p, 200);
+    const railPx = async () => p.$eval('#v-home .rail .ph.plx', (e) => getComputedStyle(e).getPropertyValue('--px').trim());
+    await p.evaluate(() => document.querySelector('#v-home .rail').scrollIntoView({ block: 'center' })); await wait(p, 250);
+    const r1 = await railPx();
+    await p.evaluate(() => { document.querySelector('#v-home .rail').scrollLeft = 220; }); await wait(p, 300);
+    const r2 = await railPx();
+    check('Motion', 'story photos slide sideways as the rail scrolls', r1 !== r2, `${r1} → ${r2}`);
+    const rev = await p.evaluate(() => ({ tagged: document.querySelectorAll('#v-home .in').length }));
+    check('Motion', 'blocks reveal as they scroll into view', rev.tagged > 5, `${rev.tagged} revealed`);
+    await p.context().close();
+    const s = await phone({ reducedMotion: 'reduce' });
+    await s.evaluate(() => window.scrollTo(0, 1400)); await wait(s, 300);
+    const still = await s.evaluate(() => ({ splash: !!document.getElementById('splash'), py: [...document.querySelectorAll('#v-home .ph.plx')].filter((e) => e.style.getPropertyValue('--py')).length, hero: document.querySelector('#v-home .hero > .ph').style.transform }));
+    check('Motion', 'Reduce Motion: no opening animation, no parallax, no hero movement', !still.splash && still.py === 0 && !still.hero, JSON.stringify(still));
+    await s.context().close();
   }
 
   /* Ticketing guardrails and the sheet */
@@ -105,7 +143,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const s1 = await p.$eval('#lvScore', (e) => e.textContent);
     check('Match Centre', 'sample replay advances the score and clock', s1 !== '0–0', s1);
     check('Match Centre', 'replay is labelled as not a live score', /Not a live score/.test(await p.$eval('#v-live', (v) => v.innerText)));
-    await p.click('details.card summary'); await wait(p, 200);
+    await p.click('details.card summary'); await settle(p, '[data-act="simDelay"]');
     await p.check('[data-act="simDelay"]', { force: true }); await wait(p, 300);
     const frozen = await p.$eval('#lvScore', (e) => e.textContent);
     await wait(p, 2500);
@@ -113,7 +151,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const stale = await p.$eval('#lvStale', (e) => e.innerText);
     check('Match Centre', 'delayed feed keeps the last confirmed score and says so', frozen === still && /Feed delayed/.test(stale) && /won’t guess/.test(stale), `${frozen} → ${still}`);
     await p.uncheck('[data-act="simDelay"]', { force: true });
-    await p.check('[data-act="simNoLineup"]', { force: true }); await wait(p, 200);
+    await settle(p, '[data-act="simNoLineup"]'); await p.check('[data-act="simNoLineup"]', { force: true }); await wait(p, 200);
     await p.click('#lvSeg [data-seg="lineups"]'); await wait(p, 300);
     check('Match Centre', 'unpublished line-ups show an empty state, not a guessed team', /not published yet/i.test(await p.$eval('#lvPanel', (e) => e.innerText)));
     await go(p, 'home');
@@ -129,7 +167,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const p = await phone();
     await go(p, 'planner');
     await p.click('[data-act="crew+"]'); await p.click('[data-mode="transit"]');
-    await p.fill('#plTravel', '120'); await p.check('[data-check="0"]', { force: true });
+    await p.fill('#plTravel', '120'); await settle(p, '[data-check="0"]'); await p.check('[data-check="0"]', { force: true });
     await p.click('#planForm button[type="submit"]'); await wait(p, 300);
     const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('pirates-one:v1')).planner);
     check('Matchday', 'planner saves locally', saved && saved.crew === 3 && saved.modes.includes('transit') && saved.saved > 0);
@@ -150,11 +188,11 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const anyOn = await p.$$eval('[data-consent]', (i) => i.some((x) => x.checked));
     check('Consent', 'all marketing consent is off by default', !anyOn);
     check('Consent', 'WhatsApp marketing is disabled until the club has an approved account', /approved WhatsApp account/.test(await p.$eval('#consentBox', (e) => e.innerText)));
-    await p.click('[data-consent="email:news"] + span', { force: true }); await wait(p, 500);
+    await settle(p, '[data-consent="email:news"]'); await p.click('[data-consent="email:news"] + span', { force: true }); await wait(p, 500);
     const gated = await p.isVisible('#acctForm');
     check('Consent', 'a guest turning on marketing is asked to create an account first (switch stays off)', gated && !(await p.$eval('[data-consent="email:news"]', (i) => i.checked)));
     await p.fill('#acName', 'Thandi'); await p.click('#acctForm button[type="submit"]'); await wait(p, 600);
-    await p.click('[data-consent="email:news"] + span', { force: true }); await wait(p, 300);
+    await settle(p, '[data-consent="email:news"]'); await p.click('[data-consent="email:news"] + span', { force: true }); await wait(p, 300);
     await p.click('[data-consent="email:news"] + span', { force: true }); await wait(p, 300);
     const log = await p.evaluate(() => JSON.parse(localStorage.getItem('pirates-one:v1')).consentLog);
     check('Consent', 'opt-in and withdrawal are both recorded with wording version and source', log.length === 2 && log[0].action === 'withdraw' && log[1].action === 'opt-in' && log.every((r) => r.version && r.source && r.at));
@@ -260,7 +298,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     check('Accessibility', 'no text smaller than 11.5px on Home', !small.length, small.join(','));
     await p.context().close();
     const o = await phone({ offline: false });
-    await go(o, 'console'); await o.check('[data-act="simOffline"]', { force: true }); await wait(o, 200);
+    await go(o, 'console'); await settle(o, '[data-act="simOffline"]'); await o.check('[data-act="simOffline"]', { force: true }); await wait(o, 200);
     check('Offline', 'offline banner explains cached information is not live', await o.isVisible('#offlineBar') && /need a connection/.test(await o.$eval('#offlineBar', (e) => e.innerText)));
     await o.context().close();
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
@@ -280,14 +318,14 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     const m = JSON.parse(html.match(/<script type="application\/json" id="asset-manifest">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
     const full = m.photos.filter((p) => p.title && p.alt && p.use && p.prompt && p.camera && p.lens && p.width && p.height && p.source);
     check('File', 'metadata for all 60 photos is embedded (title, alt text, use, prompt, camera, size, source)', m.photos.length === 60 && full.length === 60, `${full.length}/60 complete`);
-    if (/rel="manifest"/.test(html)) { // hosted build: photos are files beside the page, and the single file is offered for download
+    if (/<link rel="manifest"/.test(html)) { // hosted build: photos are files beside the page, and the single file is offered for download
       const dir = path.dirname(file);
       const files = fs.readdirSync(path.join(dir, 'img')).filter((f) => f.endsWith('.webp')).length;
       check('File', 'hosted build: 60 photos plus crest and kit sit beside the page', files === 62, `${files} files in img/`);
       check('File', 'hosted build: the single app file is there to download', fs.existsSync(path.join(dir, 'Pirates_One.html')) && /download/.test(html));
     } else {
-      check('File', 'brand files are embedded with notes', (m.brandFiles || []).length === 2 && /\.crest\{background-image:url\(data:image\/webp/.test(html) && /\.pkit\{background-image:url\(data:image\/webp/.test(html));
-      const photosInCss = (html.match(/\.p\d{3}\{background-image:url\(data:image\/webp;base64,/g) || []).length;
+      check('File', 'brand files are embedded with notes', (m.brandFiles || []).length === 2 && /\.crest\{background-image:url\(data:image\/webp/.test(html) && /\.pkit\{--img:url\(data:image\/webp/.test(html));
+      const photosInCss = (html.match(/\.p\d{3}\{--img:url\(data:image\/webp;base64,/g) || []).length;
       check('File', 'all 60 photos are embedded as data', photosInCss === 60, `${photosInCss} embedded`);
     }
   }

@@ -38,6 +38,7 @@ function vHome() {
       <h1 class="display mt-8">The Buccaneers.<br>One home.</h1>
       <p class="lede">Fixtures, matchday, membership and community, in one place made for supporters.</p>
     </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
   </div>
 
   <div class="wrap">

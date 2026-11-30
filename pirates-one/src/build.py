@@ -94,12 +94,12 @@ def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download:
         return f"data:{mime};base64,{b64(path.read_bytes())}"
 
     for p in photos:
-        css.append(f".p{p['id']}{{background-image:url({url_for(PHOTOS / (p['id'] + '.webp'), 'img/' + p['id'] + '.webp', 'image/webp')})}}")
+        css.append(f".p{p['id']}{{--img:url({url_for(PHOTOS / (p['id'] + '.webp'), 'img/' + p['id'] + '.webp', 'image/webp')})}}")
     brand = {"crest": crest_file.exists(), "kit": kit_file.exists()}
     if brand["crest"]:
         css.append(f".crest{{background-image:url({url_for(crest_file, 'img/crest.webp', 'image/webp')})}}")
     if brand["kit"]:
-        css.append(f".pkit{{background-image:url({url_for(kit_file, 'img/kit.webp', 'image/webp')})}}")
+        css.append(f".pkit{{--img:url({url_for(kit_file, 'img/kit.webp', 'image/webp')})}}")
 
     faces = [("Barlow Condensed", "barlow-condensed-latin-600-normal.woff2", "600"),
              ("Barlow Condensed", "barlow-condensed-latin-700-normal.woff2", "700"),

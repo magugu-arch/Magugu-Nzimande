@@ -2,7 +2,7 @@
 
 Run on 2026-11-30 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
 
-**66 of 66 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+**73 of 73 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
 
 Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 
@@ -19,7 +19,14 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Content | every visible photo has a loaded image | Pass |  |
 | Content | no page errors on start | Pass |  |
 | Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
-| Home | kick-off countdown ticks | Pass | 05:10:21:46 → 05:10:21:45 |
+| Home | kick-off countdown ticks | Pass | 05:09:37:51 → 05:09:37:50 |
+| Motion | opening moment plays and gets out of the way | Pass |  |
+| Motion | card and rail photos get a parallax layer | Pass | 21 layers on Home |
+| Motion | photos drift inside their frames as cards scroll | Pass | -2.78% → -1.24% |
+| Motion | hero photo sinks and hero text fades as you scroll | Pass | opacity 0 |
+| Motion | story photos slide sideways as the rail scrolls | Pass | 1.02% → 4.55% |
+| Motion | blocks reveal as they scroll into view | Pass | 6 revealed |
+| Motion | Reduce Motion: no opening animation, no parallax, no hero movement | Pass | {"splash":false,"py":0,"hero":""} |
 | Ticketing | handoff sheet opens and says no entry code is shown | Pass |  |
 | Ticketing | no QR code or barcode anywhere in the app | Pass |  |
 | Interaction | bottom sheet closes on a downward flick | Pass |  |
@@ -63,7 +70,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
 | No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 28626 characters |
-| File | one self-contained file under 6 MB | Pass | 4.55 MB |
+| File | one self-contained file under 6 MB | Pass | 4.56 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
 | File | metadata for all 60 photos is embedded (title, alt text, use, prompt, camera, size, source) | Pass | 60/60 complete |
 | File | brand files are embedded with notes | Pass |  |
@@ -81,7 +88,7 @@ Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone
 
 Served over http://localhost on a Pixel 7 profile, the hosted build (`site/`):
 
-- passes the same 66 checks (its photos are files in `img/` rather than embedded)
+- passes the same 73 checks (its photos are files in `img/` rather than embedded)
 - serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
 - registers its service worker, which controls the page after the first reload
 - downloads the single app file from About (`Pirates_One.html`, 4.55 MB)

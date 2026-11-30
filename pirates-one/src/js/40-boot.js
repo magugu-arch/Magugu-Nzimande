@@ -62,17 +62,8 @@ function onScroll() {
   appbar.classList.toggle('top', y < 40 && current !== 'home');
 }
 
-/* ---------- Parallax: hero photos move at a fraction of the scroll ---------- */
-let pxRaf = 0;
-function parallax() {
-  pxRaf = 0;
-  const ph = $('.view.on .hero > .ph');
-  if (!ph) return;
-  if (reduced()) { ph.style.transform = ''; return; }
-  const y = Math.min(window.scrollY, 700);
-  ph.style.transform = `translate3d(0, ${y * 0.32}px, 0) scale(${1 + Math.min(y, 300) / 3000})`;
-}
-window.addEventListener('scroll', () => { onScroll(); if (!pxRaf) pxRaf = requestAnimationFrame(parallax); }, { passive: true });
+/* Parallax, reveals and the opening moment live in Motion (35-motion.js). */
+window.addEventListener('scroll', onScroll, { passive: true });
 
 /* ---------- Router ---------- */
 const scrollMem = {};
@@ -115,7 +106,7 @@ function route() {
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }));
   else window.scrollTo(0, !VIEWS[view].parent && prev && VIEWS[prev].tab !== VIEWS[view].tab ? (scrollMem[view] || 0) : 0);
   if (prev && prev !== view) $('#main').focus({ preventScroll: true });
-  onScroll(); parallax();
+  onScroll(); Motion.bind(el, prev !== view);
   // Sliding thumbs measure on the visible view
   requestAnimationFrame(() => $$(`#v-${view} .seg`).forEach(resyncSeg));
   if (view === 'match' || view === 'live') track('fixture_view', { view });
@@ -214,9 +205,9 @@ function renderConsentLogOnly() {
   if (log) log.innerHTML = S.consentLog.slice(0, 20).map((r) => `<div class="lrow"><span class="h4">${r.action === 'opt-in' ? 'Opted in' : 'Withdrawn'} · ${esc(r.channelLabel)}: ${esc(r.purposeLabel)}</span><span class="amt" style="font-size:16px">${r.action === 'opt-in' ? 'ON' : 'OFF'}</span><span class="lmeta">${iso(r.at)} · wording ${esc(r.version)} · source ${esc(r.source)} · ${r.action === 'withdraw' ? 'suppressed immediately' : 'policy v-sample'}</span></div>`).join('');
 }
 window.addEventListener('resize', () => { moveTab($('.tab[aria-current="page"]')); $$('.view.on .seg').forEach(resyncSeg); });
-mqReduce.addEventListener && mqReduce.addEventListener('change', parallax);
 
 /* ---------- Start ---------- */
+Motion.splash();
 renderAll();
 route();
 updateOffline();
