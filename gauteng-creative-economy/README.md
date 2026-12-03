@@ -13,7 +13,7 @@ and search engines are asked not to list it until the notice is switched off
 | `site/` | The hosted website. Upload the contents of this folder to any web host. |
 | `Gauteng_Creative_Economy.html` | The whole site in one 3 MB file: all pages, images and fonts inside, no JavaScript. Send it on WhatsApp or email; it opens offline on any phone or computer. A copy sits in `site/` for the footer's download link. |
 | `og-image.jpg` | 1200 × 630 share image for posts and slides. |
-| `src/` | Source: `build.py`, `styles.css`, `config.json`, the page files in `pages/`, the 39 source images and the two open-licence fonts. |
+| `src/` | Source: `build.py`, `styles.css`, `config.json`, the page files in `pages/`, the 40 source images and the two open-licence fonts. |
 | `tests/check.js` | Browser check run in CI (see [Testing](#testing)). |
 
 ## The pages
