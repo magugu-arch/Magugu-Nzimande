@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://magugu-arch.github.io/Magugu-Nzimande/gauteng-creative-economy/sitemap.xml

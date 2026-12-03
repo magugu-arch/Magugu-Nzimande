@@ -1,0 +1,139 @@
+// Browser check for The Heart of Creative Excellence.
+// Usage: node check.js <site base URL ending in /> <share file path> <output dir> [chromium,webkit]
+// Opens every page as an iPhone, an Android phone, a small Android phone, a tablet
+// and a desktop; then opens the one-file version with JavaScript switched off, as
+// WhatsApp's document preview does. Exits 1 on any failure.
+const { chromium, webkit, devices } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const [base, shareFile, out = 'shots', engines = 'chromium'] = process.argv.slice(2);
+const PAGES = ['', 'corridors/', 'events/', 'opportunities/', 'creatives/', 'impact/', 'partner/', 'about/'];
+const VIEWS = {
+  iphone: devices['iPhone 13'],
+  android: devices['Pixel 7'],
+  small: { viewport: { width: 360, height: 740 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
+  tablet: { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true },
+  desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
+};
+const failures = [];
+const fail = (msg) => { failures.push(msg); console.log('  FAIL', msg); };
+fs.mkdirSync(out, { recursive: true });
+
+async function audit(page, label) {
+  // scroll through so lazy images load, then measure
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += Math.round(innerHeight * 0.8)) {
+      scrollTo(0, y); await new Promise((r) => setTimeout(r, 60));
+    }
+    scrollTo(0, 0);
+  });
+  await page.waitForTimeout(400);
+  const r = await page.evaluate(() => {
+    const res = {};
+    res.overflow = document.documentElement.scrollWidth - innerWidth;
+    res.noAlt = [...document.images].filter((i) => !i.hasAttribute('alt')).map((i) => i.src.slice(0, 80));
+    res.broken = [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc.slice(0, 80));
+    const small = new Set();
+    for (const el of document.querySelectorAll('body *')) {
+      if (!el.childNodes.length || el.closest('svg')) continue;
+      const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!hasText) continue;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      if (parseFloat(cs.fontSize) < 12.95 && !el.closest('.skip')) small.add(`${el.tagName}.${el.className} ${cs.fontSize}`);
+    }
+    res.small = [...small];
+    res.h1 = document.querySelectorAll('h1').length;
+    res.ids = [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1))
+      .filter((id) => id && !document.getElementById(id));
+    // tap targets on touch screens (links inside running text are exempt)
+    res.tiny = matchMedia('(pointer: coarse)').matches ? [...document.querySelectorAll('a, button, summary')].filter((a) => {
+      if (a.closest('p, dd, li.timeline, .crumbs, figcaption') && !a.matches('.btn, .link')) return false;
+      if (a.matches('a.stretch')) return false; // the whole card is the target
+      const b = a.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.height < 43.5;
+    }).map((a) => `${a.tagName} "${a.textContent.trim().slice(0, 30)}" ${Math.round(a.getBoundingClientRect().height)}px`) : [];
+    return res;
+  });
+  if (r.overflow > 1) fail(`${label}: page is ${r.overflow}px wider than the screen`);
+  if (r.noAlt.length) fail(`${label}: images without alt: ${r.noAlt.join(', ')}`);
+  if (r.broken.length) fail(`${label}: broken images: ${r.broken.join(', ')}`);
+  if (r.small.length) fail(`${label}: text under 13px: ${r.small.slice(0, 6).join(' | ')}`);
+  if (r.h1 !== 1) fail(`${label}: ${r.h1} h1 elements`);
+  if (r.ids.length) fail(`${label}: links to missing anchors: ${r.ids.join(', ')}`);
+  if (r.tiny.length) fail(`${label}: tap targets under 44px: ${r.tiny.slice(0, 5).join(' | ')}`);
+}
+
+(async () => {
+  for (const name of engines.split(',')) {
+    const engine = { chromium, webkit }[name];
+    const browser = await engine.launch();
+    console.log(`== ${name}`);
+    for (const [view, opts] of Object.entries(VIEWS)) {
+      const ctx = await browser.newContext({ ...opts, locale: 'en-ZA' });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('response', (res) => { if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`); });
+      page.on('requestfailed', (req) => errors.push(`failed ${req.url()} ${req.failure() && req.failure().errorText}`));
+      for (const p of PAGES) {
+        const label = `${name}/${view}/${p || 'home'}`;
+        const resp = await page.goto(base + p, { waitUntil: 'load' });
+        if (!resp || resp.status() !== 200) fail(`${label}: HTTP ${resp && resp.status()}`);
+        await audit(page, label);
+        const file = path.join(out, `${name}-${view}-${(p || 'home').replace('/', '')}.png`);
+        await page.screenshot({ path: file, fullPage: view !== 'desktop' || p === '' });
+      }
+      // menu opens and closes without JavaScript-only behaviour
+      if (view !== 'desktop') {
+        await page.goto(base, { waitUntil: 'load' });
+        await page.click('.menu > summary');
+        await page.waitForTimeout(400);
+        await page.screenshot({ path: path.join(out, `${name}-${view}-menu.png`) });
+        const open = await page.$eval('.menu', (d) => d.open);
+        if (!open) fail(`${name}/${view}: menu did not open`);
+        await page.mouse.click(10, (await page.viewportSize()).height - 10);
+        if (await page.$eval('.menu', (d) => d.open)) fail(`${name}/${view}: tapping outside did not close the menu`);
+      }
+      const uniq = [...new Set(errors)].filter((e) => !/favicon|sw\.js/.test(e) || /404/.test(e));
+      if (uniq.length) fail(`${name}/${view}: console or network errors: ${uniq.slice(0, 5).join(' | ')}`);
+      await ctx.close();
+    }
+    // the one-file version, as WhatsApp's document preview opens it: no JavaScript
+    if (shareFile) {
+      for (const [view, opts] of [['iphone', VIEWS.iphone], ['desktop', VIEWS.desktop]]) {
+        const ctx = await browser.newContext({ ...opts, javaScriptEnabled: false });
+        const page = await ctx.newPage();
+        const external = [];
+        page.on('request', (req) => { if (!/^(file|data):/.test(req.url())) external.push(req.url()); });
+        await page.goto('file://' + path.resolve(shareFile), { waitUntil: 'load' });
+        const label = `${name}/${view}/share-file`;
+        const r = await page.evaluate(() => ({
+          imgs: document.images.length,
+          broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          missing: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)).filter((id) => id && !document.getElementById(id)),
+          h1: document.querySelectorAll('h1').length,
+          scripts: document.querySelectorAll('script:not([type="application/ld+json"])').length,
+        }));
+        await page.waitForTimeout(500);
+        const broken = await page.evaluate(() => [...document.images].filter((i) => i.naturalWidth === 0).length);
+        if (r.imgs !== 39) fail(`${label}: ${r.imgs} images, expected 39`);
+        if (broken) fail(`${label}: ${broken} images did not decode`);
+        if (r.overflow > 1) fail(`${label}: ${r.overflow}px wider than the screen`);
+        if (r.missing.length) fail(`${label}: links to missing anchors: ${r.missing.join(', ')}`);
+        if (r.h1 !== 1) fail(`${label}: ${r.h1} h1 elements`);
+        if (r.scripts) fail(`${label}: contains ${r.scripts} script(s)`);
+        if (external.length) fail(`${label}: loads external files: ${external.slice(0, 3).join(', ')}`);
+        await page.screenshot({ path: path.join(out, `${name}-${view}-share-top.png`) });
+        await ctx.close();
+      }
+    }
+    await browser.close();
+  }
+  console.log(failures.length ? `\n${failures.length} failure(s)` : '\nAll checks passed');
+  process.exit(failures.length ? 1 : 0);
+})();

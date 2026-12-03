@@ -1,0 +1,36 @@
+{
+ "name": "The Heart of Creative Excellence | Gauteng Creative Economy",
+ "short_name": "Creative Hub",
+ "description": "Gauteng's creative economy in one place: five corridors, live events, opportunities, creative people and Year 1 results of the Gauteng Provincial Flagship Programme.",
+ "lang": "en-ZA",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#F5F0E6",
+ "theme_color": "#141B2D",
+ "categories": [
+  "entertainment",
+  "lifestyle",
+  "business"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

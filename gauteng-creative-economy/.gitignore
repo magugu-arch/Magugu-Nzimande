@@ -1,0 +1,6 @@
+# browser check: installed in CI, screenshots are uploaded as an artifact
+tests/node_modules/
+tests/package.json
+tests/package-lock.json
+tests/shots/
+__pycache__/
