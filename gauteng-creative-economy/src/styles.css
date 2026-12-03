@@ -90,6 +90,9 @@ p{text-wrap:pretty}
 .bar{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top);isolation:isolate}
 .bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(245 240 230 / .84);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--line)}
+/* scroll edge: the hairline appears only once content passes under the bar */
+@supports (animation-timeline:scroll()){.bar::before{animation:bar-edge 1ms linear both;animation-timeline:scroll(root block);animation-range:0 56px}}
+@keyframes bar-edge{from{box-shadow:0 1px 0 rgb(22 19 15 / 0)}}
 .bar__in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:var(--bar-h)}
 .brand{display:inline-flex;align-items:center;gap:11px;min-height:44px;color:var(--ink);text-decoration:none}
 .brand__mark{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--night)}
@@ -117,7 +120,8 @@ p{text-wrap:pretty}
 .menu__icon::before{top:10px}.menu__icon::after{top:16px}
 .menu[open] .menu__icon::before{top:13px;transform:rotate(45deg)}
 .menu[open] .menu__icon::after{top:13px;transform:rotate(-45deg)}
-.menu[open] > summary::after{content:"";position:fixed;inset:calc(var(--bar-h) + env(safe-area-inset-top)) 0 0;background:rgb(20 27 45 / .45);cursor:default}
+.menu > summary::after{content:"";position:fixed;inset:calc(var(--bar-h) + env(safe-area-inset-top)) 0 0;background:rgb(20 27 45 / .45);opacity:0;visibility:hidden;pointer-events:none}
+.menu[open] > summary::after{opacity:1;visibility:visible;pointer-events:auto;cursor:default}
 .menu__sheet{position:fixed;z-index:2;left:0;right:0;top:calc(var(--bar-h) + env(safe-area-inset-top));max-height:calc(100svh - var(--bar-h) - env(safe-area-inset-top));overflow:auto;
   padding:10px var(--gutter) calc(24px + env(safe-area-inset-bottom));background:var(--ivory);border-radius:0 0 var(--r-xl) var(--r-xl);box-shadow:0 30px 60px -30px rgb(0 0 0 / .5);transform-origin:top center}
 .menu__sheet ul{display:grid;margin-bottom:18px}
@@ -125,7 +129,17 @@ p{text-wrap:pretty}
 .menu__sheet a:not(.btn){display:flex;align-items:center;justify-content:space-between;min-height:58px;font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 .menu__sheet a[aria-current="page"]{color:var(--gold-ink)}
 .menu__sheet a[aria-current="page"]::after{content:"You are here";font-family:var(--sans);font-size:.875rem;font-weight:700;color:var(--ink-2)}
-@media (prefers-reduced-motion:no-preference){.menu[open] .menu__sheet{animation:sheet-in .32s var(--ease)}}
+@media (prefers-reduced-motion:no-preference){
+  .menu[open] .menu__sheet{animation:sheet-in .32s var(--ease)}
+  .menu > summary::after{transition:opacity .24s var(--ease),visibility .24s}
+  /* leave the way it came: where the browser can keep a closing disclosure
+     painted, the sheet lifts and fades back into the bar */
+  @supports selector(::details-content){
+    .menu::details-content{transition:content-visibility .24s allow-discrete}
+    .menu__sheet{transition:opacity .24s var(--ease),transform .24s var(--ease)}
+    .menu:not([open]) .menu__sheet{opacity:0;transform:translateY(-12px) scale(.985);pointer-events:none}
+  }
+}
 @keyframes sheet-in{from{opacity:0;transform:translateY(-12px) scale(.985)}}
 
 /* share file: section chips */
@@ -450,6 +464,7 @@ p{text-wrap:pretty}
   .mosaic figcaption{background:var(--night);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-contrast:more){
+  .bar::before{animation:none}
   :root{--ink-2:#2A2520;--on-night-2:#ECE8E0;--line:rgb(22 19 15 / .5)}
   .card,.channel,.faq details,.note,.tbl-wrap,.facts,.jump a,.compass__list a{box-shadow:inset 0 0 0 2px var(--ink)}
   .hero::before{background:linear-gradient(180deg,rgb(20 27 45 / .5),rgb(20 27 45 / .97) 55%)}
