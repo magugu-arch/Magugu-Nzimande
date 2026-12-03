@@ -62,6 +62,7 @@ IMAGES = {
  'a37': ("Creative professionals talk at an industry showcase among garments, artworks and crafts", None, (.45, .4)),
  'a38': ("Two colleagues review charts on a large dashboard screen", (115, 0, 1024, 688), (.5, .4)),
  'a39': ("A woman who uses a wheelchair moves along a step-free walkway in a cultural venue while a show plays on stage", None, (.4, .5)),
+ 'a40': ("Families walk between basket, beadwork and food stalls at an open-air market beside a river", None, (.45, .5)),
 }
 WIDTHS = (480, 768, 1080, 1440)
 

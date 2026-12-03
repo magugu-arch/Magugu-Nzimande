@@ -101,9 +101,13 @@ cover Android, iPhone and desktop installs.
 
 ## Images
 
-The Visual Briefing holds 40 image slots and 39 different pictures (slot 40
-repeats slot 31). Each of the 39 is used exactly once across the site, so the
-one-file version carries each picture only once. The pictures are illustrative
+All 40 supplied pictures are used, each exactly once across the site, so the
+one-file version carries each picture only once. The sources in `src/images/`
+are the original uploads saved as high-quality JPEG; the copies inside the
+Visual Briefing were more heavily compressed. The briefing's slot 40 repeated
+the basket maker (31); the separately uploaded 40th picture, a riverside craft
+and food market, illustrates the South corridor (Vaal) on the Corridors page,
+and the basket maker now appears on the Events page. The pictures are illustrative
 concept images: the footer and the FAQ say they do not show real programme
 participants, venues or events, and no caption names a real person. Four (27,
 30, 32 and 38) are cropped to take out mountains that read as Cape Town rather

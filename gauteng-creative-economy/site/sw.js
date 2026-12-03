@@ -1,8 +1,8 @@
 /* Offline reading for The Heart of Creative Excellence.
    Pages: network first, so updates show at once; the saved copy is used offline.
    Styles, fonts and pictures: saved copy first, since their names change when they change. */
-const VERSION = 'hce-79a5b67d9b';
-const PRECACHE = ["./", "corridors/", "events/", "opportunities/", "creatives/", "impact/", "partner/", "about/", "assets/css/styles.79a5b67d9b.css", "assets/fonts/fraunces-latin-opsz-normal.woff2", "assets/fonts/fraunces-latin-opsz-italic.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "icon-192.png", "favicon.svg"];
+const VERSION = 'hce-0e8f297051';
+const PRECACHE = ["./", "corridors/", "events/", "opportunities/", "creatives/", "impact/", "partner/", "about/", "assets/css/styles.0e8f297051.css", "assets/fonts/fraunces-latin-opsz-normal.woff2", "assets/fonts/fraunces-latin-opsz-italic.woff2", "assets/fonts/inter-latin-wght-normal.woff2", "icon-192.png", "favicon.svg"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

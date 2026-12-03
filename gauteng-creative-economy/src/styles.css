@@ -380,12 +380,13 @@ p{text-wrap:pretty}
 .evt__where,.evt__corr{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--ink-2);line-height:1.35}
 .evt__where .i{color:var(--c)}
 .evt .status{margin-top:auto}
-/* image pair */
-.pair{display:grid;gap:16px}
-.pair figure{display:grid;gap:10px}
-.pair img{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:var(--r-lg)}
-.pair figcaption{font-size:.9375rem;font-weight:600;color:var(--ink-2)}
-@media (min-width:700px){.pair{grid-template-columns:1.3fr 1fr;align-items:start}.pair figure:first-child img{aspect-ratio:16 / 11}.pair figure:last-child img{aspect-ratio:1 / 1.07}}
+/* image trio */
+.trio{display:grid;gap:16px}
+.trio figure{display:grid;gap:10px;align-content:start}
+.trio img{width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:var(--r-lg)}
+.trio figcaption{font-size:.9375rem;font-weight:600;color:var(--ink-2)}
+@media (min-width:700px){.trio{grid-template-columns:1fr 1fr}.trio figure:first-child{grid-column:1 / -1}.trio figure:first-child img{aspect-ratio:21 / 9}}
+@media (min-width:1000px){.trio{grid-template-columns:1.35fr 1fr 1fr}.trio figure:first-child{grid-column:auto}.trio img,.trio figure:first-child img{aspect-ratio:auto;height:clamp(320px,30vw,440px)}}
 /* objectives */
 .obj{counter-reset:obj}
 .obj li{counter-increment:obj}

@@ -85,7 +85,10 @@ async function audit(page, label) {
         if (!resp || resp.status() !== 200) fail(`${label}: HTTP ${resp && resp.status()}`);
         await audit(page, label);
         const file = path.join(out, `${name}-${view}-${(p || 'home').replace('/', '')}.png`);
-        await page.screenshot({ path: file, fullPage: view !== 'desktop' || p === '' });
+        // WebKit cannot save an image taller than 32,767 device pixels, so very
+        // long pages at phone resolution get a screen-sized shot instead.
+        const tall = await page.evaluate(() => document.documentElement.scrollHeight * devicePixelRatio);
+        await page.screenshot({ path: file, fullPage: (view !== 'desktop' || p === '') && tall < 32000 });
       }
       // menu opens and closes without JavaScript-only behaviour
       if (view !== 'desktop') {
@@ -121,7 +124,7 @@ async function audit(page, label) {
         }));
         await page.waitForTimeout(500);
         const broken = await page.evaluate(() => [...document.images].filter((i) => i.naturalWidth === 0).length);
-        if (r.imgs !== 39) fail(`${label}: ${r.imgs} images, expected 39`);
+        if (r.imgs !== 40) fail(`${label}: ${r.imgs} images, expected 40`);
         if (broken) fail(`${label}: ${broken} images did not decode`);
         if (r.overflow > 1) fail(`${label}: ${r.overflow}px wider than the screen`);
         if (r.missing.length) fail(`${label}: links to missing anchors: ${r.missing.join(', ')}`);
