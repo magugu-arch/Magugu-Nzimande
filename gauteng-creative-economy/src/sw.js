@@ -2,7 +2,7 @@
    Pages: network first, so updates show at once; the saved copy is used offline.
    Styles, fonts and pictures: saved copy first, since their names change when they change. */
 const VERSION = 'hce-__VERSION__';
-const PRECACHE = __PRECACHE__;
+const PRECACHE = [/* __PRECACHE__ */]; // the build fills in the files to save for offline use
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));

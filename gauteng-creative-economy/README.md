@@ -146,5 +146,6 @@ branch that changes the source, and keeps the screenshots as a run artifact.
 
 ## Licences
 
-Fraunces and Inter are under the SIL Open Font License; the licence texts are in
+Headings are set in Playfair Display, a high-contrast transitional serif, and text in
+Inter. Both are under the SIL Open Font License; the licence texts are in
 `src/fonts/`.

@@ -431,11 +431,11 @@ def head(ctx, page, css_tag, pages_meta, font_tags, extra=''):
 
 
 def font_face_css(urls):
-    return (f'@font-face{{font-family:"Fraunces";src:url({urls[0]}) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}}'
-            f'@font-face{{font-family:"Fraunces";src:url({urls[1]}) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}}'
+    return (f'@font-face{{font-family:"Playfair Display";src:url({urls[0]}) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}}'
+            f'@font-face{{font-family:"Playfair Display";src:url({urls[1]}) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}}'
             f'@font-face{{font-family:"Inter";src:url({urls[2]}) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}}')
 
-FONT_FILES = ['fraunces-latin-opsz-normal.woff2', 'fraunces-latin-opsz-italic.woff2', 'inter-latin-wght-normal.woff2']
+FONT_FILES = ['playfair-display-latin-wght-normal.woff2', 'playfair-display-latin-wght-italic.woff2', 'inter-latin-wght-normal.woff2']
 
 
 def minify_css(css):
@@ -476,7 +476,7 @@ def build(site_url=None):
     build_images(); build_icons()
     for f in FONT_FILES:
         shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(SITE, 'assets', 'fonts', f))
-    for f in ('OFL-Fraunces.txt', 'OFL-Inter.txt'):
+    for f in ('OFL-PlayfairDisplay.txt', 'OFL-Inter.txt'):
         shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(SITE, 'assets', 'fonts', f))
 
     css_src = minify_css(read(os.path.join(SRC, 'styles.css')))
@@ -554,7 +554,9 @@ def build(site_url=None):
 
     precache = ['./', *[n + '/' for n in PAGES if n != 'home'], f'assets/css/{css_name}',
                 *[f'assets/fonts/{x}' for x in FONT_FILES], 'icon-192.png', 'favicon.svg']
-    sw = read(os.path.join(SRC, 'sw.js')).replace('__VERSION__', h).replace('__PRECACHE__', json.dumps(precache))
+    sw = read(os.path.join(SRC, 'sw.js'))
+    assert '[/* __PRECACHE__ */]' in sw and '__VERSION__' in sw, 'sw.js placeholders missing'
+    sw = sw.replace('__VERSION__', h).replace('[/* __PRECACHE__ */]', json.dumps(precache))
     with open(os.path.join(SITE, 'sw.js'), 'w') as f:
         f.write(sw)
     # Apache wants the 404 page as a path from the domain root, so a site in a
