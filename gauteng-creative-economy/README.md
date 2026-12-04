@@ -125,7 +125,7 @@ one is available.
   published until its definitions are agreed.
 - Reporting discrepancies listed in the internal briefing are kept off the
   public site; they belong in the programme's internal reconciliation.
-- No official government logos or marks are used.
+- The three logos (DSAC, Gauteng SACR and Moratwe Consultants) are in `src/logos/`, cut whole from the supplied letterhead. They sit only on white, in full colour, as the Gauteng CI guide asks. Replace them with the official logo pack before publication.
 
 ## Testing
 

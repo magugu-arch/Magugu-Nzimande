@@ -130,6 +130,46 @@ def og_crop(iid, size=(1200, 630)):
     return im.crop((x, y, x + cw, y + ch)).resize(size, Image.LANCZOS)
 
 
+# ---------------------------------------------------------------- partner logos
+# The lock-ups supplied on the programme letterhead, each cut whole (emblem and
+# descriptor together), in full colour and never redrawn or recoloured. Shown only
+# on white. Swap these files for the official logo pack before publication.
+LOGOS = [
+ ('dsac', 'Department of Sport, Arts and Culture, Republic of South Africa', 'crest'),
+ ('gauteng-sacr', 'Gauteng Province, Sport, Arts, Culture and Recreation, Republic of South Africa', 'crest'),
+ ('moratwe', 'Moratwe Consultants', 'mark'),
+]
+_logo_cache = {}
+def logo_webp(name):
+    if name not in _logo_cache:
+        im = Image.open(os.path.join(SRC, 'logos', name + '.png')).convert('RGB')
+        b = io.BytesIO(); im.save(b, 'WEBP', quality=92, method=6)
+        _logo_cache[name] = (b.getvalue(), im.size)
+    return _logo_cache[name]
+
+
+def build_logos():
+    d = os.path.join(SITE, 'assets', 'logos'); os.makedirs(d, exist_ok=True)
+    for name, _, _ in LOGOS:
+        with open(os.path.join(d, name + '.webp'), 'wb') as f:
+            f.write(logo_webp(name)[0])
+
+
+def logos_html(ctx):
+    items = []
+    for name, alt, kind in LOGOS:
+        data, (w, h) = logo_webp(name)
+        src = ('data:image/webp;base64,' + base64.b64encode(data).decode()) if ctx.mode == 'share' \
+            else f'{ctx.prefix}assets/logos/{name}.webp'
+        items.append(f'<li class="logos__{kind}"><img src="{src}" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async"></li>')
+    return '<ul class="logos">' + ''.join(items) + '</ul>'
+
+
+def endorse(ctx, foot=False):
+    return (f'<div class="endorse{" endorse--foot" if foot else ""}"><div class="wrap endorse__in">'
+            f'<p class="endorse__label">A Gauteng Provincial Flagship Programme</p>{logos_html(ctx)}</div></div>')
+
+
 # ---------------------------------------------------------------- the mark
 def bezier(p0, p1, p2, p3, n=24):
     pts = []
@@ -143,10 +183,10 @@ def bezier(p0, p1, p2, p3, n=24):
 HEART_L = [(32, 54), (11.5, 33.4)] + bezier((11.5, 33.4), (6.2, 28), (6.2, 19.3), (11.5, 14)) \
         + bezier((11.5, 14), (16.8, 8.7), (25.6, 8.7), (30.9, 14)) + [(32, 15.1)]
 HEART_R = [(64 - x, y) for x, y in HEART_L]
-GOLD_L, GOLD_R, NIGHT = (240, 199, 94), (200, 150, 46), (20, 27, 45)
+GOLD_L, GOLD_R, NIGHT = (221, 191, 123), (176, 138, 60), (16, 42, 67)
 MARK_SVG = ('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-            '<path fill="#F0C75E" d="M32 54 11.5 33.4C6.2 28 6.2 19.3 11.5 14c5.3-5.3 14.1-5.3 19.4 0L32 15.1Z"/>'
-            '<path fill="#C8962E" d="M32 54 52.5 33.4c5.3-5.4 5.3-14.1 0-19.4-5.3-5.3-14.1-5.3-19.4 0L32 15.1Z"/></svg>')
+            '<path fill="#DDBF7B" d="M32 54 11.5 33.4C6.2 28 6.2 19.3 11.5 14c5.3-5.3 14.1-5.3 19.4 0L32 15.1Z"/>'
+            '<path fill="#B08A3C" d="M32 54 52.5 33.4c5.3-5.4 5.3-14.1 0-19.4-5.3-5.3-14.1-5.3-19.4 0L32 15.1Z"/></svg>')
 
 
 def draw_icon(size, maskable=False):
@@ -171,7 +211,7 @@ def build_icons():
     draw_icon(512, maskable=True).save(os.path.join(d, 'icon-maskable-512.png'))
     draw_icon(48).save(os.path.join(d, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
     with open(os.path.join(d, 'favicon.svg'), 'w') as f:
-        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#141B2D"/>'
+        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#102A43"/>'
                 '<g transform="translate(32 32) scale(.74) translate(-32 -31.4)">' + MARK_SVG[MARK_SVG.index('<path'):-6] + '</g></svg>')
 
 
@@ -235,6 +275,7 @@ class Ctx:
         body = re.sub(r'<x-img ([^>]*)></x-img>', lambda m: self.img(attrs(m.group(1))), body)
         body = re.sub(r'href="@([\w-]+(?:#[\w-]+)?)"', lambda m: f'href="{self.link(m.group(1))}"', body)
         body = re.sub(r'<x-icon (\w[\w-]*)></x-icon>', lambda m: icon(m.group(1)), body)
+        body = body.replace('<x-endorse></x-endorse>', endorse(self))
         cfg = self.cfg
         rep = {
             '{{SITE_URL}}': cfg['site_url'],
@@ -328,14 +369,14 @@ def footer(ctx):
     cfg = ctx.cfg
     links = ''.join(f'<li><a href="{ctx.link(n)}">{esc(l)}</a></li>' for n, l in NAV)
     concept = ('<p class="foot__note">Concept website for the programme. The name, imagery and wording are proposals until approved by DSAC '
-               'and Gauteng SACR; no official government marks are used.</p>') if cfg.get('concept_notice') else ''
+               'and Gauteng SACR. The logos are shown for that review and are to be replaced with the official logo pack before publication.</p>') if cfg.get('concept_notice') else ''
     live = ''
     if ctx.mode == 'share' and cfg.get('site_live'):
         live = f'<p><a href="{esc(cfg["site_url"])}">{esc(cfg["site_url"])}</a></p>'
     offline = ''
     if ctx.mode == 'site':
         offline = (f'<li><a href="{ctx.prefix}{cfg["share_file"]}" download>{icon("download")}Download the one-file version</a></li>')
-    return (f'<footer class="foot"><div class="wrap foot__grid">'
+    return (f'<footer class="foot">{endorse(ctx, foot=True)}<div class="foot__body"><div class="wrap foot__grid">'
             f'<div class="foot__brand">{brand(ctx, ctx.link("home"))}'
             '<p class="foot__promise">Discover. Connect. Create. Grow.</p>'
             '<p>A three-year Gauteng Provincial Flagship Programme, 2026/27 to 2028/29, funded under the Department of Sport, Arts and '
@@ -348,7 +389,7 @@ def footer(ctx):
             f'<li><a href="{ctx.link("about#privacy")}">{icon("shield")}Privacy</a></li></ul></div>'
             '</div><div class="wrap foot__base">'
             '<p>Photographs on this site are illustrative and do not show specific programme participants, venues or events.</p>'
-            f'{concept}<p>© {datetime.date.today().year} Gauteng Provincial Flagship Creative Economy Programme.</p></div>'
+            f'{concept}<p>© {datetime.date.today().year} Gauteng Provincial Flagship Creative Economy Programme.</p></div></div>'
             f'<span class="foot__mark" aria-hidden="true">{MARK_SVG}</span></footer>')
 
 
@@ -473,7 +514,7 @@ def build(site_url=None):
     os.makedirs(os.path.join(SITE, 'assets', 'css'), exist_ok=True)
     os.makedirs(os.path.join(SITE, 'assets', 'og'), exist_ok=True)
 
-    build_images(); build_icons()
+    build_images(); build_icons(); build_logos()
     for f in FONT_FILES:
         shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(SITE, 'assets', 'fonts', f))
     for f in ('OFL-PlayfairDisplay.txt', 'OFL-Inter.txt'):
