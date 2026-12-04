@@ -381,12 +381,13 @@ p{text-wrap:pretty}
 .compass__label{position:absolute;display:grid;justify-items:center;gap:3px;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;
   font-size:clamp(.875rem,3.6cqi,1.0625rem);font-weight:600;line-height:1.2;letter-spacing:.005em;color:var(--ink-2)}
 .compass__label b{font-family:var(--serif);font-size:clamp(1.125rem,4.7cqi,1.5rem);font-weight:700;line-height:1.05;letter-spacing:-.005em;color:var(--c)}
-.compass__label--n{left:50%;top:20%}
-.compass__label--s{left:50%;top:80%}
-.compass__label--e{left:80%;top:50%}
-.compass__label--w{left:20%;top:50%}
+.compass__label--n{left:50%;top:22.7%}
+.compass__label--s{left:50%;top:77.3%}
+.compass__label--e{left:77.3%;top:50%}
+.compass__label--w{left:22.7%;top:50%}
 .compass__label--c{left:50%;top:50%;gap:2px;color:rgb(255 255 255 / .9);font-size:clamp(.8125rem,3.1cqi,.9375rem)}
 .compass__label--c b{color:#fff;font-style:italic;font-weight:600}
+@media (max-width:599px){.compass{width:auto;margin-inline:calc(4px - var(--gutter))}}
 .compass figcaption{text-align:center;font-size:.9375rem;font-weight:600;color:var(--ink-2)}
 .compass__list{display:grid;gap:8px;margin-top:20px}
 .compass__list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:var(--r-sm);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:650}
