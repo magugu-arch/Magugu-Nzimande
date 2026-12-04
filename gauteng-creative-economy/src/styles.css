@@ -8,7 +8,7 @@
   --ivory:#F5F0E6; --paper:#FBF8F2; --sand:#ECE4D4; --chip:#EEE6D6;
   --ink:#16130F; --ink-2:#4A443B; --line:rgb(22 19 15 / .14);
   --night:#141B2D; --night-2:#1D2742; --on-night:#F5F0E6; --on-night-2:#CBC8C1; --line-night:rgb(245 240 230 / .17);
-  --gold:#E2B24C; --gold-hi:#F0C75E; --gold-lo:#C8962E; --gold-ink:#875A07;
+  --gold:#E2B24C; --gold-hi:#F0C75E; --gold-lo:#C8962E; --gold-ink:#7A5005;
   --east:#22468F; --central:#9B1C36; --north:#563892; --west:#8C4A10; --south:#0E5F5C;
   --r-xl:24px; --r-lg:18px; --r-md:14px; --r-sm:10px;
   --gutter:clamp(18px,4.5vw,48px); --max:1240px; --bar-h:64px;
@@ -54,9 +54,21 @@ p{text-wrap:pretty}
 .head--center{margin-inline:auto;text-align:center;justify-items:center}
 .head--split{max-width:none}
 @media (min-width:960px){.head--split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;column-gap:64px}.head--split .lede{justify-self:end}}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:.875rem;font-weight:700;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
-.eyebrow::before{content:"";flex:none;width:28px;height:1.5px;border-radius:2px;background:currentColor}
+.eyebrow{display:inline-flex;align-items:flex-start;gap:10px;font-family:var(--sans);font-size:.875rem;font-weight:700;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+/* the rule sits on the first line, so a label that wraps still reads as one line plus its run-over */
+.eyebrow::before{content:"";flex:none;width:28px;height:1.5px;margin-top:calc(.65em - .75px);border-radius:2px;background:currentColor}
 .on-night .eyebrow,.hero .eyebrow,.band .eyebrow{color:var(--gold)}
+/* a two-part label: two clean lines on phones, one line with a gold point on wider screens */
+.eyebrow--pair{display:inline-grid;grid-template-columns:auto auto;justify-content:start;column-gap:12px;row-gap:5px}
+.eyebrow--pair::before{grid-row:1}
+.eyebrow--pair > span:last-child{grid-column:2}
+.eyebrow__sep{display:none}
+@media (min-width:600px){
+  .eyebrow--pair{display:inline-flex;gap:12px}
+  .eyebrow__sep{display:block;align-self:center;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.75}
+}
+/* labels over photographs: text sits on its own shade, so it reads on any part of the picture */
+.hero .eyebrow,.band .eyebrow{text-shadow:0 1px 2px rgb(20 27 45 / .55),0 0 22px rgb(20 27 45 / .6)}
 
 /* skip link + focus */
 .skip{position:absolute;left:12px;top:-90px;z-index:60;padding:12px 18px;border-radius:12px;background:var(--night);color:var(--on-night);font-weight:700;text-decoration:none}
@@ -158,9 +170,13 @@ p{text-wrap:pretty}
 .hero__media{position:absolute;inset:0;z-index:-2}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgb(20 27 45 / .35) 0%,rgb(20 27 45 / 0) 12%,rgb(20 27 45 / .34) 24%,rgb(20 27 45 / .8) 44%,rgb(20 27 45 / .95) 68%,var(--night) 100%)}
-.hero__in{display:grid;gap:22px;padding-block:120px clamp(40px,7vw,84px)}
-.hero .eyebrow,.hero h1{text-shadow:0 1px 14px rgb(20 27 45 / .55)}
+  background:linear-gradient(180deg,rgb(20 27 45 / .3) 0%,rgb(20 27 45 / 0) 16%)}
+.hero__in{position:relative;display:grid;gap:22px;padding-block:120px clamp(40px,7vw,84px)}
+/* phones and tablets: the shade starts just above the label and deepens under the text,
+   wherever the text block lands on the picture; the sky above it stays bright */
+.hero__in::before{content:"";position:absolute;z-index:-1;top:24px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;
+  background:linear-gradient(180deg,rgb(20 27 45 / 0) 0,rgb(20 27 45 / .66) 96px,rgb(20 27 45 / .8) 210px,rgb(20 27 45 / .92) 380px,var(--night) 100%)}
+.hero h1{text-shadow:0 1px 14px rgb(20 27 45 / .55)}
 .hero .eyebrow{color:var(--gold-hi)}
 .hero h1{font-size:clamp(2.75rem,10.5vw,6.4rem);max-width:12ch}
 .hero .lede{color:var(--on-night-2);max-width:40ch}
@@ -168,7 +184,8 @@ p{text-wrap:pretty}
 .hero__promise li{display:flex;align-items:center;gap:14px}
 .hero__promise li + li::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
 @media (min-width:900px){
-  .hero::before{background:linear-gradient(90deg,rgb(20 27 45 / .92) 0%,rgb(20 27 45 / .7) 34%,rgb(20 27 45 / 0) 66%),linear-gradient(180deg,rgb(20 27 45 / 0) 60%,rgb(20 27 45 / .6) 100%)}
+  .hero::before{background:linear-gradient(90deg,rgb(20 27 45 / .94) 0%,rgb(20 27 45 / .84) 36%,rgb(20 27 45 / .46) 56%,rgb(20 27 45 / 0) 74%),linear-gradient(180deg,rgb(20 27 45 / 0) 60%,rgb(20 27 45 / .6) 100%)}
+  .hero__in::before{display:none}
   .hero__in{padding-block:140px clamp(56px,7vw,96px)}
 }
 
@@ -296,9 +313,10 @@ p{text-wrap:pretty}
 /* ---------------------------------------------------------------- band */
 .band{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:var(--on-night);background:var(--night);padding-block:clamp(96px,16vw,200px)}
 .band > img,.band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(20 27 45 / .55),rgb(20 27 45 / .88))}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(20 27 45 / .62),rgb(20 27 45 / .9))}
 .band .lede{color:var(--on-night-2)}
-.band__in{display:grid;gap:22px;justify-items:start;max-width:760px}
+.band__in{position:relative;display:grid;gap:22px;justify-items:start;max-width:760px}
+.band__in::before{content:"";position:absolute;z-index:-1;inset:-28% -22%;pointer-events:none;background:radial-gradient(closest-side,rgb(20 27 45 / .5),rgb(20 27 45 / 0))}
 
 /* ---------------------------------------------------------------- facts, tables */
 .facts{display:grid;gap:0;border-radius:var(--r-md);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -355,8 +373,21 @@ p{text-wrap:pretty}
 @media (min-width:900px){.corridor{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.corridor:nth-of-type(even) .corridor__media{order:2}}
 
 /* schematic map */
-.compass{position:relative;max-width:560px;margin-inline:auto;aspect-ratio:1}
-.compass svg{width:100%;height:100%}
+/* a dial: corridor arcs with compass letters, a gold tick ring, Johannesburg at the heart.
+   Labels are page text, so they keep a readable size at any width and never cross a line. */
+.compass{display:grid;gap:14px;width:100%;max-width:540px;margin-inline:auto;container-type:inline-size}
+.compass__dial{position:relative;aspect-ratio:1}
+.compass__dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 28px 36px rgb(20 27 45 / .13))}
+.compass__label{position:absolute;display:grid;justify-items:center;gap:3px;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;
+  font-size:clamp(.875rem,3.6cqi,1.0625rem);font-weight:600;line-height:1.2;letter-spacing:.005em;color:var(--ink-2)}
+.compass__label b{font-family:var(--serif);font-size:clamp(1.125rem,4.7cqi,1.5rem);font-weight:700;line-height:1.05;letter-spacing:-.005em;color:var(--c)}
+.compass__label--n{left:50%;top:20%}
+.compass__label--s{left:50%;top:80%}
+.compass__label--e{left:80%;top:50%}
+.compass__label--w{left:20%;top:50%}
+.compass__label--c{left:50%;top:50%;gap:2px;color:rgb(255 255 255 / .9);font-size:clamp(.8125rem,3.1cqi,.9375rem)}
+.compass__label--c b{color:#fff;font-style:italic;font-weight:600}
+.compass figcaption{text-align:center;font-size:.9375rem;font-weight:600;color:var(--ink-2)}
 .compass__list{display:grid;gap:8px;margin-top:20px}
 .compass__list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:var(--r-sm);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:650}
 .compass__list a span:last-child{margin-left:auto;font-weight:600;color:var(--ink-2);font-size:.9375rem;text-align:right}
