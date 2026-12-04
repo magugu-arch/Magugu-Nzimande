@@ -6,13 +6,15 @@
    nothing under 13px. Motion is CSS only and switches off under Reduce Motion. */
 
 :root{
-  /* Gauteng Provincial Government CI: provincial blue #004990, gold / ochre #B08A3C,
-     white and dark neutral #102A43 (reference tones from the CI quick guide). The other
-     values are tints and shades of those four, chosen for contrast. */
+  /* Gauteng Provincial Government CI: provincial blue #004C9A, gold / ochre #B08A3C,
+     white and dark neutral #102A43 for running text. The provincial blue is the colour
+     of every blue surface (footer, results, menu button); --shade is the same blue in
+     deep shadow, used only to darken photographs under text. Other values are tints
+     and shades of these, chosen for contrast. */
   --ivory:#FFFFFF; --paper:#F6F8FB; --sand:#EEF2F7; --chip:#E6ECF3;
   --ink:#102A43; --ink-2:#3D4B5C; --line:rgb(16 42 67 / .13);
-  --night:#102A43; --night-2:#183A5C; --on-night:#F7F9FC; --on-night-2:#CBD4DF; --line-night:rgb(247 249 252 / .16);
-  --blue:#004990; --blue-hi:#003A75;
+  --night:#004C9A; --night-2:#00438A; --shade:0 50 102; --on-night:#F7F9FC; --on-night-2:#CBD4DF; --line-night:rgb(247 249 252 / .16);
+  --blue:#004C9A; --blue-hi:#003F82;
   --gold:#B08A3C; --gold-hi:#DDBF7B; --gold-lo:#B08A3C; --gold-ink:#86621E;
   --east:#22468F; --central:#9B1C36; --north:#563892; --west:#8C4A10; --south:#0E5F5C;
   --r-xl:24px; --r-lg:18px; --r-md:14px; --r-sm:10px;
@@ -74,7 +76,7 @@ p{text-wrap:pretty}
   .eyebrow__sep{display:block;align-self:center;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.75}
 }
 /* labels over photographs: text sits on its own shade, so it reads on any part of the picture */
-.hero .eyebrow,.band .eyebrow{text-shadow:0 1px 2px rgb(16 42 67 / .55),0 0 22px rgb(16 42 67 / .6)}
+.hero .eyebrow,.band .eyebrow{text-shadow:0 1px 2px rgb(var(--shade) / .55),0 0 22px rgb(var(--shade) / .6)}
 
 /* skip link + focus */
 .skip{position:absolute;left:12px;top:-90px;z-index:60;padding:12px 18px;border-radius:12px;background:var(--night);color:var(--on-night);font-weight:700;text-decoration:none}
@@ -176,21 +178,21 @@ p{text-wrap:pretty}
 .hero__media{position:absolute;inset:0;z-index:-2}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 30%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgb(16 42 67 / .3) 0%,rgb(16 42 67 / 0) 16%)}
+  background:linear-gradient(180deg,rgb(var(--shade) / .3) 0%,rgb(var(--shade) / 0) 16%)}
 .hero__in{position:relative;display:grid;gap:22px;padding-block:120px clamp(40px,7vw,84px)}
 /* phones and tablets: the shade starts just above the label and deepens under the text,
    wherever the text block lands on the picture; the sky above it stays bright */
 .hero__in::before{content:"";position:absolute;z-index:-1;top:24px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);pointer-events:none;
-  background:linear-gradient(180deg,rgb(16 42 67 / 0) 0,rgb(16 42 67 / .66) 96px,rgb(16 42 67 / .8) 210px,rgb(16 42 67 / .92) 380px,var(--night) 100%)}
-.hero h1{text-shadow:0 1px 14px rgb(16 42 67 / .55)}
-.hero .eyebrow{color:#EDD8A6}  /* a lighter gold, as the label can fall on bright sky */
+  background:linear-gradient(180deg,rgb(var(--shade) / 0) 0,rgb(var(--shade) / .66) 96px,rgb(var(--shade) / .8) 210px,rgb(var(--shade) / .92) 380px,var(--night) 100%)}
+.hero h1{text-shadow:0 1px 14px rgb(var(--shade) / .55)}
+.hero .eyebrow,.band .eyebrow{color:#EDD8A6}  /* a lighter gold, as these labels sit on photographs */
 .hero h1{font-size:clamp(2.75rem,10.5vw,6.4rem);max-width:12ch}
 .hero .lede{color:var(--on-night-2);max-width:40ch}
 .hero__promise{display:flex;flex-wrap:wrap;gap:8px 14px;font-family:var(--serif);font-size:clamp(1.125rem,2vw,1.375rem);font-weight:600;font-style:italic;color:var(--gold-hi)}
 .hero__promise li{display:flex;align-items:center;gap:14px}
 .hero__promise li + li::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
 @media (min-width:900px){
-  .hero::before{background:linear-gradient(90deg,rgb(16 42 67 / .94) 0%,rgb(16 42 67 / .84) 36%,rgb(16 42 67 / .46) 56%,rgb(16 42 67 / 0) 74%),linear-gradient(180deg,rgb(16 42 67 / 0) 60%,rgb(16 42 67 / .6) 100%)}
+  .hero::before{background:linear-gradient(90deg,rgb(var(--shade) / .94) 0%,rgb(var(--shade) / .84) 36%,rgb(var(--shade) / .46) 56%,rgb(var(--shade) / 0) 74%),linear-gradient(180deg,rgb(var(--shade) / 0) 60%,rgb(var(--shade) / .6) 100%)}
   .hero__in::before{display:none}
   .hero__in{padding-block:140px clamp(56px,7vw,96px)}
 }
@@ -305,7 +307,7 @@ p{text-wrap:pretty}
 .mosaic .tall{grid-row:span 2}
 .mosaic .wide{grid-column:span 2}
 .mosaic figcaption{position:absolute;left:10px;bottom:10px;right:10px;width:max-content;max-width:calc(100% - 20px);padding:7px 13px;border-radius:999px;
-  background:rgb(16 42 67 / .84);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:var(--on-night);font-size:.9375rem;font-weight:650;line-height:1.3}
+  background:rgb(0 76 154 / .88);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);color:var(--on-night);font-size:.9375rem;font-weight:650;line-height:1.3}
 @media (hover:hover) and (pointer:fine){.mosaic figure:hover img{transform:scale(1.04)}}
 @media (min-width:900px){.mosaic{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(190px,17vw,250px);gap:14px}.mosaic figcaption{left:14px;bottom:14px}}
 
@@ -319,10 +321,10 @@ p{text-wrap:pretty}
 /* ---------------------------------------------------------------- band */
 .band{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:var(--on-night);background:var(--night);padding-block:clamp(96px,16vw,200px)}
 .band > img,.band__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(16 42 67 / .62),rgb(16 42 67 / .9))}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(var(--shade) / .62),rgb(var(--shade) / .9))}
 .band .lede{color:var(--on-night-2)}
 .band__in{position:relative;display:grid;gap:22px;justify-items:start;max-width:760px}
-.band__in::before{content:"";position:absolute;z-index:-1;inset:-28% -22%;pointer-events:none;background:radial-gradient(closest-side,rgb(16 42 67 / .5),rgb(16 42 67 / 0))}
+.band__in::before{content:"";position:absolute;z-index:-1;inset:-28% -22%;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--shade) / .5),rgb(var(--shade) / 0))}
 
 /* ---------------------------------------------------------------- facts, tables */
 .facts{display:grid;gap:0;border-radius:var(--r-md);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
@@ -532,9 +534,9 @@ p{text-wrap:pretty}
 }
 @media (prefers-contrast:more){
   .bar::before{animation:none}
-  :root{--ink-2:#2A2520;--on-night-2:#ECE8E0;--line:rgb(16 42 67 / .5)}
+  :root{--ink-2:#1B2B3D;--on-night-2:#F2F5F9;--line:rgb(16 42 67 / .5)}
   .card,.channel,.faq details,.note,.tbl-wrap,.facts,.jump a,.compass__list a{box-shadow:inset 0 0 0 2px var(--ink)}
-  .hero::before{background:linear-gradient(180deg,rgb(16 42 67 / .5),rgb(16 42 67 / .97) 55%)}
+  .hero::before{background:linear-gradient(180deg,rgb(var(--shade) / .5),rgb(var(--shade) / .97) 55%)}
 }
 @media print{
   .bar,.skip,.hint,.foot__mark,.menu{display:none}

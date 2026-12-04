@@ -183,7 +183,7 @@ def bezier(p0, p1, p2, p3, n=24):
 HEART_L = [(32, 54), (11.5, 33.4)] + bezier((11.5, 33.4), (6.2, 28), (6.2, 19.3), (11.5, 14)) \
         + bezier((11.5, 14), (16.8, 8.7), (25.6, 8.7), (30.9, 14)) + [(32, 15.1)]
 HEART_R = [(64 - x, y) for x, y in HEART_L]
-GOLD_L, GOLD_R, NIGHT = (221, 191, 123), (176, 138, 60), (16, 42, 67)
+GOLD_L, GOLD_R, NIGHT = (221, 191, 123), (176, 138, 60), (0, 76, 154)
 MARK_SVG = ('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
             '<path fill="#DDBF7B" d="M32 54 11.5 33.4C6.2 28 6.2 19.3 11.5 14c5.3-5.3 14.1-5.3 19.4 0L32 15.1Z"/>'
             '<path fill="#B08A3C" d="M32 54 52.5 33.4c5.3-5.4 5.3-14.1 0-19.4-5.3-5.3-14.1-5.3-19.4 0L32 15.1Z"/></svg>')
@@ -211,7 +211,7 @@ def build_icons():
     draw_icon(512, maskable=True).save(os.path.join(d, 'icon-maskable-512.png'))
     draw_icon(48).save(os.path.join(d, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
     with open(os.path.join(d, 'favicon.svg'), 'w') as f:
-        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#102A43"/>'
+        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#004C9A"/>'
                 '<g transform="translate(32 32) scale(.74) translate(-32 -31.4)">' + MARK_SVG[MARK_SVG.index('<path'):-6] + '</g></svg>')
 
 
