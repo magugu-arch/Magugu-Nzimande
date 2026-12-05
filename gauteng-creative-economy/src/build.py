@@ -306,6 +306,16 @@ class Ctx:
             path = './'
         return path + ('#' + frag if frag else '')
 
+    # The one-file version is opened in previewers (WhatsApp, Files, the Claude app) that run
+    # no JavaScript and block every link tap, so a #fragment link there does nothing. Its pages
+    # switch instead with a radio button per page and <label for> buttons: a form control
+    # works in any viewer that can show the page.
+    def a(self, target, inner, cls='', extra=''):
+        c = f' class="{cls}"' if cls else ''
+        if self.mode == 'share':
+            return f'<label{c} for="go-{target.partition("#")[0]}"{extra}>{inner}</label>'
+        return f'<a{c} href="{self.link(target)}"{extra}>{inner}</a>'
+
     def img(self, a):
         iid = a['src']; alt, _, _ = IMAGES[iid]
         w, h = dims(iid)
@@ -326,6 +336,12 @@ class Ctx:
 
     def render(self, body):
         body = re.sub(r'<x-img ([^>]*)></x-img>', lambda m: self.img(attrs(m.group(1))), body)
+        if self.mode == 'share':
+            # links to other pages become page buttons (see Ctx.a); links within a page
+            # (the corridor list) become plain rows, as the sections follow right below
+            body = re.sub(r'<a\b([^>]*?)\shref="@([\w-]+)(?:#[\w-]+)?"([^>]*)>(.*?)</a>',
+                          lambda m: f'<label{m.group(1)} for="go-{m.group(2)}"{m.group(3)}>{m.group(4)}</label>', body, flags=re.S)
+            body = re.sub(r'<a href="#[\w-]+">(.*?)</a>', r'<span class="row">\1</span>', body, flags=re.S)
         body = re.sub(r'href="@([\w-]+(?:#[\w-]+)?)"', lambda m: f'href="{self.link(m.group(1))}"', body)
         body = re.sub(r'<x-icon (\w[\w-]*)></x-icon>', lambda m: icon(m.group(1)), body)
         body = body.replace('<x-endorse></x-endorse>', endorse(self))
@@ -393,10 +409,12 @@ def icon(name, cls='i'):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def brand(ctx, href, kind='horizontal', finish='full'):
+def brand(ctx, kind='horizontal', finish='full'):
     w, h = LOGO_SIZES[kind]
-    return (f'<a class="brand brand--{kind}" href="{href}" aria-label="The Heart of Creative Excellence, home">'
-            f'<img class="brand__logo" src="{logo_src(ctx, kind, finish)}" width="{w}" height="{h}" alt="" decoding="async"></a>')
+    img = f'<img class="brand__logo" src="{logo_src(ctx, kind, finish)}" width="{w}" height="{h}" alt="{{}}" decoding="async">'
+    if ctx.mode == 'share':   # a page button, so the name goes on the image
+        return ctx.a('home', img.format('The Heart of Creative Excellence, home'), f'brand brand--{kind}')
+    return ctx.a('home', img.format(''), f'brand brand--{kind}', ' aria-label="The Heart of Creative Excellence, home"')
 
 
 def header(ctx):
@@ -405,11 +423,11 @@ def header(ctx):
         f'<li><a href="{ctx.link(n)}"' + (' aria-current="page"' if n == cur else '') + f'>{esc(l)}</a></li>'
         for n, l in NAV)
     if ctx.mode == 'share':
-        chips = ''.join(f'<li><a href="{ctx.link(n)}">{esc(l)}</a></li>' for n, l in [('home', 'Home')] + NAV)
-        return (f'<header class="bar" id="bar"><div class="wrap bar__in">{brand(ctx, "#top")}'
+        chips = ''.join(f'<li>{ctx.a(n, esc(l))}</li>' for n, l in [('home', 'Home')] + NAV)
+        return (f'<header class="bar" id="bar"><div class="wrap bar__in">{brand(ctx)}'
                 f'<a class="btn btn--gold btn--sm" href="{wa_share(ctx.cfg, None)}">{icon("share")}<span>Share</span></a></div>'
-                f'<nav class="jump" aria-label="Sections"><ul>{chips}</ul></nav></header>')
-    return (f'<header class="bar" id="bar"><div class="wrap bar__in">{brand(ctx, ctx.link("home"))}'
+                f'<nav class="jump" aria-label="Pages"><ul>{chips}</ul></nav></header>')
+    return (f'<header class="bar" id="bar"><div class="wrap bar__in">{brand(ctx)}'
             f'<nav class="nav" aria-label="Main"><ul>{links}</ul></nav>'
             '<details class="menu"><summary aria-label="Menu"><span class="menu__label">Menu</span><span class="menu__icon" aria-hidden="true"></span></summary>'
             f'<nav class="menu__sheet" aria-label="Main"><ul><li><a href="{ctx.link("home")}"' + (' aria-current="page"' if cur == 'home' else '') + f'>Home</a></li>{links}</ul>'
@@ -419,8 +437,8 @@ def header(ctx):
 
 def footer(ctx):
     cfg = ctx.cfg
-    links = ''.join(f'<li><a href="{ctx.link(n)}">{esc(l)}</a></li>' for n, l in NAV)
-    concept = ('<p class="foot__note">Concept website for the programme. The name, imagery and wording are proposals until approved by DSAC '
+    links = ''.join(f'<li>{ctx.a(n, esc(l))}</li>' for n, l in NAV)
+    concept =('<p class="foot__note">Concept website for the programme. The name, imagery and wording are proposals until approved by DSAC '
                'and Gauteng SACR. The logos are shown for that review and are to be replaced with the official logo pack before publication.</p>') if cfg.get('concept_notice') else ''
     live = ''
     if ctx.mode == 'share' and cfg.get('site_live'):
@@ -429,7 +447,7 @@ def footer(ctx):
     if ctx.mode == 'site':
         offline = (f'<li><a href="{ctx.prefix}{cfg["share_file"]}" download>{icon("download")}Download the one-file version</a></li>')
     return (f'<footer class="foot">{endorse(ctx, foot=True)}<div class="foot__body"><div class="wrap foot__grid">'
-            f'<div class="foot__brand">{brand(ctx, ctx.link("home"), "stacked", "reversed")}'
+            f'<div class="foot__brand">{brand(ctx, "stacked", "reversed")}'
             '<p class="foot__promise">Discover. Connect. Create. Grow.</p>'
             '<p>A three-year Gauteng Provincial Flagship Programme, 2026/27 to 2028/29, funded under the Department of Sport, Arts and '
             'Culture (DSAC) Provincial Flagship Grant Framework and delivered with the Gauteng Department of Sport, Arts, Culture and Recreation (SACR).</p>'
@@ -437,8 +455,8 @@ def footer(ctx):
             f'<nav aria-label="Footer"><h2 class="foot__h">Explore</h2><ul class="foot__links">{links}</ul></nav>'
             f'<div><h2 class="foot__h">Share</h2><ul class="foot__links">'
             f'<li><a href="{wa_share(cfg, ctx.page)}">{icon("chat")}Share on WhatsApp</a></li>{offline}'
-            f'<li><a href="{ctx.link("about#accessibility")}">{icon("access")}Accessibility</a></li>'
-            f'<li><a href="{ctx.link("about#privacy")}">{icon("shield")}Privacy</a></li></ul></div>'
+            f'<li>{ctx.a("about#accessibility", icon("access") + "Accessibility")}</li>'
+            f'<li>{ctx.a("about#privacy", icon("shield") + "Privacy")}</li></ul></div>'
             '</div><div class="wrap foot__base">'
             '<p>Photographs on this site are illustrative and do not show specific programme participants, venues or events.</p>'
             f'{concept}<p>© {datetime.date.today().year} Gauteng Provincial Flagship Creative Economy Programme.</p></div></div>'
@@ -671,19 +689,35 @@ def build_share(cfg, pages, css_src):
     for f in FONT_FILES:
         with open(os.path.join(SRC, 'fonts', f), 'rb') as fh:
             fonts.append('data:font/woff2;base64,' + base64.b64encode(fh.read()).decode())
-    css = font_face_css(fonts) + css_src
+    # Home is the page itself; every other page is a layer over it that opens at its top,
+    # shown by its radio button (see Ctx.a). Going back to Home finds it where it was left.
+    label = {'home': 'Home', **dict(NAV)}
+    others = [n for n in PAGES if n != 'home']
+    css = (font_face_css(fonts) + css_src +
+           ','.join(f'#go-{n}:checked~main #p-{n}' for n in others) + '{display:block}\n' +
+           ','.join(f'#go-{n}:checked~.bar label[for="go-{n}"]' for n in PAGES) +
+           '{background:var(--blue);color:#fff;box-shadow:none}\n' +
+           ','.join(f'#go-{n}:focus-visible~.bar label[for="go-{n}"]' for n in PAGES) +
+           '{outline:3px solid var(--blue);outline-offset:3px}\n')
     home = dict(pages['home'])
     ctx = Ctx(cfg, 'share', home)
+    radios = ''.join(f'<input class="go" type="radio" name="go" id="go-{n}" aria-label="{label[n]} page" autocomplete="off"'
+                     + (' checked' if n == 'home' else '') + '>' for n in PAGES)
     chapters = []
-    for n in PAGES:
+    for i, n in enumerate(PAGES):
         p = pages[n]; c = Ctx(cfg, 'share', p)
         body = c.render(p['body'])
         if n != 'home':
             body = re.sub(r'<h1\b', '<h2 data-h1', body).replace('</h1>', '</h2>')
-            body = f'<div class="chapter" id="p-{n}">\n{body}\n</div>'
+            nxt = PAGES[(i + 1) % len(PAGES)]
+            more = (c.a(nxt, f'<span class="next__k">Next</span><span class="next__t">{label[nxt]}</span>{icon("arrow")}', 'next')
+                    + c.a('home', 'Back to Home', 'link')) if nxt != 'home' else \
+                c.a('home', f'<span class="next__k">Back to the start</span><span class="next__t">Home</span>{icon("arrow")}', 'next')
+            body = (f'<div class="chapter" id="p-{n}">\n{body}\n'
+                    f'<nav class="chapter__end on-night" aria-label="Keep exploring"><div class="wrap">{more}</div></nav>\n</div>')
         chapters.append(body)
     doc = (head(ctx, home, f'<style>{css}</style>', pages, '') +
-           f'\n<body class="pg-home is-share" id="top">\n<a class="skip" href="#main">Skip to content</a>\n{header(ctx)}\n'
+           f'\n<body class="pg-home is-share" id="top">\n<a class="skip" href="#main">Skip to content</a>\n{radios}\n{header(ctx)}\n'
            f'<main id="main">\n' + '\n'.join(chapters) + f'\n</main>\n{footer(ctx)}\n</body>\n</html>\n')
     with open(os.path.join(ROOT, cfg['share_file']), 'w', encoding='utf8') as f:
         f.write(doc)

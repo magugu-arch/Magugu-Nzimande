@@ -136,6 +136,60 @@ async function audit(page, label) {
         if (r.scripts) fail(`${label}: contains ${r.scripts} script(s)`);
         if (external.length) fail(`${label}: loads external files: ${external.slice(0, 3).join(', ')}`);
         await page.screenshot({ path: path.join(out, `${name}-${view}-share-top.png`) });
+
+        // Previewers (WhatsApp, Files, the Claude app) block every link tap, so moving
+        // between pages must never need one: page buttons are labels for radio buttons.
+        const anchors = await page.$$eval('a[href^="#"]:not(.skip)', (as) => as.map((a) => a.getAttribute('href')));
+        if (anchors.length) fail(`${label}: ${anchors.length} in-page links, which previewers block: ${anchors.slice(0, 3).join(', ')}`);
+        const orphans = await page.$$eval('label[for]', (ls) => ls.filter((l) => !(document.getElementById(l.htmlFor) instanceof HTMLInputElement)).map((l) => l.htmlFor));
+        if (orphans.length) fail(`${label}: page buttons with no page: ${[...new Set(orphans)].join(', ')}`);
+        // tap where a finger would, without the test tool scrolling the page first
+        const tap = async (sel) => {
+          const p = await page.$eval(sel, (el) => {
+            const row = el.closest('.jump');
+            if (row) row.scrollLeft = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+            const r = el.getBoundingClientRect();
+            if (r.top < 0 || r.bottom > innerHeight) (el.closest('.chapter') || document.scrollingElement).scrollBy({ top: r.top - innerHeight / 2, behavior: 'instant' });
+            const q = el.getBoundingClientRect();
+            return { x: q.x + q.width / 2, y: q.y + q.height / 2 };
+          });
+          if (opts.hasTouch) await page.touchscreen.tap(p.x, p.y); else await page.mouse.click(p.x, p.y);
+        };
+        const showing = (id) => page.evaluate((id) => {
+          const ch = document.getElementById('p-' + id.slice(3));
+          const chip = document.querySelector(`.jump label[for="${id}"]`);
+          return { shown: getComputedStyle(ch).display !== 'none', top: ch.scrollTop,
+            covers: ch.contains(document.elementFromPoint(innerWidth / 2, innerHeight * 0.6)),
+            current: getComputedStyle(chip).backgroundColor === 'rgb(0, 76, 154)' };
+        }, id);
+        const expect = async (id, how) => {
+          await page.waitForTimeout(450);
+          const s = await showing(id);
+          if (!s.shown || !s.covers) fail(`${label}: ${how} did not open ${id.slice(3)}`);
+          else if (s.top !== 0) fail(`${label}: ${how} opened ${id.slice(3)} ${s.top}px down, not at its top`);
+          if (!s.current) fail(`${label}: ${how}: the ${id.slice(3)} button is not marked as the current page`);
+        };
+        await page.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' }));
+        await page.waitForTimeout(100);
+        const ids = await page.$$eval('.jump label', (ls) => ls.map((l) => l.htmlFor).filter((f) => f !== 'go-home'));
+        for (const id of ids) {
+          await tap(`.jump label[for="${id}"]`);
+          await expect(id, `tapping ${id.slice(3)}`);
+        }
+        // the Next button at the foot of a page opens the following page at its top
+        await tap('.jump label[for="go-corridors"]');
+        await page.waitForTimeout(400);
+        await page.$eval('#p-corridors', (c) => { c.scrollTop = c.scrollHeight; });
+        await tap('#p-corridors .next');
+        await expect('go-events', 'Next on corridors');
+        await tap('.jump label[for="go-home"]');
+        await page.waitForTimeout(300);
+        const back = await page.evaluate(() => ({ y: Math.round(scrollY), closed: [...document.querySelectorAll('.chapter')].every((c) => getComputedStyle(c).display === 'none') }));
+        if (!back.closed || Math.abs(back.y - 2400) > 2) fail(`${label}: Home did not come back where it was left (scrollY ${back.y})`);
+        // a button inside Home's content: a corridor tile opens Corridors
+        await tap('.tile.c-east');
+        await expect('go-corridors', 'the East corridor tile');
+        await page.screenshot({ path: path.join(out, `${name}-${view}-share-page.png`) });
         await ctx.close();
       }
     }

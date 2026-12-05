@@ -162,12 +162,17 @@ p{text-wrap:pretty}
 }
 @keyframes sheet-in{from{opacity:0;transform:translateY(-12px) scale(.985)}}
 
-/* share file: section chips */
+/* share file: page buttons. Previewers block links and JavaScript, so each page has a
+   radio button and the buttons are its labels; the build adds the rules for which page shows. */
+.go{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+label[for^="go-"]{cursor:pointer;-webkit-tap-highlight-color:rgb(0 76 154 / .14)}
 .jump{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
 .jump::-webkit-scrollbar{display:none}
 .jump ul{display:flex;gap:8px;width:max-content;padding:10px var(--gutter) 12px}
-.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:.9375rem;font-weight:650}
-.jump a:active{transform:scale(.97)}
+.jump label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);
+  font-size:.9375rem;font-weight:650;transition:transform .1s ease-out,background-color .2s,color .2s}
+@media (hover:hover) and (pointer:fine){.jump label:hover{background:var(--chip)}}
+.jump label:active{transform:scale(.97)}
 @media (min-width:1000px){.jump ul{margin-inline:auto}}
 
 /* ---------------------------------------------------------------- home hero */
@@ -203,8 +208,8 @@ p{text-wrap:pretty}
 .phero__media img{width:100%;height:100%;object-fit:cover}
 @media (min-width:760px){.phero__media{aspect-ratio:21 / 9}}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.9375rem;font-weight:650;color:var(--ink-2)}
-.crumbs a{text-decoration:none}
-.crumbs a:hover{text-decoration:underline}
+.crumbs :is(a,label){text-decoration:none}
+.crumbs :is(a,label):hover{text-decoration:underline}
 .crumbs li + li::before{content:"/";margin-right:6px;opacity:.5}
 
 /* ---------------------------------------------------------------- intro statement */
@@ -228,7 +233,7 @@ p{text-wrap:pretty}
 .card h3{font-size:1.5rem}
 .card p{color:var(--ink-2)}
 .card .link{margin-top:auto}
-.card--link a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card--link .stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
 @media (hover:hover) and (pointer:fine){.card--link:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line),0 24px 48px -30px rgb(16 42 67 / .45)}}
 .card--link:active{transform:scale(.985)}
 .card__icon{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--night);color:var(--gold-hi)}
@@ -422,7 +427,7 @@ p{text-wrap:pretty}
 .head .head{margin-bottom:0;gap:14px}
 .tint + .tint{padding-top:0}
 .on-night + .on-night{padding-top:0}
-.card h3 a{color:inherit;text-decoration:none}
+.card h3 :is(a,label){color:inherit;text-decoration:none}
 .card--gold{background:linear-gradient(160deg,#E9D29A 0%,#D2B064 55%,#C29E52 100%);box-shadow:inset 0 1px 0 rgb(255 255 255 / .45)}
 .card--gold p{color:var(--ink)}
 .card--gold .card__icon{background:var(--ink)}
@@ -449,16 +454,41 @@ p{text-wrap:pretty}
 .obj li::before{content:counter(obj,decimal-leading-zero);font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--gold-hi)}
 .obj h3{font-size:1.3rem}
 
-/* share-file chapters */
-.chapter{border-top:6px solid var(--night)}
-.chapter > .phero{padding-top:clamp(48px,8vw,96px)}
+/* share-file pages: each opens as a layer at its own top, under the translucent bar,
+   and Home keeps its place underneath */
+.chapter{display:none;position:fixed;inset:0;z-index:30;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:var(--ivory);padding-top:calc(env(safe-area-inset-top) + var(--bar-h) + 67px)}
+.go:not(#go-home):checked ~ main > :not(.chapter),.go:not(#go-home):checked ~ .foot{visibility:hidden;transition:visibility 0s .34s}
+.go:not(#go-home):checked ~ .bar::before{animation:none}
+html:has(.go:not(#go-home):checked){overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.chapter{animation:page-in .34s var(--ease)}}
+@media (prefers-reduced-motion:reduce){.chapter{animation:page-fade .2s ease-out}}
+@keyframes page-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes page-fade{from{opacity:0}}
+/* Browsers remember a layer's scroll position; with nothing inside it for its first
+   frame there is nothing to scroll, so a page always opens at its top */
+.chapter > *{animation:page-top 1ms step-end}
+@keyframes page-top{from{display:none}}
+.chapter__end{padding:clamp(48px,7vw,80px) 0 calc(48px + env(safe-area-inset-bottom))}
+.chapter__end .wrap{display:grid;justify-items:start;gap:18px}
+.next{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:18px;width:100%;max-width:720px;min-height:112px;padding:22px 26px;
+  border-radius:var(--r-lg);background:var(--night-2);box-shadow:inset 0 0 0 1px var(--line-night);transition:transform .1s ease-out,background-color .2s}
+.next__k{grid-column:1;font-size:.875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
+.next__t{grid-column:1;font-family:var(--serif);font-size:clamp(2rem,6vw,2.75rem);font-weight:600;line-height:1.1;letter-spacing:-.012em}
+.next .i{grid-column:2;grid-row:1 / span 2;width:30px;height:30px;color:var(--gold-hi);transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.next:hover{background:var(--blue-hi)}.next:hover .i{transform:translateX(4px)}}
+.next:active{transform:scale(.985)}
+/* the corridor list is a legend in the share file: the five sections follow right below */
+.compass__list .row{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 2px;border-bottom:1px solid var(--line);font-weight:650}
+.compass__list .row span:last-child{margin-left:auto;font-weight:600;color:var(--ink-2);font-size:.9375rem;text-align:right}
+.compass__list:has(.row){gap:0}
 
 /* ---------------------------------------------------------------- footer */
 .foot{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--night);color:var(--on-night-2);font-size:1rem}
 /* the CI signature: a white logo panel, then a fine gold rule above the navy */
 .foot__body{padding:clamp(56px,8vw,96px) 0 calc(36px + env(safe-area-inset-bottom));box-shadow:inset 0 3px 0 var(--gold)}
-.foot a{color:var(--on-night);text-decoration:none}
-.foot a:hover{text-decoration:underline}
+.foot :is(a,label){color:var(--on-night);text-decoration:none}
+.foot :is(a,label):hover{text-decoration:underline}
 .foot .brand{margin-bottom:22px;justify-self:start}
 .foot .brand__logo{height:auto;width:min(232px,64vw)}
 @media (min-width:900px){.foot .brand__logo{width:252px}}
@@ -467,7 +497,7 @@ p{text-wrap:pretty}
 .foot__promise{font-family:var(--serif);font-style:italic;font-size:1.375rem;font-weight:600;color:var(--gold-hi)}
 .foot__h{font-family:var(--sans);font-size:.875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:12px}
 .foot__links{display:grid;gap:2px}
-.foot__links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.foot__links :is(a,label){display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
 .foot__base{display:grid;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-night);font-size:.9375rem}
 .foot__note{color:var(--on-night)}
 .foot__mark{position:absolute;z-index:-1;right:-96px;bottom:-70px;width:460px;height:auto;opacity:.07;pointer-events:none}
@@ -523,7 +553,7 @@ p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.card,.tile,.link .i,.mosaic img,.card__img img,.faq summary::after,.menu__icon::before,.menu__icon::after{transition:none}
-  .btn:active,.card--link:active,.tile:active,.jump a:active{transform:none}
+  .btn:active,.card--link:active,.tile:active,.jump label:active,.next:active{transform:none}
 }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.bar::before{background:var(--ivory)}.mosaic figcaption{background:var(--night)}}
 @media (prefers-reduced-transparency:reduce){
@@ -533,11 +563,14 @@ p{text-wrap:pretty}
 @media (prefers-contrast:more){
   .bar::before{animation:none}
   :root{--ink-2:#1B2B3D;--on-night-2:#F2F5F9;--line:rgb(16 42 67 / .5)}
-  .card,.channel,.faq details,.note,.tbl-wrap,.facts,.jump a,.compass__list a{box-shadow:inset 0 0 0 2px var(--ink)}
+  .card,.channel,.faq details,.note,.tbl-wrap,.facts,.jump label,.compass__list a{box-shadow:inset 0 0 0 2px var(--ink)}
   .hero::before{background:linear-gradient(180deg,rgb(var(--shade) / .5),rgb(var(--shade) / .97) 55%)}
 }
 @media print{
-  .bar,.skip,.hint,.foot__mark,.menu{display:none}
+  html{overflow:visible!important}
+  .bar,.skip,.hint,.foot__mark,.menu,.go,.chapter__end{display:none}
+  .chapter{display:block!important;position:static;overflow:visible;padding-top:0;animation:none;break-before:page}
+  main > *,.foot{visibility:visible!important}
   .foot .brand__logo{filter:brightness(0)}   /* the guide's single-colour black finish on paper */
   .hero{min-height:0}
   .rail{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible;margin:0;padding:0}

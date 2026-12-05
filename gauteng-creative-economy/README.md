@@ -11,7 +11,7 @@ and search engines are asked not to list it until the notice is switched off
 | File | What it is |
 | --- | --- |
 | `site/` | The hosted website. Upload the contents of this folder to any web host. |
-| `Gauteng_Creative_Economy.html` | The whole site in one 3 MB file: all pages, images and fonts inside, no JavaScript. Send it on WhatsApp or email; it opens offline on any phone or computer. A copy sits in `site/` for the footer's download link. |
+| `Gauteng_Creative_Economy.html` | The whole site in one 3 MB file: all pages, images and fonts inside, no JavaScript. Send it on WhatsApp or email; it opens offline on any phone or computer. A copy sits in `site/` for the footer's download link. Phone previewers (WhatsApp, Files, the Claude app) block link taps, so its page buttons are not links: each page has a hidden radio button and the buttons are its labels. A page opens over Home at its own top, and Home keeps its place. |
 | `og-image.jpg` | 1200 × 630 share image for posts and slides. |
 | `src/` | Source: `build.py`, `styles.css`, `config.json`, the page files in `pages/`, the 40 source images and the two open-licence fonts. |
 | `tests/check.js` | Browser check run in CI (see [Testing](#testing)). |
@@ -35,7 +35,7 @@ and search engines are asked not to list it until the notice is switched off
 | --- | --- |
 | Android | Open the link in Chrome. Menu → Add to Home screen installs it with The Heart symbol icon (ivory on Heart Blue). Pages you have opened stay readable offline. |
 | iPhone | Open the link in Safari. Share → Add to Home Screen. Text follows the phone's text-size setting. |
-| WhatsApp | Paste the link: the preview shows the page title, description and picture. Or send `Gauteng_Creative_Economy.html` as a document; it opens in WhatsApp's viewer with every page as a chapter. |
+| WhatsApp | Paste the link: the preview shows the page title, description and picture. Or send `Gauteng_Creative_Economy.html` as a document; it opens in WhatsApp's viewer with a row of page buttons along the top. |
 | Computer | Any current browser. Works with keyboard only and with screen readers. |
 
 ## Building
@@ -134,7 +134,9 @@ one is available.
 Android phone, a tablet and a desktop, and the one-file version with JavaScript
 off. It fails on sideways scrolling, missing alt text, broken images, text under
 13 px, more or fewer than one `h1`, broken in-page links, small touch targets,
-a menu that will not open or close, and console or network errors.
+a menu that will not open or close, and console or network errors. In the
+one-file version it taps every page button and fails if one needs a link or does
+not open its page at the top.
 
 ```sh
 cd site && python3 -m http.server 8765 &
