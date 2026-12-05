@@ -153,7 +153,7 @@
     // The order is the layout: each run of frames closes into full rows of the four-column
     // grid (two wides; a wide and two portraits; two wides and two portraits beside the tall
     // promo; a pano; the tall still life beside two wides). Check the grid after reordering.
-    { img: 'paul-mnisi-beret-portrait', cat: 'portraits', title: 'Official profile portrait', credit: 'From Paul’s official profile' },
+    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: CONCEPT },
     { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: CONCEPT },
     { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: CONCEPT },
     { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Editorial portrait', credit: CONCEPT },
@@ -173,7 +173,6 @@
     { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: CONCEPT },
     { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: CONCEPT },
     { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: CONCEPT },
-    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: CONCEPT },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -304,7 +303,7 @@
   let galleryList = GALLERY;
   // Where a view's frames leave one gap in the grid, the monogram closes it. The dense grid
   // places this last tile in the first space it fits.
-  const GALLERY_FILL = { portraits: 'wide', conversations: 'portrait', live: 'portrait' };
+  const GALLERY_FILL = { all: 'wide', conversations: 'portrait', live: 'portrait' };
   const galleryMark = ($('#g-brand-tpl') || { innerHTML: '' }).innerHTML;
   function renderGallery() {
     galleryList = galleryCat === 'all' ? GALLERY : GALLERY.filter((g) => g.cat === galleryCat);

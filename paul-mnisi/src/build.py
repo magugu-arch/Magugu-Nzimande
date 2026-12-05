@@ -50,7 +50,6 @@ IMAGES = {
     "reel-to-reel-archive": (1600, 900, "An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk."),
     "analogue-studio": (2000, 848, "An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable."),
     "tonearm-closeup": (1500, 1000, "A hand lowering the tonearm of a turntable onto a spinning record."),
-    "paul-mnisi-beret-portrait": (508, 326, "Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background."),
 }
 # These two ride inline in the hero's <picture>, so the JSON bundle skips them.
 INLINE = {"paul-mnisi-home-hero"}

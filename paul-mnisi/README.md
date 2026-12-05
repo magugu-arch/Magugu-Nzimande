@@ -9,7 +9,7 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
-- **Website:** `Paul_Mnisi_Website.html`, about 6 MB. One self-contained file with
+- **Website:** `Paul_Mnisi_Website.html`, about 7 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp, a
   phone's Files app or a USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
@@ -155,7 +155,9 @@ editorial; only what floats above it is rounded.
   not stored in this repository. The earlier site's "RP" logo is not used: it belonged to the
   name Paul has retired.
 - **The fifteenth frame**, Paul in a black beret against black (`paul-mnisi-culture-connector`),
-  is the link-preview image (`paul-mnisi-share.jpg`) and closes the *Portraits* set in the gallery.
+  is the link-preview image (`paul-mnisi-share.jpg`). It also stands in for the official beret
+  portrait, which was only 508 × 326 and looked soft on phones: it heads the Press page, opens
+  the Press portraits and the gallery, and sits beside the live sets on the Music page.
 - **Phones.** The home cover uses the same landscape portrait on every screen, cropped to Paul
   on a phone so the monogram sits on his black crewneck. The vertical promo frame now appears
   only in the home page's *Culture Files* card and in the gallery.
@@ -183,10 +185,11 @@ editorial; only what floats above it is rounded.
 
 ### Inputs needed from Paul or the team
 
-1. **Photography.** Only the beret portrait on the About and Press pages
-   (`paul-mnisi-beret-portrait`, first in the gallery) comes from Paul's official profile. Every other image, the link-preview image included, is a generated
-   concept image and is labelled as one in the gallery and in the captions on the About,
-   Music and Press pages. Paul and the team should approve the likeness before anyone
+1. **Photography.** Every image, the link-preview image included, is a generated concept
+   image and is labelled as one in the gallery and in the captions on the About, Music and
+   Press pages. The one photograph from Paul's official profile was too small (508 × 326) to
+   use sharply and has been taken out; ask for the original high-resolution file if Paul
+   wants a real portrait on the Press page. Paul and the team should approve the likeness before anyone
    outside the team sees the draft. Replace them with commissioned or approved photographs
    (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
 2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
