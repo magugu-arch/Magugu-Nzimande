@@ -74,6 +74,30 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
 - The back-cover arch pattern runs along the top of the footer, and behind the monogram
   tile that closes the gallery grid.
 
+## Glass
+
+The controls float above the page on a layer of glass. The page itself stays square-cut and
+editorial; only what floats above it is rounded.
+
+- **The bar** is a glass capsule held off the edges of the screen. Over the cover it is
+  nearly clear. Once the page moves under it, the tint deepens and the content beneath fades
+  towards the top edge. That fade replaces the old divider line.
+- **The menu** is a thicker sheet of the same glass that grows down out of the bar, with the
+  same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
+  throw the menu back up.
+- **The phone dock**, the story and gallery filters, the on-air chip, the outline buttons
+  over photographs and the lightbox controls are glass too. Each has a lit rim, brightest at
+  the top left with a gold catch at the bottom right. The selected filter is a polished
+  ivory lens.
+- **Buttons are capsules.** Gold buttons stay solid gold, because colour sits on a solid
+  layer and never on the glass.
+- **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
+  rests on the gold line where the arch pattern ends and is reflected on the floor below it.
+  The monogram is drawn in its compact cut, which suits that size.
+- Glass becomes solid when Reduce Transparency is on and when printing. With Increase
+  Contrast on it becomes solid with a clear outline, and with Reduce Motion on the dock fades
+  in instead of rising.
+
 ## Photography
 
 - **The concept set.** All fifteen frames in the *Paul Mnisi Cinematic Image Prompt
@@ -132,7 +156,9 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
 7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts
-   used at each size and the legibility changes listed under *Identity*.
+   used at each size and the legibility changes listed under *Identity*. Ask them to check
+   the glass as well: the capsule buttons (the site's buttons were square-cut until now) and
+   the glass seal around the monogram in the footer.
 
 ### Technical steps
 

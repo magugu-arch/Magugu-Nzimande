@@ -29,6 +29,27 @@
   --line-gold: rgba(198, 161, 91, .38);
   --material: rgba(14, 13, 11, .82);
 
+  /* Glass: the floating layer only (the bar, the menu, the dock and the controls that sit
+     over photographs). A clear tint over a deep blur, a lit rim that is brightest at the top
+     left and catches gold at the bottom right, light pooling inside the top edge, and a soft
+     drop beneath. Content stays square-cut on the page; the glass above it is rounded. */
+  --glass-tint: rgba(20, 19, 17, .3);
+  --glass-tint-thick: rgba(17, 16, 14, .74);
+  --glass-blur: blur(20px) saturate(185%);
+  --glass-blur-thick: blur(44px) saturate(170%);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 250, 240, .1), rgba(255, 250, 240, .02) 48%, rgba(255, 250, 240, .035));
+  --glass-rim: linear-gradient(155deg, rgba(255, 252, 245, .7), rgba(255, 252, 245, .16) 26%, rgba(255, 252, 245, .06) 52%, rgba(214, 180, 112, .2) 76%, rgba(226, 194, 128, .62));
+  --glass-rim-gold: linear-gradient(155deg, rgba(236, 206, 140, .95), rgba(198, 161, 91, .45) 40%, rgba(198, 161, 91, .35) 70%, rgba(236, 206, 140, .9));
+  --glass-depth: inset 0 1px 0 rgba(255, 252, 245, .16), inset 0 -1px 0 rgba(255, 252, 245, .05), inset 0 14px 24px -18px rgba(255, 250, 240, .22);
+  --glass-drop: 0 14px 34px -10px rgba(0, 0, 0, .62), 0 2px 6px rgba(0, 0, 0, .28);
+  --lens: rgba(255, 250, 240, .07);
+  --lens-hi: rgba(255, 250, 240, .13);
+  --pill-r: 999px;
+  --bar-top: 12px;
+  --bar-h: 64px;
+  --bar-x: clamp(10px, 2.2vw, 28px);
+  --bar-pad: clamp(16px, 2.4vw, 36px); /* inner inset shared by the bar, the menu head and the menu body */
+
   --font-display: "Cormorant Garamond", "Cormorant", Garamond, "EB Garamond", Georgia, serif;
   --font-body: "Jost", Futura, "Avenir Next", "Century Gothic", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-label: var(--font-body);
@@ -48,7 +69,7 @@
 
   --gutter: clamp(20px, 4.6vw, 64px);
   --maxw: 1280px;
-  --nav-h: 76px;
+  --nav-h: calc(var(--bar-top) + var(--bar-h)); /* the space the floating bar takes */
   --band: clamp(88px, 11vw, 168px);
   --gap: clamp(16px, 2.4vw, 32px);
   --r: 0px;
@@ -121,10 +142,11 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .stack { display: flex; flex-direction: column; gap: var(--s, 1rem); min-width: 0; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
-/* Buttons: square-cut, tracked capitals, a diagonal arrow. */
+/* Buttons: capsules, tracked capitals, a diagonal arrow. Gold stays a solid layer; the
+   outline button becomes glass where it floats over a photograph. */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 1.6em;
-  min-height: 56px; padding: 0 1.4em 0 1.6em; border-radius: var(--r);
+  min-height: 56px; padding: 0 1.55em 0 1.9em; border-radius: var(--pill-r);
   font: var(--w-label) .875rem/1 var(--font-label); letter-spacing: .2em; text-transform: uppercase;
   text-decoration: none; white-space: nowrap; border: 1px solid transparent; cursor: pointer; user-select: none;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
@@ -135,13 +157,32 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .btn:hover svg { transform: translate(3px, -3px); }
 .btn[data-dir="down"]:hover svg { transform: translate(3px, 3px); }
 /* The main action is Mvula Gold with Night Ink type (8:1); it turns Ivory under the pointer. */
-.btn-primary { background: var(--gold); color: var(--ink); }
-.btn-primary:hover { background: var(--ivory); }
-.btn-line { background: rgba(14, 13, 11, .3); color: var(--ivory); border-color: rgba(242, 237, 227, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.btn-line:hover { border-color: var(--gold); color: var(--gold); background: rgba(198, 161, 91, .06); }
+.btn-primary {
+  background: linear-gradient(180deg, rgba(255, 246, 225, .2), rgba(255, 246, 225, 0) 52%), var(--gold); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 230, .55), inset 0 -1px 0 rgba(90, 64, 20, .35), 0 8px 22px -10px rgba(198, 161, 91, .55);
+}
+.btn-primary:hover { background-color: var(--ivory); }
+.btn-line {
+  background: var(--glass-sheen), var(--glass-tint); color: var(--ivory);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-depth), var(--glass-drop);
+}
+.btn-line:hover { color: var(--gold-hi); background-color: rgba(198, 161, 91, .08); }
 .btn-quiet { background: transparent; color: var(--ivory); border-color: var(--line-strong); }
 .btn-quiet:hover { border-color: var(--brass); color: var(--brass); }
-.btn-sm { min-height: 46px; padding: 0 1.05em 0 1.2em; font-size: .8125rem; gap: 1em; }
+.btn-sm { min-height: 46px; padding: 0 1.15em 0 1.45em; font-size: .8125rem; gap: 1em; }
+
+/* The lit rim, shared by every glass surface: a 1px gradient ring cut out of a full fill. */
+.btn-line::after, .menu-btn::after, .topbar-inner::after, .menu-panel::after, .dock::after,
+.onair-chip::after, .icon-btn::after, .seal-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+.btn-line::after { inset: -1px; } /* .btn keeps a 1px transparent border for its box */
+.btn-line:hover::after, .menu-btn:hover::after, .onair-chip:hover::after, .icon-btn:hover::after { background: var(--glass-rim-gold); }
 .btn-block { width: 100%; }
 .btn { max-width: 100%; }
 @media (max-width: 559px) { .btn { white-space: normal; line-height: 1.25; padding-block: .7em; text-align: left; } }
@@ -179,10 +220,24 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 /* Top bar */
 .skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(-160%); background: var(--gold); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
 .skip:focus-visible { transform: none; }
-.topbar { position: fixed; z-index: 50; top: 0; left: 0; right: 0; padding-top: env(safe-area-inset-top, 0px); --edge: 0; }
-.topbar::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--material); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); opacity: var(--edge); }
-.topbar-inner { position: relative; display: flex; align-items: center; gap: 1.25rem; height: var(--nav-h); }
-.topbar-inner::after { content: ""; position: absolute; left: max(var(--gutter), env(safe-area-inset-left, 0px)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: 0; height: 1px; background: linear-gradient(90deg, var(--line-gold), var(--line-strong) 30%, var(--line-strong) 70%, var(--line-gold)); opacity: calc(.55 + var(--edge) * .45); }
+/* The bar floats: a glass capsule held off the edges of the screen. Over the cover it is
+   nearly clear; once the page moves under it, its tint deepens and the content beneath
+   fades out towards the top edge (a scroll-edge effect, in place of a divider). */
+.topbar {
+  position: fixed; z-index: 50; top: 0; left: 0; right: 0; pointer-events: none; --edge: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--bar-top)) max(var(--bar-x), env(safe-area-inset-right, 0px)) 0 max(var(--bar-x), env(safe-area-inset-left, 0px));
+}
+.topbar::before { content: ""; position: absolute; inset: 0 0 -36px; pointer-events: none; background: linear-gradient(180deg, rgba(14, 13, 11, .97) 0%, rgba(14, 13, 11, .8) 30%, rgba(14, 13, 11, .5) 62%, rgba(14, 13, 11, 0) 100%); opacity: var(--edge); }
+.topbar-inner {
+  position: relative; isolation: isolate; pointer-events: auto; display: flex; align-items: center; gap: 1.25rem;
+  width: 100%; max-width: calc(var(--maxw) + 56px); height: var(--bar-h); margin-inline: auto;
+  padding: 0 6px 0 var(--bar-pad); border-radius: var(--pill-r);
+  background: var(--glass-sheen), rgba(20, 19, 17, .16);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-depth), 0 18px 44px -14px rgba(0, 0, 0, calc(.35 + var(--edge) * .35)), 0 2px 6px rgba(0, 0, 0, .22);
+}
+/* The tint that deepens with scroll: its own layer, so only opacity changes. */
+.topbar-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: rgba(16, 15, 13, .58); opacity: var(--edge); pointer-events: none; }
 /* The bar carries the monogram in its favicon cut (one heavy line, the cut for 16 to 63 px)
    beside the name set as the identity sets its running heads: Jost capitals, opened wide. */
 .wordmark { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; min-width: 0; color: var(--gold); }
@@ -195,15 +250,28 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .nav-links a:hover { color: var(--brass); }
 .nav-links a[aria-current="page"] { color: var(--ivory); }
 .nav-links a[aria-current="page"]::after { content: ""; position: absolute; left: .85rem; right: .85rem; bottom: 8px; height: 1px; background: var(--brass); }
-.menu-btn { display: inline-flex; align-items: center; gap: 1.1em; min-height: 52px; padding: 0 1.25em; border: 1px solid var(--line-strong); background: rgba(14, 13, 11, .3); color: var(--ivory); font: var(--w-label) .8125rem/1 var(--font-label); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; border-radius: var(--r); -webkit-tap-highlight-color: transparent; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .2s ease, color .2s ease, transform 100ms ease-out; }
-.menu-btn:hover { border-color: var(--brass); color: var(--brass); }
-.menu-btn:active { transform: scale(.97); }
+/* Inside the glass bar the menu button is a lens, not a second sheet of glass: a brighter
+   fill and its own rim, with no blur of its own. */
+.menu-btn { position: relative; display: inline-flex; align-items: center; gap: 1.1em; min-height: calc(var(--bar-h) - 12px); padding: 0 1.4em 0 1.5em; border: 0; background: linear-gradient(180deg, var(--lens-hi), var(--lens)); box-shadow: inset 0 1px 0 rgba(255, 252, 245, .14), 0 1px 2px rgba(0, 0, 0, .25); color: var(--ivory); font: var(--w-label) .8125rem/1 var(--font-label); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; border-radius: var(--pill-r); -webkit-tap-highlight-color: transparent; transition: color .2s ease, background-color .2s ease, transform 100ms ease-out; }
+.menu-btn::after { opacity: .7; }
+.menu-btn:hover { color: var(--gold-hi); }
+.menu-btn:active { transform: scale(.96); }
 .menu-btn .plus { position: relative; width: 12px; height: 12px; }
 .menu-btn .plus::before, .menu-btn .plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; }
 .menu-btn .plus::after { transform: rotate(90deg); }
-.topbar .btn { min-height: 52px; }
+.topbar .btn { min-height: calc(var(--bar-h) - 12px); }
+.nav-links a[aria-current="page"]::after { bottom: 10px; }
 @media (max-width: 1099px) { .nav-links, .topbar .btn { display: none; } .menu-btn { margin-left: auto; } }
-@media (max-width: 719px) { .wordmark small { display: none; } .wordmark .pm-mark { width: 46px; } }
+/* Just wide enough for the links: the bar tightens rather than letting them touch the name. */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .topbar-inner { gap: 1rem; }
+  .nav-links a { padding: 0 .6rem; }
+  .nav-links a[aria-current="page"]::after { left: .6rem; right: .6rem; }
+}
+@media (max-width: 719px) {
+  :root { --bar-top: 10px; --bar-h: 60px; }
+  .wordmark small { display: none; } .wordmark .pm-mark { width: 46px; }
+}
 @media (max-width: 389px) {
   .wordmark { gap: .75rem; }
   .wordmark .pm-mark { width: 42px; }
@@ -218,12 +286,18 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
   position: fixed; z-index: 55; display: none; gap: 8px; padding: 8px;
   left: max(10px, env(safe-area-inset-left, 0px)); right: max(10px, env(safe-area-inset-right, 0px));
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  background: var(--material); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 246, 232, .07), 0 18px 40px rgba(0, 0, 0, .5);
-  transform: translateY(calc(100% + 24px)); transition: transform .55s var(--ease-out);
+  max-width: 540px; margin-inline: auto; border-radius: var(--pill-r); isolation: isolate;
+  background: var(--glass-sheen), rgba(18, 17, 15, .5); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-depth), 0 22px 48px -12px rgba(0, 0, 0, .7), 0 2px 8px rgba(0, 0, 0, .3);
+  /* Glass arrives as a material: it rises, grows into place and clears, rather than sliding in flat. */
+  opacity: 0; transform: translate3d(0, calc(100% + 24px), 0) scale(.94); transform-origin: 50% 100%;
+  transition: transform .6s var(--ease-out), opacity .35s ease;
 }
-.dock.is-shown { transform: none; }
-.dock .btn { flex: 1 1 0; min-width: 0; min-height: 50px; justify-content: center; white-space: nowrap; font-size: .8125rem; letter-spacing: .14em; padding: 0 .7em; gap: .6em; }
+.dock.is-shown { opacity: 1; transform: none; }
+.dock .btn { flex: 1 1 0; min-width: 0; min-height: 50px; justify-content: center; white-space: nowrap; font-size: .8125rem; letter-spacing: .14em; padding: 0 .9em; gap: .6em; }
+/* Inside the dock, the outline button is a lens on the glass, not a second blur. */
+.dock .btn-line { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, var(--lens-hi), var(--lens)); box-shadow: inset 0 1px 0 rgba(255, 252, 245, .14); }
+.dock .btn-line::after { opacity: .6; }
 @media (max-width: 359px) { .dock .btn svg { display: none; } }
 @media (max-width: 899px) {
   .dock { display: flex; }
@@ -254,9 +328,11 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .hero-copy { padding-top: calc(var(--nav-h) + 72px); padding-bottom: clamp(56px, 9vh, 104px); }
 .hero-copy .stack { --s: 1.5rem; max-width: 44rem; }
 .hero .lead, .hero .eyebrow { text-shadow: 0 1px 22px rgba(14, 13, 11, .85); }
-.onair-chip { display: inline-flex; align-items: center; gap: .85em; align-self: flex-start; padding: .75em 1em; border: 1px solid var(--line-strong); background: rgba(14, 13, 11, .5); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); font: var(--w-label) .8125rem/1.3 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); text-decoration: none; border-radius: var(--r); transition: border-color .2s ease; }
-.onair-chip.is-live { border-color: rgba(229, 83, 58, .7); }
-.onair-chip:hover { border-color: var(--gold); }
+.onair-chip { position: relative; display: inline-flex; align-items: center; gap: .85em; align-self: flex-start; padding: .85em 1.35em .85em 1.15em; border: 0; background: var(--glass-sheen), rgba(18, 17, 15, .4); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-depth), var(--glass-drop); font: var(--w-label) .8125rem/1.3 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ivory); text-decoration: none; border-radius: var(--pill-r); transition: color .2s ease; }
+.onair-chip.is-live::after { background: linear-gradient(155deg, rgba(255, 170, 150, .85), rgba(229, 83, 58, .45) 40%, rgba(229, 83, 58, .3) 70%, rgba(255, 150, 125, .75)); }
+.onair-chip:hover { color: var(--gold-hi); }
+/* Inside the glass menu, the chip is a lens rather than another blur. */
+.menu-panel .onair-chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, var(--lens-hi), var(--lens)); box-shadow: inset 0 1px 0 rgba(255, 252, 245, .12); }
 .hero .btn { min-width: min(100%, 22rem); }
 .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: .4rem; }
 /* The vertical rails along the right edge. */
@@ -556,13 +632,24 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 @media (max-width: 719px) { .with-figure > figure.phone-wide { aspect-ratio: 3 / 2; max-width: none; } }
 
 /* Chips with a sprung selection bar */
-.chips { position: relative; display: flex; gap: 2px; padding: 4px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; border: 1px solid var(--line-strong); }
+/* Filters: a glass capsule track, and a polished ivory lens that slides to the choice. The
+   track scrolls sideways on a phone, so its rim is drawn with inset shadows that stay put. */
+.chips {
+  position: relative; display: flex; gap: 2px; padding: 5px; width: max-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  border-radius: var(--pill-r); background: var(--glass-sheen), rgba(255, 250, 240, .035);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 245, .2), inset 0 -1px 0 rgba(226, 194, 128, .16), inset 0 0 0 1px rgba(255, 252, 245, .1), 0 12px 30px -16px rgba(0, 0, 0, .7);
+}
 .chips::-webkit-scrollbar { display: none; }
 .chip { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.15rem; border: 0; background: transparent; cursor: pointer; text-decoration: none; white-space: nowrap; font: var(--w-label) .8125rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); transition: color 200ms ease; -webkit-tap-highlight-color: transparent; }
 .chip:hover { color: var(--ivory); }
 .chip[aria-current="true"], .chip[aria-pressed="true"] { color: var(--ink); }
 .chip:focus-visible { outline-offset: -2px; }
-.pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: var(--w, 0px); transform: translate3d(var(--x, 0px), 0, 0); background: var(--ivory); pointer-events: none; }
+.chip { border-radius: var(--pill-r); }
+.pill {
+  position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: var(--w, 0px); transform: translate3d(var(--x, 0px), 0, 0); pointer-events: none;
+  border-radius: var(--pill-r); background: linear-gradient(180deg, #FFFCF5 0%, var(--ivory) 46%, #E4DCCD 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 1px rgba(122, 95, 42, .22), 0 6px 16px -4px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .35);
+}
 
 /* Story detail */
 .crumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; font: var(--w-label) .8125rem/1.4 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
@@ -776,8 +863,8 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .lb.ui-hidden .lb-ui { opacity: 0; pointer-events: none; }
 .lb-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); }
 .lb-count { font: var(--w-label) .875rem/1 var(--font-label); font-variant-numeric: tabular-nums; letter-spacing: .16em; color: var(--ivory-2); }
-.icon-btn { display: inline-grid; place-items: center; width: 50px; height: 50px; border: 1px solid var(--line-strong); background: rgba(26, 25, 23, .66); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); color: var(--ivory); cursor: pointer; transition: transform 100ms ease-out, background-color 200ms ease, border-color 200ms ease; -webkit-tap-highlight-color: transparent; }
-.icon-btn:hover { background: rgba(35, 35, 35, .9); }
+.icon-btn { position: relative; display: inline-grid; place-items: center; width: 50px; height: 50px; border: 0; border-radius: 50%; background: var(--glass-sheen), rgba(22, 21, 19, .42); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-depth), var(--glass-drop); color: var(--ivory); cursor: pointer; transition: transform 100ms ease-out, background-color 200ms ease, color 200ms ease; -webkit-tap-highlight-color: transparent; }
+.icon-btn:hover { background-color: rgba(40, 38, 34, .6); color: var(--gold-hi); }
 .icon-btn:active { transform: scale(.93); }
 .icon-btn svg { width: 20px; height: 20px; }
 .icon-btn:disabled { opacity: .35; cursor: default; }
@@ -789,19 +876,27 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .lb-credit { font: var(--w-label) .8125rem/1.4 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
 @media (max-width: 699px) { .lb-nav { display: none; } }
 
-/* Menu: a full-height panel that drops from the top bar and can be thrown back up. */
-.menu-scrim { position: absolute; inset: 0; background: rgba(5, 4, 3, .66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; }
+/* Menu: a thick glass sheet that grows down out of the bar, follows the finger, and can be
+   thrown back up. It is the bar, extended: same edges, same corners, and the Close button
+   lands exactly where the Menu button was. Bigger surface, thicker glass, deeper shadow. */
+.menu-scrim { position: absolute; inset: 0; background: rgba(5, 4, 3, .56); -webkit-backdrop-filter: blur(8px) saturate(120%); backdrop-filter: blur(8px) saturate(120%); opacity: 0; }
 .menu-panel {
-  position: absolute; top: 0; left: 0; right: 0; max-height: 100%; display: flex; flex-direction: column;
-  background: var(--ink); border-bottom: 1px solid var(--line-gold); box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  position: absolute; display: flex; flex-direction: column; isolation: isolate;
+  top: calc(env(safe-area-inset-top, 0px) + var(--bar-top));
+  left: max(var(--bar-x), env(safe-area-inset-left, 0px)); right: max(var(--bar-x), env(safe-area-inset-right, 0px));
+  max-width: calc(var(--maxw) + 56px); margin-inline: auto;
+  max-height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 2 * var(--bar-top));
+  border-radius: calc(var(--bar-h) / 2); overflow: hidden;
+  background: var(--glass-sheen), var(--glass-tint-thick);
+  -webkit-backdrop-filter: var(--glass-blur-thick); backdrop-filter: var(--glass-blur-thick);
+  box-shadow: var(--glass-depth), 0 40px 100px -24px rgba(0, 0, 0, .85), 0 4px 14px rgba(0, 0, 0, .35);
   transform: translate3d(0, -105%, 0); will-change: transform; touch-action: none;
 }
-.menu-head { position: relative; display: flex; align-items: center; gap: 1rem; height: var(--nav-h); flex: none; }
-.menu-head::after { content: ""; position: absolute; left: max(var(--gutter), env(safe-area-inset-left, 0px)); right: max(var(--gutter), env(safe-area-inset-right, 0px)); bottom: 0; height: 1px; background: var(--line-strong); }
+.menu-head { position: relative; display: flex; align-items: center; gap: 1rem; height: var(--bar-h); flex: none; padding: 0 6px 0 var(--bar-pad); }
+.menu-head::after { content: ""; position: absolute; left: var(--bar-pad); right: var(--bar-pad); bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(242, 237, 227, 0), var(--line-strong) 18%, var(--line-strong) 82%, rgba(242, 237, 227, 0)); }
 .menu-head .menu-btn { margin-left: auto; }
 .menu-head .menu-btn .plus { transform: rotate(45deg); }
-.menu-body { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(20px, 4vh, 48px) clamp(24px, 4vh, 48px); overflow-y: auto; overscroll-behavior: contain; }
+.menu-body { position: relative; padding-inline: var(--bar-pad); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 5vw, 80px); padding-block: clamp(20px, 4vh, 48px) clamp(24px, 4vh, 48px); overflow-y: auto; overscroll-behavior: contain; }
 /* The grip: a strip below the scrolling list where a thumb can throw the panel back up. */
 .menu-grip { position: relative; flex: none; display: grid; place-items: center; height: 30px; border-top: 1px solid var(--line); cursor: grab; }
 .menu-grip span { width: 44px; height: 4px; border-radius: 2px; background: var(--line-strong); }
@@ -828,6 +923,34 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
   background: var(--ink) var(--pattern) 50% 100% / clamp(56px, 6vw, 84px) auto repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70%); mask-image: linear-gradient(180deg, transparent 0, #000 70%);
 }
+/* The seal: the monogram, in gold as the identity sets it, held inside a lens of clear glass
+   that stands on the gold line where the arches end, with its reflection on the floor below.
+   The glass softens the arches behind it; a lit rim and a glint give it its thickness. */
+.seal {
+  --seal: clamp(124px, 12.5vw, 176px); --lift: 8px;
+  position: absolute; left: 50%; top: calc(clamp(150px, 20vw, 280px) - var(--seal) - var(--lift));
+  width: var(--seal); height: var(--seal); margin-left: calc(var(--seal) / -2); pointer-events: none;
+}
+.seal-glass {
+  position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; color: var(--gold);
+  background:
+    radial-gradient(120% 90% at 32% 6%, rgba(255, 252, 245, .2), rgba(255, 252, 245, 0) 44%),
+    radial-gradient(80% 60% at 62% 104%, rgba(214, 178, 110, .26), rgba(214, 178, 110, 0) 64%),
+    rgba(12, 11, 9, .2);
+  -webkit-backdrop-filter: blur(5px) saturate(150%) brightness(1.18); backdrop-filter: blur(5px) saturate(150%) brightness(1.18);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, .42),
+    inset 0 -2px 2px rgba(255, 236, 200, .2),
+    inset 0 0 0 1px rgba(255, 252, 245, .08),
+    inset 0 22px 30px -18px rgba(255, 252, 245, .28),
+    inset 0 -26px 34px -20px rgba(198, 161, 91, .42),
+    0 26px 44px -20px rgba(0, 0, 0, .95);
+  /* The floor reflection: mirrored twice the lift below, fading out quickly. */
+  -webkit-box-reflect: below calc(var(--lift) * 2) linear-gradient(transparent 68%, rgba(255, 255, 255, .15));
+}
+.seal-glass::before { padding: 1.5px; background: conic-gradient(from 205deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .2) 12%, rgba(255, 255, 255, .05) 30%, rgba(232, 200, 136, .6) 48%, rgba(255, 255, 255, .06) 64%, rgba(255, 255, 255, .32) 84%, rgba(255, 255, 255, .95)); }
+.seal-glass::after { content: ""; position: absolute; left: 15%; top: 10%; width: 40%; height: 17%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); transform: rotate(-32deg); pointer-events: none; }
+.seal-glass .pm-mark { position: relative; z-index: 1; width: 56%; height: auto; transform: translateY(5%); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
 .site-footer > .wrap { padding-top: clamp(64px, 8vw, 112px); }
 .signoff { font: 500 clamp(2.5rem, 1.4rem + 4.5vw, 5.6rem)/1 var(--font-display); letter-spacing: -.012em; color: var(--ivory); text-wrap: balance; max-width: 15em; }
 .signoff em { font-style: italic; font-weight: 500; color: var(--brass); }
@@ -877,19 +1000,35 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .serif-title, .dropcap::first-letter { font-variant-numeric: lining-nums; }
 
 /* Settings */
+/* Print and the transparency settings turn the glass solid: some print engines (iPhone among
+   them) draw blur, translucency and soft shadows as grey blocks. */
 @media print {
-  .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern { display: none !important; }
+  .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal .ln { stroke-dashoffset: 0 !important; animation: none !important; }
+  .btn, .btn-line, .btn-primary, .chips, .pill, .onair-chip, .icon-btn { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .btn-primary { background: var(--gold) !important; }
+  .btn-line, .onair-chip, .chips { background: var(--ink) !important; border: 1px solid var(--ivory) !important; }
+  .pill { background: var(--ivory) !important; }
+  .btn-line::after, .onair-chip::after, .icon-btn::after { display: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .topbar::before, .dock, .icon-btn, .onair-chip { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topbar-inner, .dock, .icon-btn, .onair-chip, .btn-line, .menu-panel, .menu-scrim, .seal-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .topbar::before { background: var(--ink); }
-  .dock, .icon-btn, .onair-chip { background: var(--coal); }
+  .topbar-inner, .dock, .icon-btn, .onair-chip, .btn-line { background: var(--coal); }
+  .topbar-inner::before { display: none; }
+  .menu-panel { background: var(--ink-2); }
+  .menu-scrim { background: rgba(5, 4, 3, .86); }
+  .seal-glass { background: var(--ink-2); -webkit-box-reflect: none; }
+  .menu-btn, .dock .btn-line, .menu-panel .onair-chip { background: var(--coal-2); }
 }
 @media (prefers-contrast: more) {
-  :root { --mute: #E2D9CC; --line: rgba(242, 237, 227, .4); --line-strong: rgba(242, 237, 227, .7); }
-  .topbar::before { background: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root { --mute: #E2D9CC; --line: rgba(242, 237, 227, .4); --line-strong: rgba(242, 237, 227, .7); --glass-rim: linear-gradient(var(--line-strong), var(--line-strong)); }
+  .topbar::before { background: var(--ink); }
+  .topbar-inner, .dock, .icon-btn, .onair-chip, .btn-line, .menu-panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topbar-inner, .dock, .icon-btn, .onair-chip, .btn-line { background: var(--ink); }
+  .menu-panel { background: var(--ink); }
+  .chips { box-shadow: inset 0 0 0 1px var(--line-strong); }
   .foot-pattern { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -905,6 +1044,8 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
   .js .unveil img { opacity: 1; transform: none; transition: none; }
   .pillar .media img, .card .media img { transition: none; }
   .pillar:hover .media img, .card:hover .media img { transform: none; }
-  .btn:active, .card:active, .pillar:active, .option:active, .g-btn:active, .menu-btn:active { transform: none; }
+  .btn:active, .card:active, .pillar:active, .option:active, .g-btn:active, .menu-btn:active, .icon-btn:active { transform: none; }
+  /* The dock simply fades in and out; it does not rise or grow. */
+  .dock { transform: none; transition: opacity .2s ease; }
   .px picture, .px[data-ps="1.24"] picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
 }

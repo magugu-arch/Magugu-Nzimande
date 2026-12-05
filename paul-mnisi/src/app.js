@@ -639,7 +639,7 @@
     if (menuDlg.open) return;
     menuDlg.showModal();
     menuBtn.setAttribute('aria-expanded', 'true');
-    panelH = panel.offsetHeight + 24;
+    panelH = panel.offsetHeight + panel.offsetTop + 24; // the sheet floats below the safe area; clear it and its shadow
     menuBody.scrollTop = 0;
     const scrolls = menuBody.scrollHeight > menuBody.clientHeight + 1;
     menuBody.style.touchAction = scrolls ? 'pan-y' : 'none';
