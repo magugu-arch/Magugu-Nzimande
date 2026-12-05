@@ -1135,9 +1135,13 @@
         dlBtn.disabled = true;
         say('Preparing the file…');
         try {
-          let res = await fetch(location.href.split('#')[0]).catch(() => null);
-          if (!res || !res.ok) res = await fetch('Paul_Mnisi_Website.html');
-          if (!res.ok) throw { code: 'unavailable' };
+          // The page's own address first, then the names it is published under (index.html as an artifact).
+          let res = null;
+          for (const src of [location.href.split('#')[0], 'index.html', 'Paul_Mnisi_Website.html']) {
+            res = await fetch(src).catch(() => null);
+            if (res && res.ok) break;
+          }
+          if (!res || !res.ok) throw { code: 'unavailable' };
           const blob = await res.blob();
           say('Confirm the download…');
           await downloads.save({ filename: 'Paul_Mnisi_Website.html', data: blob });
