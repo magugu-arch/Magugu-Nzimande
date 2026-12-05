@@ -115,7 +115,8 @@ async function audit(page, label) {
         await page.goto('file://' + path.resolve(shareFile), { waitUntil: 'load' });
         const label = `${name}/${view}/share-file`;
         const r = await page.evaluate(() => ({
-          imgs: document.querySelectorAll('img:not(.logos img)').length,
+          imgs: document.querySelectorAll('img:not(.logos img):not(.brand__logo):not(.foot__mark)').length,
+          brand: document.querySelectorAll('.brand__logo').length,
           logos: document.querySelectorAll('.logos img').length,
           broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
           overflow: document.documentElement.scrollWidth - innerWidth,
@@ -127,6 +128,7 @@ async function audit(page, label) {
         const broken = await page.evaluate(() => [...document.images].filter((i) => i.naturalWidth === 0).length);
         if (r.imgs !== 40) fail(`${label}: ${r.imgs} photographs, expected 40`);
         if (r.logos !== 6) fail(`${label}: ${r.logos} logos, expected 6 (home band and footer)`);
+        if (r.brand !== 2) fail(`${label}: ${r.brand} Heart lock-ups, expected 2 (header and footer)`);
         if (broken) fail(`${label}: ${broken} images did not decode`);
         if (r.overflow > 1) fail(`${label}: ${r.overflow}px wider than the screen`);
         if (r.missing.length) fail(`${label}: links to missing anchors: ${r.missing.join(', ')}`);

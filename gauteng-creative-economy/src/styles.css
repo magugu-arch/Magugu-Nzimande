@@ -116,14 +116,12 @@ p{text-wrap:pretty}
 @supports (animation-timeline:scroll()){.bar::before{animation:bar-edge 1ms linear both;animation-timeline:scroll(root block);animation-range:0 56px}}
 @keyframes bar-edge{from{box-shadow:0 1px 0 rgb(16 42 67 / 0)}}
 .bar__in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:var(--bar-h)}
-.brand{display:inline-flex;align-items:center;gap:11px;min-height:44px;color:var(--ink);text-decoration:none}
-.brand__mark{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--night)}
-.brand__mark svg{width:24px;height:24px}
-.brand__text{display:grid;line-height:1.08}
-.brand__name{font-family:var(--serif);font-size:1rem;font-weight:700;letter-spacing:0}
-.brand__name .br{display:block}
-.brand__sub{display:none;font-size:.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:3px}
-@media (min-width:600px){.brand__name .br{display:inline}.brand__name{font-size:1.0625rem}.brand__sub{display:block}}
+/* The Heart of Creative Excellence: horizontal lock-up in the bar, stacked and reversed in the footer.
+   The guide's clear space is the height of the wordmark's capitals; nothing else sits inside it. */
+.brand{display:inline-flex;align-items:center;flex:none;min-height:44px;padding-block:4px;border-radius:8px;text-decoration:none}
+.brand__logo{display:block;width:auto;height:40px}
+@media (min-width:600px){.brand--horizontal .brand__logo{height:44px}}
+@media (min-width:1100px){.brand--horizontal .brand__logo{height:50px}}
 .nav{display:none}
 .nav ul{display:flex;gap:2px}
 .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;font-size:.9688rem;font-weight:650;text-decoration:none;color:var(--ink);transition:background-color .2s}
@@ -461,9 +459,9 @@ p{text-wrap:pretty}
 .foot__body{padding:clamp(56px,8vw,96px) 0 calc(36px + env(safe-area-inset-bottom));box-shadow:inset 0 3px 0 var(--gold)}
 .foot a{color:var(--on-night);text-decoration:none}
 .foot a:hover{text-decoration:underline}
-.foot .brand{color:var(--on-night);margin-bottom:18px}
-.foot .brand__mark{background:rgb(247 249 252 / .08)}
-.foot .brand__sub{color:var(--on-night-2)}
+.foot .brand{margin-bottom:22px;justify-self:start}
+.foot .brand__logo{height:auto;width:min(232px,64vw)}
+@media (min-width:900px){.foot .brand__logo{width:252px}}
 .foot__grid{display:grid;gap:40px}
 .foot__brand{display:grid;gap:14px;max-width:520px;align-content:start}
 .foot__promise{font-family:var(--serif);font-style:italic;font-size:1.375rem;font-weight:600;color:var(--gold-hi)}
@@ -472,7 +470,7 @@ p{text-wrap:pretty}
 .foot__links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
 .foot__base{display:grid;gap:8px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-night);font-size:.9375rem}
 .foot__note{color:var(--on-night)}
-.foot__mark{position:absolute;z-index:-1;right:-70px;bottom:-90px;width:340px;opacity:.07;pointer-events:none}
+.foot__mark{position:absolute;z-index:-1;right:-96px;bottom:-70px;width:460px;height:auto;opacity:.07;pointer-events:none}
 @media (min-width:900px){.foot__grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr)}}
 
 /* ---------------------------------------------------------------- partner logos
@@ -540,6 +538,7 @@ p{text-wrap:pretty}
 }
 @media print{
   .bar,.skip,.hint,.foot__mark,.menu{display:none}
+  .foot .brand__logo{filter:brightness(0)}   /* the guide's single-colour black finish on paper */
   .hero{min-height:0}
   .rail{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible;margin:0;padding:0}
   .card,.tile,.stat,.corridor,figure{break-inside:avoid}

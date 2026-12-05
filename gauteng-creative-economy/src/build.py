@@ -11,8 +11,8 @@ Outputs (paths relative to the gauteng-creative-economy/ folder):
 Usage:  python3 -I src/build.py [--site-url https://example.org/]
 Needs Python 3.9+ and Pillow. Nothing else.
 """
-import argparse, base64, datetime, hashlib, html, io, json, math, os, re, shutil, sys
-from PIL import Image, ImageDraw
+import argparse, base64, datetime, hashlib, html, io, json, math, os, re, shutil, sys, urllib.parse
+from PIL import Image, ImageChops, ImageDraw
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
@@ -171,48 +171,101 @@ def endorse(ctx, foot=False):
 
 
 # ---------------------------------------------------------------- the mark
-def bezier(p0, p1, p2, p3, n=24):
-    pts = []
-    for i in range(n + 1):
-        t = i / n; u = 1 - t
-        pts.append((u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0],
-                    u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]))
-    return pts
-
-# Heart in a 64 x 64 box, split down the middle into two gold facets.
-HEART_L = [(32, 54), (11.5, 33.4)] + bezier((11.5, 33.4), (6.2, 28), (6.2, 19.3), (11.5, 14)) \
-        + bezier((11.5, 14), (16.8, 8.7), (25.6, 8.7), (30.9, 14)) + [(32, 15.1)]
-HEART_R = [(64 - x, y) for x, y in HEART_L]
-GOLD_L, GOLD_R, NIGHT = (221, 191, 123), (176, 138, 60), (0, 76, 154)
-MARK_SVG = ('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">'
-            '<path fill="#DDBF7B" d="M32 54 11.5 33.4C6.2 28 6.2 19.3 11.5 14c5.3-5.3 14.1-5.3 19.4 0L32 15.1Z"/>'
-            '<path fill="#B08A3C" d="M32 54 52.5 33.4c5.3-5.4 5.3-14.1 0-19.4-5.3-5.3-14.1-5.3-19.4 0L32 15.1Z"/></svg>')
+# The Heart of Creative Excellence logo, rebuilt as vectors from the brand guideline pages
+# supplied: symbol traced, wordmark set in Bodoni Moda
+# and Montserrat and kept as outlines. Swap src/brand/*.svg for the official vector files.
+# Finishes follow the guide: full colour (Heart Blue on ivory) and reversed (ivory on blue).
+HEART_BLUE, IVORY = (50, 69, 146), (245, 242, 235)
+FINISHES = {
+    'full': None,
+    'reversed': {'mark': '#F5F2EB', 'word': '#F5F2EB', 'tag': '#F5F2EB', 'rule': '#F5F2EB'},
+}
+LOGO_SIZES = {'horizontal': (588, 164), 'stacked': (275, 269), 'symbol': (200, 164)}
 
 
-def draw_icon(size, maskable=False):
+def logo_svg(kind, finish='full'):
+    svg = read(os.path.join(SRC, 'brand', f'heart-{kind}.svg')).strip()
+    cols = FINISHES[finish]
+    if cols:
+        svg = re.sub(r'class="lg-(\w+)" fill="#[0-9A-Fa-f]{6}"', lambda m: f'class="lg-{m.group(1)}" fill="{cols[m.group(1)]}"', svg)
+        svg = re.sub(r'stroke="#[0-9A-Fa-f]{6}"', f'stroke="{cols["word"]}"', svg)
+    return svg
+
+
+def logo_src(ctx, kind, finish='full'):
+    if ctx.mode == 'share':
+        return 'data:image/svg+xml,' + urllib.parse.quote(logo_svg(kind, finish), safe='=:/,.-')
+    suffix = '' if finish == 'full' else '-' + finish
+    return f'{ctx.prefix}assets/brand/heart-{kind}{suffix}.svg'
+
+
+def build_brand():
+    d = os.path.join(SITE, 'assets', 'brand'); os.makedirs(d, exist_ok=True)
+    for kind in LOGO_SIZES:
+        for finish in FINISHES:
+            suffix = '' if finish == 'full' else '-' + finish
+            with open(os.path.join(d, f'heart-{kind}{suffix}.svg'), 'w', encoding='utf8') as f:
+                f.write(logo_svg(kind, finish) + '\n')
+
+
+def symbol_polys(steps=20):
+    """The symbol path (absolute M/L/C/Z only) as polygons in its 200-unit box."""
+    d = re.search(r'class="lg-mark"[^>]*\sd="([^"]+)"', read(os.path.join(SRC, 'brand', 'heart-symbol.svg'))).group(1)
+    toks = re.findall(r'[MLCZ]|-?\d*\.?\d+(?:e-?\d+)?', d)
+    polys, cur, i, pos = [], [], 0, (0, 0)
+    while i < len(toks):
+        t = toks[i]; i += 1
+        if t == 'M':
+            if cur: polys.append(cur)
+            pos = (float(toks[i]), float(toks[i + 1])); i += 2; cur = [pos]
+        elif t == 'L':
+            pos = (float(toks[i]), float(toks[i + 1])); i += 2; cur.append(pos)
+        elif t == 'C':
+            c = [float(x) for x in toks[i:i + 6]]; i += 6
+            p0, p1, p2, p3 = pos, (c[0], c[1]), (c[2], c[3]), (c[4], c[5])
+            for k in range(1, steps + 1):
+                u = k / steps; v = 1 - u
+                cur.append((v**3*p0[0] + 3*v*v*u*p1[0] + 3*v*u*u*p2[0] + u**3*p3[0],
+                            v**3*p0[1] + 3*v*v*u*p1[1] + 3*v*u*u*p2[1] + u**3*p3[1]))
+            pos = p3
+        elif t == 'Z':
+            if cur: polys.append(cur)
+            cur = []
+    if cur: polys.append(cur)
+    return polys
+
+
+def draw_icon(size, maskable=False, bleed=False):
+    """Ivory symbol on Heart Blue, the guide's reversed finish. bleed: square tile for iOS, which rounds it."""
     S = 8; N = size * S
     im = Image.new('RGBA', (N, N), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if maskable:   # full-bleed square: the launcher applies its own mask
-        d.rectangle([0, 0, N, N], fill=NIGHT + (255,))
+    if maskable or bleed:   # full-bleed square: the launcher applies its own mask
+        d.rectangle([0, 0, N, N], fill=HEART_BLUE + (255,))
     else:
-        d.rounded_rectangle([0, 0, N - 1, N - 1], radius=N * 0.22, fill=NIGHT + (255,))
-    s = (0.5 if maskable else 0.64) * N / 51.6      # heart is 51.6 units wide
-    cx, cy = 32, 31.4
-    for poly, col in ((HEART_L, GOLD_L), (HEART_R, GOLD_R)):
-        d.polygon([(N / 2 + (x - cx) * s, N / 2 + (y - cy) * s) for x, y in poly], fill=col + (255,))
+        d.rounded_rectangle([0, 0, N - 1, N - 1], radius=N * 0.22, fill=HEART_BLUE + (255,))
+    w = (0.56 if maskable else 0.68) * N; s = w / 200; h = 163.6 * s
+    ox, oy = (N - w) / 2, (N - h) / 2
+    mask = Image.new('L', (N, N), 0)
+    for poly in symbol_polys():             # even-odd: the e's counter cuts through
+        m = Image.new('L', (N, N), 0)
+        ImageDraw.Draw(m).polygon([(ox + x * s, oy + y * s) for x, y in poly], fill=255)
+        mask = ImageChops.logical_xor(mask.convert('1'), m.convert('1')).convert('L')
+    im.paste(IVORY + (255,), (0, 0), mask)
     return im.resize((size, size), Image.LANCZOS)
 
 
 def build_icons():
     d = SITE
-    draw_icon(180).convert('RGB').save(os.path.join(d, 'apple-touch-icon.png'))
+    draw_icon(180, bleed=True).convert('RGB').save(os.path.join(d, 'apple-touch-icon.png'))
     draw_icon(192).save(os.path.join(d, 'icon-192.png'))
     draw_icon(512).save(os.path.join(d, 'icon-512.png'))
     draw_icon(512, maskable=True).save(os.path.join(d, 'icon-maskable-512.png'))
     draw_icon(48).save(os.path.join(d, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+    sym = logo_svg('symbol', 'reversed')
+    inner = sym[sym.index('<path'):sym.rindex('</svg>')]
     with open(os.path.join(d, 'favicon.svg'), 'w') as f:
-        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#004C9A"/>'
-                '<g transform="translate(32 32) scale(.74) translate(-32 -31.4)">' + MARK_SVG[MARK_SVG.index('<path'):-6] + '</g></svg>')
+        f.write('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#324592"/>'
+                f'<g transform="translate(10.24 14.2) scale(.2176)">{inner}</g></svg>\n')
 
 
 # ---------------------------------------------------------------- pages
@@ -340,11 +393,10 @@ def icon(name, cls='i'):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
-def brand(ctx, href):
-    return (f'<a class="brand" href="{href}" aria-label="The Heart of Creative Excellence, home">'
-            f'<span class="brand__mark" aria-hidden="true">{MARK_SVG}</span>'
-            '<span class="brand__text"><span class="brand__name">The Heart of <span class="br">Creative Excellence</span></span>'
-            '<span class="brand__sub">Gauteng Creative Economy</span></span></a>')
+def brand(ctx, href, kind='horizontal', finish='full'):
+    w, h = LOGO_SIZES[kind]
+    return (f'<a class="brand brand--{kind}" href="{href}" aria-label="The Heart of Creative Excellence, home">'
+            f'<img class="brand__logo" src="{logo_src(ctx, kind, finish)}" width="{w}" height="{h}" alt="" decoding="async"></a>')
 
 
 def header(ctx):
@@ -377,7 +429,7 @@ def footer(ctx):
     if ctx.mode == 'site':
         offline = (f'<li><a href="{ctx.prefix}{cfg["share_file"]}" download>{icon("download")}Download the one-file version</a></li>')
     return (f'<footer class="foot">{endorse(ctx, foot=True)}<div class="foot__body"><div class="wrap foot__grid">'
-            f'<div class="foot__brand">{brand(ctx, ctx.link("home"))}'
+            f'<div class="foot__brand">{brand(ctx, ctx.link("home"), "stacked", "reversed")}'
             '<p class="foot__promise">Discover. Connect. Create. Grow.</p>'
             '<p>A three-year Gauteng Provincial Flagship Programme, 2026/27 to 2028/29, funded under the Department of Sport, Arts and '
             'Culture (DSAC) Provincial Flagship Grant Framework and delivered with the Gauteng Department of Sport, Arts, Culture and Recreation (SACR).</p>'
@@ -390,7 +442,7 @@ def footer(ctx):
             '</div><div class="wrap foot__base">'
             '<p>Photographs on this site are illustrative and do not show specific programme participants, venues or events.</p>'
             f'{concept}<p>© {datetime.date.today().year} Gauteng Provincial Flagship Creative Economy Programme.</p></div></div>'
-            f'<span class="foot__mark" aria-hidden="true">{MARK_SVG}</span></footer>')
+            f'<img class="foot__mark" src="{logo_src(ctx, "symbol", "reversed")}" width="200" height="164" alt="" aria-hidden="true" decoding="async"></footer>')
 
 
 def jsonld(cfg, page, pages_meta):
@@ -514,7 +566,7 @@ def build(site_url=None):
     os.makedirs(os.path.join(SITE, 'assets', 'css'), exist_ok=True)
     os.makedirs(os.path.join(SITE, 'assets', 'og'), exist_ok=True)
 
-    build_images(); build_icons(); build_logos()
+    build_images(); build_icons(); build_logos(); build_brand()
     for f in FONT_FILES:
         shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(SITE, 'assets', 'fonts', f))
     for f in ('OFL-PlayfairDisplay.txt', 'OFL-Inter.txt'):
@@ -594,7 +646,8 @@ def build(site_url=None):
         json.dump(manifest, f, indent=1)
 
     precache = ['./', *[n + '/' for n in PAGES if n != 'home'], f'assets/css/{css_name}',
-                *[f'assets/fonts/{x}' for x in FONT_FILES], 'icon-192.png', 'favicon.svg']
+                *[f'assets/fonts/{x}' for x in FONT_FILES], 'icon-192.png', 'favicon.svg',
+                'assets/brand/heart-horizontal.svg', 'assets/brand/heart-stacked-reversed.svg', 'assets/brand/heart-symbol-reversed.svg']
     sw = read(os.path.join(SRC, 'sw.js'))
     assert '[/* __PRECACHE__ */]' in sw and '__VERSION__' in sw, 'sw.js placeholders missing'
     sw = sw.replace('__VERSION__', h).replace('[/* __PRECACHE__ */]', json.dumps(precache))

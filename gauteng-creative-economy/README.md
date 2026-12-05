@@ -33,7 +33,7 @@ and search engines are asked not to list it until the notice is switched off
 
 | Where | How |
 | --- | --- |
-| Android | Open the link in Chrome. Menu → Add to Home screen installs it with the gold heart icon. Pages you have opened stay readable offline. |
+| Android | Open the link in Chrome. Menu → Add to Home screen installs it with The Heart symbol icon (ivory on Heart Blue). Pages you have opened stay readable offline. |
 | iPhone | Open the link in Safari. Share → Add to Home Screen. Text follows the phone's text-size setting. |
 | WhatsApp | Paste the link: the preview shows the page title, description and picture. Or send `Gauteng_Creative_Economy.html` as a document; it opens in WhatsApp's viewer with every page as a chapter. |
 | Computer | Any current browser. Works with keyboard only and with screen readers. |
@@ -125,6 +125,7 @@ one is available.
   published until its definitions are agreed.
 - Reporting discrepancies listed in the internal briefing are kept off the
   public site; they belong in the programme's internal reconciliation.
+- The programme logo (The Heart of Creative Excellence) is in `src/brand/` as three SVGs: symbol, horizontal and stacked. They are rebuilt from the supplied brand guideline pages: the symbol traced from the artwork, the wordmark set in Bodoni Moda and Montserrat and kept as outlines, in the guide's colours (Heart Blue #324592, midnight #121B3C, gold #C1A366, ivory #F5F2EB). The header uses the horizontal lock-up in full colour, the footer the stacked lock-up reversed, and the icons the symbol reversed. Replace the three files with the official vector artwork when it is supplied; the build makes every other version from them.
 - The three logos (DSAC, Gauteng SACR and Moratwe Consultants) are in `src/logos/`, cut whole from the supplied letterhead. They sit only on white, in full colour, as the Gauteng CI guide asks. Replace them with the official logo pack before publication.
 
 ## Testing
