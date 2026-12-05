@@ -1068,6 +1068,19 @@
     });
   }
 
+  /* Glass and gold catch the light where the pointer is, or where a finger lands. Only two
+     custom properties change; the highlight itself is drawn in CSS. */
+  const LIT = '.btn, .menu-btn, .icon-btn, .onair-chip';
+  function light(e) {
+    const el = e.target instanceof Element && e.target.closest(LIT);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+    el.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+  }
+  document.addEventListener('pointerdown', light, { passive: true });
+  if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', light, { passive: true });
+
   /* Copy buttons: immediate status feedback, with a select-the-text fallback. */
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copy]');

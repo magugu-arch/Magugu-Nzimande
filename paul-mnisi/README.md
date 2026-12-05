@@ -89,8 +89,18 @@ editorial; only what floats above it is rounded.
   over photographs and the lightbox controls are glass too. Each has a lit rim, brightest at
   the top left with a gold catch at the bottom right. The selected filter is a polished
   ivory lens.
-- **Buttons are capsules.** Gold buttons stay solid gold, because colour sits on a solid
-  layer and never on the glass.
+- **Buttons are capsules.** Gold buttons are polished metal: a lacquer highlight across the
+  top, a darker lip underneath, and a sheen that crosses them under the pointer. Colour sits
+  on a solid layer, never on the glass. Every other button is clear glass, almost untinted,
+  with bright top and bottom edges and a soft shadow. Over a photograph it keeps a little
+  tint so the type stays readable.
+- **Light follows the pointer.** A soft highlight moves with the pointer across the glass and
+  gold buttons. On a phone it appears where the finger lands.
+- **Forms.** Fields are recessed wells with rounded corners and a gold glow when in use. The
+  booking choices are glass tiles that light gold when chosen. Labels such as *Monthly* and
+  *Sample* are capsules.
+- **The footer actions** stand as one even column of full-width capsules on a phone, each on
+  one line. The download button's *HTML* is a small chip inside it.
 - **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
   rests on the gold line where the arch pattern ends and is reflected on the floor below it.
   The monogram is drawn in its compact cut, which suits that size.
