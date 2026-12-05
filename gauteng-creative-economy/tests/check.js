@@ -171,6 +171,9 @@ async function audit(page, label) {
         };
         await page.evaluate(() => scrollTo({ top: 2400, behavior: 'instant' }));
         await page.waitForTimeout(100);
+        // the logos are Home buttons too, but only the page-button row shows the current page
+        const filled = await page.$$eval('.brand', (bs) => bs.map((b) => getComputedStyle(b).backgroundColor).filter((c) => c !== 'rgba(0, 0, 0, 0)'));
+        if (filled.length) fail(`${label}: a fill covers the Heart logo (${filled.join(', ')})`);
         const ids = await page.$$eval('.jump label', (ls) => ls.map((l) => l.htmlFor).filter((f) => f !== 'go-home'));
         for (const id of ids) {
           await tap(`.jump label[for="${id}"]`);

@@ -695,9 +695,9 @@ def build_share(cfg, pages, css_src):
     others = [n for n in PAGES if n != 'home']
     css = (font_face_css(fonts) + css_src +
            ','.join(f'#go-{n}:checked~main #p-{n}' for n in others) + '{display:block}\n' +
-           ','.join(f'#go-{n}:checked~.bar label[for="go-{n}"]' for n in PAGES) +
+           ','.join(f'#go-{n}:checked~.bar .jump label[for="go-{n}"]' for n in PAGES) +
            '{background:var(--blue);color:#fff;box-shadow:none}\n' +
-           ','.join(f'#go-{n}:focus-visible~.bar label[for="go-{n}"]' for n in PAGES) +
+           ','.join(f'#go-{n}:focus-visible~.bar .jump label[for="go-{n}"]' for n in PAGES) +
            '{outline:3px solid var(--blue);outline-offset:3px}\n')
     home = dict(pages['home'])
     ctx = Ctx(cfg, 'share', home)
