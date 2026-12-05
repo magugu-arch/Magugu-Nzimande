@@ -9,7 +9,7 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
-- **Website:** `Paul_Mnisi_Website.html`, about 2.2 MB. One self-contained file with
+- **Website:** `Paul_Mnisi_Website.html`, about 4.4 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp or a
   USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
@@ -79,7 +79,11 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
 - **The concept set.** All fifteen frames in the *Paul Mnisi Cinematic Image Prompt
   Book* were generated in December 2026 from a reference photograph of Paul, at 2K. They
   replace the fourteen photographs carried over from the earlier site, under the same file
-  names, so every placement, crop and caption stays where it was. The prompt book itself is
+  names, so every placement, crop and caption stays where it was. Each is kept at the full
+  resolution it was made at (2688 × 1520; 1792 × 2240 for the portraits; 1520 × 2688 for the
+  vertical promo), so it stays sharp on high-density screens, in the full-width bands and in
+  the gallery lightbox. The dark, smooth frames are saved at higher quality so their shadows
+  do not band. The prompt book itself is
   not stored in this repository. The earlier site's "RP" logo is not used: it belonged to the
   name Paul has retired.
 - **The fifteenth frame**, Paul in a black beret against black (`paul-mnisi-culture-connector`),
