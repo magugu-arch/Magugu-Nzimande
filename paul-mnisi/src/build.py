@@ -85,6 +85,33 @@ def image_uri(key: str) -> str:
     return data_uri(ASSETS / f"{key}.webp", "image/webp")
 
 
+def smart_quotes(html: str) -> str:
+    """Typographer's quotes in the page's text: ’ for apostrophes, “ ” and ‘ ’ for quotes.
+
+    Only text between tags changes; attributes, scripts and styles are left as written.
+    The straight marks read as typewriter ticks in Cormorant Garamond."""
+
+    def fix(text: str) -> str:
+        text = re.sub(r"(?<=\w)'(?=\w)", "\u2019", text)             # don't, Paul's
+        text = re.sub(r"'(?=\d0s\b)", "\u2019", text)                  # the ’90s
+        text = re.sub(r'(^|[\s(\[\u2014])"', "\\1\u201c", text)        # opening double
+        text = text.replace('"', "\u201d")                             # closing double
+        text = re.sub(r"(^|[\s(\[\u2014])'", "\\1\u2018", text)        # opening single
+        return text.replace("'", "\u2019")                             # closing single, artists’
+
+    out, skip = [], None
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z]+)", part)
+            name = tag.group(1).lower() if tag else ""
+            if name in ("script", "style"):
+                skip = None if part.startswith("</") else name
+            out.append(part)
+        else:
+            out.append(part if skip else fix(part))
+    return "".join(out)
+
+
 def font_faces() -> str:
     # The identity's two typefaces: Jost (wght 100-900) and Cormorant Garamond
     # (wght 300-700, roman and italic). Both SIL Open Font License; the licences sit
@@ -148,6 +175,7 @@ def main() -> None:
     bundle = {k: image_uri(k) for k in IMAGES if k not in INLINE}
     img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
 
+    body = smart_quotes(body)
     body = re.sub(r"\{\{PIC:([^}]+)\}\}", pic, body)
     body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1)), body)
     body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)

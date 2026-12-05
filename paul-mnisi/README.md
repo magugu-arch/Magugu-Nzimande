@@ -70,6 +70,16 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
   specification's Light, and no text is smaller than 13 px. Smaller Cormorant titles use
   Semibold, and all Cormorant figures are lining. Where the full lockup would make
   WE MVULA too small to read, the monogram is paired with the wordmark drawn larger.
+- **Stand-firsts.** The sentence or two beneath each page headline is set in Cormorant
+  Garamond Medium, larger, the way a magazine sets the line under a headline. Its emphasis
+  turns to gold italic, as the headlines do. This goes beyond the specification, which gives
+  all reading text to Jost; body text, labels and buttons stay in Jost.
+- **Tracking follows size.** Cormorant headlines tighten as they grow (by 1.8% on the
+  largest). Button capitals are 13 px, tracked a little less than the labels.
+- **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
+  text into curly ones (*don’t*, *Paul’s*). In Cormorant, straight marks look like typewriter
+  ticks. Attributes and scripts are left as written. Safari also hangs quotation marks
+  outside the text edge.
 - The old Mnisi We Mvula badge is retired; the music pages now show the monogram.
 - The back-cover arch pattern runs along the top of the footer, and behind the monogram
   tile that closes the gallery grid.
@@ -166,7 +176,8 @@ editorial; only what floats above it is rounded.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
 7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts
-   used at each size and the legibility changes listed under *Identity*. Ask them to check
+   used at each size, the legibility changes and the Cormorant stand-firsts listed under
+   *Identity*. Ask them to check
    the glass as well: the capsule buttons (the site's buttons were square-cut until now), the
    main action in gold glass with gold lettering instead of solid gold, and the glass seal
    around the monogram in the footer.
