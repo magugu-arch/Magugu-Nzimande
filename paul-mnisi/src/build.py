@@ -154,7 +154,10 @@ def pic(match: re.Match) -> str:
     parts = match.group(1).split("|")
     key, pos, flags = parts[0], (parts[1] if len(parts) > 1 else ""), set(parts[2:])
     w, h, alt = IMAGES[key]
-    attrs = [f'data-k="{key}"', f'width="{w}"', f'height="{h}"', f'alt="{"" if "deco" in flags else alt}"']
+    # The image itself is in the src, at every place it is used: phone file previews
+    # (iPhone Quick Look, which WhatsApp and Mail open files in, and Android's HTML
+    # viewer) run no scripts, so nothing may depend on script to show a photograph.
+    attrs = [f'src="{image_uri(key)}"', f'data-k="{key}"', f'width="{w}"', f'height="{h}"', f'alt="{"" if "deco" in flags else alt}"']
     if "hi" in flags:
         attrs.append('fetchpriority="high"')
     attrs.append('decoding="async"')
@@ -172,8 +175,6 @@ def main() -> None:
     meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
     js = js.replace("{{IMG_META}}", json.dumps(meta, ensure_ascii=False)).replace("{{ICON_JSON}}", json.dumps(ICONS))
 
-    bundle = {k: image_uri(k) for k in IMAGES if k not in INLINE}
-    img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
 
     body = smart_quotes(body)
     body = re.sub(r"\{\{PIC:([^}]+)\}\}", pic, body)
@@ -182,6 +183,10 @@ def main() -> None:
     body = re.sub(r"\{\{MARK:([^}]+)\}\}", brand_mark, body)
     body = re.sub(r"\{\{WORDMARK:([^}]+)\}\}", lambda m: brand.wordmark(m.group(1)), body)
     body = re.sub(r"\{\{LOCKUP:([a-z]+)\|([^}]+)\}\}", lambda m: brand.lockup_inline(m.group(1), m.group(2)), body)
+    # Any image the script shows that the page does not already hold travels as data.
+    held = set(re.findall(r'data-k="([^"]+)"', body)) | INLINE
+    bundle = {k: image_uri(k) for k in IMAGES if k not in held}
+    img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
     body = body.replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
 
     head = (

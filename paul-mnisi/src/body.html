@@ -12,14 +12,15 @@
       <a href="#press" data-nav="press">Press</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book Paul {{I:ne}}</a>
-    <button class="menu-btn" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
+    <a class="menu-btn nojs-only" href="#site-index">Menu <span class="plus" aria-hidden="true"></span></a>
+    <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
 <!-- ============================== HOME ============================== -->
-<div class="page" id="page-home" data-route="home">
+<div class="page" id="home" data-route="home">
   <section class="hero hero-home" aria-labelledby="home-title">
     <div class="hero-media" id="hero-media">
       <picture>
@@ -46,7 +47,7 @@
     <a class="scroll-cue" href="#intro" aria-label="Scroll to the introduction"><span aria-hidden="true">Scroll to discover</span><i aria-hidden="true"></i></a>
   </section>
 
-  <div class="ticker" role="region" aria-label="This week">
+  <section class="ticker" aria-label="This week">
     <div class="ticker-track">
       <ul>
         <li><em>The Drive Connection</em> Mon to Fri · 15:00 SAST</li>
@@ -63,9 +64,9 @@
         <li>On air since <em>1995</em></li>
       </ul>
     </div>
-  </div>
+  </section>
 
-  <section class="band" id="sec-intro" aria-labelledby="intro-title">
+  <section class="band" id="intro" aria-labelledby="intro-title">
     <div class="wrap intro">
       <div class="stack rv">
         <p class="eyebrow ruled">The Culture Connector</p>
@@ -84,7 +85,7 @@
     </div>
   </section>
 
-  <section class="alt" id="sec-onair" aria-labelledby="onair-title">
+  <section class="alt" id="on-air" aria-labelledby="onair-title">
     <div class="cinema">
       <div class="cinema-media media px unveil">{{PIC:studio-microphone|72% 50%|deco}}</div>
       <div class="wrap cinema-copy">
@@ -216,7 +217,7 @@
     </div>
   </section>
 
-  <section class="band alt" aria-labelledby="latest-title">
+  <section class="band alt js-only" aria-labelledby="latest-title">
     <div class="wrap">
       <div class="sec-head">
         <div class="stack rv">
@@ -298,7 +299,7 @@
     </div>
   </section>
 
-  <section class="band coal" id="sec-culture-list" aria-labelledby="list-title">
+  <section class="band coal" id="culture-list" aria-labelledby="list-title">
     <div class="wrap signup">
       <div class="stack">
         <p class="eyebrow ruled">The Culture List</p>
@@ -325,7 +326,7 @@
 </div>
 
 <!-- ============================== STORIES ============================== -->
-<div class="page" id="page-stories" data-route="stories" hidden>
+<div class="page" id="stories" data-route="stories" hidden>
   <header class="wrap page-head with-figure">
     <div class="stack">
       <p class="eyebrow ruled">Stories</p>
@@ -335,16 +336,24 @@
     <figure class="media px r-4x5 phone-wide unveil">{{PIC:listening-still-life|50% 60%|hi}}</figure>
   </header>
   <div class="wrap">
-    <nav class="chips" id="stories-chips" aria-label="Filter stories by series">
+    <nav class="chips js-only" id="stories-chips" aria-label="Filter stories by series">
       <span class="pill" aria-hidden="true"></span>
       <a class="chip" href="#stories" data-filter="all">All stories</a>
       <a class="chip" href="#stories-culture-files" data-filter="culture-files">The Culture Files</a>
       <a class="chip" href="#stories-origins" data-filter="origins">The Origins</a>
       <a class="chip" href="#stories-next-voice" data-filter="next-voice">The Next Voice</a>
     </nav>
-    <div class="note" style="margin-top:24px"><span class="tag tag-sample">Sample</span><p>Every story below is sample content showing the layout. Nothing here describes a real episode, guest or date.</p></div>
+    <div class="note js-only" style="margin-top:24px"><span class="tag tag-sample">Sample</span><p>Every story below is sample content showing the layout. Nothing here describes a real episode, guest or date.</p></div>
+    <h2 class="sr-only js-only" id="stories-all-title">All stories</h2>
     <div id="series-intro" class="sec-head" style="margin:48px 0 0" hidden></div>
     <div class="cards band-tight" id="stories-grid"></div>
+    <!-- Without scripts (a phone's file preview), the three series stand in for the sample cards. -->
+    <ol class="series-list band-tight nojs-only">
+      <li id="stories-culture-files"><p class="eyebrow">Understand</p><h2 class="serif-title">The Culture Files</h2><p>Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.</p></li>
+      <li id="stories-origins"><p class="eyebrow">Remember</p><h2 class="serif-title">The Origins</h2><p>Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.</p></li>
+      <li id="stories-next-voice"><p class="eyebrow">Advance</p><h2 class="serif-title">The Next Voice</h2><p>Emerging South African creatives, presented as collaborators, with proper credits and links to their work.</p></li>
+    </ol>
+    <p class="muted small nojs-only">Episode pages are added as each series is recorded.</p>
   </div>
 </div>
 
@@ -354,7 +363,7 @@
 </article>
 
 <!-- ============================== MUSIC ============================== -->
-<div class="page" id="page-music" data-route="music" hidden>
+<div class="page" id="music" data-route="music" hidden>
   <header class="wrap page-head with-figure wide">
     <div class="stack">
       <p class="eyebrow ruled">Mnisi We Mvula</p>
@@ -419,7 +428,7 @@
         <p class="lead">Paul's digital-meets-live sets put the decks and live musicianship in the same room, a format he has taken to Oppikoppi and to Macufe in Bloemfontein. He has also played the Miss World Coronation Ball in Sandton.</p>
         <p class="muted">Abroad, he has played and presented on stages in ten countries, from the Red Bull Music Academy in São Paulo and Seattle to the Africa Festival in Würzburg and the Cannes Film Festival.</p>
         <figure class="portrait-real" style="max-width:560px">
-          <img data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async">
+          <img src="{{IMG:paul-mnisi-beret-portrait}}" data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async">
         </figure>
         <p class="hint">Photograph from Paul's official profile. Higher-resolution files to follow.</p>
         <div class="row"><a class="btn btn-primary" href="#book-dj">Book a DJ set {{I:ne}}</a></div>
@@ -429,7 +438,7 @@
 </div>
 
 <!-- ============================== ABOUT ============================== -->
-<div class="page" id="page-about" data-route="about" hidden>
+<div class="page" id="about" data-route="about" hidden>
   <header class="wrap page-head with-figure">
     <div class="stack">
       <p class="eyebrow ruled">About Paul</p>
@@ -439,7 +448,7 @@
     <figure class="media px r-4x5">{{PIC:paul-mnisi-about-portrait|45% 30%|hi}}</figure>
   </header>
 
-  <section class="band-tight" id="sec-now" aria-labelledby="now-title">
+  <section class="band-tight" id="now" aria-labelledby="now-title">
     <div class="wrap two-col">
       <div class="stack"><p class="eyebrow ruled">Now</p><h2 class="h2" id="now-title">Current work</h2></div>
       <div class="stack" style="--s:1.2rem">
@@ -500,7 +509,7 @@
     </div>
   </section>
 
-  <section class="band alt" id="sec-stages" aria-labelledby="stages-title">
+  <section class="band alt" id="stages" aria-labelledby="stages-title">
     <div class="wrap">
       <div class="sec-head">
         <div class="stack rv"><p class="eyebrow ruled">International stages</p><h2 class="h2" id="stages-title">Ten countries, <em>one sound</em></h2></div>
@@ -563,7 +572,7 @@
 </div>
 
 <!-- ============================== EVENTS ============================== -->
-<div class="page" id="page-events" data-route="events" hidden>
+<div class="page" id="events" data-route="events" hidden>
   <header class="wrap page-head with-figure wide">
     <div class="stack">
       <p class="eyebrow ruled">Events</p>
@@ -609,7 +618,7 @@
 </div>
 
 <!-- ============================== BOOK ============================== -->
-<div class="page" id="page-book" data-route="book" hidden>
+<div class="page" id="book" data-route="book" hidden>
   <header class="wrap page-head">
     <div class="stack">
       <p class="eyebrow ruled">Book Paul</p>
@@ -630,12 +639,13 @@
   </section>
   <section class="wrap band" style="padding-top:clamp(32px,5vw,64px)" aria-labelledby="booking-form-title">
     <div class="book">
-      <aside class="book-aside">
+      <aside class="book-aside" aria-label="Before you enquire">
         <div class="media px r-4x5">{{PIC:paul-mnisi-booking-portrait|45% 18%}}</div>
         <p class="muted small">An enquiry is not a confirmed booking. The team checks availability and replies with a quote or next step. A calendar invitation follows only once you've both agreed.</p>
       </aside>
       <div class="book-main">
         <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
+        <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
         <form class="form" id="book-form" data-form="book" data-result="book-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
@@ -727,7 +737,7 @@
 </div>
 
 <!-- ============================== PARTNER ============================== -->
-<div class="page" id="page-partner" data-route="partner" hidden>
+<div class="page" id="partner" data-route="partner" hidden>
   <header class="wrap page-head">
     <div class="stack">
       <p class="eyebrow ruled">Partner with Paul</p>
@@ -751,7 +761,7 @@
   </section>
   <section class="band coal" aria-labelledby="partner-form-title">
     <div class="wrap book">
-      <aside class="book-aside" style="position:static">
+      <aside class="book-aside" style="position:static" aria-label="How we work">
         <p class="eyebrow ruled">How we work</p>
         <ul class="principles">
           <li>{{I:check}}<span>Sponsorship is always disclosed, on screen and on the page.</span></li>
@@ -809,16 +819,16 @@
 </div>
 
 <!-- ============================== GALLERY ============================== -->
-<div class="page" id="page-gallery" data-route="gallery" hidden>
+<div class="page" id="gallery" data-route="gallery" hidden>
   <header class="wrap page-head">
     <div class="stack">
       <p class="eyebrow ruled">Gallery</p>
       <h1 class="h1 page-title" tabindex="-1">In the <em>frame.</em></h1>
-      <p class="lead">Portraits, conversations, production moments and the studio. Select any image to view it full size, then swipe or use the arrow keys.</p>
+      <p class="lead">Portraits, conversations, production moments and the studio.<span class="js-only"> Select any image to view it full size, then swipe or use the arrow keys.</span></p>
     </div>
   </header>
   <div class="wrap band" style="padding-top:0">
-    <div class="chips" id="gallery-chips" role="group" aria-label="Filter the gallery">
+    <div class="chips js-only" id="gallery-chips" role="group" aria-label="Filter the gallery">
       <span class="pill" aria-hidden="true"></span>
       <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-cat="portraits" aria-pressed="false">Portraits</button>
@@ -828,13 +838,21 @@
       <button class="chip" type="button" data-cat="studio" aria-pressed="false">Studio</button>
     </div>
     <ul class="g-grid" id="gallery-grid" style="margin-top:28px"></ul>
+    <ul class="g-grid g-static nojs-only" style="margin-top:28px">
+      <li class="g-item wide"><figure class="g-fig">{{PIC:paul-mnisi-beret-portrait|50% 40%}}<figcaption class="g-cap">Official profile portrait</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig">{{PIC:paul-mnisi-culture-connector|60% 35%}}<figcaption class="g-cap">The Culture Connector</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig">{{PIC:paul-mnisi-behind-the-scenes|45% 30%}}<figcaption class="g-cap">On set</figcaption></figure></li>
+      <li class="g-item portrait"><figure class="g-fig">{{PIC:culture-files-listening-closeup|45% 27%}}<figcaption class="g-cap">Listening</figcaption></figure></li>
+      <li class="g-item g-brand portrait" aria-hidden="true">{{MARK:full|pm-mark}}<p>Paul Mnisi</p></li>
+    </ul>
+    <p class="muted small nojs-only" style="margin-top:20px">Every other photograph appears on the pages above.</p>
     <template id="g-brand-tpl">{{MARK:full|pm-mark}}<p>Paul Mnisi</p></template>
     <p class="muted small" style="margin-top:24px">Most images here are concept imagery for this draft and are replaced with approved photography, with photographer credits, before launch.</p>
   </div>
 </div>
 
 <!-- ============================== PRESS ============================== -->
-<div class="page" id="page-press" data-route="press" hidden>
+<div class="page" id="press" data-route="press" hidden>
   <header class="wrap page-head with-figure">
     <div class="stack">
       <p class="eyebrow ruled">Press and media kit</p>
@@ -842,18 +860,18 @@
       <p class="lead">Biographies, facts and portraits for articles, programmes and event materials.</p>
       <div class="row"><span class="tag tag-verify">Draft · awaiting Paul's approval</span></div>
     </div>
-    <figure class="portrait-real r-4x5" style="overflow:hidden"><img data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:48% 30%"></figure>
+    <figure class="portrait-real r-4x5" style="overflow:hidden"><img src="{{IMG:paul-mnisi-beret-portrait}}" data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:48% 30%"></figure>
   </header>
   <section class="band-tight" aria-labelledby="bios-title">
     <div class="wrap two-col">
       <div class="stack"><p class="eyebrow ruled">Biographies</p><h2 class="h2" id="bios-title">Copy-ready bios</h2></div>
       <div class="stack" style="--s:1.5rem">
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm" type="button" data-copy="bio-short">{{I:copy}}<span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short">{{I:copy}}<span>Copy</span></button></div>
           <p id="bio-short" class="muted">Paul Mnisi is a South African broadcaster, MC, composer and DJ. Born in Katlehong, he has been on air since 1995, was part of YFM's founding on-air team, and today presents The Drive Connection and Space and Time on Radio 2000, as well as the podcast House of Sankofa.</p>
         </div>
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm" type="button" data-copy="bio-long">{{I:copy}}<span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-long">{{I:copy}}<span>Copy</span></button></div>
           <p id="bio-long" class="muted">Paul Mvulane Mnisi is a South African broadcaster whose work spans radio, music production, MC work, television, print and DJing. Born in Katlehong, he began presenting at 17 on Ecovision in 1995, reported and read news for Voice of Soweto, and in 1997 joined YFM's founding on-air team, where he created Rap Activity Jam and the Word of Mouth poetry feature. He presented on Channel O and Jam Alley on SABC1, then edited Ymag, which won best youth magazine at the Sappi Pica Awards two years running. He received the Arts and Culture Trust Award in 2003. A composer, he has released two albums of his Azanian Pulse concept with musicians including Zim Ngqawana, Moses Khumalo, Madosini and Pops Mohamed, and has performed and presented in ten countries. His radio work since includes Powerburo on Power FM, the award-winning Home Run on Vision View Sports Radio and, on Radio 2000, Indaba Yengoma, The Drive Connection and Space and Time. He also hosts the podcast House of Sankofa.</p>
         </div>
       </div>
@@ -879,7 +897,7 @@
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow ruled">Photography</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">The first portrait is from Paul's official profile. The others are concept images for this draft, to be replaced with approved, credited photography.</p></div>
       <div class="cards">
-        <figure class="stack" style="--s:.6rem"><div class="media r-4x5" style="background:#000"><img data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async" style="object-position:48% 30%"></div><figcaption class="small muted">Official profile portrait</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media r-4x5" style="background:#000"><img src="{{IMG:paul-mnisi-beret-portrait}}" data-k="paul-mnisi-beret-portrait" width="508" height="326" alt="Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background." decoding="async" style="object-position:48% 30%"></div><figcaption class="small muted">Official profile portrait</figcaption></figure>
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5">{{PIC:paul-mnisi-press-portrait|45% 30%}}</div><figcaption class="small muted">Concept image · studio portrait</figcaption></figure>
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5">{{PIC:paul-mnisi-booking-portrait|45% 18%}}</div><figcaption class="small muted">Concept image · on stage</figcaption></figure>
       </div>
@@ -888,7 +906,7 @@
 </div>
 
 <!-- ============================== CONTACT ============================== -->
-<div class="page" id="page-contact" data-route="contact" hidden>
+<div class="page" id="contact" data-route="contact" hidden>
   <section class="hero hero-sm" aria-labelledby="contact-title">
     <div class="hero-media">{{PIC:paul-mnisi-contact-background|80% 30%|hi|deco}}</div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -903,7 +921,7 @@
   </section>
   <section class="band" aria-labelledby="contact-form-title">
     <div class="wrap book">
-      <aside class="book-aside" style="position:static">
+      <aside class="book-aside" style="position:static" aria-label="Find Paul">
         <p class="eyebrow ruled">Find Paul</p>
         <div class="socials">
           <a href="https://www.instagram.com/mnisi_wemvula/" target="_blank" rel="noopener">@mnisi_wemvula <span>Instagram</span></a>
@@ -954,7 +972,7 @@
 </div>
 
 <!-- ============================== POLICIES ============================== -->
-<div class="page" id="page-policies" data-route="policies" hidden>
+<div class="page" id="policies" data-route="policies" hidden>
   <header class="wrap page-head">
     <div class="stack">
       <p class="eyebrow ruled">Policies</p>
@@ -964,7 +982,7 @@
   </header>
   <div class="wrap band" style="padding-top:0">
     <div class="prose" style="max-width:72ch">
-      <section class="policy" id="sec-privacy" aria-labelledby="pol-privacy">
+      <section class="policy" id="privacy" aria-labelledby="pol-privacy">
         <h2 class="h2" id="pol-privacy">Privacy notice</h2>
         <h3>What we collect</h3>
         <p>The details you give us in the booking, partnership, contact and Culture List forms: your name, email address, phone number if you add it, organisation, and the event or project details you share.</p>
@@ -977,15 +995,15 @@
         <h3>Your rights</h3>
         <p>Under South Africa's Protection of Personal Information Act (POPIA), you can ask to see, correct or delete your information, and object to its use. The Information Officer's contact details are added before launch.</p>
       </section>
-      <section class="policy" id="sec-cookies" aria-labelledby="pol-cookies">
+      <section class="policy" id="cookies" aria-labelledby="pol-cookies">
         <h2 class="h2" id="pol-cookies">Cookies</h2>
         <p>This preview sets no cookies and loads no analytics. If analytics are added, they load only after you agree, and you can change your choice at any time.</p>
       </section>
-      <section class="policy" id="sec-terms" aria-labelledby="pol-terms">
+      <section class="policy" id="terms" aria-labelledby="pol-terms">
         <h2 class="h2" id="pol-terms">Terms of use</h2>
         <p>Terms for using the site, booking enquiries and any ticket sales are published here after legal review. An enquiry is never a confirmed booking.</p>
       </section>
-      <section class="policy" id="sec-accessibility" aria-labelledby="pol-a11y">
+      <section class="policy" id="accessibility" aria-labelledby="pol-a11y">
         <h2 class="h2" id="pol-a11y">Accessibility</h2>
         <p>We aim to meet WCAG 2.2 AA. The site supports keyboard navigation, visible focus, screen readers, text resizing, and reduced motion, transparency and higher contrast settings. If something doesn't work for you, tell us through the <a class="textlink" href="#contact">contact page</a> and we'll fix it.</p>
       </section>
@@ -1018,7 +1036,7 @@
       <a class="btn btn-quiet" id="share-link" href="#" target="_blank" rel="noopener" hidden>{{I:share}}<span>Share on WhatsApp</span></a>
       <button class="btn btn-quiet" type="button" id="download-btn" hidden>{{I:download}}<span>Download this website</span><span class="opt">HTML</span></button>
     </div>
-    <div class="foot-grid">
+    <div class="foot-grid" id="site-index">
       <div class="stack" style="--s:1rem">
         <p class="eyebrow">Paul Mnisi · We Mvula</p>
         <p class="muted small" style="max-width:26rem">Broadcaster, MC, producer and DJ. Connecting the culture that shaped South Africa with the people making what comes next.</p>

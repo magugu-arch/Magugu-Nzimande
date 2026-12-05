@@ -9,28 +9,18 @@
   const IMG = {{IMG_META}};
   const ICON = {{ICON_JSON}};
 
-  /* Images travel inside this file. Each is decoded once into a blob URL and
-     shared by every <img> that shows it. The hero is inline so it paints first,
-     and its phone crop rides in the <source>, so neither is stored twice. */
+  /* Images travel inside this file, each already in the <img> that shows it, so they
+     appear even where no script runs (a phone's file preview). Anything the script draws
+     later (the gallery, the lightbox, story cards) borrows the same data by name. */
   const SRC = {};
-  const toBlobUrl = (d) => {
-    try {
-      const comma = d.indexOf(',');
-      const type = d.slice(5, d.indexOf(';'));
-      const bin = atob(d.slice(comma + 1));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([bytes], { type }));
-    } catch (_) { return d; }
-  };
   (function loadImages() {
     const dataEl = document.getElementById('img-data');
     const raw = dataEl ? JSON.parse(dataEl.textContent) : {};
-    for (const k in raw) SRC[k] = toBlobUrl(raw[k]);
     if (dataEl) dataEl.remove();
+    $$('img[data-k][src]').forEach((img) => { if (!SRC[img.dataset.k]) SRC[img.dataset.k] = img.getAttribute('src'); });
     const hero = document.getElementById('hero-img');
-    if (hero) SRC['paul-mnisi-home-hero'] = toBlobUrl(hero.getAttribute('src'));
-    $$('img[data-k]').forEach((img) => { if (SRC[img.dataset.k]) img.src = SRC[img.dataset.k]; });
+    if (hero) SRC['paul-mnisi-home-hero'] = hero.getAttribute('src');
+    for (const k in raw) if (!SRC[k]) SRC[k] = raw[k];
   })();
 
   const mqMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -248,6 +238,7 @@
       ? list.map((s) => storyCard(s)).join('')
       : '<div class="panel"><p class="muted">No stories in this series yet. New episodes appear here as soon as they are published.</p></div>';
     const intro = $('#series-intro');
+    $('#stories-all-title').hidden = filter !== 'all';
     if (filter === 'all') intro.hidden = true;
     else {
       const se = SERIES[filter];
@@ -397,17 +388,17 @@
   --------------------------------------------------------------------------- */
   const pages = Object.fromEntries($$('[data-route]').map((el) => [el.dataset.route, el]));
   const ALIAS = {
-    'culture-list': { page: 'home', anchor: 'sec-culture-list' },
-    'on-air': { page: 'home', anchor: 'sec-onair' },
-    intro: { page: 'home', anchor: 'sec-intro' },
-    now: { page: 'about', anchor: 'sec-now' },
-    stages: { page: 'about', anchor: 'sec-stages' },
+    'culture-list': { page: 'home', anchor: 'culture-list' },
+    'on-air': { page: 'home', anchor: 'on-air' },
+    intro: { page: 'home', anchor: 'intro' },
+    now: { page: 'about', anchor: 'now' },
+    stages: { page: 'about', anchor: 'stages' },
     'book-dj': { page: 'book', preset: 'DJ set or live performance' },
     'book-voice': { page: 'book', preset: 'Voice-over' },
-    privacy: { page: 'policies', anchor: 'sec-privacy' },
-    cookies: { page: 'policies', anchor: 'sec-cookies' },
-    terms: { page: 'policies', anchor: 'sec-terms' },
-    accessibility: { page: 'policies', anchor: 'sec-accessibility' },
+    privacy: { page: 'policies', anchor: 'privacy' },
+    cookies: { page: 'policies', anchor: 'cookies' },
+    terms: { page: 'policies', anchor: 'terms' },
+    accessibility: { page: 'policies', anchor: 'accessibility' },
   };
   function resolve() {
     let h = location.hash.slice(1);

@@ -1070,6 +1070,26 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .pull, .signoff, .values .word, .ticker li em, .menu-list a span, .menu-list a::before, .services > div::before,
 .serif-title, .dropcap::first-letter { font-variant-numeric: lining-nums; }
 
+/* Without scripts. iPhone opens a file sent in WhatsApp or Mail in Quick Look, and Android
+   often opens one in its HTML viewer; neither runs scripts. There every page stands one after
+   another as a single long page, each link jumps to its place in it, the Menu button jumps to the
+   index of pages in the footer, and controls that need script step aside. */
+.nojs-only { display: none !important; }
+html:not(.js) .nojs-only { display: block !important; }
+html:not(.js) .menu-btn.nojs-only { display: inline-flex !important; text-decoration: none; }
+html:not(.js) .series-list.nojs-only, html:not(.js) .g-static.nojs-only { display: grid !important; }
+html:not(.js) .js-only { display: none !important; }
+html:not(.js) .page[hidden]:not(#page-story):not(#page-notfound) { display: block !important; }
+html:not(.js) .page:not(#home):not(#page-story):not(#page-notfound) { border-top: 1px solid var(--line-gold); }
+html:not(.js) .topbar { --edge: 1; }
+.anchor { display: block; height: 0; }
+.series-list { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.series-list li { display: flex; flex-direction: column; gap: .7rem; padding-top: 1.4rem; border-top: 1px solid var(--line-gold); }
+.series-list .serif-title { margin: 0; font-size: clamp(1.6rem, 1.42rem + .55vw, 1.95rem); line-height: 1.1; color: var(--ivory); }
+.g-fig { position: absolute; inset: 0; margin: 0; overflow: hidden; background: var(--coal-2); }
+.g-fig picture { display: block; width: 100%; height: 100%; }
+.g-fig img { width: 100%; height: 100%; object-fit: cover; }
+
 /* Settings */
 /* Print and the transparency settings turn the glass solid: some print engines (iPhone among
    them) draw blur, translucency and soft shadows as grey blocks. */
@@ -1111,7 +1131,13 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
   .ticker-track, .scroll-cue i::after, .is-live .tally::after { animation: none !important; }
-  .ticker { overflow-x: auto; }
+  /* Still, the week's line-up wraps into rows that read without scrolling. */
+  .ticker { -webkit-mask-image: none; mask-image: none; }
+  .ticker-track { width: auto; }
+  .ticker ul { flex: 1; flex-wrap: wrap; justify-content: center; }
+  .ticker ul[aria-hidden] { display: none; }
+  .ticker li { flex-wrap: wrap; justify-content: center; row-gap: .45rem; padding: .95rem 1.25rem; white-space: normal; text-align: center; }
+  .ticker li::after { display: none; }
   .js .hero .seq { opacity: 1; transform: none; clip-path: none; animation: none; }
   /* The logo arrives as a 300 ms fade, as the specification asks, rather than drawing. */
   .js .reveal .ln, .js .hero .reveal .ln, .js .rv.in .reveal .ln { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }

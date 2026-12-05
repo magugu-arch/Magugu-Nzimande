@@ -9,9 +9,9 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
-- **Website:** `Paul_Mnisi_Website.html`, about 4.4 MB. One self-contained file with
-  every font, image and script inside it. It opens offline from email, WhatsApp or a
-  USB stick, and can be uploaded to any host as `index.html`.
+- **Website:** `Paul_Mnisi_Website.html`, about 6 MB. One self-contained file with
+  every font, image and script inside it. It opens offline from email, WhatsApp, a
+  phone's Files app or a USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
   LinkedIn, X and Facebook when the site link is shared.
 - **Source:** `src/`
@@ -30,7 +30,27 @@ Paul is not to be called that any more.
 | **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
 
 It works with a keyboard and a screen reader, respects reduced motion, reduced
-transparency and higher contrast settings, and prints cleanly.
+transparency and higher contrast settings, and prints cleanly. Every page passes
+html-validate and an axe-core check against WCAG 2.2 AA, with scripts on and off.
+
+## Opening it on a phone or from WhatsApp
+
+Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole.
+
+- **iPhone.** Tapping the file in WhatsApp, Mail or Files opens it in Quick Look,
+  which shows web pages without running scripts. The file is built for that: every
+  page appears in turn as one long page, every photograph is written into its own
+  image tag, **Menu** jumps to the index of pages at the foot, and every link inside
+  the page goes to its section. The gallery shows its photographs as a grid, and the
+  three series stand in for the sample story cards. The things that need scripts
+  (filters, lightbox, forms, copy buttons, the on-air light) are hidden in that view.
+- **Android.** Opening the file in Chrome or another browser gives the full site. A
+  plain HTML viewer shows the same long page as the iPhone.
+- **The full site** (one page at a time, the menu panel, forms) needs a browser that
+  runs scripts: a desktop browser, Chrome on Android, or the hosted address once the
+  site is live.
+- **Link previews** in WhatsApp come from the hosted share image, not from the file.
+  See *Share image and address* under Before launch.
 
 ## Build
 
@@ -42,7 +62,11 @@ node make_assets.mjs      # only after a design change: icons and the share imag
 
 Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
 build stops if any template placeholder is left unfilled. Photographs are in
-`src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`.
+`src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`. The build
+writes each photograph into every image tag that shows it, so phone previews that run
+no scripts still show it; the script reuses those for the gallery and story pages.
+Body ids match the link addresses (`#music`, `#now`, `#on-air`), so links work with
+scripts off too. Keep them matched when adding a page or section.
 
 ## Identity
 
