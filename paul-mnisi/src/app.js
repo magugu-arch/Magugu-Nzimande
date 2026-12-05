@@ -29,9 +29,7 @@
     for (const k in raw) SRC[k] = toBlobUrl(raw[k]);
     if (dataEl) dataEl.remove();
     const hero = document.getElementById('hero-img');
-    const heroSource = document.getElementById('hero-source');
     if (hero) SRC['paul-mnisi-home-hero'] = toBlobUrl(hero.getAttribute('src'));
-    if (heroSource) SRC['culture-files-vertical-promo'] = toBlobUrl(heroSource.getAttribute('srcset'));
     $$('img[data-k]').forEach((img) => { if (SRC[img.dataset.k]) img.src = SRC[img.dataset.k]; });
   })();
 
@@ -152,12 +150,12 @@
     'next-voice': [['Introduction', 'Who they are and what they make.'], ['The work', 'A close look at one piece.'], ['The process', 'How it was made, and who helped.'], ['What’s next', 'Where to find them and what they’re working on.']],
   };
   const STORIES = [
-    { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-interview-master', pos: '50% 40%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'the-origins-archive', pos: '45% 40%', format: 'Feature', tags: ['Music history', 'Archive'] },
-    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'the-next-voice-feature', pos: '50% 35%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
-    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '40% 40%', format: 'Feature', tags: ['Radio', 'Archive'] },
-    { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '50% 40%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
+    { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-interview-master', pos: '35% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'the-origins-archive', pos: '55% 25%', format: 'Feature', tags: ['Music history', 'Archive'] },
+    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'the-next-voice-feature', pos: '45% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
+    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '45% 27%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '38% 28%', format: 'Feature', tags: ['Radio', 'Archive'] },
+    { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '45% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
   const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
   const CONCEPT = 'Concept image · replaced before launch';
@@ -185,6 +183,7 @@
     { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: CONCEPT },
     { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: CONCEPT },
     { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: CONCEPT },
+    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: CONCEPT },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -314,7 +313,7 @@
   let galleryList = GALLERY;
   // Where a view's frames leave one gap in the grid, the monogram closes it. The dense grid
   // places this last tile in the first space it fits.
-  const GALLERY_FILL = { all: 'wide', conversations: 'portrait', live: 'portrait' };
+  const GALLERY_FILL = { portraits: 'wide', conversations: 'portrait', live: 'portrait' };
   const galleryMark = ($('#g-brand-tpl') || { innerHTML: '' }).innerHTML;
   function renderGallery() {
     galleryList = galleryCat === 'all' ? GALLERY : GALLERY.filter((g) => g.cat === galleryCat);

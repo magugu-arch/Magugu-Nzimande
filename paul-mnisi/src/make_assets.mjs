@@ -30,16 +30,16 @@ body { display: grid; place-items: center; color: ${GOLD}; }
 </style></head><body>${brand[cut]}</body></html>`;
 
 // The link preview: the primary arrangement on the left (the wordmark drawn large enough to
-// read in a chat thumbnail), the official beret portrait on the right.
+// read in a chat thumbnail), the beret portrait from the concept set filling the frame, Paul on the right.
 const share = `<!doctype html><html><head><style>${faces}
 html, body { width: 1200px; height: 630px; background: ${INK}; overflow: hidden; }
-.photo { position: absolute; right: 0; top: 0; height: 630px; width: 640px; background: #000 url(${img('paul-mnisi-beret-portrait.webp', 'image/webp')}) 40% 35% / cover no-repeat; }
-.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, ${INK} 0%, rgba(14,13,11,.8) 14%, rgba(14,13,11,0) 44%), linear-gradient(0deg, ${INK} 0%, rgba(14,13,11,0) 26%); }
-.copy { position: absolute; left: 0; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
+.photo { position: absolute; inset: 0; background: #000 url(${img('paul-mnisi-culture-connector.webp', 'image/webp')}) 100% 0% / cover no-repeat; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, ${INK} 0%, rgba(14,13,11,.75) 28%, rgba(14,13,11,0) 42%); }
+.copy { position: absolute; left: 0; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
 .pm-mark { width: 250px; height: auto; color: ${GOLD}; }
 .pm-wordmark { width: 390px; height: auto; color: ${IVORY}; margin-top: 4px; }
-.eyebrow { display: flex; align-items: center; gap: 20px; font: 550 20px/1 "Jost"; letter-spacing: .26em; text-transform: uppercase; color: ${GOLD}; }
-.eyebrow::before, .eyebrow::after { content: ""; width: 48px; height: 1.5px; background: ${GOLD}; opacity: .8; }
+.eyebrow { display: flex; align-items: center; gap: 16px; font: 550 20px/1 "Jost"; letter-spacing: .26em; text-transform: uppercase; color: ${GOLD}; }
+.eyebrow::before, .eyebrow::after { content: ""; width: 28px; height: 1.5px; background: ${GOLD}; opacity: .8; }
 .tag { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border: 1.5px solid rgba(242,237,227,.36); font: 550 17px/1 "Jost"; letter-spacing: .2em; text-transform: uppercase; color: ${IVORY}; }
 .tag i { width: 12px; height: 12px; border-radius: 50%; background: #E5533A; box-shadow: 0 0 12px rgba(229,83,58,.8); }
 </style></head><body>

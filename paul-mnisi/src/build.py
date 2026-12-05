@@ -29,20 +29,21 @@ FONTS = HERE / "fonts"
 
 # Width, height and description for every photograph. Alt text says what is in the frame.
 IMAGES = {
-    "paul-mnisi-home-hero": (1672, 941, "Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio with soft amber lights behind him."),
-    "paul-mnisi-about-portrait": (900, 1125, "Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt against a warm brown backdrop."),
-    "culture-files-interview-master": (1600, 900, "Paul Mnisi in a leather armchair, gesturing as he talks with a guest across a low table in a studio lined with records."),
-    "culture-files-listening-closeup": (900, 1125, "Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him."),
-    "the-origins-archive": (1600, 900, "Paul Mnisi studying a vinyl record at a desk covered with cassettes, photographs and notebooks."),
-    "the-next-voice-feature": (1440, 810, "Paul Mnisi taking notes while a young creative speaks, in a music studio with a drum kit and keyboards behind them."),
-    "paul-mnisi-radio-heritage": (1440, 810, "Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a mixing console."),
-    "paul-mnisi-live-moderation": (1440, 810, "Paul Mnisi speaking into a handheld microphone from a leather armchair on stage, in conversation with a host, an audience in the foreground."),
-    "paul-mnisi-booking-portrait": (1000, 1250, "Paul Mnisi standing with a handheld microphone, mid-gesture, against a warm blurred venue."),
-    "paul-mnisi-behind-the-scenes": (1440, 810, "Paul Mnisi in conversation on a film set, a cinema camera in the foreground and crew behind him."),
-    "culture-files-vertical-promo": (900, 1600, "Close-up of Paul Mnisi seated behind a podcast microphone, looking off camera."),
-    "paul-mnisi-contact-background": (1440, 810, "Paul Mnisi seated on the right of the frame against a dark background with a single warm light."),
-    "paul-mnisi-press-portrait": (900, 1125, "Head-and-shoulders portrait of Paul Mnisi in a black jacket and white shirt against a grey backdrop."),
-    "paul-mnisi-partnership-workshop": (1600, 900, "Paul Mnisi at a table with three creative collaborators, reviewing photographs, colour swatches and a tablet."),
+    "paul-mnisi-home-hero": (1920, 1080, "Paul Mnisi in a dark jacket and black crewneck, seated in a leather chair in a warmly lit studio, looking just off camera, amber lamps behind him."),
+    "paul-mnisi-about-portrait": (1000, 1250, "Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop."),
+    "culture-files-interview-master": (1600, 900, "Paul Mnisi in a white shirt, gesturing from a leather armchair as he talks with a guest across a low table, in a studio lined with records."),
+    "culture-files-listening-closeup": (1000, 1250, "Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him."),
+    "the-origins-archive": (1600, 900, "Paul Mnisi at a desk lit by a brass lamp, studying a vinyl record among cassettes, old photographs and open notebooks."),
+    "the-next-voice-feature": (1600, 900, "Paul Mnisi taking notes while a young creative speaks across a round table, in a music studio with a drum kit and keyboard behind them."),
+    "paul-mnisi-radio-heritage": (1600, 900, "Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console."),
+    "paul-mnisi-live-moderation": (1600, 900, "Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground."),
+    "paul-mnisi-booking-portrait": (1000, 1250, "Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue."),
+    "paul-mnisi-behind-the-scenes": (1600, 900, "Paul Mnisi in conversation with a director on a film set, a cinema camera in the foreground and crew behind them."),
+    "culture-files-vertical-promo": (900, 1600, "Paul Mnisi in a white shirt, seated behind a podcast microphone in a dark studio, looking just off camera."),
+    "paul-mnisi-contact-background": (1600, 900, "Paul Mnisi seated in a leather chair on the right of the frame, against a dark background lit by a single warm lamp."),
+    "paul-mnisi-press-portrait": (1000, 1250, "Head-and-shoulders portrait of Paul Mnisi in a black jacket and open-collared white shirt against a grey backdrop."),
+    "paul-mnisi-culture-connector": (1600, 900, "Paul Mnisi in a black beret and black shirt, touching the brim and looking into the camera, warmly lit against a black background."),
+    "paul-mnisi-partnership-workshop": (1600, 900, "Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet."),
     # Studio still lifes: concept imagery for atmosphere, with no people in frame.
     "studio-microphone": (2000, 848, "A quiet studio at dusk: a microphone with a pop filter, headphones hanging from the stand and a lamp lit on the desk by the window."),
     "listening-still-life": (1000, 1250, "Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table."),
@@ -52,7 +53,7 @@ IMAGES = {
     "paul-mnisi-beret-portrait": (508, 326, "Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background."),
 }
 # These two ride inline in the hero's <picture>, so the JSON bundle skips them.
-INLINE = {"paul-mnisi-home-hero", "culture-files-vertical-promo"}
+INLINE = {"paul-mnisi-home-hero"}
 
 _SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>'
 _SQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{}</svg>'

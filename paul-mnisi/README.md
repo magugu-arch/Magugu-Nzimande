@@ -9,7 +9,7 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
-- **Website:** `Paul_Mnisi_Website.html`, about 1.5 MB. One self-contained file with
+- **Website:** `Paul_Mnisi_Website.html`, about 2.2 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp or a
   USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
@@ -76,12 +76,20 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
 
 ## Photography
 
-- **Every photograph from the earlier site is here**, all fourteen. The earlier site's
-  "RP" logo is not: it belonged to the name Paul has retired.
-- **Sharper copies.** Five were replaced with the higher-resolution versions supplied in
-  December 2026: the Culture Files set, the Origins archive, the booking portrait, the
-  creative workshop and the vertical promo. A white on-screen icon in the bottom-left
-  corner of the Culture Files frame was painted out.
+- **The concept set.** All fifteen frames in the *Paul Mnisi Cinematic Image Prompt
+  Book* were generated in December 2026 from a reference photograph of Paul, at 2K. They
+  replace the fourteen photographs carried over from the earlier site, under the same file
+  names, so every placement, crop and caption stays where it was. The prompt book itself is
+  not stored in this repository. The earlier site's "RP" logo is not used: it belonged to the
+  name Paul has retired.
+- **The fifteenth frame**, Paul in a black beret against black (`paul-mnisi-culture-connector`),
+  is the link-preview image (`paul-mnisi-share.jpg`) and closes the *Portraits* set in the gallery.
+- **Phones.** The home cover uses the same landscape portrait on every screen, cropped to Paul
+  on a phone so the monogram sits on his black crewneck. The vertical promo frame now appears
+  only in the home page's *Culture Files* card and in the gallery.
+- **Crops follow the faces.** Each placement's `object-position` (in `body.html`, and `pos` in
+  `STORIES` in `app.js`) is set to where Paul is in that frame. Recheck them if a photograph is
+  replaced with one framed differently.
 - **Five studio still lifes** (no people in frame) set the atmosphere where a page had
   no photograph of its own:
 
@@ -103,9 +111,11 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
 
 ### Inputs needed from Paul or the team
 
-1. **Photography.** Only the beret portrait comes from Paul's official profile. Every
-   other image is a concept image and is labelled as one in the gallery and in the
-   captions on the About, Music and Press pages. Replace them with commissioned or approved photographs
+1. **Photography.** Only the beret portrait on the About and Press pages
+   (`paul-mnisi-beret-portrait`, first in the gallery) comes from Paul's official profile. Every other image, the link-preview image included, is a generated
+   concept image and is labelled as one in the gallery and in the captions on the About,
+   Music and Press pages. Paul and the team should approve the likeness before anyone
+   outside the team sees the draft. Replace them with commissioned or approved photographs
    (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
 2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
    currently open a search. Send the exact page and channel addresses.

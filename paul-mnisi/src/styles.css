@@ -306,7 +306,8 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 }
 @media (max-width: 899px) {
   .hero-home .hero-media { bottom: 40%; }
-  .hero-home .hero-media img { object-position: 50% 12%; }
+  /* The landscape portrait, cropped to Paul: the monogram then sits on his black crewneck. */
+  .hero-home .hero-media img { object-position: 90% 0%; }
   .hero-home .hero-shade { background: linear-gradient(180deg, rgba(14, 13, 11, .72) 0, rgba(14, 13, 11, 0) 150px), linear-gradient(0deg, var(--ink) 0%, var(--ink) 44%, rgba(14, 13, 11, .84) 56%, rgba(14, 13, 11, 0) 73%); }
   .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--nav-h) + 28vh); padding-bottom: 40px; }
   .hero-home .hero-copy .stack { --s: 1.2rem; }
@@ -315,7 +316,8 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
   .hero-home .rail, .hero-home .scroll-cue { display: none; }
 }
 @media (max-width: 719px) {
-  .hero-home .hero-media img { object-position: 50% 0%; }
+  /* A little headroom under the top bar; the photograph fades in from the ink above it. */
+  .hero-home .hero-media { top: 20px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px); mask-image: linear-gradient(180deg, transparent 0, #000 56px); }
   /* On a phone the chip earns its place in the cover only while Paul is on air. */
   .hero-home .onair-chip:not(.is-live) { display: none; }
 }
@@ -518,8 +520,11 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 
 /* Split CTA tiles */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-.split .pillar { aspect-ratio: 4 / 3.4; }
-@media (max-width: 799px) { .split { grid-template-columns: minmax(0, 1fr); } .split .pillar { aspect-ratio: 4 / 4.3; } }
+/* Tall enough that the copy sits below Paul's collar, on the darker half of the frame. */
+.split .pillar { aspect-ratio: 4 / 3.9; }
+/* Paul wears a white shirt in both frames: a deeper shade keeps the gold labels legible on it. */
+.split .pillar::after { background: linear-gradient(0deg, rgba(14, 13, 11, .96) 0%, rgba(14, 13, 11, .86) 46%, rgba(14, 13, 11, .5) 62%, rgba(14, 13, 11, 0) 82%); }
+@media (max-width: 799px) { .split { grid-template-columns: minmax(0, 1fr); } .split .pillar { aspect-ratio: 4 / 5; } }
 
 /* Panels and notes */
 .panel { border: 1px solid var(--line); background: var(--coal); padding: clamp(24px, 3vw, 38px); }
