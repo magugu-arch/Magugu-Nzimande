@@ -89,11 +89,11 @@ editorial; only what floats above it is rounded.
   over photographs and the lightbox controls are glass too. Each has a lit rim, brightest at
   the top left with a gold catch at the bottom right. The selected filter is a polished
   ivory lens.
-- **Buttons are capsules.** Gold buttons are polished metal: a lacquer highlight across the
-  top, a darker lip underneath, and a sheen that crosses them under the pointer. Colour sits
-  on a solid layer, never on the glass. Every other button is clear glass, almost untinted,
-  with bright top and bottom edges and a soft shadow. Over a photograph it keeps a little
-  tint so the type stays readable.
+- **Buttons are clear-glass capsules.** The main action (*Book Paul*, *Enter the stories*, the
+  form buttons) is gold glass: clear glass warmed with a thin wash of gold, a gold rim, gold
+  lettering and gold light pooling at the base, with a gleam that crosses it under the pointer.
+  Every other button is clear glass, almost untinted, with bright top and bottom edges and a
+  soft shadow. Over a photograph it keeps a little tint so the type stays readable.
 - **Light follows the pointer.** A soft highlight moves with the pointer across the glass and
   gold buttons. On a phone it appears where the finger lands.
 - **Forms.** Fields are recessed wells with rounded corners and a gold glow when in use. The
@@ -167,8 +167,9 @@ editorial; only what floats above it is rounded.
    formats. Story pages hold sample content until the first episodes exist.
 7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts
    used at each size and the legibility changes listed under *Identity*. Ask them to check
-   the glass as well: the capsule buttons (the site's buttons were square-cut until now) and
-   the glass seal around the monogram in the footer.
+   the glass as well: the capsule buttons (the site's buttons were square-cut until now), the
+   main action in gold glass with gold lettering instead of solid gold, and the glass seal
+   around the monogram in the footer.
 
 ### Technical steps
 
