@@ -9,7 +9,7 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
-- **Website:** `Paul_Mnisi_Website.html`, about 1.6 MB. One self-contained file with
+- **Website:** `Paul_Mnisi_Website.html`, about 1.5 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp or a
   USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
@@ -20,7 +20,7 @@ Paul is not to be called that any more.
 
 | Page | What it does |
 | --- | --- |
-| **Home** | Full-bleed hero with PAUL in Bodoni capitals and *Mnisi* in champagne italic, an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
+| **Home** | A cover: the Ripple monogram draws itself above the PAUL MNISI · WE MVULA wordmark, beside Paul's portrait, with an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
 | **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
 | **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
@@ -37,18 +37,40 @@ transparency and higher contrast settings, and prints cleanly.
 ```bash
 cd paul-mnisi/src
 python3 build.py          # writes ../Paul_Mnisi_Website.html (needs Pillow)
-node make_assets.mjs      # only after a design change: icons and the share image (needs Playwright)
+node make_assets.mjs      # only after a design change: icons and the share image (needs Playwright and Python 3)
 ```
 
 Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
 build stops if any template placeholder is left unfilled. Photographs are in
 `src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`.
 
-The look is a premium editorial magazine: deep ink, ivory and champagne, with fine
-hairlines and one clay accent for the main buttons. Fonts are **Bodoni Moda** (name
-and headlines, with optical sizing and italic accents) and **Instrument Sans** (text
-and spaced capital labels, condensed for the departures board). Both are under the
-SIL Open Font License; the licences are in `src/fonts/`.
+## Identity
+
+The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, December
+2026). The specification PDF itself is not stored in this repository.
+
+- **Logo.** The Ripple monogram (a lowercase p inside the arches of an m, every stroke
+  three parallel lines) is rebuilt in `src/brand.py` from the specification's own
+  geometry, including the crossing where the right arch passes behind the left. The
+  PAUL MNISI / WE MVULA wordmark is the supplied artwork, stored as outlines in
+  `src/brand/wordmark.json`; it is never retyped.
+- **Cuts by size, as specified.** The one-line favicon cut in the top bar and the 32 px
+  icon, the two-line compact cut for the touch icons, the full three-line cut in the
+  hero, the music section and the 512 px icon. The footer closes with the horizontal
+  lockup exactly as supplied; on phones it switches to the stacked arrangement.
+- **Logo reveal.** On first load the monogram draws itself in 1.4 s, line by line, as the
+  specification describes. With Reduce Motion on, it fades in over 300 ms instead.
+- **Colour.** Night Ink `#0E0D0B`, Ivory `#F2EDE3`, Storm Charcoal `#232323` and
+  Mvula Gold `#C6A15B`, with deep gold `#7A5F2A` for gold type on Ivory.
+- **Type.** **Cormorant Garamond** for headlines and quotes, **Jost** for the name, labels
+  and all reading text. Both are under the SIL Open Font License; the licences are in
+  `src/fonts/`.
+- **Changes made for legibility on a phone.** Reading text is Jost Medium (500), not the
+  specification's Light, and no text is smaller than 13 px. Smaller Cormorant titles use
+  Semibold, and all Cormorant figures are lining. Where the full lockup would make
+  WE MVULA too small to read, the monogram is paired with the wordmark drawn larger.
+- The old Mnisi We Mvula badge is retired; the music pages now show the monogram.
+- The back-cover arch pattern runs along the top of the footer.
 
 ## Before launch
 
@@ -68,6 +90,8 @@ SIL Open Font License; the licences are in `src/fonts/`.
    Mohamed, Sibongile Khumalo, Würzburg. Check they match what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
+7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts
+   used at each size and the legibility changes listed under *Identity*.
 
 ### Technical steps
 

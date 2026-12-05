@@ -3,7 +3,7 @@
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
-    <a class="wordmark" href="#home" aria-label="Paul Mnisi, home"><b>Paul Mnisi</b><span>The Culture Connector</span></a>
+    <a class="wordmark" href="#home" aria-label="Paul Mnisi, home">{{MARK:favicon|pm-mark}}<span class="wm"><b>Paul Mnisi</b><small>The Culture Connector</small></span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#stories" data-nav="stories">Stories</a>
       <a href="#music" data-nav="music">Music</a>
@@ -20,7 +20,7 @@
 
 <!-- ============================== HOME ============================== -->
 <div class="page" id="page-home" data-route="home">
-  <section class="hero" aria-labelledby="home-title">
+  <section class="hero hero-home" aria-labelledby="home-title">
     <div class="hero-media" id="hero-media">
       <picture>
         <source media="(max-width: 719px)" srcset="{{IMG:culture-files-vertical-promo}}" width="760" height="1350" id="hero-source">
@@ -32,10 +32,13 @@
     <div class="wrap hero-copy">
       <div class="stack">
         <a class="onair-chip seq" style="--d:0" href="#on-air" data-onair-chip><span class="tally" aria-hidden="true"></span><span data-onair-text>Radio 2000 · weekdays 15:00 to 18:00</span></a>
-        <p class="eyebrow ruled seq" style="--d:90">Memory with a purpose</p>
-        <h1 class="hero-name page-title" id="home-title" tabindex="-1"><span class="ln solid seq" style="--d:120">Paul</span> <span class="ln turn seq" style="--d:300">Mnisi</span></h1>
-        <p class="lead seq" style="--d:460">On air since 1995, Paul tells the <strong>stories that shaped South African culture</strong>, and makes room for the <strong>people making what comes next</strong>.</p>
-        <div class="hero-actions seq" style="--d:600">
+        <div class="hero-brand">
+          {{MARK:full|pm-mark reveal|reveal}}
+          <h1 class="hero-name page-title seq" style="--d:760" id="home-title" tabindex="-1"><span class="sr-only">Paul Mnisi</span>{{WORDMARK:pm-wordmark}}</h1>
+        </div>
+        <p class="eyebrow flank seq" style="--d:900">Memory with a purpose</p>
+        <p class="lead seq" style="--d:1000">On air since 1995, Paul tells the <strong>stories that shaped South African culture</strong>, and makes room for the <strong>people making what comes next</strong>.</p>
+        <div class="hero-actions seq" style="--d:1120">
           <a class="btn btn-primary" href="#stories" data-dir="down">Enter the stories {{I:se}}</a>
           <a class="btn btn-line" href="#book">Book Paul {{I:ne}}</a>
         </div>
@@ -229,10 +232,10 @@
 
   <section class="band music-band" aria-labelledby="music-teaser-title">
     <div class="wrap music">
-      <div class="disc rv">
-        <span class="groove" aria-hidden="true"></span>
-        <span class="badge spin" role="img" aria-label="Mnisi We Mvula logo: We don't play music. We pray music."></span>
-      </div>
+      <figure class="mark-figure rv">
+        <div class="mark-frame">{{MARK:full|pm-mark reveal|reveal}}</div>
+        <figcaption>Mvula is rain in isiZulu. The monogram turns that word into a drawing.</figcaption>
+      </figure>
       <div class="stack rv" style="--i:1">
         <p class="eyebrow ruled">The music</p>
         <h2 class="h2" id="music-teaser-title">Mnisi We Mvula</h2>
@@ -356,9 +359,9 @@
       <p class="lead">Mnisi We Mvula is the name on Paul's music: records, remixes, DJ sets and live performance.</p>
       <div class="row"><a class="btn btn-primary" href="#book-dj">Book a DJ set {{I:ne}}</a><a class="btn btn-quiet" href="#stages">See the stages {{I:se}}</a></div>
     </div>
-    <figure class="disc" style="justify-self:center">
-      <span class="groove" aria-hidden="true"></span>
-      <span class="badge spin" role="img" aria-label="Mnisi We Mvula logo: We don't play music. We pray music."></span>
+    <figure class="mark-figure rv">
+      <div class="mark-frame">{{MARK:full|pm-mark reveal|reveal}}</div>
+      <figcaption>Mvula is rain in isiZulu. The monogram turns that word into a drawing.</figcaption>
     </figure>
   </header>
 
@@ -989,6 +992,7 @@
 </main>
 
 <footer class="site-footer">
+  <div class="foot-pattern" aria-hidden="true"></div>
   <div class="wrap">
     <p class="signoff">The culture that shaped us. <em>The people making what comes next.</em></p>
     <div class="foot-actions">
@@ -999,7 +1003,7 @@
     </div>
     <div class="foot-grid">
       <div class="stack" style="--s:1rem">
-        <a class="wordmark" href="#home" aria-label="Paul Mnisi, home"><b>Paul Mnisi</b><span>The Culture Connector</span></a>
+        <p class="eyebrow">Paul Mnisi · We Mvula</p>
         <p class="muted small" style="max-width:26rem">Broadcaster, MC, producer and DJ. Connecting the culture that shaped South Africa with the people making what comes next.</p>
       </div>
       <nav aria-labelledby="f-listen"><h2 id="f-listen">Listen</h2><ul><li><a href="#on-air">On air this week</a></li><li><a href="#music">Mnisi We Mvula</a></li><li><a href="https://www.youtube.com/results?search_query=House+of+Sankofa+Paul+Mnisi" target="_blank" rel="noopener">House of Sankofa</a></li><li><a href="#stories">Stories</a></li></ul></nav>
@@ -1011,7 +1015,7 @@
       <p>© <span id="year">2026</span> Paul Mnisi · <a class="textlink" href="#privacy">Privacy</a> · <a class="textlink" href="#cookies">Cookies</a> · <a class="textlink" href="#terms">Terms</a> · <a class="textlink" href="#accessibility">Accessibility</a></p>
       <p>Concept draft for review. Copy, imagery and services need Paul's approval before launch.</p>
     </div>
-    <p class="giant" aria-hidden="true">Mnisi</p>
+    <a class="foot-brand" href="#home" aria-label="Paul Mnisi · We Mvula, home">{{LOCKUP:horizontal|pm-lockup lk-h}}<span class="lk-s">{{MARK:full|pm-mark}}{{WORDMARK:pm-wordmark}}</span></a>
   </div>
 </footer>
 
@@ -1024,7 +1028,7 @@
   <div class="menu-scrim" data-close></div>
   <div class="menu-panel" id="menu-panel">
     <div class="wrap menu-head">
-      <a class="wordmark" href="#home" aria-label="Paul Mnisi, home"><b>Paul Mnisi</b><span>The Culture Connector</span></a>
+      <a class="wordmark" href="#home" aria-label="Paul Mnisi, home">{{MARK:favicon|pm-mark}}<span class="wm"><b>Paul Mnisi</b><small>The Culture Connector</small></span></a>
       <button class="menu-btn" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
     </div>
     <div class="wrap menu-body">

@@ -53,3 +53,6 @@ coverage/
 # Next.js output: soweto-towers/ can write dev files here while Next treats this
 # folder as its workspace root (two lockfiles). Its own output stays in soweto-towers/.next.
 /.next/
+
+# Python bytecode (paul-mnisi/src/build.py imports brand.py)
+__pycache__/

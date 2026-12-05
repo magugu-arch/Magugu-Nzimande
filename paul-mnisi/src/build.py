@@ -9,15 +9,18 @@ Shorthands in the templates:
     {{PIC:key|object-position|flags}}  a <picture> for an image (flags: hi = load first, deco = no alt text)
     {{IMG:key}}                        an image as a data: URI (used for the hero, which must paint first)
     {{I:name}}                         an inline SVG icon
+    {{MARK:cut|class[|reveal]}}        the monogram (cut: full, compact or favicon; see brand.py)
+    {{WORDMARK:class}}                 PAUL MNISI / WE MVULA, the supplied artwork
+    {{LOCKUP:form|class}}              a lockup as supplied (form: primary or horizontal)
 """
 import base64
-import io
 import json
-import random
 import re
 from pathlib import Path
 
 from PIL import Image
+
+import brand
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "Paul_Mnisi_Website.html"
@@ -76,37 +79,24 @@ def image_uri(key: str) -> str:
 
 
 def font_faces() -> str:
-    # Bodoni Moda (opsz 6-96, wght 400-900) and Instrument Sans (wdth 75-100, wght 400-700),
-    # both SIL Open Font License; the licences sit beside the files in fonts/.
+    # The identity's two typefaces: Jost (wght 100-900) and Cormorant Garamond
+    # (wght 300-700, roman and italic). Both SIL Open Font License; the licences sit
+    # beside the files in fonts/.
     faces = [
-        ("Bodoni Moda", "bodoni-moda-var.woff2", "400 900", "normal", "100%"),
-        ("Bodoni Moda", "bodoni-moda-var-italic.woff2", "400 900", "italic", "100%"),
-        ("Instrument Sans", "instrument-sans-var.woff2", "400 700", "normal", "75% 100%"),
+        ("Jost", "jost-var.woff2", "100 900", "normal"),
+        ("Cormorant Garamond", "cormorant-garamond-var.woff2", "300 700", "normal"),
+        ("Cormorant Garamond", "cormorant-garamond-var-italic.woff2", "300 700", "italic"),
     ]
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
-        f"font-weight: {w}; font-style: {st}; font-stretch: {sx}; font-display: swap; }}"
-        for fam, f, w, st, sx in faces
+        f"font-weight: {w}; font-style: {st}; font-display: swap; }}"
+        for fam, f, w, st in faces
     )
 
 
-def grain() -> str:
-    """A tile of monochrome noise for the film-grain layer."""
-    rnd = random.Random(1995)
-    size = 140
-    im = Image.new("L", (size, size))
-    im.putdata([rnd.randint(0, 255) for _ in range(size * size)])
-    buf = io.BytesIO()
-    im.save(buf, "PNG", optimize=True)
-    return f"data:image/png;base64,{b64(buf.getvalue())}"
-
-
-def badge() -> str:
-    """The Mnisi We Mvula badge as a lossless WebP mask (white on transparent)."""
-    im = Image.open(ASSETS / "mnisi-we-mvula-badge.png").convert("RGBA")
-    buf = io.BytesIO()
-    im.save(buf, "WEBP", lossless=True, quality=100, method=6)
-    return f"data:image/webp;base64,{b64(buf.getvalue())}"
+def brand_mark(match: re.Match) -> str:
+    cut, cls, *flags = match.group(1).split("|")
+    return brand.mark(cut, cls, reveal="reveal" in flags)
 
 
 def manifest() -> str:
@@ -116,8 +106,8 @@ def manifest() -> str:
         "description": "Paul Mnisi: South African broadcaster, host and music maker.",
         "start_url": ".",
         "display": "standalone",
-        "background_color": "#0C0A08",
-        "theme_color": "#0C0A08",
+        "background_color": "#0E0D0B",
+        "theme_color": "#0E0D0B",
         "icons": [
             {"src": data_uri(ASSETS / "icon-192.png", "image/png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
             {"src": data_uri(ASSETS / "icon-512.png", "image/png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
@@ -154,6 +144,9 @@ def main() -> None:
     body = re.sub(r"\{\{PIC:([^}]+)\}\}", pic, body)
     body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1)), body)
     body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)
+    body = re.sub(r"\{\{MARK:([^}]+)\}\}", brand_mark, body)
+    body = re.sub(r"\{\{WORDMARK:([^}]+)\}\}", lambda m: brand.wordmark(m.group(1)), body)
+    body = re.sub(r"\{\{LOCKUP:([a-z]+)\|([^}]+)\}\}", lambda m: brand.lockup_inline(m.group(1), m.group(2)), body)
     body = body.replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
 
     head = (
@@ -161,8 +154,7 @@ def main() -> None:
         .replace("{{APPLE_ICON}}", data_uri(ASSETS / "apple-touch-icon.png", "image/png"))
         .replace("{{MANIFEST}}", manifest())
         .replace("{{FONT_FACES}}", font_faces())
-        .replace("{{GRAIN}}", grain())
-        .replace("{{BADGE}}", badge())
+        .replace("{{PATTERN}}", brand.data_uri(brand.pattern_tile("#41361F")))
         .replace("{{CSS}}", css)
     )
 

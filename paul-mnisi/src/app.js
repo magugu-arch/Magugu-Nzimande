@@ -438,6 +438,8 @@
     const r = resolve();
     const el = pages[r.page];
     const changed = current !== el || r.page === 'story';
+    // The logo reveal plays once: after the first visit to Home it stays drawn.
+    if (current === pages.home && el !== pages.home) document.documentElement.classList.add('settled');
     if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
     // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it.
     if (!current) Object.values(pages).forEach((p) => { if (p !== el) p.hidden = true; });
@@ -522,7 +524,7 @@
         const route = current.dataset.route;
         const limit = route === 'home' && hero ? hero.offsetHeight * 0.7 : 320;
         const show = !FORM_PAGES.has(route) && y > limit;
-        dock.classList.toggle('show', show);
+        dock.classList.toggle('is-shown', show);
         dock.inert = !show;
       }
       parallax.update();
