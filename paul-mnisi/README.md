@@ -55,8 +55,9 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
   PAUL MNISI / WE MVULA wordmark is the supplied artwork, stored as outlines in
   `src/brand/wordmark.json`; it is never retyped.
 - **Cuts by size, as specified.** The one-line favicon cut in the top bar and the 32 px
-  icon, the two-line compact cut for the touch icons, the full three-line cut in the
-  hero, the music section and the 512 px icon. The footer closes with the horizontal
+  icon, the two-line compact cut for the touch icons and for the stamp on the turntable
+  photograph in the home page's music section, and the full three-line cut in the hero,
+  the Music page, the gallery and the 512 px icon. The footer closes with the horizontal
   lockup exactly as supplied; on phones it switches to the stacked arrangement.
 - **Logo reveal.** On first load the monogram draws itself in 1.4 s, line by line, as the
   specification describes. With Reduce Motion on, it fades in over 300 ms instead.
@@ -70,15 +71,41 @@ The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, Dece
   Semibold, and all Cormorant figures are lining. Where the full lockup would make
   WE MVULA too small to read, the monogram is paired with the wordmark drawn larger.
 - The old Mnisi We Mvula badge is retired; the music pages now show the monogram.
-- The back-cover arch pattern runs along the top of the footer.
+- The back-cover arch pattern runs along the top of the footer, and behind the monogram
+  tile that closes the gallery grid.
+
+## Photography
+
+- **Every photograph from the earlier site is here**, all fourteen. The earlier site's
+  "RP" logo is not: it belonged to the name Paul has retired.
+- **Sharper copies.** Five were replaced with the higher-resolution versions supplied in
+  December 2026: the Culture Files set, the Origins archive, the booking portrait, the
+  creative workshop and the vertical promo. A white on-screen icon in the bottom-left
+  corner of the Culture Files frame was painted out.
+- **Five studio still lifes** (no people in frame) set the atmosphere where a page had
+  no photograph of its own:
+
+  | Image | Where |
+  | --- | --- |
+  | `studio-microphone` | Home, behind the *On air* heading |
+  | `tonearm-closeup` | Home, the music section, stamped with the monogram |
+  | `listening-still-life` | Stories, beside the page title |
+  | `analogue-studio` | Music, a full-width band before the liner notes |
+  | `reel-to-reel-archive` | About, beside the career timeline |
+
+  All five also sit in the gallery under *Studio*.
+- **Gallery order is the layout.** The order of `GALLERY` in `app.js` makes every
+  filter close into full rows; recheck the grid after adding or moving a photograph.
+- Photographs develop in as their section scrolls into view (opacity and scale only).
+  With Reduce Motion on, and in print, they are simply there.
 
 ## Before launch
 
 ### Inputs needed from Paul or the team
 
 1. **Photography.** Only the beret portrait comes from Paul's official profile. Every
-   other image is a concept image and is labelled as one in the gallery and on the
-   About and Press pages. Replace them with commissioned or approved photographs
+   other image is a concept image and is labelled as one in the gallery and in the
+   captions on the About, Music and Press pages. Replace them with commissioned or approved photographs
    (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
 2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
    currently open a search. Send the exact page and channel addresses.

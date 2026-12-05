@@ -23,7 +23,7 @@
   <section class="hero hero-home" aria-labelledby="home-title">
     <div class="hero-media" id="hero-media">
       <picture>
-        <source media="(max-width: 719px)" srcset="{{IMG:culture-files-vertical-promo}}" width="760" height="1350" id="hero-source">
+        <source media="(max-width: 719px)" srcset="{{IMG:culture-files-vertical-promo}}" width="900" height="1600" id="hero-source">
         <img src="{{IMG:paul-mnisi-home-hero}}" width="1672" height="941" alt="Paul Mnisi seated in a warmly lit studio." fetchpriority="high" decoding="async" id="hero-img">
       </picture>
     </div>
@@ -85,15 +85,18 @@
     </div>
   </section>
 
-  <section class="band alt" id="sec-onair" aria-labelledby="onair-title">
-    <div class="wrap">
-      <div class="sec-head">
+  <section class="alt" id="sec-onair" aria-labelledby="onair-title">
+    <div class="cinema">
+      <div class="cinema-media media px unveil">{{PIC:studio-microphone|72% 50%|deco}}</div>
+      <div class="wrap cinema-copy">
         <div class="stack rv">
           <p class="eyebrow ruled">On air</p>
           <h2 class="h2" id="onair-title">Where to hear Paul <em>this week</em></h2>
+          <p class="cinema-note">Times are South African Standard Time (SAST). The light comes on while a show is live. Check Radio 2000 for schedule changes.</p>
         </div>
-        <p class="muted small rv" style="--i:1">Times are South African Standard Time (SAST). The light comes on while a show is live. Check Radio 2000 for schedule changes.</p>
       </div>
+    </div>
+    <div class="wrap onair-body">
       <div class="onair-grid">
         <article class="show rv" data-show="drive">
           <p class="status"><span class="tally" aria-hidden="true"></span><span data-status>Radio 2000</span></p>
@@ -122,7 +125,7 @@
 
   <section class="band" aria-labelledby="feat-title">
     <div class="wrap feat">
-      <div class="feat-media media px r-16x9 rv">{{PIC:culture-files-interview-master|50% 40%}}</div>
+      <div class="feat-media media px r-16x9 rv unveil">{{PIC:culture-files-interview-master|50% 40%}}</div>
       <div class="feat-copy">
         <div class="stack rv" style="--i:1">
           <p class="eyebrow ruled">Flagship series</p>
@@ -232,9 +235,9 @@
 
   <section class="band music-band" aria-labelledby="music-teaser-title">
     <div class="wrap music">
-      <figure class="mark-figure rv">
-        <div class="mark-frame">{{MARK:full|pm-mark reveal|reveal}}</div>
-        <figcaption>Mvula is rain in isiZulu. The monogram turns that word into a drawing.</figcaption>
+      <figure class="music-figure rv">
+        <div class="media r-4x5 px unveil">{{PIC:tonearm-closeup|68% 50%}}</div>
+        <span class="stamp" aria-hidden="true">{{MARK:compact|pm-mark}}</span>
       </figure>
       <div class="stack rv" style="--i:1">
         <p class="eyebrow ruled">The music</p>
@@ -324,12 +327,13 @@
 
 <!-- ============================== STORIES ============================== -->
 <div class="page" id="page-stories" data-route="stories" hidden>
-  <header class="wrap page-head">
+  <header class="wrap page-head with-figure">
     <div class="stack">
       <p class="eyebrow ruled">Stories</p>
       <h1 class="h1 page-title" tabindex="-1">The stories behind the <em>culture.</em></h1>
       <p class="lead">Conversations, cultural history and new voices, in three series.</p>
     </div>
+    <figure class="media px r-4x5 phone-wide unveil">{{PIC:listening-still-life|50% 60%|hi}}</figure>
   </header>
   <div class="wrap">
     <nav class="chips" id="stories-chips" aria-label="Filter stories by series">
@@ -364,6 +368,13 @@
       <figcaption>Mvula is rain in isiZulu. The monogram turns that word into a drawing.</figcaption>
     </figure>
   </header>
+
+  <section class="fullbleed cine" aria-label="The studio">
+    <figure>
+      <div class="media px unveil" data-ps="1.24">{{PIC:analogue-studio|55% 55%}}</div>
+      <figcaption class="wrap cap">Concept image. To be replaced with approved photography before launch.</figcaption>
+    </figure>
+  </section>
 
   <section class="band paper" aria-labelledby="liner-title">
     <div class="wrap">
@@ -462,10 +473,14 @@
 
   <section class="band" aria-labelledby="career-title">
     <div class="wrap two-col">
-      <div class="stack">
+      <div class="stack career-head">
         <p class="eyebrow ruled">Career</p>
         <h2 class="h2" id="career-title">Thirty years, <em>in order</em></h2>
         <p class="muted small">From Paul's official profile.</p>
+        <figure class="career-figure">
+          <div class="media r-16x9 unveil">{{PIC:reel-to-reel-archive|50% 50%}}</div>
+          <figcaption class="cap">From the archive · concept image</figcaption>
+        </figure>
       </div>
       <ol class="timeline">
         <li class="now rv"><span class="when">Now</span><div class="what"><h3>Radio 2000 and House of Sankofa</h3><p>The Drive Connection on weekdays and Space and Time on Saturdays, plus the House of Sankofa podcast on YouTube.</p></div></li>
@@ -800,7 +815,7 @@
     <div class="stack">
       <p class="eyebrow ruled">Gallery</p>
       <h1 class="h1 page-title" tabindex="-1">In the <em>frame.</em></h1>
-      <p class="lead">Portraits, conversations and production moments. Select any image to view it full size, then swipe or use the arrow keys.</p>
+      <p class="lead">Portraits, conversations, production moments and the studio. Select any image to view it full size, then swipe or use the arrow keys.</p>
     </div>
   </header>
   <div class="wrap band" style="padding-top:0">
@@ -811,8 +826,10 @@
       <button class="chip" type="button" data-cat="conversations" aria-pressed="false">Conversations</button>
       <button class="chip" type="button" data-cat="broadcast" aria-pressed="false">Broadcast and archive</button>
       <button class="chip" type="button" data-cat="live" aria-pressed="false">Live and production</button>
+      <button class="chip" type="button" data-cat="studio" aria-pressed="false">Studio</button>
     </div>
     <ul class="g-grid" id="gallery-grid" style="margin-top:28px"></ul>
+    <template id="g-brand-tpl">{{MARK:full|pm-mark}}<p>Paul Mnisi</p></template>
     <p class="muted small" style="margin-top:24px">Most images here are concept imagery for this draft and are replaced with approved photography, with photographer credits, before launch.</p>
   </div>
 </div>

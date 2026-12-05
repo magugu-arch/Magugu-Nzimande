@@ -162,6 +162,9 @@
   const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
   const CONCEPT = 'Concept image · replaced before launch';
   const GALLERY = [
+    // The order is the layout: each run of frames closes into full rows of the four-column
+    // grid (two wides; a wide and two portraits; two wides and two portraits beside the tall
+    // promo; a pano; the tall still life beside two wides). Check the grid after reordering.
     { img: 'paul-mnisi-beret-portrait', cat: 'portraits', title: 'Official profile portrait', credit: 'From Paul’s official profile' },
     { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: CONCEPT },
     { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: CONCEPT },
@@ -169,14 +172,19 @@
     { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: CONCEPT },
     { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: CONCEPT },
     { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: CONCEPT },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: CONCEPT },
     { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: CONCEPT },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: CONCEPT },
+    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: CONCEPT },
     { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: CONCEPT },
     { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: CONCEPT },
-    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: CONCEPT },
     { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: CONCEPT },
     { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: CONCEPT },
     { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: CONCEPT },
+    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: CONCEPT },
+    { img: 'listening-still-life', cat: 'studio', title: 'Field kit', credit: CONCEPT, shape: 'tall' },
+    { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: CONCEPT },
+    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: CONCEPT },
+    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: CONCEPT },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -304,13 +312,17 @@
   const galleryPill = makePill($('#gallery-chips'));
   let galleryCat = 'all';
   let galleryList = GALLERY;
+  // Where a view's frames leave one gap in the grid, the monogram closes it. The dense grid
+  // places this last tile in the first space it fits.
+  const GALLERY_FILL = { all: 'wide', conversations: 'portrait', live: 'portrait' };
+  const galleryMark = ($('#g-brand-tpl') || { innerHTML: '' }).innerHTML;
   function renderGallery() {
     galleryList = galleryCat === 'all' ? GALLERY : GALLERY.filter((g) => g.cat === galleryCat);
     $('#gallery-grid').innerHTML = galleryList.map((g, i) => {
       const m = IMG[g.img];
-      const shape = m.h > m.w * 1.5 ? 'vertical' : m.h > m.w ? 'portrait' : 'wide';
+      const shape = g.shape || (m.h > m.w * 1.5 ? 'vertical' : m.h > m.w ? 'portrait' : m.w > m.h * 2 ? 'pano' : 'wide');
       return `<li class="g-item ${shape}"><button class="g-btn" type="button" data-index="${i}" aria-label="View ${esc(g.title)}, image ${i + 1} of ${galleryList.length}">${pic(g.img)}</button><p class="g-cap" aria-hidden="true">${esc(g.title)}</p></li>`;
-    }).join('');
+    }).join('') + (GALLERY_FILL[galleryCat] ? `<li class="g-item g-brand ${GALLERY_FILL[galleryCat]}" aria-hidden="true">${galleryMark}</li>` : '');
     $$('#gallery-chips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === galleryCat)));
     galleryPill.moveTo($(`#gallery-chips .chip[data-cat="${galleryCat}"]`));
   }
@@ -584,7 +596,7 @@
     : null;
   const revealSeen = new WeakSet();
   function observeReveals() {
-    $$('.rv, .board').forEach((el) => {
+    $$('.rv, .board, .unveil').forEach((el) => {
       if (revealSeen.has(el)) return;
       revealSeen.add(el);
       if (revealIO && !RM) revealIO.observe(el); else el.classList.add('in');
