@@ -1,0 +1,1144 @@
+(() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const IMG = {{IMG_META}};
+  const ICON = {{ICON_JSON}};
+
+  /* Images travel inside this file. Each is decoded once into a blob URL and
+     shared by every <img> that shows it. The hero is inline so it paints first,
+     and its phone crop rides in the <source>, so neither is stored twice. */
+  const SRC = {};
+  const toBlobUrl = (d) => {
+    try {
+      const comma = d.indexOf(',');
+      const type = d.slice(5, d.indexOf(';'));
+      const bin = atob(d.slice(comma + 1));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return URL.createObjectURL(new Blob([bytes], { type }));
+    } catch (_) { return d; }
+  };
+  (function loadImages() {
+    const dataEl = document.getElementById('img-data');
+    const raw = dataEl ? JSON.parse(dataEl.textContent) : {};
+    for (const k in raw) SRC[k] = toBlobUrl(raw[k]);
+    if (dataEl) dataEl.remove();
+    const hero = document.getElementById('hero-img');
+    const heroSource = document.getElementById('hero-source');
+    if (hero) SRC['paul-mnisi-home-hero'] = toBlobUrl(hero.getAttribute('src'));
+    if (heroSource) SRC['culture-files-vertical-promo'] = toBlobUrl(heroSource.getAttribute('srcset'));
+    $$('img[data-k]').forEach((img) => { if (SRC[img.dataset.k]) img.src = SRC[img.dataset.k]; });
+  })();
+
+  const mqMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let RM = mqMotion.matches;
+  if (mqMotion.addEventListener) mqMotion.addEventListener('change', (e) => { RM = e.matches; });
+
+  /* ---------------------------------------------------------------------------
+     Springs, set by damping ratio (overshoot) and response (seconds to settle).
+     Each starts from the value on screen and keeps its velocity when
+     re-targeted, so any motion can be caught and redirected mid-flight.
+  --------------------------------------------------------------------------- */
+  const running = new Set();
+  let rafId = 0;
+  let lastT = 0;
+  function tick(t) {
+    const dt = lastT ? Math.min(0.064, (t - lastT) / 1000) : 1 / 60;
+    lastT = t;
+    for (const s of Array.from(running)) s.advance(dt);
+    if (running.size) rafId = requestAnimationFrame(tick);
+    else { rafId = 0; lastT = 0; }
+  }
+  class Spring {
+    constructor(value, opts = {}) {
+      this.value = value;
+      this.target = value;
+      this.velocity = 0;
+      this.precision = opts.precision ?? 0.5;
+      this.onUpdate = opts.onUpdate || null;
+      this.onRest = null;
+      this.configure(opts.damping ?? 1, opts.response ?? 0.4);
+    }
+    configure(damping, response) {
+      this.damping = damping;
+      this.response = response;
+      this.k = Math.pow((2 * Math.PI) / response, 2);
+      this.c = (4 * Math.PI * damping) / response;
+    }
+    get active() { return running.has(this); }
+    to(target, o = {}) {
+      if (o.damping !== undefined || o.response !== undefined) this.configure(o.damping ?? this.damping, o.response ?? this.response);
+      if (o.velocity !== undefined) this.velocity = o.velocity;
+      this.target = target;
+      this.onRest = o.onRest || null;
+      running.add(this);
+      if (!rafId) rafId = requestAnimationFrame(tick);
+      return this;
+    }
+    set(v) {
+      running.delete(this);
+      this.value = this.target = v;
+      this.velocity = 0;
+      this.onRest = null;
+      if (this.onUpdate) this.onUpdate(v);
+      return this;
+    }
+    stop() {
+      running.delete(this);
+      this.onRest = null;
+      this.velocity = 0;
+      return this.value;
+    }
+    advance(dt) {
+      const n = Math.max(1, Math.ceil(dt / (1 / 240)));
+      const h = dt / n;
+      for (let i = 0; i < n; i++) {
+        const a = -this.k * (this.value - this.target) - this.c * this.velocity;
+        this.velocity += a * h;
+        this.value += this.velocity * h;
+      }
+      if (Math.abs(this.value - this.target) < this.precision && Math.abs(this.velocity) < this.precision * 10) {
+        this.value = this.target;
+        this.velocity = 0;
+        running.delete(this);
+        if (this.onUpdate) this.onUpdate(this.value);
+        const r = this.onRest;
+        this.onRest = null;
+        if (r) r();
+        return;
+      }
+      if (this.onUpdate) this.onUpdate(this.value);
+    }
+  }
+
+  // Velocity from the last ~100ms of pointer samples.
+  class Tracker {
+    constructor() { this.s = []; }
+    reset() { this.s = []; }
+    add(x, y, t) {
+      this.s.push({ x, y, t });
+      while (this.s.length > 2 && t - this.s[0].t > 100) this.s.shift();
+    }
+    velocity() {
+      const s = this.s;
+      if (s.length < 2) return { x: 0, y: 0 };
+      const a = s[0], b = s[s.length - 1];
+      const dt = (b.t - a.t) / 1000;
+      if (dt <= 0) return { x: 0, y: 0 };
+      return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt };
+    }
+  }
+  // Where a flick would come to rest, using scroll-view deceleration.
+  const project = (v, d = 0.998) => ((v / 1000) * d) / (1 - d);
+  // Progressive resistance past a boundary.
+  const rubberband = (o, dim, c = 0.55) => (o * dim * c) / (dim + c * Math.abs(o));
+
+  /* ---------------------------------------------------------------------------
+     Content. Local fixtures shaped like the CMS records they will become.
+  --------------------------------------------------------------------------- */
+  const SERIES = {
+    'culture-files': { name: 'The Culture Files', principle: 'Understand', blurb: 'Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.' },
+    origins: { name: 'The Origins', principle: 'Remember', blurb: 'Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.' },
+    'next-voice': { name: 'The Next Voice', principle: 'Advance', blurb: 'Emerging South African creatives, presented as collaborators, with proper credits and links to their work.' },
+  };
+  const CHAPTERS = {
+    'culture-files': [['Cold open', 'One moment from the conversation, before any introductions.'], ['The conversation', 'The guest’s story, told in order.'], ['The Origins', 'The story behind one moment that shaped their work.'], ['The Untold Story', 'The decision or detail that rarely makes the headline.'], ['The Next Voice', 'An emerging creative worth following.']],
+    origins: [['The moment', 'What happened, and why it still matters.'], ['The people', 'Who made it happen, in their own words where possible.'], ['The sources', 'Archive material, with permissions and credits.'], ['What came next', 'How it shaped the culture that followed.']],
+    'next-voice': [['Introduction', 'Who they are and what they make.'], ['The work', 'A close look at one piece.'], ['The process', 'How it was made, and who helped.'], ['What’s next', 'Where to find them and what they’re working on.']],
+  };
+  const STORIES = [
+    { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-interview-master', pos: '50% 40%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'the-origins-archive', pos: '45% 40%', format: 'Feature', tags: ['Music history', 'Archive'] },
+    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'the-next-voice-feature', pos: '50% 35%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
+    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '40% 40%', format: 'Feature', tags: ['Radio', 'Archive'] },
+    { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '50% 40%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
+  ];
+  const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
+  const CONCEPT = 'Concept image · replaced before launch';
+  const GALLERY = [
+    { img: 'paul-mnisi-beret-portrait', cat: 'portraits', title: 'Official profile portrait', credit: 'From Paul’s official profile' },
+    { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: CONCEPT },
+    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: CONCEPT },
+    { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Editorial portrait', credit: CONCEPT },
+    { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: CONCEPT },
+    { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: CONCEPT },
+    { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: CONCEPT },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: CONCEPT },
+    { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: CONCEPT },
+    { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: CONCEPT },
+    { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: CONCEPT },
+    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: CONCEPT },
+    { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: CONCEPT },
+    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: CONCEPT },
+    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: CONCEPT },
+  ];
+  const META = {
+    home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
+    stories: ['Stories · Paul Mnisi', 'The Culture Files, The Origins and The Next Voice: conversations and cultural stories from Paul Mnisi.'],
+    music: ['Mnisi We Mvula · Paul Mnisi', 'We don’t play music. We pray music. Paul Mnisi’s music: Azanian Pulse, remixes, DJ sets and live performance.'],
+    about: ['About Paul · Paul Mnisi', 'Born in Katlehong and on air since 1995: Paul Mnisi’s career across radio, television, print, music and live events.'],
+    events: ['Events · Paul Mnisi', 'Live conversations, appearances and DJ sets with Paul Mnisi.'],
+    book: ['Book Paul Mnisi · Host, MC, moderator, speaker and DJ', 'Send an enquiry to book Paul Mnisi for hosting, panel moderation, speaking, voice-over, DJ sets and live recordings.'],
+    partner: ['Partner with Paul · Paul Mnisi', 'Series sponsorship, branded storytelling and live recordings with Paul Mnisi.'],
+    gallery: ['Gallery · Paul Mnisi', 'Portraits, conversations and production moments with Paul Mnisi.'],
+    press: ['Press and media kit · Paul Mnisi', 'Biographies, facts and portraits of Paul Mnisi.'],
+    contact: ['Contact · Paul Mnisi', 'Get in touch with Paul Mnisi’s team, or find him on Instagram, X, Facebook and YouTube.'],
+    policies: ['Policies · Paul Mnisi', 'Privacy, cookies, terms and accessibility for the Paul Mnisi website.'],
+    notfound: ['Page not found · Paul Mnisi', 'This page could not be found.'],
+  };
+
+  function pic(name, o = {}) {
+    const m = IMG[name];
+    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}" decoding="async"${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
+  }
+
+  function storyCard(s) {
+    const se = SERIES[s.series];
+    return `<article class="card">
+      <div class="media px r-16x9">${pic(s.img, { pos: s.pos })}</div>
+      <div class="card-body">
+        <p class="card-meta"><span>${se.name}</span><span class="tag tag-sample">Sample</span></p>
+        <h3 class="h3"><a href="#${s.slug}">${esc(s.title)}</a></h3>
+        <p class="card-excerpt">${esc(s.excerpt)}</p>
+      </div>
+    </article>`;
+  }
+
+  /* Selection pill for chip groups: x and width are independent springs. */
+  function makePill(group) {
+    const pill = $('.pill', group);
+    const px = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--x', v + 'px') });
+    const pw = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--w', v + 'px') });
+    let placed = false;
+    return {
+      moveTo(el, instant) {
+        if (!el || !group.offsetParent) return;
+        const x = el.offsetLeft, w = el.offsetWidth;
+        if (instant || RM || !placed) { px.set(x); pw.set(w); placed = true; }
+        else { px.to(x, { damping: 1, response: 0.35 }); pw.to(w, { damping: 1, response: 0.35 }); }
+        const gr = group.getBoundingClientRect(), er = el.getBoundingClientRect();
+        if (er.left < gr.left || er.right > gr.right) group.scrollTo({ left: x - 16, behavior: RM ? 'auto' : 'smooth' });
+      },
+      reset() { placed = false; },
+    };
+  }
+
+  /* ---------------------------------------------------------------------------
+     Pages
+  --------------------------------------------------------------------------- */
+  $('#latest-grid').innerHTML = [STORIES[0], STORIES[1], STORIES[2]].map((s) => storyCard(s)).join('');
+
+  const storiesPill = makePill($('#stories-chips'));
+  function renderStories(filter) {
+    const list = filter === 'all' ? STORIES : STORIES.filter((s) => s.series === filter);
+    $('#stories-grid').innerHTML = list.length
+      ? list.map((s) => storyCard(s)).join('')
+      : '<div class="panel"><p class="muted">No stories in this series yet. New episodes appear here as soon as they are published.</p></div>';
+    const intro = $('#series-intro');
+    if (filter === 'all') intro.hidden = true;
+    else {
+      const se = SERIES[filter];
+      intro.hidden = false;
+      intro.innerHTML = `<div class="stack"><p class="eyebrow ruled">${se.principle}</p><h2 class="h2">${se.name}</h2></div><p class="muted">${esc(se.blurb)}</p>`;
+    }
+    let sel = null;
+    $$('#stories-chips .chip').forEach((a) => {
+      if (a.dataset.filter === filter) { a.setAttribute('aria-current', 'true'); sel = a; }
+      else a.removeAttribute('aria-current');
+    });
+    storiesPill.moveTo(sel);
+  }
+
+  function renderStory(s) {
+    const se = SERIES[s.series];
+    const related = STORIES.filter((x) => x.slug !== s.slug && x.series === s.series)
+      .concat(STORIES.filter((x) => x.series !== s.series)).slice(0, 3);
+    $('#story-root').innerHTML = `
+      <header class="wrap page-head" style="padding-bottom:clamp(28px,4vw,48px)">
+        <div class="stack" style="max-width:60rem">
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
+          <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
+          <p class="eyebrow ruled"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
+          <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
+          <p class="lead">${esc(s.excerpt)}</p>
+          <dl class="meta-row"><div><dt>Guest</dt><dd>To be announced</dd></div><div><dt>Published</dt><dd>On release</dd></div><div><dt>Format</dt><dd>${esc(s.format)}</dd></div></dl>
+        </div>
+      </header>
+      <div class="wrap">
+        <figure class="player media px r-16x9">${pic(s.img, { pos: s.pos })}
+          <figcaption class="player-note"><span class="tag tag-status">Player</span><span>The episode plays here once it is published, with captions on by default.</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap story-body">
+        <div class="story-main">
+          <h2 class="h3">In this episode</h2>
+          <ol class="chapters">${CHAPTERS[s.series].map(([t, d]) => `<li><span class="tc">--:--</span><span><strong>${esc(t)}</strong><span class="d">${esc(d)}</span></span></li>`).join('')}</ol>
+          <h2 class="h3">Transcript</h2>
+          <p class="muted">A reviewed transcript appears here. Machine transcripts are checked by the team before they are published.</p>
+        </div>
+        <aside class="story-aside" aria-label="Episode details">
+          <h2 class="eyebrow ruled">Credits</h2>
+          <dl class="credits">
+            <div><dt>Host</dt><dd>Paul Mnisi</dd></div>
+            <div><dt>Guest</dt><dd>To be announced</dd></div>
+            <div><dt>Production</dt><dd>To be confirmed</dd></div>
+            <div><dt>Sponsor</dt><dd>None. Any sponsor is named here.</dd></div>
+          </dl>
+          <div class="taglist">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-copy="url">${ICON.copy}<span>Copy link</span></button>${shareHref() ? `<a class="btn btn-quiet btn-sm" data-share href="${shareHref()}" target="_blank" rel="noopener">${ICON.share}<span>${shareLabel()}</span></a>` : ''}</div>
+        </aside>
+      </div>
+      <section class="wrap band-tight" style="padding-top:0" aria-labelledby="related-title">
+        <div class="sec-head" style="margin-bottom:28px"><div class="stack"><p class="eyebrow ruled">Keep exploring</p><h2 class="h2" id="related-title">More stories</h2></div></div>
+        <div class="cards">${related.map((r) => storyCard(r)).join('')}</div>
+      </section>`;
+  }
+
+  /* Gallery */
+  const galleryPill = makePill($('#gallery-chips'));
+  let galleryCat = 'all';
+  let galleryList = GALLERY;
+  function renderGallery() {
+    galleryList = galleryCat === 'all' ? GALLERY : GALLERY.filter((g) => g.cat === galleryCat);
+    $('#gallery-grid').innerHTML = galleryList.map((g, i) => {
+      const m = IMG[g.img];
+      const shape = m.h > m.w * 1.5 ? 'vertical' : m.h > m.w ? 'portrait' : 'wide';
+      return `<li class="g-item ${shape}"><button class="g-btn" type="button" data-index="${i}" aria-label="View ${esc(g.title)}, image ${i + 1} of ${galleryList.length}">${pic(g.img)}</button><p class="g-cap" aria-hidden="true">${esc(g.title)}</p></li>`;
+    }).join('');
+    $$('#gallery-chips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === galleryCat)));
+    galleryPill.moveTo($(`#gallery-chips .chip[data-cat="${galleryCat}"]`));
+  }
+  $('#gallery-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b || b.dataset.cat === galleryCat) return;
+    galleryCat = b.dataset.cat;
+    renderGallery();
+  });
+  $('#gallery-grid').addEventListener('click', (e) => {
+    const b = e.target.closest('.g-btn');
+    if (!b) return;
+    const btns = $$('#gallery-grid .g-btn');
+    openLightbox(galleryList.map((g, i) => ({ ...g, thumb: btns[i] })), Number(b.dataset.index));
+  });
+
+  /* ---------------------------------------------------------------------------
+     On air. Radio 2000's schedule, worked out in South African time wherever
+     the visitor is, so the tally light is right in Durban or in Detroit.
+  --------------------------------------------------------------------------- */
+  const SHOWS = [
+    { id: 'drive', name: 'The Drive Connection', days: [1, 2, 3, 4, 5], start: 15 * 60, end: 18 * 60 },
+    { id: 'space', name: 'Space and Time', days: [6], start: 12 * 60, end: 15 * 60 },
+  ];
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const hhmm = (min) => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+  function sastNow() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Johannesburg', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const get = (t) => (parts.find((p) => p.type === t) || {}).value;
+      const d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+      const h = Number(get('hour')) % 24, m = Number(get('minute'));
+      if (d >= 0 && !Number.isNaN(h) && !Number.isNaN(m)) return { d, min: h * 60 + m };
+    } catch (_) { /* fall through to a fixed offset: South Africa keeps UTC+2 all year */ }
+    const t = new Date(Date.now() + 2 * 3600e3);
+    return { d: t.getUTCDay(), min: t.getUTCHours() * 60 + t.getUTCMinutes() };
+  }
+  function showState(s, now) {
+    if (s.days.includes(now.d) && now.min >= s.start && now.min < s.end) return { live: true };
+    for (let k = 0; k < 8; k++) {
+      const day = (now.d + k) % 7;
+      if (s.days.includes(day) && (k > 0 || now.min < s.start)) {
+        return { live: false, wait: k * 1440 + s.start - now.min, label: k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : DAYS[day] };
+      }
+    }
+    return { live: false, wait: Infinity, label: '' };
+  }
+  function updateOnAir() {
+    const now = sastNow();
+    let live = null, next = null;
+    SHOWS.forEach((s) => {
+      const st = showState(s, now);
+      const card = $(`.show[data-show="${s.id}"]`);
+      if (card) {
+        card.classList.toggle('is-live', st.live);
+        $('[data-status]', card).textContent = st.live ? `On air now · until ${hhmm(s.end)}` : `Next: ${st.label} ${hhmm(s.start)}`;
+      }
+      if (st.live) live = s;
+      else if (!next || st.wait < next.st.wait) next = { s, st };
+    });
+    $$('[data-onair-chip]').forEach((chip) => {
+      chip.classList.toggle('is-live', !!live);
+      $('[data-onair-text]', chip).textContent = live ? 'Live now on Radio 2000' : `On air next · ${next.st.label} ${hhmm(next.s.start)}`;
+    });
+    $$('[data-clock]').forEach((c) => { c.textContent = `SAST ${hhmm(now.min)}`; });
+  }
+  updateOnAir();
+  setInterval(updateOnAir, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateOnAir(); });
+
+  /* ---------------------------------------------------------------------------
+     Router: plain #tokens, so every page, series and section has a link.
+  --------------------------------------------------------------------------- */
+  const pages = Object.fromEntries($$('[data-route]').map((el) => [el.dataset.route, el]));
+  const ALIAS = {
+    'culture-list': { page: 'home', anchor: 'sec-culture-list' },
+    'on-air': { page: 'home', anchor: 'sec-onair' },
+    intro: { page: 'home', anchor: 'sec-intro' },
+    now: { page: 'about', anchor: 'sec-now' },
+    stages: { page: 'about', anchor: 'sec-stages' },
+    'book-dj': { page: 'book', preset: 'DJ set or live performance' },
+    'book-voice': { page: 'book', preset: 'Voice-over' },
+    privacy: { page: 'policies', anchor: 'sec-privacy' },
+    cookies: { page: 'policies', anchor: 'sec-cookies' },
+    terms: { page: 'policies', anchor: 'sec-terms' },
+    accessibility: { page: 'policies', anchor: 'sec-accessibility' },
+  };
+  function resolve() {
+    let h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
+    if (!h || h === 'home') return { page: 'home' };
+    if (h === 'stories') return { page: 'stories', filter: 'all' };
+    if (h.startsWith('stories-') && SERIES[h.slice(8)]) return { page: 'stories', filter: h.slice(8) };
+    if (STORY[h]) return { page: 'story', slug: h };
+    if (ALIAS[h]) return { ...ALIAS[h] };
+    if (pages[h] && h !== 'story' && h !== 'notfound') return { page: h };
+    return { page: 'notfound' };
+  }
+  function setMeta(sel, attr, val) { const el = $(sel); if (el) el.setAttribute(attr, val); }
+  function applyMeta(r) {
+    let [title, desc] = META[r.page] || META.home;
+    if (r.page === 'story') { const s = STORY[r.slug]; title = `${s.title} · ${SERIES[s.series].name} · Paul Mnisi`; desc = s.excerpt; }
+    document.title = title;
+    setMeta('meta[name="description"]', 'content', desc);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', desc);
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', desc);
+  }
+
+  let current = null;
+  let firstRender = true;
+  let pendingFocus = null;
+  const routeSpring = new Spring(1, { precision: 0.002 });
+  function animateIn(el) {
+    routeSpring.onUpdate = (v) => {
+      el.style.opacity = v;
+      el.style.transform = RM ? '' : `translate3d(0, ${(1 - v) * 18}px, 0)`;
+    };
+    routeSpring.set(0);
+    routeSpring.to(1, { damping: 1, response: RM ? 0.25 : 0.42, onRest: () => { el.style.opacity = ''; el.style.transform = ''; } });
+  }
+
+  function render(again = false) {
+    const r = resolve();
+    const el = pages[r.page];
+    const changed = current !== el || r.page === 'story';
+    if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
+    if (r.page === 'story') renderStory(STORY[r.slug]);
+    el.hidden = false;
+    if (r.page === 'stories') { if (current !== el) storiesPill.reset(); renderStories(r.filter); }
+    if (r.page === 'gallery' && current !== el) { galleryPill.reset(); renderGallery(); }
+    if (r.preset) {
+      const radio = $(`#book-form input[name="service"][value="${r.preset}"]`);
+      if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
+    applyMeta(r);
+    const navKey = r.page === 'story' ? 'stories' : r.page;
+    $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    if (r.anchor) {
+      requestAnimationFrame(() => { const t = document.getElementById(r.anchor); if (t) t.scrollIntoView({ behavior: RM || changed ? 'auto' : 'smooth', block: 'start' }); });
+    } else if (changed && !firstRender) {
+      window.scrollTo(0, 0);
+    } else if (again) {
+      window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+    }
+    if (changed && !firstRender) {
+      animateIn(el);
+      const h = $('.page-title', el);
+      if (h && !r.anchor) {
+        if (menuDlg.open) pendingFocus = h;
+        else h.focus({ preventScroll: true });
+      }
+    }
+    current = el;
+    firstRender = false;
+    parallax.scan();
+    observeReveals();
+    onScroll();
+  }
+  window.addEventListener('hashchange', () => { if (menuDlg.open) closeMenu(0); render(); });
+  // A link to the page you are already on still does something: back to the top, or to its section.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const href = a.getAttribute('href');
+    if (href === '#' || a.hasAttribute('data-skip')) return;
+    const same = href === location.hash || (href === '#home' && !location.hash);
+    if (!same) return;
+    e.preventDefault();
+    if (menuDlg.open) closeMenu(0);
+    render(true);
+  });
+  $('[data-skip]').addEventListener('click', (e) => { e.preventDefault(); const h = current && $('.page-title', current); (h || $('#main')).focus(); });
+
+  /* ---------------------------------------------------------------------------
+     Scroll: the bar's material fades in only once content passes under it, the
+     hero image drifts slower than the page, and the phone dock arrives after
+     the hero has had its moment.
+  --------------------------------------------------------------------------- */
+  const topbar = $('#topbar');
+  const heroImg = $('#hero-img');
+  const dock = $('#dock');
+  const wide = matchMedia('(min-width: 720px)');
+  const FORM_PAGES = new Set(['book', 'partner', 'contact']);
+  let scrollQueued = false;
+  let heroRevealing = false;
+  function onScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const y = window.scrollY;
+      topbar.style.setProperty('--edge', clamp(y / 72, 0, 1).toFixed(3));
+      const hero = current && $('.hero', current);
+      if (hero && !RM && y < hero.offsetHeight * 1.3) {
+        const img = $('.hero-media img', hero);
+        if (img && !(img === heroImg && heroRevealing)) img.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+        const copy = $('.hero-copy', hero);
+        if (copy && wide.matches) {
+          const h = hero.offsetHeight;
+          copy.style.transform = `translate3d(0, ${(-y * 0.1).toFixed(1)}px, 0)`;
+          copy.style.opacity = clamp(1 - (y - h * 0.3) / (h * 0.45), 0, 1).toFixed(3);
+        } else if (copy) { copy.style.transform = ''; copy.style.opacity = ''; }
+      }
+      if (dock && current) {
+        const route = current.dataset.route;
+        const limit = route === 'home' && hero ? hero.offsetHeight * 0.7 : 320;
+        const show = !FORM_PAGES.has(route) && y > limit;
+        dock.classList.toggle('show', show);
+        dock.inert = !show;
+      }
+      parallax.update();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  /* Image parallax. Each framed photo is drawn a little larger than its frame and
+     shifted against the scroll, so it moves slower than the page around it. The
+     small overlapping photo on the home page moves faster, for a second plane. */
+  const parallax = (() => {
+    const visible = new Set();
+    const watched = new Set();
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+          onScroll();
+        }, { rootMargin: '20% 0px 20% 0px' })
+      : null;
+    function scan() {
+      $$('.px, .px-float').forEach((el) => {
+        if (watched.has(el)) return;
+        watched.add(el);
+        if (io) io.observe(el); else visible.add(el);
+      });
+      watched.forEach((el) => { if (!el.isConnected) { watched.delete(el); visible.delete(el); if (io) io.unobserve(el); } });
+    }
+    function update() {
+      if (RM) return;
+      const vh = innerHeight;
+      const reads = [];
+      visible.forEach((el) => {
+        const frame = el.classList.contains('px-float') ? el.parentElement : el;
+        reads.push([el, frame.getBoundingClientRect(), el.getBoundingClientRect().height]);
+      });
+      for (const [el, r, h] of reads) {
+        const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+        if (el.classList.contains('px')) {
+          const picEl = el.querySelector('picture');
+          const s = Number(el.dataset.ps || 1.16);
+          const range = h * (s - 1) / 2 * 0.92;
+          if (picEl) picEl.style.transform = `translate3d(0, ${(-p * range).toFixed(1)}px, 0) scale(${s})`;
+        }
+        if (el.classList.contains('px-float')) el.style.transform = `translate3d(0, ${(p * 56).toFixed(1)}px, 0)`;
+      }
+    }
+    return { scan, update };
+  })();
+
+  /* Reveal on scroll, and the departures board flipping in. Content stays
+     visible when the browser can't observe, or when motion is reduced. */
+  const revealIO = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 })
+    : null;
+  const revealSeen = new WeakSet();
+  function observeReveals() {
+    $$('.rv, .board').forEach((el) => {
+      if (revealSeen.has(el)) return;
+      revealSeen.add(el);
+      if (revealIO && !RM) revealIO.observe(el); else el.classList.add('in');
+    });
+  }
+
+  /* Hero: the photograph comes into focus as the name is set. */
+  function revealHero() {
+    if (!heroImg || RM || (location.hash.slice(1) && location.hash.slice(1) !== 'home')) return;
+    heroRevealing = true;
+    const p = new Spring(0, {
+      precision: 0.001,
+      onUpdate: (v) => {
+        heroImg.style.filter = v < 0.999 ? `blur(${((1 - v) * 14).toFixed(2)}px) brightness(${(0.6 + 0.4 * v).toFixed(3)})` : '';
+        heroImg.style.transform = `scale(${(1.08 - 0.08 * v).toFixed(4)})`;
+      },
+    });
+    heroImg.style.willChange = 'filter, transform';
+    p.set(0);
+    p.to(1, { damping: 1, response: 1.3, onRest: () => { heroRevealing = false; heroImg.style.willChange = ''; heroImg.style.transform = ''; onScroll(); } });
+  }
+
+  /* ---------------------------------------------------------------------------
+     Menu. A panel that drops from the top bar, follows the finger, rubber-bands
+     when pulled down, and can be thrown back up to close.
+  --------------------------------------------------------------------------- */
+  const menuDlg = $('#menu');
+  const panel = $('#menu-panel');
+  const menuScrim = $('.menu-scrim', menuDlg);
+  const menuBody = $('.menu-body', panel);
+  const menuBtn = $('#menu-btn');
+  let panelH = 800;
+  const panelY = new Spring(-800, {
+    precision: 0.5,
+    onUpdate: (v) => {
+      panel.style.transform = `translate3d(0, ${v.toFixed(2)}px, 0)`;
+      menuScrim.style.opacity = clamp(1 + v / panelH, 0, 1).toFixed(3);
+    },
+  });
+  function openMenu() {
+    if (menuDlg.open) return;
+    menuDlg.showModal();
+    menuBtn.setAttribute('aria-expanded', 'true');
+    panelH = panel.offsetHeight + 24;
+    menuBody.scrollTop = 0;
+    const scrolls = menuBody.scrollHeight > menuBody.clientHeight + 1;
+    menuBody.style.touchAction = scrolls ? 'pan-y' : 'none';
+    if (RM) {
+      panelY.set(0);
+      menuDlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    } else {
+      panelY.set(-panelH);
+      panelY.to(0, { damping: 0.9, response: 0.42 });
+    }
+    const cur = $('.menu-list a[aria-current="page"]', panel) || $('.menu-list a', panel);
+    cur.focus({ preventScroll: true });
+    onScroll();
+  }
+  function closeMenu(v = 0) {
+    if (!menuDlg.open) return;
+    const done = () => {
+      menuDlg.close();
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (pendingFocus) { pendingFocus.focus({ preventScroll: true }); pendingFocus = null; }
+      else menuBtn.focus({ preventScroll: true });
+    };
+    if (RM) {
+      menuDlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in' }).onfinish = done;
+      return;
+    }
+    panelY.to(-panelH, { velocity: Math.min(0, v), damping: 1, response: 0.32, onRest: done });
+  }
+  menuBtn.addEventListener('click', openMenu);
+  menuDlg.addEventListener('cancel', (e) => { e.preventDefault(); closeMenu(0); });
+  menuDlg.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeMenu(0); });
+
+  const menuTrack = new Tracker();
+  let md = null;
+  let suppressClick = false;
+  panel.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    if (menuBody.contains(e.target) && menuBody.style.touchAction === 'pan-y' && e.pointerType !== 'mouse') return;
+    if (e.pointerType === 'mouse' && !panelY.active) return; // A mouse clicks; fingers throw.
+    md = { id: e.pointerId, y0: e.clientY, x0: e.clientX, start: panelY.value, active: false };
+    menuTrack.reset();
+    menuTrack.add(e.clientX, e.clientY, e.timeStamp);
+    if (panelY.active) {
+      // Caught mid-flight: the panel stops under the finger.
+      md.start = panelY.stop();
+      md.active = true;
+      panel.setPointerCapture(e.pointerId);
+    }
+  });
+  panel.addEventListener('pointermove', (e) => {
+    if (!md || e.pointerId !== md.id) return;
+    menuTrack.add(e.clientX, e.clientY, e.timeStamp);
+    if (!md.active) {
+      const dy = e.clientY - md.y0, dx = e.clientX - md.x0;
+      if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx)) return;
+      md.active = true;
+      md.y0 = e.clientY;
+      panel.setPointerCapture(e.pointerId);
+    }
+    let y = md.start + (e.clientY - md.y0);
+    if (y > 0) y = rubberband(y, panelH);
+    panelY.set(y);
+  });
+  function endMenuDrag(e) {
+    if (!md || e.pointerId !== md.id) return;
+    const wasActive = md.active;
+    md = null;
+    if (!wasActive) return;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+    menuTrack.add(e.clientX, e.clientY, e.timeStamp);
+    const v = menuTrack.velocity().y;
+    const landing = panelY.value + project(v);
+    if (landing < -panelH * 0.4) closeMenu(v);
+    else panelY.to(0, { velocity: v, damping: Math.abs(v) > 300 ? 0.8 : 1, response: 0.32 });
+  }
+  panel.addEventListener('pointerup', endMenuDrag);
+  panel.addEventListener('pointercancel', endMenuDrag);
+  panel.addEventListener('click', (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  /* ---------------------------------------------------------------------------
+     Lightbox. The image is one object: it grows out of its thumbnail, pages
+     with momentum, rubber-bands at the ends, and can be flicked away, flying
+     back into the grid along the path it came from.
+  --------------------------------------------------------------------------- */
+  const lb = $('#lightbox');
+  const lbStage = $('#lb-stage');
+  const lbTrack = $('#lb-track');
+  const lbScrim = $('.lb-scrim', lb);
+  const GAP = 32;
+  const REST = { dx: 0, dy: 0, s: 1, ix: 0, iy: 0, r: 0, o: 1 };
+  let items = [], idx = 0, slides = [], step = 0, closing = false;
+
+  const lbX = new Spring(0, { precision: 0.5, onUpdate: (v) => { lbTrack.style.transform = `translate3d(${v.toFixed(2)}px, 0, 0)`; } });
+  const lbY = new Spring(0, {
+    precision: 0.5,
+    onUpdate: (v) => {
+      const img = curImg();
+      if (img) applyGeo(img, { ...REST, dy: v, s: dragScale(v) });
+      lbScrim.style.opacity = scrimFor(v).toFixed(3);
+    },
+  });
+  const lbP = new Spring(1, { precision: 0.001 });
+
+  const H = () => lb.clientHeight || innerHeight;
+  const dragScale = (y) => 1 - Math.min(Math.abs(y) / H(), 1) * 0.22;
+  const scrimFor = (y) => 1 - Math.min(Math.abs(y) / (H() * 0.55), 1);
+  const curImg = () => (slides[idx] ? slides[idx].firstElementChild : null);
+  const lerp = (a, b, p) => { const o = {}; for (const k in a) o[k] = a[k] + (b[k] - a[k]) * p; return o; };
+
+  function applyGeo(img, g) {
+    img.style.transform = `translate3d(${g.dx.toFixed(2)}px, ${g.dy.toFixed(2)}px, 0) scale(${g.s.toFixed(4)})`;
+    img.style.clipPath = g.ix > 0.5 || g.iy > 0.5 || g.r > 0.5 ? `inset(${Math.max(0, g.iy).toFixed(2)}px ${Math.max(0, g.ix).toFixed(2)}px round ${g.r.toFixed(2)}px)` : '';
+    img.style.opacity = g.o.toFixed(3);
+  }
+  function thumbGeo(i) {
+    const t = items[i] && items[i].thumb;
+    const F = slides[i] && slides[i]._rect;
+    if (!t || !F || !t.isConnected) return { ...REST, s: 0.94, o: 0 };
+    const r = t.getBoundingClientRect();
+    if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return { ...REST, s: 0.94, o: 0 };
+    const s0 = Math.max(r.width / F.w, r.height / F.h);
+    return {
+      dx: r.left + r.width / 2 - (F.x + F.w / 2),
+      dy: r.top + r.height / 2 - (F.y + F.h / 2),
+      s: s0,
+      ix: (F.w - r.width / s0) / 2,
+      iy: (F.h - r.height / s0) / 2,
+      r: 2 / s0,
+      o: 1,
+    };
+  }
+  function layoutLightbox() {
+    const vw = lb.clientWidth, vh = lb.clientHeight;
+    const top = 76, bottom = 108, side = vw < 700 ? 0 : 88;
+    step = vw + GAP;
+    slides.forEach((sl, i) => {
+      sl.style.transform = `translate3d(${i * step}px, 0, 0)`;
+      const m = IMG[items[i].img];
+      const aw = vw - side * 2, ah = vh - top - bottom;
+      const f = Math.min(aw / m.w, ah / m.h, 1.25);
+      const w = Math.round(m.w * f), h = Math.round(m.h * f);
+      const img = sl.firstElementChild;
+      img.style.width = w + 'px';
+      img.style.height = h + 'px';
+      img.style.left = Math.round((vw - w) / 2) + 'px';
+      img.style.top = Math.round(top + (ah - h) / 2) + 'px';
+      sl._rect = { x: Math.round((vw - w) / 2), y: Math.round(top + (ah - h) / 2), w, h };
+    });
+    lbX.set(-idx * step);
+  }
+  function loadNear(i) {
+    for (let j = i - 1; j <= i + 1; j++) {
+      const sl = slides[j];
+      if (!sl || sl._loaded) continue;
+      sl.firstElementChild.src = SRC[items[j].img];
+      sl._loaded = true;
+    }
+  }
+  function setThumbHidden(i, hidden) { const t = items[i] && items[i].thumb; if (t) t.style.visibility = hidden ? 'hidden' : ''; }
+  function updateCaption() {
+    $('#lb-count').textContent = `${idx + 1} of ${items.length}`;
+    $('#lb-title').textContent = items[idx].title;
+    $('#lb-credit').textContent = items[idx].credit || '';
+    $('#lb-prev').disabled = idx === 0;
+    $('#lb-next').disabled = idx === items.length - 1;
+    slides.forEach((sl, i) => sl.setAttribute('aria-hidden', String(i !== idx)));
+  }
+  function setChrome(on) { lb.classList.toggle('ui-hidden', !on); }
+
+  function openLightbox(list, i) {
+    items = list;
+    idx = i;
+    closing = false;
+    lbTrack.innerHTML = items.map((it) => `<div class="lb-slide"><img alt="${esc(IMG[it.img].alt)}" width="${IMG[it.img].w}" height="${IMG[it.img].h}" decoding="async" draggable="false"></div>`).join('');
+    slides = Array.from(lbTrack.children);
+    lb.showModal();
+    layoutLightbox();
+    loadNear(idx);
+    updateCaption();
+    setChrome(true);
+    lbY.set(0);
+    const img = curImg();
+    if (RM) {
+      applyGeo(img, REST);
+      lbScrim.style.opacity = 1;
+      lb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+      setThumbHidden(idx, true);
+      return;
+    }
+    const from = thumbGeo(idx);
+    setThumbHidden(idx, true);
+    lbP.onUpdate = (p) => { applyGeo(img, lerp(from, REST, p)); lbScrim.style.opacity = p.toFixed(3); };
+    lbP.set(0);
+    lbP.to(1, { damping: 1, response: 0.42 });
+  }
+
+  function closeLightbox(vy = 0) {
+    if (closing || !lb.open) return;
+    closing = true;
+    lbX.set(-idx * step);
+    setChrome(false);
+    const img = curImg();
+    const finish = () => {
+      setThumbHidden(idx, false);
+      lb.close();
+      lbScrim.style.opacity = 0;
+      closing = false;
+    };
+    if (RM) {
+      lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in' }).onfinish = finish;
+      return;
+    }
+    const y = lbY.stop();
+    const start = { ...REST, dy: y, s: dragScale(y) };
+    const end = thumbGeo(idx);
+    const scrim0 = scrimFor(y);
+    const dist = end.dy - start.dy;
+    const pv = dist && Math.sign(dist) === Math.sign(vy) ? Math.min(vy / dist, 6) : 0;
+    lbP.onUpdate = (p) => { applyGeo(img, lerp(start, end, p)); lbScrim.style.opacity = (scrim0 * (1 - p)).toFixed(3); };
+    lbP.set(0);
+    lbP.to(1, { velocity: pv, damping: 1, response: 0.38, onRest: finish });
+  }
+
+  function goTo(i, v = 0) {
+    i = clamp(i, 0, items.length - 1);
+    if (i !== idx) {
+      setThumbHidden(idx, false);
+      const prev = curImg();
+      if (prev) applyGeo(prev, REST);
+      idx = i;
+      setThumbHidden(idx, true);
+      loadNear(idx);
+      updateCaption();
+    }
+    if (RM) {
+      lbX.set(-idx * step);
+      curImg().animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 160 });
+      return;
+    }
+    lbX.to(-idx * step, { velocity: v, damping: 1, response: 0.4 });
+  }
+
+  $('#lb-close').addEventListener('click', () => closeLightbox(0));
+  $('#lb-prev').addEventListener('click', () => goTo(idx - 1));
+  $('#lb-next').addEventListener('click', () => goTo(idx + 1));
+  lb.addEventListener('cancel', (e) => { e.preventDefault(); closeLightbox(0); });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); }
+  });
+  lb.addEventListener('close', () => {
+    if (closing) return;
+    setThumbHidden(idx, false);
+  });
+  window.addEventListener('resize', () => {
+    if (lb.open && !closing) { layoutLightbox(); const img = curImg(); if (img) applyGeo(img, REST); lbY.set(0); }
+    if (current === pages.stories) renderStories(resolve().filter || 'all');
+    if (current === pages.gallery) galleryPill.moveTo($(`#gallery-chips .chip[data-cat="${galleryCat}"]`), true);
+  });
+
+  const lbTrk = new Tracker();
+  let g = null;
+  lbStage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || closing || lbP.active) return;
+    const caught = lbX.active || lbY.active;
+    g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, sx: lbX.stop(), sy: lbY.stop(), axis: null, caught };
+    lbTrk.reset();
+    lbTrk.add(e.clientX, e.clientY, e.timeStamp);
+    lbStage.setPointerCapture(e.pointerId);
+  });
+  lbStage.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    lbTrk.add(e.clientX, e.clientY, e.timeStamp);
+    if (!g.axis) {
+      const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+      if (Math.hypot(dx, dy) < 10 && !g.caught) return;
+      if (Math.hypot(dx, dy) < 4) return;
+      g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      g.x0 = e.clientX;
+      g.y0 = e.clientY;
+      if (g.axis === 'y') setChrome(false);
+    }
+    if (g.axis === 'x') {
+      const min = -(items.length - 1) * step, max = 0;
+      let x = g.sx + (e.clientX - g.x0);
+      if (x > max) x = max + rubberband(x - max, lb.clientWidth);
+      else if (x < min) x = min + rubberband(x - min, lb.clientWidth);
+      lbX.set(x);
+    } else {
+      lbY.set(g.sy + (e.clientY - g.y0));
+    }
+  });
+  function endLb(e) {
+    if (!g || e.pointerId !== g.id) return;
+    lbTrk.add(e.clientX, e.clientY, e.timeStamp);
+    const v = lbTrk.velocity();
+    const axis = g.axis, caught = g.caught;
+    g = null;
+    if (axis === 'x') {
+      const landing = lbX.value + project(v.x);
+      const target = clamp(Math.round(-landing / step), idx - 1, idx + 1);
+      goTo(target, v.x);
+    } else if (axis === 'y') {
+      const landing = lbY.value + project(v.y);
+      if (Math.abs(landing) > H() * 0.22) closeLightbox(v.y);
+      else { setChrome(true); lbY.to(0, { velocity: v.y, damping: Math.abs(v.y) > 300 ? 0.8 : 1, response: 0.35 }); }
+    } else if (caught) {
+      goTo(Math.round(-lbX.value / step));
+      if (lbY.value) lbY.to(0, { damping: 1, response: 0.35 });
+    } else if (e.type === 'pointerup') {
+      lb.classList.toggle('ui-hidden');
+    }
+  }
+  lbStage.addEventListener('pointerup', endLb);
+  lbStage.addEventListener('pointercancel', endLb);
+
+  /* ---------------------------------------------------------------------------
+     Forms: inline validation as people go, an error summary on submit, and an
+     honest result. Nothing is sent from this concept.
+  --------------------------------------------------------------------------- */
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const today = new Date();
+  const todayISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $$('input[type="date"]').forEach((d) => { d.min = todayISO; });
+
+  function messageFor(c) {
+    if (c.dataset.v === 'group') return $$('input', c).some((i) => i.checked) ? '' : c.dataset.required;
+    if (c.type === 'checkbox') return c.checked ? '' : c.dataset.required;
+    const v = c.value.trim();
+    if (!v) return c.dataset.required || (c.type === 'email' ? 'Enter your email address.' : 'This field is required.');
+    if (c.type === 'email' && !EMAIL.test(v)) return 'Enter an email address in the format name@example.com.';
+    if (c.type === 'date' && c.min && v < c.min) return 'Choose a date from today onwards.';
+    return '';
+  }
+  function showError(c, msg) {
+    const err = document.getElementById(c.id + '-err');
+    if (err) { err.textContent = msg; err.hidden = !msg; }
+    if (c.dataset.v === 'group') $$('input', c).forEach((i) => (msg ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')));
+    else if (msg) c.setAttribute('aria-invalid', 'true');
+    else c.removeAttribute('aria-invalid');
+  }
+  function labelFor(c) {
+    if (c.dataset.label) return c.dataset.label;
+    const l = c.id && $(`label[for="${c.id}"]`);
+    return l ? l.textContent.trim() : c.name;
+  }
+
+  $$('form[data-form]').forEach((form) => {
+    const controls = $$('[data-v]', form);
+    const summary = $('.error-summary', form);
+    const result = document.getElementById(form.dataset.result);
+    let attempted = false;
+
+    controls.forEach((c) => {
+      const check = () => showError(c, messageFor(c));
+      if (c.dataset.v === 'group') c.addEventListener('change', check);
+      else {
+        c.addEventListener('blur', () => { if (attempted || (c.value && c.value.trim())) check(); });
+        c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') check(); });
+        c.addEventListener('change', () => { if (attempted || c.type === 'checkbox' || c.tagName === 'SELECT') check(); });
+      }
+    });
+
+    summary.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-target]');
+      if (!b) return;
+      const c = document.getElementById(b.dataset.target);
+      const focusEl = c.dataset.v === 'group' ? $('input', c) : c;
+      focusEl.focus({ preventScroll: true });
+      c.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      attempted = true;
+      const hp = $('.hp', form);
+      const errs = controls.map((c) => [c, messageFor(c)]).filter(([, m]) => m);
+      controls.forEach((c) => showError(c, messageFor(c)));
+      if (errs.length) {
+        $('ul', summary).innerHTML = errs.map(([c, m]) => `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>`).join('');
+        summary.hidden = false;
+        summary.focus();
+        return;
+      }
+      summary.hidden = true;
+      if (hp && hp.value) return; // Likely a bot: accept quietly, do nothing.
+      showResult(form, result);
+    });
+  });
+
+  const RESULT_COPY = {
+    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team and emails you a copy. An enquiry is not a confirmed booking.'],
+    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team and emails you a copy.'],
+    contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
+    list: ['Almost there', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
+  };
+  function showResult(form, result) {
+    const [title, body] = RESULT_COPY[form.dataset.form];
+    const rows = [];
+    $$('input, select, textarea', form).forEach((c) => {
+      if (c.classList.contains('hp') || c.type === 'checkbox' || !c.name) return;
+      if (c.type === 'radio') { if (c.checked) rows.push([c.closest('fieldset').dataset.label, c.value]); return; }
+      const v = c.value.trim();
+      if (v) rows.push([labelFor(c).replace(/\s*\(optional\)\s*$/i, ''), c.type === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : v]);
+    });
+    result.innerHTML = `
+      <span class="result-icon" aria-hidden="true">${ICON.check}</span>
+      <h3 class="h3">${title}</h3>
+      <p class="muted">${body}</p>
+      ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+      <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button></div>`;
+    form.hidden = true;
+    result.hidden = false;
+    result.focus({ preventScroll: true });
+    result.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
+    if (!RM) result.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    $('[data-reset]', result).addEventListener('click', () => {
+      form.reset();
+      $$('[aria-invalid]', form).forEach((c) => c.removeAttribute('aria-invalid'));
+      $$('.err', form).forEach((er) => { er.hidden = true; });
+      result.hidden = true;
+      form.hidden = false;
+      const first = $('input:not(.hp), select, textarea', form);
+      if (first) first.focus();
+    });
+  }
+
+  /* Copy buttons: immediate status feedback, with a select-the-text fallback. */
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    const key = b.dataset.copy;
+    const srcEl = key === 'url' ? null : document.getElementById(key);
+    const text = key === 'url' ? (pageUrl() || location.href) : srcEl.textContent.trim();
+    const label = $('span', b);
+    const original = label ? label.textContent : '';
+    const done = (msg) => { if (label) { label.textContent = msg; setTimeout(() => { label.textContent = original; }, 1800); } };
+    const fallback = () => {
+      if (srcEl) { const r = document.createRange(); r.selectNodeContents(srcEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); done('Selected, press Ctrl+C'); }
+      else done('Copy from the address bar');
+    };
+    try {
+      navigator.clipboard.writeText(text).then(() => done('Copied'), fallback);
+    } catch (_) { fallback(); }
+  });
+
+  $('#year').textContent = String(new Date().getFullYear());
+
+  /* Share. A real address exists only once the file is hosted (or a canonical
+     link is set); a framed preview or a file opened from a phone has none. */
+  function pageUrl() {
+    const canonical = $('link[rel="canonical"]');
+    if (canonical) return canonical.href.split('#')[0] + location.hash;
+    if (window.top !== window.self || !/^https?:$/.test(location.protocol)) return null;
+    return location.href;
+  }
+  function shareHref() {
+    const url = pageUrl();
+    return url ? 'https://wa.me/?text=' + encodeURIComponent(`${document.title} ${url}`) : null;
+  }
+  function shareLabel() { return navigator.share ? 'Share' : 'Share on WhatsApp'; }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('#share-link, [data-share]');
+    if (!a) return;
+    const url = pageUrl();
+    if (!url) { e.preventDefault(); return; }
+    a.href = shareHref();
+    if (navigator.share) {
+      e.preventDefault();
+      navigator.share({ title: document.title, text: $('meta[name="description"]').content, url }).catch(() => {});
+    }
+  });
+  const shareLink = $('#share-link');
+  if (pageUrl()) {
+    shareLink.href = shareHref();
+    $('span', shareLink).textContent = shareLabel();
+    shareLink.hidden = false;
+  }
+
+  /* Download. Inside claude.ai the page can hand the viewer the standalone
+     file. Anywhere else the button stays hidden. */
+  const dlBtn = $('#download-btn');
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then((downloads) => {
+      if (!downloads) return;
+      dlBtn.hidden = false;
+      const label = $('span', dlBtn);
+      const idle = label.textContent;
+      const say = (t, ms) => { label.textContent = t; if (ms) setTimeout(() => { label.textContent = idle; }, ms); };
+      dlBtn.addEventListener('click', async () => {
+        if (dlBtn.disabled) return;
+        dlBtn.disabled = true;
+        say('Preparing the file…');
+        try {
+          let res = await fetch(location.href.split('#')[0]).catch(() => null);
+          if (!res || !res.ok) res = await fetch('Paul_Mnisi_Website.html');
+          if (!res.ok) throw { code: 'unavailable' };
+          const blob = await res.blob();
+          say('Confirm the download…');
+          await downloads.save({ filename: 'Paul_Mnisi_Website.html', data: blob });
+          say('Downloaded', 2400);
+        } catch (err) {
+          const code = err && err.code;
+          if (code === 'declined') say(idle);
+          else if (code === 'rate_limited') say('Try again in a moment', 2400);
+          else { say('Download isn’t available here', 3000); setTimeout(() => { dlBtn.hidden = true; }, 3000); }
+        } finally {
+          dlBtn.disabled = false;
+        }
+      });
+    }).catch(() => {});
+  }
+
+  render();
+  revealHero();
+})();

@@ -1,0 +1,81 @@
+# Paul Mnisi — website (concept draft)
+
+The personal website for **Paul Mnisi**, South African broadcaster, host, producer
+and DJ, presenter of *The Drive Connection* on Radio 2000. Positioned as **The
+Culture Connector**: the stories that shaped South African culture, and the people
+making what comes next.
+
+This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
+including the page copy, metadata, structured data, file names and image alt text.
+Paul is not to be called that any more.
+
+- **Website:** `Paul_Mnisi_Website.html`, about 1.6 MB. One self-contained file with
+  every font, image and script inside it. It opens offline from email, WhatsApp or a
+  USB stick, and can be uploaded to any host as `index.html`.
+- **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
+  LinkedIn, X and Facebook when the site link is shared.
+- **Source:** `src/`
+
+## What's in it
+
+| Page | What it does |
+| --- | --- |
+| **Home** | Full-bleed hero with the name set solid and outlined, an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
+| **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
+| **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
+| **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
+| **About** | Paul's story from his first broadcast in 1995 to now, a departures board of international stages, awards, and the people he has shared a stage with. |
+| **Book Paul** | Services and an enquiry form. `#book-dj` and `#book-voice` open the form with the service already chosen. |
+| **Partner** | The six formats for brands and institutions, and a partnership enquiry form. |
+| **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
+
+It works with a keyboard and a screen reader, respects reduced motion, reduced
+transparency and higher contrast settings, and prints cleanly.
+
+## Build
+
+```bash
+cd paul-mnisi/src
+python3 build.py          # writes ../Paul_Mnisi_Website.html (needs Pillow)
+node make_assets.mjs      # only after a design change: icons and the share image (needs Playwright)
+```
+
+Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
+build stops if any template placeholder is left unfilled. Photographs are in
+`src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`.
+
+Fonts are Fraunces, Schibsted Grotesk and Courier Prime, all under the SIL Open
+Font License.
+
+## Before launch
+
+### Inputs needed from Paul or the team
+
+1. **Photography.** Only the beret portrait comes from Paul's official profile. Every
+   other image is a concept image and is labelled as one in the gallery and on the
+   About and Press pages. Replace them with commissioned or approved photographs
+   (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
+2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
+   currently open a search. Send the exact page and channel addresses.
+3. **Schedule.** Confirm the slots and times for *The Drive Connection* and *Space and
+   Time* with Radio 2000. The on-air light depends on them (`SHOWS` in `app.js`).
+4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
+   so the site gives the country (Belgium) only. Confirm the city.
+5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
+   Mohamed, Sibongile Khumalo, Würzburg. Check they match what Paul wants.
+6. **Approval.** Paul to sign off the copy, the timeline, the services and the
+   formats. Story pages hold sample content until the first episodes exist.
+
+### Technical steps
+
+1. **Forms.** The booking, partner, contact and Culture List forms validate but are
+   not connected. On submit they say honestly that nothing was sent. Connect them to
+   an inbox or a form service, and the Culture List to the mailing tool.
+2. **Search engines.** The page is set to `noindex, nofollow` while it is a draft.
+   Remove that line from `head.html` at launch.
+3. **Share image and address.** Host `paul-mnisi-share.jpg` next to the page. Then,
+   in `head.html`, change `og:image` and `twitter:image` to its full `https://`
+   address and add `og:url` and `<link rel="canonical">` with the confirmed domain.
+   Link previews do not load an image from a relative address.
+4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
+   need legal review.

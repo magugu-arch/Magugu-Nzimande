@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Builds Paul_Mnisi_Website.html: one self-contained file with every font, image
+and script inside it, so it opens offline and can be sent as a single attachment.
+
+    python3 build.py
+
+Templates:  head.html, body.html, styles.css, app.js
+Shorthands in the templates:
+    {{PIC:key|object-position|flags}}  a <picture> for an image (flags: hi = load first, deco = no alt text)
+    {{IMG:key}}                        an image as a data: URI (used for the hero, which must paint first)
+    {{I:name}}                         an inline SVG icon
+"""
+import base64
+import io
+import json
+import random
+import re
+from pathlib import Path
+
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "Paul_Mnisi_Website.html"
+ASSETS = HERE / "assets"
+FONTS = HERE / "fonts"
+
+# Width, height and description for every photograph. Alt text says what is in the frame.
+IMAGES = {
+    "paul-mnisi-home-hero": (1672, 941, "Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio with soft amber lights behind him."),
+    "paul-mnisi-about-portrait": (900, 1125, "Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt against a warm brown backdrop."),
+    "culture-files-interview-master": (1440, 810, "Paul Mnisi in a leather armchair, gesturing as he talks with a guest across a low table in a studio lined with records."),
+    "culture-files-listening-closeup": (900, 1125, "Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him."),
+    "the-origins-archive": (1440, 810, "Paul Mnisi studying a vinyl record at a desk covered with cassettes, photographs and notebooks."),
+    "the-next-voice-feature": (1440, 810, "Paul Mnisi taking notes while a young creative speaks, in a music studio with a drum kit and keyboards behind them."),
+    "paul-mnisi-radio-heritage": (1440, 810, "Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a mixing console."),
+    "paul-mnisi-live-moderation": (1440, 810, "Paul Mnisi speaking into a handheld microphone from a leather armchair on stage, in conversation with a host, an audience in the foreground."),
+    "paul-mnisi-booking-portrait": (900, 1125, "Paul Mnisi standing with a handheld microphone, mid-gesture, against a warm blurred venue."),
+    "paul-mnisi-behind-the-scenes": (1440, 810, "Paul Mnisi in conversation on a film set, a cinema camera in the foreground and crew behind him."),
+    "culture-files-vertical-promo": (760, 1350, "Close-up of Paul Mnisi seated behind a podcast microphone, looking off camera."),
+    "paul-mnisi-contact-background": (1440, 810, "Paul Mnisi seated on the right of the frame against a dark background with a single warm light."),
+    "paul-mnisi-press-portrait": (900, 1125, "Head-and-shoulders portrait of Paul Mnisi in a black jacket and white shirt against a grey backdrop."),
+    "paul-mnisi-partnership-workshop": (1440, 810, "Paul Mnisi at a table with three creative collaborators, reviewing photographs, colour swatches and a tablet."),
+    "paul-mnisi-beret-portrait": (508, 326, "Paul Mnisi in a black beret and black collarless shirt, touching the brim of the beret and looking into the camera, against a black background."),
+}
+# These two ride inline in the hero's <picture>, so the JSON bundle skips them.
+INLINE = {"paul-mnisi-home-hero", "culture-files-vertical-promo"}
+
+_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>'
+_SQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{}</svg>'
+ICONS = {
+    "ne": _SQ.format('<path d="M7 17 17 7M8.5 7H17v8.5"/>'),
+    "se": _SQ.format('<path d="M7 7l10 10M17 8.5V17H8.5"/>'),
+    "arrow": _SVG.format('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    "chev": _SVG.format('<path d="M9 5l7 7-7 7"/>'),
+    "left": _SVG.format('<path d="M15 5l-7 7 7 7"/>'),
+    "right": _SVG.format('<path d="M9 5l7 7-7 7"/>'),
+    "close": _SVG.format('<path d="M6 6l12 12M18 6L6 18"/>'),
+    "cal": _SVG.format('<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+    "check": _SVG.format('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    "copy": _SVG.format('<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
+    "share": _SVG.format('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M6 11.5H5a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 19 11.5h-1"/>'),
+    "download": _SVG.format('<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M4 16.5v2A2 2 0 0 0 6 20.5h12a2 2 0 0 0 2-2v-2"/>'),
+}
+
+
+def b64(data: bytes) -> str:
+    return base64.b64encode(data).decode("ascii")
+
+
+def data_uri(path: Path, mime: str) -> str:
+    return f"data:{mime};base64,{b64(path.read_bytes())}"
+
+
+def image_uri(key: str) -> str:
+    return data_uri(ASSETS / f"{key}.webp", "image/webp")
+
+
+def font_faces() -> str:
+    faces = [
+        ("Fraunces", "fraunces-var.woff2", "100 900", "normal"),
+        ("Fraunces", "fraunces-var-italic.woff2", "100 900", "italic"),
+        ("Schibsted Grotesk", "schibsted-grotesk-var.woff2", "400 900", "normal"),
+        ("Courier Prime", "courier-prime-700.woff2", "700", "normal"),
+    ]
+    return "\n".join(
+        f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
+        f"font-weight: {w}; font-style: {st}; font-display: swap; }}"
+        for fam, f, w, st in faces
+    )
+
+
+def grain() -> str:
+    """A tile of monochrome noise for the film-grain layer."""
+    rnd = random.Random(1995)
+    size = 140
+    im = Image.new("L", (size, size))
+    im.putdata([rnd.randint(0, 255) for _ in range(size * size)])
+    buf = io.BytesIO()
+    im.save(buf, "PNG", optimize=True)
+    return f"data:image/png;base64,{b64(buf.getvalue())}"
+
+
+def badge() -> str:
+    """The Mnisi We Mvula badge as a lossless WebP mask (white on transparent)."""
+    im = Image.open(ASSETS / "mnisi-we-mvula-badge.png").convert("RGBA")
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", lossless=True, quality=100, method=6)
+    return f"data:image/webp;base64,{b64(buf.getvalue())}"
+
+
+def manifest() -> str:
+    m = {
+        "name": "Paul Mnisi",
+        "short_name": "Paul Mnisi",
+        "description": "Paul Mnisi: South African broadcaster, host and music maker.",
+        "start_url": ".",
+        "display": "standalone",
+        "background_color": "#0E0C0A",
+        "theme_color": "#0E0C0A",
+        "icons": [
+            {"src": data_uri(ASSETS / "icon-192.png", "image/png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": data_uri(ASSETS / "icon-512.png", "image/png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+        ],
+    }
+    return "data:application/manifest+json;base64," + b64(json.dumps(m, separators=(",", ":")).encode())
+
+
+def pic(match: re.Match) -> str:
+    parts = match.group(1).split("|")
+    key, pos, flags = parts[0], (parts[1] if len(parts) > 1 else ""), set(parts[2:])
+    w, h, alt = IMAGES[key]
+    attrs = [f'data-k="{key}"', f'width="{w}"', f'height="{h}"', f'alt="{"" if "deco" in flags else alt}"']
+    if "hi" in flags:
+        attrs.append('fetchpriority="high"')
+    attrs.append('decoding="async"')
+    if pos:
+        attrs.append(f'style="object-position:{pos}"')
+    return f"<picture><img {' '.join(attrs)}></picture>"
+
+
+def main() -> None:
+    head = (HERE / "head.html").read_text(encoding="utf-8")
+    body = (HERE / "body.html").read_text(encoding="utf-8")
+    css = (HERE / "styles.css").read_text(encoding="utf-8")
+    js = (HERE / "app.js").read_text(encoding="utf-8")
+
+    meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
+    js = js.replace("{{IMG_META}}", json.dumps(meta, ensure_ascii=False)).replace("{{ICON_JSON}}", json.dumps(ICONS))
+
+    bundle = {k: image_uri(k) for k in IMAGES if k not in INLINE}
+    img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
+
+    body = re.sub(r"\{\{PIC:([^}]+)\}\}", pic, body)
+    body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1)), body)
+    body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)
+    body = body.replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
+
+    head = (
+        head.replace("{{ICON32}}", data_uri(ASSETS / "icon-32.png", "image/png"))
+        .replace("{{APPLE_ICON}}", data_uri(ASSETS / "apple-touch-icon.png", "image/png"))
+        .replace("{{MANIFEST}}", manifest())
+        .replace("{{FONT_FACES}}", font_faces())
+        .replace("{{GRAIN}}", grain())
+        .replace("{{BADGE}}", badge())
+        .replace("{{CSS}}", css)
+    )
+
+    html = head + body
+    left = re.findall(r"\{\{[A-Z_]+(?::[^}]*)?\}\}", html)
+    if left:
+        raise SystemExit(f"Unfilled placeholders: {sorted(set(left))}")
+    OUT.write_text(html, encoding="utf-8")
+    print(f"Wrote {OUT.name}: {OUT.stat().st_size / 1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()
