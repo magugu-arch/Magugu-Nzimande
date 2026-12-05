@@ -76,16 +76,17 @@ def image_uri(key: str) -> str:
 
 
 def font_faces() -> str:
+    # Bodoni Moda (opsz 6-96, wght 400-900) and Instrument Sans (wdth 75-100, wght 400-700),
+    # both SIL Open Font License; the licences sit beside the files in fonts/.
     faces = [
-        ("Fraunces", "fraunces-var.woff2", "100 900", "normal"),
-        ("Fraunces", "fraunces-var-italic.woff2", "100 900", "italic"),
-        ("Schibsted Grotesk", "schibsted-grotesk-var.woff2", "400 900", "normal"),
-        ("Courier Prime", "courier-prime-700.woff2", "700", "normal"),
+        ("Bodoni Moda", "bodoni-moda-var.woff2", "400 900", "normal", "100%"),
+        ("Bodoni Moda", "bodoni-moda-var-italic.woff2", "400 900", "italic", "100%"),
+        ("Instrument Sans", "instrument-sans-var.woff2", "400 700", "normal", "75% 100%"),
     ]
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
-        f"font-weight: {w}; font-style: {st}; font-display: swap; }}"
-        for fam, f, w, st in faces
+        f"font-weight: {w}; font-style: {st}; font-stretch: {sx}; font-display: swap; }}"
+        for fam, f, w, st, sx in faces
     )
 
 
@@ -115,8 +116,8 @@ def manifest() -> str:
         "description": "Paul Mnisi: South African broadcaster, host and music maker.",
         "start_url": ".",
         "display": "standalone",
-        "background_color": "#0E0C0A",
-        "theme_color": "#0E0C0A",
+        "background_color": "#0C0A08",
+        "theme_color": "#0C0A08",
         "icons": [
             {"src": data_uri(ASSETS / "icon-192.png", "image/png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
             {"src": data_uri(ASSETS / "icon-512.png", "image/png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},

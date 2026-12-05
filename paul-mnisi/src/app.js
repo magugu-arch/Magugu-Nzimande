@@ -439,6 +439,8 @@
     const el = pages[r.page];
     const changed = current !== el || r.page === 'story';
     if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
+    // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it.
+    if (!current) Object.values(pages).forEach((p) => { if (p !== el) p.hidden = true; });
     if (r.page === 'story') renderStory(STORY[r.slug]);
     el.hidden = false;
     if (r.page === 'stories') { if (current !== el) storiesPill.reset(); renderStories(r.filter); }

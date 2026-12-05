@@ -20,7 +20,7 @@ Paul is not to be called that any more.
 
 | Page | What it does |
 | --- | --- |
-| **Home** | Full-bleed hero with the name set solid and outlined, an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
+| **Home** | Full-bleed hero with PAUL in Bodoni capitals and *Mnisi* in champagne italic, an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
 | **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
 | **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
@@ -44,8 +44,11 @@ Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. T
 build stops if any template placeholder is left unfilled. Photographs are in
 `src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`.
 
-Fonts are Fraunces, Schibsted Grotesk and Courier Prime, all under the SIL Open
-Font License.
+The look is a premium editorial magazine: deep ink, ivory and champagne, with fine
+hairlines and one clay accent for the main buttons. Fonts are **Bodoni Moda** (name
+and headlines, with optical sizing and italic accents) and **Instrument Sans** (text
+and spaced capital labels, condensed for the departures board). Both are under the
+SIL Open Font License; the licences are in `src/fonts/`.
 
 ## Before launch
 
