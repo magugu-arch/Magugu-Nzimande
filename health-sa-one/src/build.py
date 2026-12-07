@@ -158,12 +158,8 @@ def main():
     json_ld_text = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     def ph(m):
-        n = m.group(1)
-        x = A[n]
-        before = body_text[max(0, m.start() - 300):m.start()]
-        tag = "" if re.search(r'<button class="fac[^>]*>\s*$', before) else '<b class="tag-ai" aria-hidden="true">AI concept</b>'
-        return f'<i class="ph a{n}" role="img" aria-label="{html.escape(x["alt"], quote=True)} (AI-generated concept image)">{tag}</i>'
-    body_text = body
+        x = A[m.group(1)]
+        return f'<i class="ph a{m.group(1)}" role="img" aria-label="{html.escape(x["alt"], quote=True)} (AI-generated concept image)"></i>'
     body = re.sub(r'<i data-ph="(\d{2})"></i>', ph, body)
     if "data-ph=" in body:
         sys.exit("a photo placeholder was not filled")

@@ -28,7 +28,7 @@
      ====================================================================== */
   const MANIFEST = JSON.parse($('#assetManifest').textContent);
   const A = Object.fromEntries(MANIFEST.assets.map((a) => [a.id, a]));
-  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)} (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i>`;
+  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)} (AI-generated concept image)"></i>`;
   function assetURL(id) {
     const el = document.createElement('i');
     el.className = `a${id}`; el.hidden = true;

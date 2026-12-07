@@ -242,8 +242,6 @@ html:not(.js) .nav-t{opacity:1;transform:none}
 .ph{display:block;background-color:var(--sunk);background-size:cover;background-position:50% 40%;background-repeat:no-repeat;position:relative;overflow:hidden}
 html.lowdata .ph{background-image:none!important;background:repeating-linear-gradient(135deg,var(--brand-wash) 0 10px,var(--surface-2) 10px 20px)}
 html.lowdata .ph::after{content:attr(aria-label);position:absolute;inset:auto 10px 10px 10px;font-size:var(--fs-foot);font-weight:600;line-height:1.3;color:var(--ink-2)}
-.tag-ai{position:absolute;right:8px;top:8px;background:rgba(10,24,22,.62);color:#fff;font-size:var(--fs-cap);font-weight:650;padding:3px 8px;border-radius:999px;letter-spacing:var(--ls-cap)}
-html.lowdata .tag-ai{display:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:clamp(420px,62vh,540px);display:flex;align-items:flex-end;color:#fff;box-shadow:var(--shadow)}
@@ -708,7 +706,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="lt"><p class="eyebrow" id="today">Monday, 7 December</p><h1 id="h-home"><span id="greet">Hello</span>, Thandi</h1></div>
 
     <div class="hero">
-      <i class="ph a01" role="img" aria-label="A patient checking a mobile service while approaching a local clinic (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i>
+      <i class="ph a01" role="img" aria-label="A patient checking a mobile service while approaching a local clinic (AI-generated concept image)"></i>
       <div class="hero-c">
         <h2>Find the right care, close to home.</h2>
         <p>Clinics, visits, records and trusted health information — in your language, even on low data.</p>
@@ -741,19 +739,19 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="sec">
       <div class="sec-h"><h2>Care for every stage of life</h2><a href="#health-info">See all</a></div>
       <div class="hs">
-        <button class="media press" type="button" data-topic="pregnancy"><i class="ph a20" role="img" aria-label="A pregnant patient speaking with a maternity-care professional (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal visits, birth preparation and MomConnect.</p></div></button>
-        <button class="media press" type="button" data-topic="child"><i class="ph a17" role="img" aria-label="A parent and child reviewing a health reminder together (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Reminders and Road-to-Health visits for your children.</p></div></button>
-        <button class="media press" type="button" data-topic="chronic"><i class="ph a31" role="img" aria-label="A nurse conducting a routine blood-pressure check (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Long-term conditions</h3><p>Follow-up visits, repeat medicines and care plans.</p></div></button>
-        <button class="media press" type="button" data-topic="mental"><i class="ph a27" role="img" aria-label="A confidential conversation in a quiet support setting (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential routes to someone who can help.</p></div></button>
-        <button class="media press" type="button" data-topic="hivtb"><i class="ph a26" role="img" aria-label="A person privately engaging with a mobile health service (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment support. Never in notifications.</p></div></button>
-        <button class="media press" type="button" data-topic="srh"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and confidential advice at your clinic.</p></div></button>
+        <button class="media press" type="button" data-topic="pregnancy"><i class="ph a20" role="img" aria-label="A pregnant patient speaking with a maternity-care professional (AI-generated concept image)"></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal visits, birth preparation and MomConnect.</p></div></button>
+        <button class="media press" type="button" data-topic="child"><i class="ph a17" role="img" aria-label="A parent and child reviewing a health reminder together (AI-generated concept image)"></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Reminders and Road-to-Health visits for your children.</p></div></button>
+        <button class="media press" type="button" data-topic="chronic"><i class="ph a31" role="img" aria-label="A nurse conducting a routine blood-pressure check (AI-generated concept image)"></i><div class="mc"><h3>Long-term conditions</h3><p>Follow-up visits, repeat medicines and care plans.</p></div></button>
+        <button class="media press" type="button" data-topic="mental"><i class="ph a27" role="img" aria-label="A confidential conversation in a quiet support setting (AI-generated concept image)"></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential routes to someone who can help.</p></div></button>
+        <button class="media press" type="button" data-topic="hivtb"><i class="ph a26" role="img" aria-label="A person privately engaging with a mobile health service (AI-generated concept image)"></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment support. Never in notifications.</p></div></button>
+        <button class="media press" type="button" data-topic="srh"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and confidential advice at your clinic.</p></div></button>
       </div>
     </div>
 
     <div class="sec">
       <div class="sec-h"><h2>Help, your way</h2><a href="#help">Help &amp; feedback</a></div>
       <div class="split">
-        <div class="figure"><i class="ph a11" role="img" aria-label="A support worker guiding a patient through a digital service (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>No smartphone? A support worker or community health worker can help you use the service.</figcaption></div>
+        <div class="figure"><i class="ph a11" role="img" aria-label="A support worker guiding a patient through a digital service (AI-generated concept image)"></i><figcaption>No smartphone? A support worker or community health worker can help you use the service.</figcaption></div>
         <div class="group">
           <a class="row press" href="#help"><span class="ico t8"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>WhatsApp</strong><span>Health information, reminders and help. No health details.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
           <a class="row press" href="#help"><span class="ico t6"><svg class="i"><use href="#i-keypad"/></svg></span><span class="row-m"><strong>USSD and SMS</strong><span>Works on any phone, with very little data.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
@@ -847,7 +845,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="sec">
       <div class="sec-h"><h2>Prepare for your visit</h2></div>
       <div class="split">
-        <div class="figure"><i class="ph a03" role="img" aria-label="A person preparing questions and notes for a health visit (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>Write down your questions before you go.</figcaption></div>
+        <div class="figure"><i class="ph a03" role="img" aria-label="A person preparing questions and notes for a health visit (AI-generated concept image)"></i><figcaption>Write down your questions before you go.</figcaption></div>
         <div class="group" id="prepList">
           <label class="check"><input type="checkbox" data-prep="card"><span>Your clinic card or appointment reference</span></label>
           <label class="check"><input type="checkbox" data-prep="qs"><span>The questions you want to ask</span></label>
@@ -861,10 +859,10 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="sec">
       <div class="sec-h"><h2>On the day</h2></div>
       <div class="grid2 tight-1">
-        <div class="media"><i class="ph a14" role="img" aria-label="A patient using a self-service clinic kiosk (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Check in before you arrive</h3><p>Only at facilities with a connected queue system. Walk-in registration stays open to everyone.</p></div></div>
-        <div class="media"><i class="ph a04" role="img" aria-label="A visitor receiving assistance at a clinic reception desk (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>At reception</h3><p>Show your reference on your phone, or just give your name. Staff can help if the app doesn’t work.</p></div></div>
-        <div class="media"><i class="ph a08" role="img" aria-label="A patient checking a phone in a clinic environment (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>While you wait</h3><p>Queue updates appear in the app where the facility shares them. Nothing personal is shown on screens.</p></div></div>
-        <div class="media"><i class="ph a38" role="img" aria-label="A patient and staff member coordinating a clinic service request (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Change or cancel</h3><p>Ask from the visit, or at the desk. Cancelling frees the slot for someone else.</p></div></div>
+        <div class="media"><i class="ph a14" role="img" aria-label="A patient using a self-service clinic kiosk (AI-generated concept image)"></i><div class="mc"><h3>Check in before you arrive</h3><p>Only at facilities with a connected queue system. Walk-in registration stays open to everyone.</p></div></div>
+        <div class="media"><i class="ph a04" role="img" aria-label="A visitor receiving assistance at a clinic reception desk (AI-generated concept image)"></i><div class="mc"><h3>At reception</h3><p>Show your reference on your phone, or just give your name. Staff can help if the app doesn’t work.</p></div></div>
+        <div class="media"><i class="ph a08" role="img" aria-label="A patient checking a phone in a clinic environment (AI-generated concept image)"></i><div class="mc"><h3>While you wait</h3><p>Queue updates appear in the app where the facility shares them. Nothing personal is shown on screens.</p></div></div>
+        <div class="media"><i class="ph a38" role="img" aria-label="A patient and staff member coordinating a clinic service request (AI-generated concept image)"></i><div class="mc"><h3>Change or cancel</h3><p>Ask from the visit, or at the desk. Cancelling frees the slot for someone else.</p></div></div>
       </div>
     </div>
   </div>
@@ -877,7 +875,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="lt"><h1 id="h-health">My Health</h1><p>Information your clinics and labs have released to you, with where it came from.</p></div>
 
     <div id="healthLocked">
-      <div class="media"><i class="ph a13" role="img" aria-label="A clinician explaining care information to a patient (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Your records stay private</h3><p>Sign in to see visits, results, vaccinations, referrals and care plans. In the live service, your identity is checked once and linked to your existing patient registration — no new number is created.</p>
+      <div class="media"><i class="ph a13" role="img" aria-label="A clinician explaining care information to a patient (AI-generated concept image)"></i><div class="mc"><h3>Your records stay private</h3><p>Sign in to see visits, results, vaccinations, referrals and care plans. In the live service, your identity is checked once and linked to your existing patient registration — no new number is created.</p>
         <div class="js-only" style="margin-top:10px;display:grid;gap:8px"><button class="btn block press" type="button" data-sheet="signin"><svg class="i"><use href="#i-lock"/></svg>Sign in</button></div></div></div>
     </div>
 
@@ -899,8 +897,8 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
       </div>
 
       <div class="sec split">
-        <div class="figure"><i class="ph a09" role="img" aria-label="A nurse listening to a patient during consultation (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>The app shows what your clinic recorded. It doesn’t replace talking to your nurse or doctor.</figcaption></div>
-        <div class="figure"><i class="ph a07" role="img" aria-label="A clinician and family reviewing information on a tablet (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>Care plans appear only when your clinician shares them, with a contact for questions.</figcaption></div>
+        <div class="figure"><i class="ph a09" role="img" aria-label="A nurse listening to a patient during consultation (AI-generated concept image)"></i><figcaption>The app shows what your clinic recorded. It doesn’t replace talking to your nurse or doctor.</figcaption></div>
+        <div class="figure"><i class="ph a07" role="img" aria-label="A clinician and family reviewing information on a tablet (AI-generated concept image)"></i><figcaption>Care plans appear only when your clinician shares them, with a contact for questions.</figcaption></div>
       </div>
 
       <div class="sec">
@@ -944,7 +942,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
   <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Medicines</div><div class="nav-r"></div></div>
   <div class="wrap">
     <div class="lt"><h1 id="h-meds">Medicines</h1><p>What your clinic prescribed, and the status of repeat requests.</p></div>
-    <div class="hero" style="min-height:260px"><i class="ph a22" role="img" aria-label="A pharmacy professional handing over a generic medicine package (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="hero-c"><h2 style="font-size:calc(1.5*var(--u))">A repeat request is not a prescription.</h2><p>Your clinician decides. You’ll see each step here, and where to collect.</p></div></div>
+    <div class="hero" style="min-height:260px"><i class="ph a22" role="img" aria-label="A pharmacy professional handing over a generic medicine package (AI-generated concept image)"></i><div class="hero-c"><h2 style="font-size:calc(1.5*var(--u))">A repeat request is not a prescription.</h2><p>Your clinician decides. You’ll see each step here, and where to collect.</p></div></div>
 
     <div class="sec">
       <div class="sec-h"><h2>Your medicines</h2></div>
@@ -955,7 +953,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="sec">
       <div class="sec-h"><h2>Collecting your medicines</h2></div>
       <div class="split">
-        <div class="figure"><i class="ph a12" role="img" aria-label="A pharmacy professional discussing medicine collection (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>Bring your reference number. Ask the pharmacist if anything has changed.</figcaption></div>
+        <div class="figure"><i class="ph a12" role="img" aria-label="A pharmacy professional discussing medicine collection (AI-generated concept image)"></i><figcaption>Bring your reference number. Ask the pharmacist if anything has changed.</figcaption></div>
         <div class="group">
           <div class="row"><span class="ico t2"><svg class="i"><use href="#i-building"/></svg></span><span class="row-m"><strong>Where</strong><span>Your clinic, or a collection point it has set up</span></span></div>
           <div class="row"><span class="ico t5"><svg class="i"><use href="#i-clock"/></svg></span><span class="row-m"><strong>When</strong><span>After the status says “Ready to collect”</span></span></div>
@@ -994,7 +992,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
           <div class="banner"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg></span><div><strong>Health SA One · now</strong><span>You have a new secure update. Open the app to read it.</span></div></div>
         </div>
       </div>
-      <div class="figure"><i class="ph a19" role="img" aria-label="A patient accessing a health service on a smartphone (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>The details stay inside the app, behind your sign-in.</figcaption></div>
+      <div class="figure"><i class="ph a19" role="img" aria-label="A patient accessing a health service on a smartphone (AI-generated concept image)"></i><figcaption>The details stay inside the app, behind your sign-in.</figcaption></div>
     </div>
   </div>
 </section>
@@ -1004,7 +1002,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
   <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Family</div><div class="nav-r"></div></div>
   <div class="wrap">
     <div class="lt"><h1 id="h-fam">Family</h1><p>Help a child or an older relative, with access they or the law allow — and nothing more.</p></div>
-    <div class="hero" style="min-height:280px"><i class="ph a05" role="img" aria-label="A family discussing care and health needs together (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="hero-c"><h2 style="font-size:calc(1.5*var(--u))">Care is a family conversation.</h2><p>Each person you help has their own profile, their own limits and a clear record of who did what.</p></div></div>
+    <div class="hero" style="min-height:280px"><i class="ph a05" role="img" aria-label="A family discussing care and health needs together (AI-generated concept image)"></i><div class="hero-c"><h2 style="font-size:calc(1.5*var(--u))">Care is a family conversation.</h2><p>Each person you help has their own profile, their own limits and a clear record of who did what.</p></div></div>
 
     <div class="sec">
       <div class="sec-h"><h2>People you help</h2></div>
@@ -1016,10 +1014,10 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="sec">
       <div class="sec-h"><h2>Good to know</h2></div>
       <div class="grid2 tight-1">
-        <div class="media"><i class="ph a17" role="img" aria-label="A parent and child reviewing a health reminder together (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Reminders for your child</h3><p>Immunisation and clinic reminders come to you, without health details in the message.</p></div></div>
-        <div class="media"><i class="ph a36" role="img" aria-label="A family member helping an older adult use a mobile phone (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Helping a parent</h3><p>They choose what you can see, and can stop it at any time — in the app or at the clinic.</p></div></div>
-        <div class="media"><i class="ph a21" role="img" aria-label="A family receiving newborn-care guidance (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>New parents</h3><p>Add your baby after the birth is registered at the facility.</p></div></div>
-        <div class="media"><i class="ph a18" role="img" aria-label="A nurse supporting new parents and their newborn (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>As children grow</h3><p>Access is reviewed as a child gets older, in line with the law on consent.</p></div></div>
+        <div class="media"><i class="ph a17" role="img" aria-label="A parent and child reviewing a health reminder together (AI-generated concept image)"></i><div class="mc"><h3>Reminders for your child</h3><p>Immunisation and clinic reminders come to you, without health details in the message.</p></div></div>
+        <div class="media"><i class="ph a36" role="img" aria-label="A family member helping an older adult use a mobile phone (AI-generated concept image)"></i><div class="mc"><h3>Helping a parent</h3><p>They choose what you can see, and can stop it at any time — in the app or at the clinic.</p></div></div>
+        <div class="media"><i class="ph a21" role="img" aria-label="A family receiving newborn-care guidance (AI-generated concept image)"></i><div class="mc"><h3>New parents</h3><p>Add your baby after the birth is registered at the facility.</p></div></div>
+        <div class="media"><i class="ph a18" role="img" aria-label="A nurse supporting new parents and their newborn (AI-generated concept image)"></i><div class="mc"><h3>As children grow</h3><p>Access is reviewed as a child gets older, in line with the law on consent.</p></div></div>
       </div>
     </div>
   </div>
@@ -1032,15 +1030,15 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     <div class="lt"><h1 id="h-info">Health information</h1><p>Open to everyone. No sign-in, and light on data.</p></div>
 
     <div class="grid3" id="topicGrid">
-      <button class="media press" type="button" data-topic="pregnancy"><i class="ph a20" role="img" aria-label="A pregnant patient speaking with a maternity-care professional (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal care and MomConnect</p></div></button>
-      <button class="media press" type="button" data-topic="child"><i class="ph a18" role="img" aria-label="A nurse supporting new parents and their newborn (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Visits, growth and vaccines</p></div></button>
-      <button class="media press" type="button" data-topic="chronic"><i class="ph a31" role="img" aria-label="A nurse conducting a routine blood-pressure check (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Long-term conditions</h3><p>Blood pressure, diabetes and more</p></div></button>
-      <button class="media press" type="button" data-topic="mental"><i class="ph a32" role="img" aria-label="A patient in a supportive, private conversation (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential support</p></div></button>
-      <button class="media press" type="button" data-topic="hivtb"><i class="ph a34" role="img" aria-label="A patient and clinician discussing a personal care concern (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment</p></div></button>
-      <button class="media press" type="button" data-topic="srh"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and advice</p></div></button>
-      <button class="media press" type="button" data-topic="community"><i class="ph a25" role="img" aria-label="A community maternal and child health information session (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Community health</h3><p>Sessions and home visits</p></div></button>
-      <button class="media press" type="button" data-topic="access"><i class="ph a33" role="img" aria-label="A group conversation supported by inclusive communication (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Access for everyone</h3><p>Sign language, languages, disability</p></div></button>
-      <button class="media press" type="button" data-topic="primary"><i class="ph a24" role="img" aria-label="A respectful primary-care conversation with a patient (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Your clinic visit</h3><p>What to expect at primary care</p></div></button>
+      <button class="media press" type="button" data-topic="pregnancy"><i class="ph a20" role="img" aria-label="A pregnant patient speaking with a maternity-care professional (AI-generated concept image)"></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal care and MomConnect</p></div></button>
+      <button class="media press" type="button" data-topic="child"><i class="ph a18" role="img" aria-label="A nurse supporting new parents and their newborn (AI-generated concept image)"></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Visits, growth and vaccines</p></div></button>
+      <button class="media press" type="button" data-topic="chronic"><i class="ph a31" role="img" aria-label="A nurse conducting a routine blood-pressure check (AI-generated concept image)"></i><div class="mc"><h3>Long-term conditions</h3><p>Blood pressure, diabetes and more</p></div></button>
+      <button class="media press" type="button" data-topic="mental"><i class="ph a32" role="img" aria-label="A patient in a supportive, private conversation (AI-generated concept image)"></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential support</p></div></button>
+      <button class="media press" type="button" data-topic="hivtb"><i class="ph a34" role="img" aria-label="A patient and clinician discussing a personal care concern (AI-generated concept image)"></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment</p></div></button>
+      <button class="media press" type="button" data-topic="srh"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and advice</p></div></button>
+      <button class="media press" type="button" data-topic="community"><i class="ph a25" role="img" aria-label="A community maternal and child health information session (AI-generated concept image)"></i><div class="mc"><h3>Community health</h3><p>Sessions and home visits</p></div></button>
+      <button class="media press" type="button" data-topic="access"><i class="ph a33" role="img" aria-label="A group conversation supported by inclusive communication (AI-generated concept image)"></i><div class="mc"><h3>Access for everyone</h3><p>Sign language, languages, disability</p></div></button>
+      <button class="media press" type="button" data-topic="primary"><i class="ph a24" role="img" aria-label="A respectful primary-care conversation with a patient (AI-generated concept image)"></i><div class="mc"><h3>Your clinic visit</h3><p>What to expect at primary care</p></div></button>
     </div>
 
     <div class="sec">
@@ -1072,14 +1070,14 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
     </div>
 
     <div class="sec grid2 tight-1">
-      <div class="media"><i class="ph a29" role="img" aria-label="A health adviser explaining information to a patient (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Plain-language help</h3><p>Support staff explain the next step — they don’t give medical advice over chat.</p></div></div>
-      <div class="media"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Private when it matters</h3><p>Sensitive questions are moved to a private, secure conversation.</p></div></div>
+      <div class="media"><i class="ph a29" role="img" aria-label="A health adviser explaining information to a patient (AI-generated concept image)"></i><div class="mc"><h3>Plain-language help</h3><p>Support staff explain the next step — they don’t give medical advice over chat.</p></div></div>
+      <div class="media"><i class="ph a35" role="img" aria-label="A patient speaking with a care professional in a private setting (AI-generated concept image)"></i><div class="mc"><h3>Private when it matters</h3><p>Sensitive questions are moved to a private, secure conversation.</p></div></div>
     </div>
 
     <div class="sec">
       <div class="sec-h"><h2>Tell us how it went</h2></div>
       <div class="split">
-        <div class="figure"><i class="ph a39" role="img" aria-label="A patient giving feedback to a support officer (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>Feedback goes to the facility and its district, with a case number you can follow.</figcaption></div>
+        <div class="figure"><i class="ph a39" role="img" aria-label="A patient giving feedback to a support officer (AI-generated concept image)"></i><figcaption>Feedback goes to the facility and its district, with a case number you can follow.</figcaption></div>
         <div>
           <button class="btn block press js-only" type="button" data-sheet="feedback"><svg class="i"><use href="#i-mega"/></svg>Give feedback or complain</button>
           <div class="group" id="caseList" style="margin-top:12px"><div class="row noico"><span class="row-m"><strong>Nothing sent yet</strong><span>Feedback and call-back requests you send appear here with a reference number.</span></span></div></div>
@@ -1096,15 +1094,15 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
   <div class="wrap">
     <div class="lt"><h1 id="h-staff">For health workers</h1><p>A separate portal with its own sign-in, multi-factor authentication and role-based access. Preview only.</p></div>
     <div class="grid2 tight-1">
-      <div class="media"><i class="ph a40" role="img" aria-label="Two health workers reviewing a digital workflow at a workstation (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Facility operations</h3><p>Keep services, hours, closures and accessibility up to date. Every change is logged.</p></div></div>
-      <div class="media"><i class="ph a28" role="img" aria-label="A multidisciplinary health team coordinating care (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Appointment &amp; referral desk</h3><p>Confirm or reschedule requests and update referral status, without bypassing clinical sign-off.</p></div></div>
-      <div class="media"><i class="ph a23" role="img" aria-label="A clinician reviewing a digital record at a workstation (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Clinical access</h3><p>Opens the approved clinical system, where care is recorded. The portal is not a second record.</p></div></div>
-      <div class="media"><i class="ph a16" role="img" aria-label="A laboratory professional handling a specimen (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><div class="mc"><h3>Results release</h3><p>Results reach patients only after the lab and clinician release them, with a contact for questions.</p></div></div>
+      <div class="media"><i class="ph a40" role="img" aria-label="Two health workers reviewing a digital workflow at a workstation (AI-generated concept image)"></i><div class="mc"><h3>Facility operations</h3><p>Keep services, hours, closures and accessibility up to date. Every change is logged.</p></div></div>
+      <div class="media"><i class="ph a28" role="img" aria-label="A multidisciplinary health team coordinating care (AI-generated concept image)"></i><div class="mc"><h3>Appointment &amp; referral desk</h3><p>Confirm or reschedule requests and update referral status, without bypassing clinical sign-off.</p></div></div>
+      <div class="media"><i class="ph a23" role="img" aria-label="A clinician reviewing a digital record at a workstation (AI-generated concept image)"></i><div class="mc"><h3>Clinical access</h3><p>Opens the approved clinical system, where care is recorded. The portal is not a second record.</p></div></div>
+      <div class="media"><i class="ph a16" role="img" aria-label="A laboratory professional handling a specimen (AI-generated concept image)"></i><div class="mc"><h3>Results release</h3><p>Results reach patients only after the lab and clinician release them, with a contact for questions.</p></div></div>
     </div>
 
     <div class="sec">
       <div class="sec-h"><h2>District and national view</h2></div>
-      <div class="figure"><i class="ph a37" role="img" aria-label="Public-health staff reviewing an aggregated service dashboard (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i><figcaption>Managers see totals and trends, never patient names.</figcaption></div>
+      <div class="figure"><i class="ph a37" role="img" aria-label="Public-health staff reviewing an aggregated service dashboard (AI-generated concept image)"></i><figcaption>Managers see totals and trends, never patient names.</figcaption></div>
       <div class="stats" style="margin-top:12px">
         <div class="stat"><strong>1 284</strong><span>Appointment requests this week</span></div>
         <div class="stat"><strong>78%</strong><span>Answered within 2 working days</span></div>
@@ -1273,7 +1271,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
      ====================================================================== */
   const MANIFEST = JSON.parse($('#assetManifest').textContent);
   const A = Object.fromEntries(MANIFEST.assets.map((a) => [a.id, a]));
-  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)} (AI-generated concept image)"><b class="tag-ai" aria-hidden="true">AI concept</b></i>`;
+  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)} (AI-generated concept image)"></i>`;
   function assetURL(id) {
     const el = document.createElement('i');
     el.className = `a${id}`; el.hidden = true;
