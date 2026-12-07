@@ -1,0 +1,366 @@
+{
+ "brief": "brief.docx",
+ "note": "AI-generated proposal concept visuals supplied for the Health SA One project. They do not show real Department patients, staff, facilities or services.",
+ "photos": [
+  {
+   "id": "01",
+   "title": "A patient checking a mobile service while approaching a local clinic",
+   "source": "IMG_8488.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "02",
+   "title": "A welcoming public primary-care facility entrance",
+   "source": "IMG_8489.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "03",
+   "title": "A person preparing questions and notes for a health visit",
+   "source": "IMG_8490.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "04",
+   "title": "A visitor receiving assistance at a clinic reception desk",
+   "source": "IMG_8491.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "05",
+   "title": "A family discussing care and health needs together",
+   "source": "IMG_8492.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "06",
+   "title": "A wheelchair user arriving at an accessible health facility",
+   "source": "IMG_8493.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "07",
+   "title": "A clinician and family reviewing information on a tablet",
+   "source": "IMG_8494.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "08",
+   "title": "A patient checking a phone in a clinic environment",
+   "source": "IMG_8495.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "09",
+   "title": "A nurse listening to a patient during consultation",
+   "source": "IMG_8496.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "10",
+   "title": "A rural clinic and community care approach",
+   "source": "IMG_8497.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "11",
+   "title": "A support worker guiding a patient through a digital service",
+   "source": "IMG_8498.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "12",
+   "title": "A pharmacy professional discussing medicine collection",
+   "source": "IMG_8499.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "13",
+   "title": "A clinician explaining care information to a patient",
+   "source": "IMG_8500.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "14",
+   "title": "A patient using a self-service clinic kiosk",
+   "source": "IMG_8501.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "15",
+   "title": "An organised clinic waiting room with staff support",
+   "source": "IMG_8502.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "16",
+   "title": "A laboratory professional handling a specimen",
+   "source": "IMG_8503.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "17",
+   "title": "A parent and child reviewing a health reminder together",
+   "source": "IMG_8504.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "18",
+   "title": "A nurse supporting new parents and their newborn",
+   "source": "IMG_8505.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "19",
+   "title": "A patient accessing a health service on a smartphone",
+   "source": "IMG_8506.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "20",
+   "title": "A pregnant patient speaking with a maternity-care professional",
+   "source": "IMG_8507.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "21",
+   "title": "A family receiving newborn-care guidance",
+   "source": "IMG_8508.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "22",
+   "title": "A pharmacy professional handing over a generic medicine package",
+   "source": "IMG_8509.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "23",
+   "title": "A clinician reviewing a digital record at a workstation",
+   "source": "IMG_8510.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "24",
+   "title": "A respectful primary-care conversation with a patient",
+   "source": "IMG_8511.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "25",
+   "title": "A community maternal and child health information session",
+   "source": "IMG_8512.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "26",
+   "title": "A person privately engaging with a mobile health service",
+   "source": "IMG_8513.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "27",
+   "title": "A confidential conversation in a quiet support setting",
+   "source": "IMG_8514.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "28",
+   "title": "A multidisciplinary health team coordinating care",
+   "source": "IMG_8515.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "29",
+   "title": "A health adviser explaining information to a patient",
+   "source": "IMG_8516.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "30",
+   "title": "A community health worker supporting an older resident with a tablet",
+   "source": "IMG_8517.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "31",
+   "title": "A nurse conducting a routine blood-pressure check",
+   "source": "IMG_8518.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "32",
+   "title": "A patient in a supportive, private conversation",
+   "source": "IMG_8519.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "33",
+   "title": "A group conversation supported by inclusive communication",
+   "source": "IMG_8520.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "34",
+   "title": "A patient and clinician discussing a personal care concern",
+   "source": "IMG_8521.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "35",
+   "title": "A patient speaking with a care professional in a private setting",
+   "source": "IMG_8522.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "36",
+   "title": "A family member helping an older adult use a mobile phone",
+   "source": "IMG_8523.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 1792,
+   "srcHeight": 2240,
+   "width": 1280,
+   "height": 1600
+  },
+  {
+   "id": "37",
+   "title": "Public-health staff reviewing an aggregated service dashboard",
+   "source": "IMG_8524.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "38",
+   "title": "A patient and staff member coordinating a clinic service request",
+   "source": "IMG_8525.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2688,
+   "srcHeight": 1520,
+   "width": 1600,
+   "height": 905
+  },
+  {
+   "id": "39",
+   "title": "A patient giving feedback to a support officer",
+   "source": "IMG_8526.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  },
+  {
+   "id": "40",
+   "title": "Two health workers reviewing a digital workflow at a workstation",
+   "source": "IMG_8527.png (higher-resolution copy of the briefing image)",
+   "srcWidth": 2048,
+   "srcHeight": 1360,
+   "width": 1600,
+   "height": 1063
+  }
+ ]
+}

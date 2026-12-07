@@ -1,0 +1,613 @@
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="mark" viewBox="0 0 64 64"><path d="M32 50s-17-10.4-17-22.6A9.4 9.4 0 0 1 32 22a9.4 9.4 0 0 1 17 5.4C49 39.6 32 50 32 50Z" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M14 34h9l4-7 6 14 4-7h13" fill="none" stroke="#F2C14E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16.5" rx="2.5"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/></symbol>
+<symbol id="i-record" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="18" rx="2.2"/><path d="M9.5 2.5h5v2.5h-5z"/><path d="M12 17s-3.4-2-3.4-4.5a1.8 1.8 0 0 1 3.4-.9 1.8 1.8 0 0 1 3.4.9C15.4 15 12 17 12 17z"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><path d="M4.9 12.6 12.6 4.9a5 5 0 0 1 7.1 7.1l-7.7 7.7a5 5 0 0 1-7.1-7.1zM8.7 8.8l6.5 6.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.6A8.5 8.5 0 1 1 20.5 12z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.1c2.7.4 4.8 2.7 4.8 5.9"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h11a3 3 0 0 1 3 3V21H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="m5.6 5.6 3.7 3.7M14.7 14.7l3.7 3.7M18.4 5.6l-3.7 3.7M9.3 14.7l-3.7 3.7"/></symbol>
+<symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5h18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.01"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.4-7.5 9.5-4.3-1.1-7.5-5-7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM7.5 9h9M7.5 12.5h6"/></symbol>
+<symbol id="i-keypad" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><rect x="8.5" y="5" width="7" height="5" rx="1"/><path d="M9.5 13h.01M12 13h.01M14.5 13h.01M9.5 15.7h.01M12 15.7h.01M14.5 15.7h.01M10.5 18.5h3"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="1.6"/><path d="M10 7.5v6h6l2.5 5"/><path d="M7.2 10.6a5.5 5.5 0 1 0 7.6 7.4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19zM12 10v4.5M12 17.4v.01"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M3 18 7.5 6 12 18M4.6 14h5.8M14.5 11.2a3 3 0 0 1 5.5 1.6V18M20 15.2c-3.2-.6-5.5.2-5.5 1.6 0 1.6 2.6 1.9 5.5-.6"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c9 0 14-6 15-15-9 1-15 6-15 15zM5 19l7-7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 16.5h6"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6L5 18.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L13.5 9V3M7.5 15h9"/></symbol>
+<symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 3 3 3M15.5 5.5l3 3M16.8 7.2 7.5 16.5l-3 .5.5-3 9.3-9.3zM8.5 12.5l3 3M4.5 19.5 3 21"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 11h6M9 15h4"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V7.5l8-4 8 4V21M9 21v-5h6v5M12 8v4.5M9.8 10.2h4.4M3 21h18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10v4h3l7 4.5v-13L6 10zM17 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6H21"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v6m0-3a1.5 1.5 0 0 1 3 0v4.5a7 7 0 0 1-7 7h-.7a6 6 0 0 1-4.7-2.3L5 15.5a1.6 1.6 0 0 1 2.4-2.1L8 14"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M10 16l-4-4 4-4M6 12h10"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+</defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept" role="note"><span><b>Concept prototype</b> · sample data only · not an official Department of Health service</span><button type="button" class="js-only" data-sheet="about-concept">What this means</button></div>
+
+<div class="shell">
+<aside class="side" aria-label="Health SA One">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg></span><div><div class="brand-name">Health SA One</div><div class="brand-sub">Your care. Your records. Your health.</div></div></div>
+  <div><div class="side-h">Your health</div><nav aria-label="Main">
+    <a href="#home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+    <a href="#find-care" data-nav="find-care"><svg class="i"><use href="#i-pin"/></svg>Find care</a>
+    <a href="#appointments" data-nav="appointments"><svg class="i"><use href="#i-cal"/></svg>Appointments</a>
+    <a href="#my-health" data-nav="my-health"><svg class="i"><use href="#i-record"/></svg>My Health</a>
+    <a href="#medicines" data-nav="medicines"><svg class="i"><use href="#i-pill"/></svg>Medicines</a>
+    <a href="#messages" data-nav="messages"><svg class="i"><use href="#i-chat"/></svg>Messages</a>
+    <a href="#family" data-nav="family"><svg class="i"><use href="#i-users"/></svg>Family</a>
+  </nav></div>
+  <div><div class="side-h">For everyone</div><nav aria-label="Information">
+    <a href="#health-info" data-nav="health-info"><svg class="i"><use href="#i-book"/></svg>Health information</a>
+    <a href="#help" data-nav="help"><svg class="i"><use href="#i-help"/></svg>Help &amp; feedback</a>
+    <a href="#health-workers" data-nav="health-workers"><svg class="i"><use href="#i-case"/></svg>For health workers</a>
+    <a href="#about" data-nav="about"><svg class="i"><use href="#i-info"/></svg>About this concept</a>
+    <a href="#image-library" data-nav="image-library"><svg class="i"><use href="#i-image"/></svg>Image library</a>
+  </nav></div>
+  <div class="side-foot">Working concept by LegacyLeverage Creative Agency, 7 December 2026. Names, people and records are samples. No Department system is connected.</div>
+</aside>
+
+<main id="main" tabindex="-1">
+<div class="static-intro nojs-only">
+  <div class="card">
+    <h2 style="font-size:1.25rem;font-weight:800">Health SA One — static preview</h2>
+    <p>You’re reading every screen of the app on one page. Open this file in Chrome or Safari, or open the app link, to tap through it.</p>
+    <nav class="toc" aria-label="Screens">
+      <a href="#s-home">Home</a><a href="#s-find-care">Find care</a><a href="#s-appointments">Appointments</a><a href="#s-my-health">My Health</a><a href="#s-medicines">Medicines</a><a href="#s-messages">Messages</a><a href="#s-family">Family</a><a href="#s-health-info">Health information</a><a href="#s-help">Help</a><a href="#s-health-workers">Health workers</a><a href="#s-about">About</a><a href="#s-image-library">Image library</a>
+    </nav>
+  </div>
+</div>
+<div id="app">
+
+<!-- ================= HOME ================= -->
+<section class="screen active" id="s-home" data-route="home" aria-labelledby="h-home">
+  <div class="nav">
+    <div class="nav-l"><span class="mark" style="width:34px;height:34px;border-radius:10px"><svg viewBox="0 0 64 64" aria-hidden="true" style="width:22px;height:22px"><use href="#mark"/></svg></span></div>
+    <div class="nav-t" aria-hidden="true">Health SA One</div>
+    <div class="nav-r js-only">
+      <button class="icon-btn press" type="button" data-sheet="display" aria-label="Language, text size and data saver"><svg class="i"><use href="#i-text"/></svg></button>
+      <button class="avatar press" type="button" data-sheet="profile" aria-label="Your profile (demo)">TM</button>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <div class="lt"><p class="cap" id="today">Monday, 7 December 2026</p><h1 id="h-home"><span id="greet">Hello</span>, Thandi</h1></div>
+
+    <div class="hero">
+      <i data-ph="01"></i>
+      <div class="hero-c">
+        <h2>Find the right care, close to home.</h2>
+        <p>Clinics, visits, records and trusted health information — in your language, even on low data.</p>
+        <div class="btns"><a class="btn gold press" href="#find-care"><svg class="i"><use href="#i-pin"/></svg>Find a facility</a><a class="btn glass press" href="#health-info">Health info</a></div>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <a class="task press" href="#appointments" data-request><span class="ico t2"><svg class="i"><use href="#i-plus"/></svg></span>Request a visit</a>
+      <a class="task press" href="#medicines"><span class="ico t3"><svg class="i"><use href="#i-pill"/></svg></span>Repeat medicines</a>
+      <a class="task press" href="#help"><span class="ico t5"><svg class="i"><use href="#i-help"/></svg></span>Talk to someone</a>
+    </div>
+
+    <div class="split" style="margin-top:30px">
+      <div>
+        <div class="sec-h"><h2>Next</h2><a href="#appointments">All visits</a></div>
+        <div class="card" id="homeNext">
+          <div class="visit"><div class="date"><span>THU</span><strong>17</strong><span>DEC</span></div><div class="visit-m"><h3>Primary care follow-up</h3><span class="muted">Demo Primary Healthcare Clinic · 09:30</span><span class="pill ok">Confirmed</span></div></div>
+          <div class="card-actions"><a class="btn sm press" href="#appointments">Prepare for your visit</a><button class="btn sm secondary press js-only" type="button" data-appt-detail="A-1001">Details</button></div>
+        </div>
+        <p class="cap" style="margin:8px 4px 0">Sample visit. Nothing is booked.</p>
+      </div>
+      <div>
+        <div class="sec-h"><h2>Notices</h2><a href="#health-info">Health information</a></div>
+        <div class="group">
+          <a class="row press" href="#messages"><span class="ico t5"><svg class="i"><use href="#i-bell"/></svg></span><span class="row-m" id="homeUpd"><strong>You have a new secure update</strong><span>Open Messages to read it · Sat 5 Dec</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <a class="row press" href="#about"><span class="ico t6"><svg class="i"><use href="#i-shield"/></svg></span><span class="row-m"><strong>How your information is protected</strong><span>Privacy notice · updated 6 Dec 2026</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <a class="row press" href="#health-info"><span class="ico t3"><svg class="i"><use href="#i-mega"/></svg></span><span class="row-m"><strong>Official notices appear here</strong><span>Dated and signed off by the Department</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Care for every stage of life</h2><a href="#health-info">See all</a></div>
+      <div class="hs">
+        <button class="media press" type="button" data-topic="pregnancy"><i data-ph="20"></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal visits, birth preparation and MomConnect.</p></div></button>
+        <button class="media press" type="button" data-topic="child"><i data-ph="17"></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Reminders and Road-to-Health visits for your children.</p></div></button>
+        <button class="media press" type="button" data-topic="chronic"><i data-ph="31"></i><div class="mc"><h3>Long-term conditions</h3><p>Follow-up visits, repeat medicines and care plans.</p></div></button>
+        <button class="media press" type="button" data-topic="mental"><i data-ph="27"></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential routes to someone who can help.</p></div></button>
+        <button class="media press" type="button" data-topic="hivtb"><i data-ph="26"></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment support. Never in notifications.</p></div></button>
+        <button class="media press" type="button" data-topic="srh"><i data-ph="35"></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and confidential advice at your clinic.</p></div></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Help, your way</h2><a href="#help">Help &amp; feedback</a></div>
+      <div class="split">
+        <div class="figure"><i data-ph="11"></i><figcaption>No smartphone? A support worker or community health worker can help you use the service.</figcaption></div>
+        <div class="group">
+          <a class="row press" href="#help"><span class="ico t8"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>WhatsApp</strong><span>Health information, reminders and help. No health details.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <a class="row press" href="#help"><span class="ico t6"><svg class="i"><use href="#i-keypad"/></svg></span><span class="row-m"><strong>USSD and SMS</strong><span>Works on any phone, with very little data.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <a class="row press" href="#help"><span class="ico t2"><svg class="i"><use href="#i-phone"/></svg></span><span class="row-m"><strong>Ask for a call-back</strong><span>A person phones you back.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <a class="row press" href="#find-care"><span class="ico"><svg class="i"><use href="#i-building"/></svg></span><span class="row-m"><strong>Walk in</strong><span>Every facility still welcomes walk-ins.</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="note sos" role="note"><svg class="i"><use href="#i-alert"/></svg><div><strong>In an emergency, don’t use the app.</strong>Call <a href="tel:10177">10177</a> for an ambulance, or <a href="tel:112">112</a> from any mobile phone.</div></div>
+    </div>
+
+    <footer class="foot"><span>Health SA One · working concept, not an official Department of Health service.</span><span>Photographs are AI-generated concept visuals, not real patients, staff or facilities.</span></footer>
+  </div>
+</section>
+
+<!-- ================= FIND CARE ================= -->
+<section class="screen" id="s-find-care" data-route="find-care" aria-labelledby="h-care">
+  <div class="nav"><div class="nav-l"></div><div class="nav-t" aria-hidden="true">Find care</div><div class="nav-r js-only"><button class="icon-btn press" type="button" data-toast="location" aria-label="Use my location"><svg class="i"><use href="#i-pin"/></svg></button></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-care">Find care</h1><p>Search clinics, hospitals and services. No sign-in needed.</p></div>
+    <div class="js-only">
+      <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="facQ" type="search" placeholder="Facility, town or service" aria-label="Search facilities" autocomplete="off" enterkeyhint="search"></div>
+      <div class="chips" role="group" aria-label="Facility type">
+        <button class="chip" type="button" data-type="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-type="clinic" aria-pressed="false">Clinics</button>
+        <button class="chip" type="button" data-type="hospital" aria-pressed="false">Hospitals</button>
+        <button class="chip" type="button" data-type="chc" aria-pressed="false">Community health centres</button>
+        <button class="chip" type="button" data-type="pharmacy" aria-pressed="false">Medicine collection</button>
+        <button class="chip" type="button" data-type="mobile" aria-pressed="false">Mobile &amp; outreach</button>
+      </div>
+      <div class="chips" style="padding-top:6px">
+        <select class="sel" id="facSvc" aria-label="Service">
+          <option value="all">Any service</option><option value="maternal">Maternity &amp; antenatal</option><option value="child">Child health &amp; immunisation</option><option value="chronic">Long-term conditions</option><option value="mental">Mental health</option><option value="pharmacy">Medicines</option><option value="fp">Family planning</option>
+        </select>
+        <button class="chip" type="button" id="facStep" aria-pressed="false"><svg class="i sm"><use href="#i-wheel"/></svg>Step-free access</button>
+        <button class="chip" type="button" id="facBook" aria-pressed="false"><svg class="i sm"><use href="#i-cal"/></svg>Takes requests</button>
+      </div>
+    </div>
+    <p class="cap" style="margin:10px 4px 12px" id="facCount">6 sample facilities · fictional names, not from the Master Health Facility List</p>
+
+    <div id="facList">
+      <button class="fac press" type="button" data-fac="F1" data-type="clinic" data-svc="primary maternal child chronic fp pharmacy" data-step="1" data-book="1"><i data-ph="02"></i><div class="fac-m"><span class="fac-type">Clinic</span><h3>Demo Primary Healthcare Clinic</h3><span class="muted">Example District · fictional listing</span><span class="pills"><span class="pill ok">Takes appointment requests</span><span class="pill na">Step-free</span></span></div><div class="fac-more">Primary care, antenatal care, child health and immunisation, long-term conditions, family planning, medicine collection. Ramp and step-free entrance.</div></button>
+      <button class="fac press" type="button" data-fac="F2" data-type="hospital" data-svc="maternal chronic pharmacy mental" data-step="1" data-book="1"><i data-ph="15"></i><div class="fac-m"><span class="fac-type">District hospital</span><h3>Example District Hospital</h3><span class="muted">Example District · fictional listing</span><span class="pills"><span class="pill ok">Takes appointment requests</span><span class="pill na">Step-free</span></span></div><div class="fac-more">Outpatients, emergency unit, maternity, long-term conditions, mental health, pharmacy. Outpatient appointments by referral.</div></button>
+      <button class="fac press" type="button" data-fac="F3" data-type="chc" data-svc="maternal child mental fp pharmacy" data-step="1" data-book="0"><i data-ph="06"></i><div class="fac-m"><span class="fac-type">Community health centre</span><h3>Sample Community Health Centre</h3><span class="muted">Example District · fictional listing</span><span class="pills"><span class="pill na">Walk-in only</span><span class="pill na">Step-free</span></span></div><div class="fac-more">Antenatal care, child health, mental health, family planning, pharmacy. Not connected for appointment requests yet: walk in or phone.</div></button>
+      <button class="fac press" type="button" data-fac="F4" data-type="clinic" data-svc="primary child chronic" data-step="0" data-book="0"><i data-ph="10"></i><div class="fac-m"><span class="fac-type">Rural clinic</span><h3>Demo Rural Clinic</h3><span class="muted">Example Rural District · fictional listing</span><span class="pills"><span class="pill na">Walk-in only</span></span></div><div class="fac-more">Primary care, child health and immunisation, long-term conditions, community health worker outreach. Walk in or speak to your community health worker.</div></button>
+      <button class="fac press" type="button" data-fac="F5" data-type="pharmacy" data-svc="pharmacy chronic" data-step="1" data-book="0"><i data-ph="12"></i><div class="fac-m"><span class="fac-type">Medicine collection point</span><h3>Example Medicine Collection Point</h3><span class="muted">Example District · fictional listing</span><span class="pills"><span class="pill rcv">Shows repeat-request status</span><span class="pill na">Step-free</span></span></div><div class="fac-more">Collect repeat medicines that your clinic has authorised. Bring your reference number.</div></button>
+      <button class="fac press" type="button" data-fac="F6" data-type="mobile" data-svc="primary child maternal fp" data-step="0" data-book="0"><i data-ph="30"></i><div class="fac-m"><span class="fac-type">Mobile clinic &amp; outreach</span><h3>Sample Mobile Clinic Stop</h3><span class="muted">Example Rural District · fictional listing</span><span class="pills"><span class="pill na">Walk-in only</span></span></div><div class="fac-more">Visiting days come only from the verified schedule. Community health workers visit homes in the area.</div></button>
+    </div>
+    <div class="empty" id="facEmpty" hidden><strong>No sample facilities match</strong>Try another service or clear the filters. In the live service, results come from the Master Health Facility List.</div>
+
+    <div class="sec">
+      <div class="note info"><svg class="i"><use href="#i-info"/></svg><div><strong>Why there are no opening hours or phone numbers here</strong>The live app would show hours, contacts and services only from the Department’s verified facility register, with the date each listing was last checked. This concept invents none of them.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPOINTMENTS ================= -->
+<section class="screen" id="s-appointments" data-route="appointments" aria-labelledby="h-appts">
+  <div class="nav"><div class="nav-l"></div><div class="nav-t" aria-hidden="true">Appointments</div><div class="nav-r js-only"><button class="icon-btn press" type="button" data-request aria-label="Request an appointment"><svg class="i"><use href="#i-plus"/></svg></button></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-appts">Appointments</h1><p>Request, view and prepare for visits at facilities that are connected.</p></div>
+    <button class="btn block press js-only" type="button" data-request><svg class="i"><use href="#i-plus"/></svg>Request an appointment</button>
+
+    <div class="sec">
+      <div class="seg" role="tablist" aria-label="Visits"><span class="seg-thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-seg="up">Upcoming</button><button type="button" role="tab" aria-selected="false" data-seg="past">Past</button></div>
+      <div id="apptUp"><h2 class="vh nojs-only">Upcoming</h2>
+        <div class="group" id="apptList"></div>
+      </div>
+      <div id="apptPast" class="js-hide-past"><div class="sec-h nojs-only" style="margin-top:18px"><h2>Past visits</h2></div>
+        <div class="group">
+          <div class="row"><span class="ico t6"><svg class="i"><use href="#i-check"/></svg></span><span class="row-m"><strong>Primary care visit</strong><span>Thu 12 Nov 2026 · Demo Primary Healthcare Clinic</span></span><span class="pill ok">Completed</span></div>
+          <div class="row"><span class="ico t6"><svg class="i"><use href="#i-check"/></svg></span><span class="row-m"><strong>Immunisation review · Lerato</strong><span>Tue 8 Sep 2026 · Sample Community Health Centre</span></span><span class="pill ok">Completed</span></div>
+        </div>
+      </div>
+      <p class="cap" style="margin:8px 4px 0">Sample visits for a demo profile.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>What each status means</h2></div>
+      <div class="group">
+        <div class="row noico"><span class="row-m"><strong><span class="pill rcv">Request received</span></strong><span>The facility has your request but hasn’t confirmed it. It is not a booking yet.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong><span class="pill ok">Confirmed</span></strong><span>The facility’s own system confirmed the date and time.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong><span class="pill prog">In progress</span></strong><span>Someone at the facility is working on it.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong><span class="pill act">Action required</span></strong><span>You need to do something. Open the secure message to see what.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong><span class="pill na">Unavailable here</span></strong><span>This facility isn’t connected yet. Phone it or walk in.</span></span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Prepare for your visit</h2></div>
+      <div class="split">
+        <div class="figure"><i data-ph="03"></i><figcaption>Write down your questions before you go.</figcaption></div>
+        <div class="group" id="prepList">
+          <label class="check"><input type="checkbox" data-prep="card"><span>Your clinic card or appointment reference</span></label>
+          <label class="check"><input type="checkbox" data-prep="qs"><span>The questions you want to ask</span></label>
+          <label class="check"><input type="checkbox" data-prep="docs"><span>Any letters or referral notes you were given</span></label>
+          <label class="check"><input type="checkbox" data-prep="time"><span>Time for registration when you arrive</span></label>
+        </div>
+      </div>
+      <p class="cap" style="margin:8px 4px 0">In the live app, this checklist would be written and approved by the Department.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>On the day</h2></div>
+      <div class="grid2 tight-1">
+        <div class="media"><i data-ph="14"></i><div class="mc"><h3>Check in before you arrive</h3><p>Only at facilities with a connected queue system. Walk-in registration stays open to everyone.</p></div></div>
+        <div class="media"><i data-ph="04"></i><div class="mc"><h3>At reception</h3><p>Show your reference on your phone, or just give your name. Staff can help if the app doesn’t work.</p></div></div>
+        <div class="media"><i data-ph="08"></i><div class="mc"><h3>While you wait</h3><p>Queue updates appear in the app where the facility shares them. Nothing personal is shown on screens.</p></div></div>
+        <div class="media"><i data-ph="38"></i><div class="mc"><h3>Change or cancel</h3><p>Ask from the visit, or at the desk. Cancelling frees the slot for someone else.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MY HEALTH ================= -->
+<section class="screen" id="s-my-health" data-route="my-health" aria-labelledby="h-health">
+  <div class="nav"><div class="nav-l"></div><div class="nav-t" aria-hidden="true">My Health</div><div class="nav-r js-only"><button class="icon-btn press" type="button" data-sheet="access" aria-label="Who has seen your record"><svg class="i"><use href="#i-eye"/></svg></button></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-health">My Health</h1><p>Information your clinics and labs have released to you, with where it came from.</p></div>
+
+    <div id="healthLocked">
+      <div class="media"><i data-ph="13"></i><div class="mc"><h3>Your records stay private</h3><p>Sign in to see visits, results, vaccinations, referrals and care plans. In the live service, your identity is checked once and linked to your existing patient registration — no new number is created.</p>
+        <div class="js-only" style="margin-top:10px;display:grid;gap:8px"><button class="btn block press" type="button" data-sheet="signin"><svg class="i"><use href="#i-lock"/></svg>Sign in</button></div></div></div>
+    </div>
+
+    <div id="healthOpen">
+      <div class="card" style="display:flex;gap:14px;align-items:center"><span class="avatar" style="width:52px;height:52px;font-size:1.0625rem">TM</span><div style="flex:1"><h3>Thandi Mokoena</h3><p class="small">Demo profile · not linked to any patient registration</p></div><span class="pill demo">Sample</span></div>
+
+      <div class="sec">
+        <div class="sec-h"><h2>Your record</h2></div>
+        <div class="group">
+          <button class="row press" type="button" data-rec="visits"><span class="ico"><svg class="i"><use href="#i-building"/></svg></span><span class="row-m"><strong>Visits</strong><span>2 visit summaries · Demo Primary Healthcare Clinic</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="results"><span class="ico t2"><svg class="i"><use href="#i-flask"/></svg></span><span class="row-m"><strong>Results</strong><span>Nothing released to you</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="vaccines"><span class="ico t8"><svg class="i"><use href="#i-syringe"/></svg></span><span class="row-m"><strong>Vaccinations</strong><span>Not connected</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="referrals"><span class="ico t3"><svg class="i"><use href="#i-arrow"/></svg></span><span class="row-m"><strong>Referrals</strong><span>1 referral · in progress</span></span><span class="row-end"><span class="pill prog">In progress</span><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="careplan"><span class="ico t4"><svg class="i"><use href="#i-clip"/></svg></span><span class="row-m"><strong>Care plans</strong><span>Not connected</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="allergies"><span class="ico t7"><svg class="i"><use href="#i-alert"/></svg></span><span class="row-m"><strong>Allergies</strong><span>Not connected — ask your clinic</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+          <button class="row press" type="button" data-rec="docs"><span class="ico t6"><svg class="i"><use href="#i-doc"/></svg></span><span class="row-m"><strong>Documents</strong><span>None shared with you</span></span><span class="row-end"><svg class="i chev"><use href="#i-chev"/></svg></span></button>
+        </div>
+        <p class="cap" style="margin:8px 4px 0">Every item shows its source system and when it was last updated.</p>
+      </div>
+
+      <div class="sec split">
+        <div class="figure"><i data-ph="09"></i><figcaption>The app shows what your clinic recorded. It doesn’t replace talking to your nurse or doctor.</figcaption></div>
+        <div class="figure"><i data-ph="07"></i><figcaption>Care plans appear only when your clinician shares them, with a contact for questions.</figcaption></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h2>Privacy and access</h2></div>
+        <div class="group">
+          <button class="row press" type="button" data-sheet="access"><span class="ico t6"><svg class="i"><use href="#i-eye"/></svg></span><span class="row-m"><strong>Who has seen your record</strong><span>Every view and change is logged</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+          <a class="row press" href="#family"><span class="ico t2"><svg class="i"><use href="#i-users"/></svg></span><span class="row-m"><strong>People who can help you</strong><span>Family members you approved, and what they can see</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+          <div class="row"><span class="ico t8"><svg class="i"><use href="#i-bell"/></svg></span><span class="row-m"><strong>Private notifications</strong><span>Lock screen shows only “You have a new secure update”</span></span><span class="switch"><input type="checkbox" checked disabled aria-label="Private notifications (always on)"><span></span></span></div>
+          <button class="row press js-only" type="button" data-signout><span class="ico t7"><svg class="i"><use href="#i-logout"/></svg></span><span class="row-m"><strong>Sign out</strong><span>Signs out on this device</span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MORE ================= -->
+<section class="screen" id="s-more" data-route="more" aria-labelledby="h-more">
+  <div class="nav"><div class="nav-l"></div><div class="nav-t" aria-hidden="true">More</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-more">More</h1></div>
+    <div class="group">
+      <a class="row press" href="#medicines"><span class="ico t3"><svg class="i"><use href="#i-pill"/></svg></span><span class="row-m"><strong>Medicines</strong><span>Your prescriptions and repeat requests</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      <a class="row press" href="#messages"><span class="ico t2"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>Messages</strong><span>Secure inbox and how we contact you</span></span><span class="row-end"><span class="pill rcv" id="unreadPill">1 new</span><svg class="i chev"><use href="#i-chev"/></svg></span></a>
+      <a class="row press" href="#family"><span class="ico t4"><svg class="i"><use href="#i-users"/></svg></span><span class="row-m"><strong>Family</strong><span>Children and people you help</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+    </div>
+    <div class="group">
+      <a class="row press" href="#health-info"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span><span class="row-m"><strong>Health information</strong><span>Trusted guidance, open to everyone</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      <a class="row press" href="#help"><span class="ico t8"><svg class="i"><use href="#i-help"/></svg></span><span class="row-m"><strong>Help &amp; feedback</strong><span>Talk to a person, or tell us how a visit went</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      <button class="row press js-only" type="button" data-sheet="display"><span class="ico t6"><svg class="i"><use href="#i-globe"/></svg></span><span class="row-m"><strong>Language, text size &amp; data saver</strong><span id="dispSummary">English · standard text · photos on</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+    </div>
+    <div class="group">
+      <a class="row press" href="#health-workers"><span class="ico t5"><svg class="i"><use href="#i-case"/></svg></span><span class="row-m"><strong>For health workers</strong><span>Preview of the facility and management portal</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      <a class="row press" href="#about"><span class="ico t6"><svg class="i"><use href="#i-info"/></svg></span><span class="row-m"><strong>About this concept</strong><span>What it is, what it isn’t, and how to share it</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      <a class="row press" href="#image-library"><span class="ico t2"><svg class="i"><use href="#i-image"/></svg></span><span class="row-m"><strong>Image library</strong><span>All 40 concept photographs and their details</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEDICINES ================= -->
+<section class="screen" id="s-medicines" data-route="medicines" data-parent="more" aria-labelledby="h-meds">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Medicines</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-meds">Medicines</h1><p>What your clinic prescribed, and the status of repeat requests.</p></div>
+    <div class="hero" style="min-height:260px"><i data-ph="22"></i><div class="hero-c"><h2 style="font-size:1.5rem">A repeat request is not a prescription.</h2><p>Your clinician decides. You’ll see each step here, and where to collect.</p></div></div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Your medicines</h2></div>
+      <div class="group" id="medList"></div>
+      <p class="cap" style="margin:8px 4px 0">Placeholders. Medicine names, doses and instructions come only from the prescribing system.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Collecting your medicines</h2></div>
+      <div class="split">
+        <div class="figure"><i data-ph="12"></i><figcaption>Bring your reference number. Ask the pharmacist if anything has changed.</figcaption></div>
+        <div class="group">
+          <div class="row"><span class="ico t2"><svg class="i"><use href="#i-building"/></svg></span><span class="row-m"><strong>Where</strong><span>Your clinic, or a collection point it has set up</span></span></div>
+          <div class="row"><span class="ico t5"><svg class="i"><use href="#i-clock"/></svg></span><span class="row-m"><strong>When</strong><span>After the status says “Ready to collect”</span></span></div>
+          <div class="row"><span class="ico t6"><svg class="i"><use href="#i-shield"/></svg></span><span class="row-m"><strong>Messages stay private</strong><span>SMS and WhatsApp never name your medicines</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MESSAGES ================= -->
+<section class="screen" id="s-messages" data-route="messages" data-parent="more" aria-labelledby="h-msgs">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Messages</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-msgs">Messages</h1><p>Your secure inbox. Other channels only tell you to look here.</p></div>
+    <div class="group" id="inbox"></div>
+    <p class="cap" style="margin:8px 4px 0">Sample messages.</p>
+
+    <div class="sec">
+      <div class="sec-h"><h2>How we contact you</h2></div>
+      <p class="sec-p">You choose the channels. None of them ever carries a diagnosis, result, HIV or TB status, or a medicine name.</p>
+      <div class="group" id="chanList">
+        <div class="row"><span class="ico t2"><svg class="i"><use href="#i-bell"/></svg></span><span class="row-m"><strong>App notifications</strong><span>Reminders and “new secure update” alerts</span></span><span class="switch"><input type="checkbox" data-chan="push" checked aria-label="App notifications"><span></span></span></div>
+        <div class="row"><span class="ico t8"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>WhatsApp</strong><span>Opt in · information, reminders and help</span></span><span class="switch"><input type="checkbox" data-chan="wa" aria-label="WhatsApp"><span></span></span></div>
+        <div class="row"><span class="ico t6"><svg class="i"><use href="#i-sms"/></svg></span><span class="row-m"><strong>SMS</strong><span>Short appointment notices and sign-in codes</span></span><span class="switch"><input type="checkbox" data-chan="sms" checked aria-label="SMS"><span></span></span></div>
+        <div class="row"><span class="ico t3"><svg class="i"><use href="#i-mail"/></svg></span><span class="row-m"><strong>Email</strong><span>Receipts and longer instructions</span></span><span class="switch"><input type="checkbox" data-chan="email" aria-label="Email"><span></span></span></div>
+        <div class="row"><span class="ico t5"><svg class="i"><use href="#i-moon"/></svg></span><span class="row-m"><strong>Quiet hours</strong><span>No reminders from 21:00 to 07:00</span></span><span class="switch"><input type="checkbox" data-chan="quiet" checked aria-label="Quiet hours"><span></span></span></div>
+      </div>
+    </div>
+
+    <div class="sec split">
+      <div>
+        <div class="sec-h"><h2>What your lock screen shows</h2></div>
+        <div class="lock" aria-label="Example lock screen">
+          <time>09:41</time><span class="d">Monday, 7 December</span>
+          <div class="banner"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg></span><div><strong>Health SA One · now</strong><span>You have a new secure update. Open the app to read it.</span></div></div>
+        </div>
+      </div>
+      <div class="figure"><i data-ph="19"></i><figcaption>The details stay inside the app, behind your sign-in.</figcaption></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section class="screen" id="s-family" data-route="family" data-parent="more" aria-labelledby="h-fam">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Family</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-fam">Family</h1><p>Help a child or an older relative, with access they or the law allow — and nothing more.</p></div>
+    <div class="hero" style="min-height:280px"><i data-ph="05"></i><div class="hero-c"><h2 style="font-size:1.5rem">Care is a family conversation.</h2><p>Each person you help has their own profile, their own limits and a clear record of who did what.</p></div></div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>People you help</h2></div>
+      <div class="group" id="famList"></div>
+      <button class="btn secondary block press js-only" style="margin-top:12px" type="button" data-sheet="addfamily"><svg class="i"><use href="#i-plus"/></svg>Add a family member</button>
+      <p class="cap" style="margin:8px 4px 0">Sample people. Relationships are verified at a facility, never by the app alone.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Good to know</h2></div>
+      <div class="grid2 tight-1">
+        <div class="media"><i data-ph="17"></i><div class="mc"><h3>Reminders for your child</h3><p>Immunisation and clinic reminders come to you, without health details in the message.</p></div></div>
+        <div class="media"><i data-ph="36"></i><div class="mc"><h3>Helping a parent</h3><p>They choose what you can see, and can stop it at any time — in the app or at the clinic.</p></div></div>
+        <div class="media"><i data-ph="21"></i><div class="mc"><h3>New parents</h3><p>Add your baby after the birth is registered at the facility.</p></div></div>
+        <div class="media"><i data-ph="18"></i><div class="mc"><h3>As children grow</h3><p>Access is reviewed as a child gets older, in line with the law on consent.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HEALTH INFORMATION ================= -->
+<section class="screen" id="s-health-info" data-route="health-info" data-parent="more" aria-labelledby="h-info">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#home" data-back><svg class="i"><use href="#i-back"/></svg>Back</a></div><div class="nav-t" aria-hidden="true">Health information</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-info">Health information</h1><p>Open to everyone. No sign-in, and light on data.</p></div>
+
+    <div class="grid3" id="topicGrid">
+      <button class="media press" type="button" data-topic="pregnancy"><i data-ph="20"></i><div class="mc"><h3>Pregnancy &amp; new babies</h3><p>Antenatal care and MomConnect</p></div></button>
+      <button class="media press" type="button" data-topic="child"><i data-ph="18"></i><div class="mc"><h3>Child health &amp; immunisation</h3><p>Visits, growth and vaccines</p></div></button>
+      <button class="media press" type="button" data-topic="chronic"><i data-ph="31"></i><div class="mc"><h3>Long-term conditions</h3><p>Blood pressure, diabetes and more</p></div></button>
+      <button class="media press" type="button" data-topic="mental"><i data-ph="32"></i><div class="mc"><h3>Mental health &amp; wellbeing</h3><p>Confidential support</p></div></button>
+      <button class="media press" type="button" data-topic="hivtb"><i data-ph="34"></i><div class="mc"><h3>HIV, TB &amp; STI services</h3><p>Private testing and treatment</p></div></button>
+      <button class="media press" type="button" data-topic="srh"><i data-ph="35"></i><div class="mc"><h3>Sexual &amp; reproductive health</h3><p>Family planning and advice</p></div></button>
+      <button class="media press" type="button" data-topic="community"><i data-ph="25"></i><div class="mc"><h3>Community health</h3><p>Sessions and home visits</p></div></button>
+      <button class="media press" type="button" data-topic="access"><i data-ph="33"></i><div class="mc"><h3>Access for everyone</h3><p>Sign language, languages, disability</p></div></button>
+      <button class="media press" type="button" data-topic="primary"><i data-ph="24"></i><div class="mc"><h3>Your clinic visit</h3><p>What to expect at primary care</p></div></button>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Already a Department service</h2></div>
+      <div class="card"><h3>MomConnect</h3><p style="margin-top:4px">The Department of Health’s maternal and child health messaging service. Health SA One would link to it rather than duplicate it, so no one has to enrol twice.</p><div class="card-actions"><a class="btn sm secondary" href="https://www.health.gov.za/momconnect-technical-solution/" target="_blank" rel="noopener">About MomConnect on health.gov.za <svg class="i sm"><use href="#i-arrow"/></svg></a></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="note info"><svg class="i"><use href="#i-shield"/></svg><div><strong>Who writes this information</strong>In the live app, every page has a named Department owner, a clinical approval date, a version and a review date — shown at the bottom of the page. These topic pages show the structure only. No clinical advice is written here.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HELP ================= -->
+<section class="screen" id="s-help" data-route="help" data-parent="more" aria-labelledby="h-help">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Help &amp; feedback</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-help">Help &amp; feedback</h1><p>A person is always one step away.</p></div>
+    <div class="note sos" role="note"><svg class="i"><use href="#i-alert"/></svg><div><strong>Emergency? Don’t wait for the app.</strong>Call <a href="tel:10177">10177</a> for an ambulance, or <a href="tel:112">112</a> from any mobile phone. This app is not an emergency service.</div></div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Talk to someone</h2></div>
+      <div class="group">
+        <button class="row press" type="button" data-sheet="callback"><span class="ico t2"><svg class="i"><use href="#i-phone"/></svg></span><span class="row-m"><strong>Ask for a call-back</strong><span>A support officer phones you</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+        <button class="row press" type="button" data-sheet="whatsapp"><span class="ico t8"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>WhatsApp help</strong><span>Health information and service questions only</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+        <button class="row press" type="button" data-sheet="ussd"><span class="ico t6"><svg class="i"><use href="#i-keypad"/></svg></span><span class="row-m"><strong>USSD on any phone</strong><span>Menus that work without data or a smartphone</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+        <a class="row press" href="#find-care"><span class="ico"><svg class="i"><use href="#i-building"/></svg></span><span class="row-m"><strong>Visit a facility</strong><span>Staff can help with the app at reception</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      </div>
+    </div>
+
+    <div class="sec grid2 tight-1">
+      <div class="media"><i data-ph="29"></i><div class="mc"><h3>Plain-language help</h3><p>Support staff explain the next step — they don’t give medical advice over chat.</p></div></div>
+      <div class="media"><i data-ph="35"></i><div class="mc"><h3>Private when it matters</h3><p>Sensitive questions are moved to a private, secure conversation.</p></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Tell us how it went</h2></div>
+      <div class="split">
+        <div class="figure"><i data-ph="39"></i><figcaption>Feedback goes to the facility and its district, with a case number you can follow.</figcaption></div>
+        <div>
+          <button class="btn block press js-only" type="button" data-sheet="feedback"><svg class="i"><use href="#i-mega"/></svg>Give feedback or complain</button>
+          <div class="group" id="caseList" style="margin-top:12px"></div>
+          <p class="cap" style="margin:8px 4px 0">Kept separate from your health record.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HEALTH WORKERS ================= -->
+<section class="screen" id="s-health-workers" data-route="health-workers" data-parent="more" aria-labelledby="h-staff">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">For health workers</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-staff">For health workers</h1><p>A separate portal with its own sign-in, multi-factor authentication and role-based access. Preview only.</p></div>
+    <div class="grid2 tight-1">
+      <div class="media"><i data-ph="40"></i><div class="mc"><h3>Facility operations</h3><p>Keep services, hours, closures and accessibility up to date. Every change is logged.</p></div></div>
+      <div class="media"><i data-ph="28"></i><div class="mc"><h3>Appointment &amp; referral desk</h3><p>Confirm or reschedule requests and update referral status, without bypassing clinical sign-off.</p></div></div>
+      <div class="media"><i data-ph="23"></i><div class="mc"><h3>Clinical access</h3><p>Opens the approved clinical system, where care is recorded. The portal is not a second record.</p></div></div>
+      <div class="media"><i data-ph="16"></i><div class="mc"><h3>Results release</h3><p>Results reach patients only after the lab and clinician release them, with a contact for questions.</p></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>District and national view</h2></div>
+      <div class="figure"><i data-ph="37"></i><figcaption>Managers see totals and trends, never patient names.</figcaption></div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><strong>1 284</strong><span>Appointment requests this week</span></div>
+        <div class="stat"><strong>78%</strong><span>Answered within 2 working days</span></div>
+        <div class="stat"><strong>64%</strong><span>Facility listings checked this quarter</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Requests by service, this week</h3>
+        <div class="bars" role="list">
+          <div class="bar" role="listitem"><span>Primary care</span><i style="width:100%"></i><b>612</b></div>
+          <div class="bar" role="listitem"><span>Long-term conditions</span><i style="width:58%"></i><b>355</b></div>
+          <div class="bar" role="listitem"><span>Antenatal</span><i style="width:30%"></i><b>183</b></div>
+          <div class="bar" role="listitem"><span>Child health</span><i style="width:21%"></i><b>128</b></div>
+          <div class="bar sup" role="listitem"><span>Other services</span><i style="width:16%"></i><b>&lt;10</b></div>
+        </div>
+        <p class="cap" style="margin-top:10px">Fictional figures for illustration. Counts under 10 are suppressed so no one can be identified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="screen" id="s-about" data-route="about" data-parent="more" aria-labelledby="h-about">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">About this concept</div><div class="nav-r"></div></div>
+  <div class="wrap">
+    <div class="lt"><h1 id="h-about">About this concept</h1><p>Health SA One is a working concept for the National Department of Health, prepared by LegacyLeverage Creative Agency on 7 December 2026. It is not an official Department product, and nothing in it is live.</p></div>
+
+    <div class="sec" style="margin-top:6px">
+      <div class="sec-h"><h2>Get the app</h2></div>
+      <div class="group">
+        <a class="row press" id="waShare" href="__WA_HREF__" target="_blank" rel="noopener"><span class="ico t8"><svg class="i"><use href="#i-chat"/></svg></span><span class="row-m"><strong>Share on WhatsApp</strong><span>Sends the app link</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+        <div class="row" data-app-link __APP_LINK_HIDDEN__><span class="ico t2"><svg class="i"><use href="#i-link"/></svg></span><span class="row-m"><strong>App link</strong><span><code id="appLink" style="overflow-wrap:anywhere">__APP_URL_TEXT__</code></span></span><button class="btn sm secondary press js-only" type="button" id="copyLink"><svg class="i sm"><use href="#i-copy"/></svg>Copy</button></div>
+        <button class="row press js-only" type="button" id="dlApp"><span class="ico"><svg class="i"><use href="#i-download"/></svg></span><span class="row-m"><strong>Download the app file</strong><span id="dlNote">Health_SA_One_Concept_App.html · every image built in · works offline</span></span><svg class="i chev"><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="group" style="margin-top:12px">
+        <div class="row noico"><span class="row-m"><strong>iPhone</strong><span>Open the link in Safari, then Share → Add to Home Screen. A downloaded file opens as a static preview of every screen.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong>Android</strong><span>Open the link in Chrome, then ⋮ → Add to Home screen. The downloaded file also opens in Chrome, fully interactive.</span></span></div>
+        <div class="row noico"><span class="row-m"><strong>WhatsApp</strong><span>Send the link, or send the HTML file as a document.</span></span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>The product boundary</h2></div>
+      <div class="group">
+        <div class="row"><span class="ico"><svg class="i"><use href="#i-arrow"/></svg></span><span class="row-m"><strong>A front door, not a new record</strong><span>Patient registration, clinical records, labs, pharmacy and the facility register stay in the Department’s approved systems. No new patient number.</span></span></div>
+        <div class="row"><span class="ico t7"><svg class="i"><use href="#i-heart"/></svg></span><span class="row-m"><strong>Not a doctor</strong><span>It doesn’t diagnose, triage emergencies, prescribe or interpret results.</span></span></div>
+        <div class="row"><span class="ico t6"><svg class="i"><use href="#i-shield"/></svg></span><span class="row-m"><strong>Private by design</strong><span>Health information is special personal information under POPIA and the National Health Act. Every view is logged.</span></span></div>
+        <div class="row"><span class="ico t2"><svg class="i"><use href="#i-check"/></svg></span><span class="row-m"><strong>Honest status</strong><span>“Request received” is not “confirmed”. A search result is not proof a service is open today.</span></span></div>
+        <div class="row"><span class="ico t5"><svg class="i"><use href="#i-hand"/></svg></span><span class="row-m"><strong>No one left out</strong><span>Public information without sign-in, low-data mode, USSD and SMS, and people who can help in person.</span></span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>What’s real here</h2></div>
+      <div class="card"><p>Nothing is connected. Names, facilities, visits, messages and figures are samples. The mark is a temporary concept monogram, not a Department or Government identity. The 40 photographs are AI-generated concept visuals supplied for the project: they are not real patients, staff or facilities. Translations, clinical content, facility data and every integration need Department approval first.</p></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><h2>Sources the concept aligns with</h2></div>
+      <div class="group">
+        <a class="row press" href="https://www.health.gov.za/strategic-documents/" target="_blank" rel="noopener"><span class="row-m"><strong>Department strategic documents</strong><span>Annual Performance Plan 2026/27 and related plans · health.gov.za</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+        <a class="row press" href="https://www.who.int/publications/i/item/9789240116870" target="_blank" rel="noopener"><span class="row-m"><strong>WHO Global Strategy on Digital Health</strong><span>who.int</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+        <a class="row press" href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener"><span class="row-m"><strong>WCAG 2.2 accessibility</strong><span>w3.org · the proposed accessibility baseline</span></span><svg class="i chev"><use href="#i-chev"/></svg></a>
+      </div>
+    </div>
+    <footer class="foot"><span>Build __BUILD_DATE__ · 40 embedded images · metadata in the page head and in the image library.</span></footer>
+  </div>
+</section>
+
+<!-- ================= IMAGE LIBRARY ================= -->
+<section class="screen" id="s-image-library" data-route="image-library" data-parent="more" aria-labelledby="h-lib">
+  <div class="nav"><div class="nav-l"><a class="back js-only" href="#more" data-back><svg class="i"><use href="#i-back"/></svg>More</a></div><div class="nav-t" aria-hidden="true">Image library</div><div class="nav-r"></div></div>
+  <div class="wrap wide">
+    <div class="lt"><h1 id="h-lib">Image library</h1><p>The 40 concept photographs from the briefing, each with where it’s used in the app and its description. AI-generated visuals: not real Department patients, staff or facilities.</p></div>
+    <div class="lib">__LIBRARY__</div>
+  </div>
+</section>
+
+</div><!-- #app -->
+</main>
+</div><!-- .shell -->
+
+<nav class="tabbar" id="tabbar" aria-label="Tabs">
+  <a href="#home" data-tab="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="#find-care" data-tab="find-care"><svg class="i"><use href="#i-pin"/></svg>Find care</a>
+  <a href="#appointments" data-tab="appointments"><svg class="i"><use href="#i-cal"/></svg>Visits</a>
+  <a href="#my-health" data-tab="my-health"><svg class="i"><use href="#i-record"/></svg>My Health</a>
+  <a href="#more" data-tab="more"><svg class="i"><use href="#i-more"/></svg>More</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-grab" id="sheetGrab" aria-hidden="true"></div>
+  <div class="sheet-head" id="sheetHead"><h2 id="sheetTitle"></h2><button class="sheet-close" id="sheetClose" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="assetManifest">__ASSET_MANIFEST__</script>
+<script>
+__APP_JS__
+</script>
+</body>
+</html>
