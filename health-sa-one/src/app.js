@@ -925,7 +925,6 @@
     Sheet.show(`
       <i class="ph a${id} top" role="img" aria-label="${esc(a.alt)}" style="aspect-ratio:${a.width}/${a.height};background-size:contain;background-position:center;background-color:var(--sunk)"></i>
       ${kv([['Asset', `ASSET ${id}`], ['Title', esc(a.title)], ['Used in', esc(a.use)], ['Original', `${a.srcWidth} × ${a.srcHeight} px · ${esc(a.source)}`], ['Embedded', `${a.width} × ${a.height} px WebP · ${(a.bytes / 1024).toFixed(0)} KB · camera metadata removed`]])}
-      ${note('<strong>Concept visual</strong>Supplied as creative direction for the proposal. It does not show a real Department patient, staff member, facility or service.')}
       <div style="display:grid;gap:10px"><button class="btn block press" type="button" data-act="save">${ic('download')}Save this image</button><button class="btn secondary block press" type="button" data-act="meta">Save all image details (JSON)</button></div>`, {
       title: a.title, trigger, wide: true,
       async act(x) {
