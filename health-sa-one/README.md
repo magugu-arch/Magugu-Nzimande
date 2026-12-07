@@ -96,6 +96,15 @@ Built on Apple's fluid-interface principles, for the web:
   - Glass turns solid when the phone asks for reduced transparency, and gains
     a defined edge when it asks for more contrast. Blur stays at 24 px or less,
     since larger blurs let sharp text show through in Chromium.
+- Parallax: every photo sits on a slightly larger layer inside its frame and
+  drifts against the scroll, so pictures move slower than the page and read as
+  further back. Hero headlines lift and fade a little faster as they leave, so
+  they read as nearer, and photos in the Home carousel drift sideways as it is
+  swiped. The scroll position drives it directly (CSS scroll-driven
+  animations), so it never lags the finger and also runs in the
+  JavaScript-off preview. Browsers without them (iOS 18 and earlier) get the
+  same effect from a small script. It turns off with Reduce Motion and Hide
+  photos.
 - Capsule buttons and search field; sheets with large, phone-like corners.
   Icon tiles use Apple's corner ratio with a faint top light, and cards sit on
   a hairline edge with a soft shadow rather than a border.

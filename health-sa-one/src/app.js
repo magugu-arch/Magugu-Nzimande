@@ -402,6 +402,36 @@
   }
   addEventListener('scroll', () => { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
+  // Parallax where the browser has no scroll-driven animations (iOS 18 and earlier, older
+  // Android): the same depth effect as styles.css, written to --py (photo layer, -1 to 1
+  // across the frame's trip through the view) and --hy (hero text, 0 to 1 as the hero leaves)
+  // once per frame while anything scrolls. Reads all positions first, then writes.
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) {
+    const PX = '.hero>.ph,.media>.ph,.figure>.ph,.fac>.ph,.lib-i>.ph,.sheet-body .ph.top';
+    const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+    let pxQueued = false;
+    const pxFrame = () => {
+      pxQueued = false;
+      if (reduced() || document.documentElement.classList.contains('lowdata')) return;
+      const vw = innerWidth, vh = innerHeight, writes = [];
+      for (const el of document.querySelectorAll(PX)) {
+        const r = el.getBoundingClientRect();
+        if (!r.height || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        const p = el.closest('.hs') ? (vw - r.left) / (vw + r.width) : (vh - r.top) / (vh + r.height);
+        writes.push([el, '--py', clamp(p * 2 - 1, -1, 1)]);
+        const hero = el.parentElement.classList.contains('hero') && el.parentElement;
+        if (hero) writes.push([hero, '--hy', clamp((-r.top / r.height - 0.1) / 0.8, 0, 1)]);
+      }
+      for (const [el, k, v] of writes) el.style.setProperty(k, v.toFixed(3));
+    };
+    const pxQueue = () => { if (!pxQueued) { pxQueued = true; requestAnimationFrame(pxFrame); } };
+    document.addEventListener('scroll', pxQueue, { passive: true, capture: true });
+    addEventListener('resize', pxQueue);
+    addEventListener('hashchange', () => setTimeout(pxQueue, 60));
+    document.addEventListener('click', () => setTimeout(pxQueue, 450));
+    setTimeout(pxQueue, 60);
+  }
+
   /* ======================================================================
      Rendering of the sample data
      ====================================================================== */

@@ -28,6 +28,22 @@ desktop sidebar in light and dark.
 | Floating tab bar: labels fit their tabs from 320 to 430 px wide | Pass |
 | Home hero buttons sit on one row from 360 px wide (they stack on 320 px) | Pass |
 
+## Parallax
+
+| Check | Result |
+| --- | --- |
+| Home hero photo layer moves 3 px → 71 px as the page scrolls 0 → 450 px; the headline lifts 0 → 36 px and fades to 25% | Pass |
+| Same with scroll-driven animations switched off, so the script fallback for older iPhones drives it | Pass |
+| Home carousel photos drift sideways as the carousel is swiped (both paths) | Pass |
+| Reduce Motion: no movement or fading at any scroll position | Pass |
+| No gap shows at the top or bottom of any photo frame while scrolling (Home, Find care, Image library) | Pass |
+| JavaScript off: photos and parallax render in a phone-sized view | Pass |
+
+Chromium's single full-page capture of the 108,000-pixel JavaScript-off page
+drops some layers (one hero lost its shading and the list under it). The same
+place renders correctly when scrolled to in a phone-sized view, so this is a
+limit of the capture, not of the page.
+
 ## Fixed during testing
 
 - The prerender step cut the Home "Next" card in half (its pattern stopped at
@@ -52,6 +68,9 @@ desktop sidebar in light and dark.
   icon; the icon now sits above it. Danger buttons would have had dark text
   in dark mode, and the dark sidebar's current page had white text on light
   teal; both fixed.
+- Photo frames hid their overflow, which makes them scroll containers and
+  would have stalled the parallax timeline; they now clip instead. Image
+  library titles were underlined like web links; the underline is gone.
 - Blurs of 28 px and more let sharp text show through the tab bar in
   Chromium; glass blur is now capped at 24 px, and the tab bar's glass is
   denser than the small controls' so its labels stay clear over text.
