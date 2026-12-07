@@ -7,8 +7,8 @@ read secure messages and trusted health information.
 
 **This is not an official Department of Health product.** It was prepared by
 LegacyLeverage Creative Agency as a concept. Every facility, person, visit,
-medicine and message in it is sample data, and every photograph is an
-AI-generated concept image. It carries no coat of arms, departmental logo or
+medicine and message in it is sample data, and the photographs are concept
+visuals supplied with the briefing. It carries no coat of arms, departmental logo or
 government wordmark, and it collects no ID numbers or passwords ("Continue
 with the demo profile" is the only sign-in).
 
@@ -64,10 +64,8 @@ The briefing document embeds all 40 numbered assets. The 40 uploads
 `src/prepare_photos.py` matched each upload to its briefing asset by comparing
 the pictures, and every one matched ASSET 01 to 40 in order. Each image is
 embedded once, with its title, description, where it is used and its source in
-the page's image manifest and JSON-LD. The photos carry no badge on screen;
-they are described as AI-generated concept visuals at the foot of Home, on the
-About and Image library screens, in each photo's screen-reader label and in the
-page metadata. The Image library screen lists all 40 and saves any image or its
+the page's image manifest and JSON-LD. The photos carry no badge or caption
+on screen. The Image library screen lists all 40 and saves any image or its
 metadata.
 Two briefing captions did not fit their pictures, so the toddler image (18) is
 used for "As children grow" and the newborn image (21) for "New parents".

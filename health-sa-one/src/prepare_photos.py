@@ -93,7 +93,7 @@ def main():
         print(f"{num} {im.width}x{im.height} {title[:60]} <- {source.split(' ')[0]}")
     (OUT / "photos.json").write_text(json.dumps({
         "brief": pathlib.Path(a.docx).name,
-        "note": "AI-generated proposal concept visuals supplied for the Health SA One project. "
+        "note": "Proposal concept visuals supplied for the Health SA One project. "
                 "They do not show real Department patients, staff, facilities or services.",
         "photos": records}, indent=1, ensure_ascii=False) + "\n", "utf8")
     print(f"wrote {len(records)} photos to {OUT}")

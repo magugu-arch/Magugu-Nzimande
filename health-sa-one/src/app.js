@@ -28,7 +28,7 @@
      ====================================================================== */
   const MANIFEST = JSON.parse($('#assetManifest').textContent);
   const A = Object.fromEntries(MANIFEST.assets.map((a) => [a.id, a]));
-  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)} (AI-generated concept image)"></i>`;
+  const ph = (id, cls = '') => `<i class="ph a${id}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(A[id].alt)}"></i>`;
   function assetURL(id) {
     const el = document.createElement('i');
     el.className = `a${id}`; el.hidden = true;
@@ -518,7 +518,7 @@
     Sheet.show(`
       ${ph('01', 'top')}
       <p><strong>Health SA One is a working concept</strong> for a patient-facing “digital front door” to public health services, prepared for the National Department of Health by LegacyLeverage Creative Agency.</p>
-      ${bul(['It is not an official Department of Health app or website, and nothing in it is connected to a Department system.', 'Names, facilities, visits, messages and figures are samples. Nothing you do here is sent anywhere — it stays on this device.', 'The heart monogram is a temporary concept mark, not a Government identity.', 'The 40 photographs are AI-generated concept visuals, not real patients, staff or facilities.'])}
+      ${bul(['It is not an official Department of Health app or website, and nothing in it is connected to a Department system.', 'Names, facilities, visits, messages and figures are samples. Nothing you do here is sent anywhere — it stays on this device.', 'The heart monogram is a temporary concept mark, not a Government identity.'])}
       ${note('<strong>In an emergency</strong>Call <a href="tel:10177">10177</a> for an ambulance, or <a href="tel:112">112</a> from any mobile phone.', 'sos', 'alert')}
       <a class="btn secondary block press" href="#about" data-act="close">More about this concept</a>`, { title: 'About this concept', trigger, act(a) { if (a === 'close') Sheet.close(); } });
   }
@@ -923,9 +923,9 @@
   function openAsset(id, trigger) {
     const a = A[id];
     Sheet.show(`
-      <i class="ph a${id} top" role="img" aria-label="${esc(a.alt)} (AI-generated concept image)" style="aspect-ratio:${a.width}/${a.height};background-size:contain;background-position:center;background-color:var(--sunk)"></i>
+      <i class="ph a${id} top" role="img" aria-label="${esc(a.alt)}" style="aspect-ratio:${a.width}/${a.height};background-size:contain;background-position:center;background-color:var(--sunk)"></i>
       ${kv([['Asset', `ASSET ${id}`], ['Title', esc(a.title)], ['Used in', esc(a.use)], ['Original', `${a.srcWidth} × ${a.srcHeight} px · ${esc(a.source)}`], ['Embedded', `${a.width} × ${a.height} px WebP · ${(a.bytes / 1024).toFixed(0)} KB · camera metadata removed`]])}
-      ${note('<strong>AI-generated concept visual</strong>Supplied as creative direction for the proposal. It does not show a real Department patient, staff member, facility or service.')}
+      ${note('<strong>Concept visual</strong>Supplied as creative direction for the proposal. It does not show a real Department patient, staff member, facility or service.')}
       <div style="display:grid;gap:10px"><button class="btn block press" type="button" data-act="save">${ic('download')}Save this image</button><button class="btn secondary block press" type="button" data-act="meta">Save all image details (JSON)</button></div>`, {
       title: a.title, trigger, wide: true,
       async act(x) {

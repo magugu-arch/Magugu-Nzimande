@@ -116,7 +116,7 @@ def main():
             "use": " · ".join(where),
             "source": (p["source"].split(" ")[0] + " (user upload, higher resolution)") if hires else "Briefing document (embedded image)",
             "srcWidth": p["srcWidth"], "srcHeight": p["srcHeight"], "width": w, "height": h,
-            "format": "image/webp", "bytes": len(data), "aiGenerated": True,
+            "format": "image/webp", "bytes": len(data),
         })
         pos = FOCUS.get(n, "50% 36%")
         asset_css.append(f".a{n}{{background-image:url(data:image/webp;base64,{base64.b64encode(data).decode('ascii')});background-position:{pos}}}")
@@ -150,7 +150,7 @@ def main():
                 "hasPart": [{
                     "@type": "ImageObject", "identifier": f"ASSET {x['id']}", "name": x["title"], "description": x["alt"],
                     "width": x["width"], "height": x["height"], "encodingFormat": "image/webp",
-                    "creditText": "AI-generated concept visual", "contentLocation": "Embedded in this page",
+                    "creditText": "Health SA One concept visual", "contentLocation": "Embedded in this page",
                 } for x in assets],
             },
         ],
@@ -159,14 +159,14 @@ def main():
 
     def ph(m):
         x = A[m.group(1)]
-        return f'<i class="ph a{m.group(1)}" role="img" aria-label="{html.escape(x["alt"], quote=True)} (AI-generated concept image)"></i>'
+        return f'<i class="ph a{m.group(1)}" role="img" aria-label="{html.escape(x["alt"], quote=True)}"></i>'
     body = re.sub(r'<i data-ph="(\d{2})"></i>', ph, body)
     if "data-ph=" in body:
         sys.exit("a photo placeholder was not filled")
 
     library = "\n".join(
         f'<a class="lib-i press" href="#image-library" data-asset="{x["id"]}">'
-        f'<i class="ph a{x["id"]}" role="img" aria-label="{html.escape(x["alt"], quote=True)} (AI-generated concept image)"></i>'
+        f'<i class="ph a{x["id"]}" role="img" aria-label="{html.escape(x["alt"], quote=True)}"></i>'
         f'<div class="lc"><b>ASSET {x["id"]}</b><span>{html.escape(x["title"])}</span>'
         f'<dl><dt>Used in</dt><dd>{html.escape(x["use"])}</dd><dt>Source</dt><dd>{html.escape(x["source"])}, '
         f'{x["srcWidth"]}×{x["srcHeight"]} px; embedded at {x["width"]}×{x["height"]} WebP</dd></dl></div></a>'

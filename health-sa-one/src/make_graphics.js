@@ -23,9 +23,7 @@ const og = `<html><body style="margin:0;width:1200px;height:630px;display:grid;g
     <div style="font-size:30px;font-weight:700;line-height:1.25;color:#F2C14E">Your care. Your records.<br>Your health.</div>
     <div style="margin-top:auto;font-size:21px;font-weight:600;line-height:1.4;color:#DCEFEA">Concept prototype with sample data.<br>Not an official Department of Health service.</div>
   </div>
-  <div style="position:relative;background:url(${photo}) 30% 40%/cover">
-    <span style="position:absolute;right:18px;top:18px;background:rgba(10,24,22,.7);font-size:17px;font-weight:700;padding:6px 12px;border-radius:999px">AI-generated concept image</span>
-  </div></body></html>`;
+  <div style="background:url(${photo}) 30% 40%/cover"></div></body></html>`;
 
 (async () => {
   const browser = await chromium.launch();
