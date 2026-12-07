@@ -13,7 +13,8 @@ check: `Health_SA_One_Concept_App.html` and `site/index.html`.
 
 Also checked by eye from screenshots: every screen in light mode on both
 phones, the facility, visit, request and settings sheets, and Home and
-Medicines in dark mode.
+Medicines in dark mode, and the Liquid Glass controls, tab bar, sheets and
+desktop sidebar in light and dark.
 
 ## Type
 
@@ -47,6 +48,13 @@ Medicines in dark mode.
   a second row on iPhone; the hero buttons now use slightly less padding.
 - At the largest text size the tab bar labels wrapped ("Find / care"). The
   tab bar now stays one size, as it does on iOS.
+- With Liquid Glass, the search field's glass painted over its magnifier
+  icon; the icon now sits above it. Danger buttons would have had dark text
+  in dark mode, and the dark sidebar's current page had white text on light
+  teal; both fixed.
+- Blurs of 28 px and more let sharp text show through the tab bar in
+  Chromium; glass blur is now capped at 24 px, and the tab bar's glass is
+  denser than the small controls' so its labels stay clear over text.
 - The service picker on Find care shrank to an empty pill; the hero headline
   sat on bright sky; the tab bar let text behind it read through; the hero's
   "Health info" button turned dark in dark mode. All fixed.

@@ -77,16 +77,28 @@ Built on Apple's fluid-interface principles, for the web:
 - Sheets follow the finger 1:1, rubber-band past the top, use the release
   velocity to decide whether to close, and can be grabbed mid-animation.
 - Screens slide in and out with critically damped springs; tabs fade up in place.
-- Buttons respond on touch-down. The navigation bar turns to frosted glass as
-  content scrolls under it, and the tab bar floats as a glass capsule over the
-  page, as in iOS 26, with the current tab marked by a soft pill. Both turn
-  solid when the phone asks for reduced transparency or more contrast.
+- Buttons respond on touch-down.
+- Controls and bars are Liquid Glass, as in iOS 26: a frosted, translucent
+  material lit along its rim (bright on top, softer underneath), with a faint
+  sheen and a soft shadow. Content (cards, lists, photos) stays solid so it
+  reads first, and a faint wash of colour behind the page gives the glass
+  something to bend.
+  - Clear glass: secondary buttons, round buttons, chips, the search field,
+    pickers, the Back button and the quick actions.
+  - Coloured glass: the main action in the app's green, "Find a facility" in
+    gold, and the selected chip. Over photos, buttons use a clearer glass.
+  - The tab bar floats as a glass capsule with the current tab in a lit glass
+    pill; the segmented controls slide a glass thumb along a glass track.
+  - The navigation bar has no divider. A frosted edge fades in only when
+    content scrolls under it.
+  - On desktop the sidebar is a glass panel with the current page in coloured
+    glass; sheets and toasts are thicker glass.
+  - Glass turns solid when the phone asks for reduced transparency, and gains
+    a defined edge when it asks for more contrast. Blur stays at 24 px or less,
+    since larger blurs let sharp text show through in Chromium.
 - Capsule buttons and search field; sheets with large, phone-like corners.
   Icon tiles use Apple's corner ratio with a faint top light, and cards sit on
   a hairline edge with a soft shadow rather than a border.
-- The concept notice is two calm lines on every screen ("Concept prototype ·
-  sample data only", then "Not an official Department of Health service"),
-  with an ⓘ button that explains it.
 - Reduced motion turns the movement off. Dark mode, three text sizes, and a
   data saver. 44 px touch targets and visible keyboard focus.
 - With JavaScript off (iPhone Files, WhatsApp document preview) the page reads

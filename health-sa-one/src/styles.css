@@ -103,13 +103,6 @@ svg.i.sm{width:calc(1.125*var(--u));height:calc(1.125*var(--u))}
 .strong{font-weight:700}
 .nowrap{white-space:nowrap}
 
-/* ---------- concept banner ---------- */
-.concept{display:grid;gap:1px;padding:calc(7px + var(--safe-t)) max(16px,var(--safe-r)) 8px max(16px,var(--safe-l));background:#08403A;color:#F3F7F5;font-size:var(--fs-foot);line-height:1.38;font-weight:600;letter-spacing:var(--ls-foot);text-align:center}
-.concept b{color:#FFE08A;font-weight:700}
-.concept .info{position:relative;display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px 0 -3px 6px;vertical-align:middle;border-radius:50%;color:#FFE08A}
-.concept .info .i{width:20px;height:20px;stroke-width:2}
-.concept .info::after{content:"";position:absolute;inset:-11px}
-.concept :focus-visible{outline-color:#FFE08A}
 
 /* ---------- shell ---------- */
 .shell{min-height:100vh}
@@ -142,9 +135,9 @@ html.js .screen.active{display:block}
 .screen.enter{will-change:transform,opacity}
 
 /* nav bar: translucent material, compact title fades in once the large title scrolls away */
-.nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:52px;padding:6px max(12px,var(--safe-r)) 6px max(12px,var(--safe-l));background:transparent;transition:background-color .2s}
-.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);opacity:0;transition:opacity .2s}
-.nav.stuck{background:var(--bar);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.nav{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:52px;padding:calc(6px + var(--safe-t)) max(12px,var(--safe-r)) 6px max(12px,var(--safe-l));background:transparent;transition:background-color .2s}
+/* scroll edge: no divider; a soft frosted fade where content meets the bar, as in iOS 26 */
+.nav::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-20px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 62%,transparent) 0%,color-mix(in srgb,var(--bg) 34%,transparent) 60%,transparent);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);-webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
 .nav.stuck::after{opacity:1}
 .nav-t{grid-column:2;font-weight:650;font-size:var(--fs-body);letter-spacing:var(--ls-body);opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
 .nav.stuck .nav-t{opacity:1;transform:none}
@@ -191,8 +184,8 @@ html.lowdata .hero>.ph{display:none}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:650;font-size:var(--fs-body);letter-spacing:var(--ls-body);text-decoration:none;background:var(--brand);color:#fff;transition:transform .12s ease-out,filter .12s;touch-action:manipulation}
-:root[data-theme=dark] .btn:not(.secondary):not(.plain):not(.gold):not(.glass),.btn.on-dark{color:#06201C}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.secondary):not(.plain):not(.gold):not(.glass){color:#06201C}}
+:root[data-theme=dark] .btn:not(.secondary):not(.plain):not(.gold):not(.glass):not(.danger),.btn.on-dark{color:#06201C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.secondary):not(.plain):not(.gold):not(.glass):not(.danger){color:#06201C}}
 .btn.gold{background:var(--accent);color:var(--accent-ink)}
 .btn.secondary{background:var(--surface);color:var(--brand);border:1px solid var(--line)}
 .btn.glass{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -286,7 +279,7 @@ html:not(.js) .hs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-column
 
 /* search & chips */
 .search{position:relative}
-.search .i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.search .i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3);z-index:1;pointer-events:none}
 .search input{width:100%;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:10px 14px 10px 44px;font-size:var(--fs-body);letter-spacing:var(--ls-body);font-weight:500;outline:none;-webkit-appearance:none;appearance:none}
 .search input:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 4px;margin:0 -16px}
@@ -458,6 +451,86 @@ html:not(.js) .screen{border-top:8px solid var(--bg-2);padding-top:8px;padding-b
 
 footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);font-size:var(--fs-foot);line-height:1.45;font-weight:600;letter-spacing:var(--ls-foot);color:var(--ink-3);display:grid;gap:4px}
 
+/* ---------- Liquid Glass ----------
+   Controls and bars are glass, as in iOS 26: a translucent, blurred layer whose rim catches
+   the light (bright along the top, softer underneath), with a faint sheen and a soft shadow.
+   Brand actions are tinted (coloured) glass. Content (cards, lists, photos) stays solid so it
+   reads first; a faint wash of colour behind the page gives the glass something to bend. */
+:root{
+  --glass:rgba(255,255,255,.52); --glass-bar:rgba(255,255,255,.76); --glass-hi:rgba(255,255,255,.74); --glass-thumb:rgba(255,255,255,.94);
+  --glass-blur:blur(18px) saturate(185%);
+  --rim:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.6);
+  --rim-shadow:0 0 0 .5px rgba(22,33,31,.06),0 1px 2px rgba(22,33,31,.05),0 8px 22px -8px rgba(22,33,31,.2);
+  --sheen:radial-gradient(ellipse 62% 75% at 50% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);
+  --tint-a:#127467; --tint-b:#0B5B52; --tint-glow:rgba(11,91,82,.45); --tab-on:color-mix(in srgb,#0B5B52 12%,rgba(255,255,255,.62));
+  --ambient:radial-gradient(60% 42% at 0% 0%,rgba(19,120,107,.17),transparent 70%),radial-gradient(48% 36% at 100% 24%,rgba(242,193,78,.2),transparent 70%),radial-gradient(62% 46% at 28% 100%,rgba(46,109,180,.1),transparent 70%);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:rgba(36,50,47,.5); --glass-bar:rgba(28,40,37,.78); --glass-hi:rgba(44,60,57,.62); --glass-thumb:rgba(70,88,84,.85); --rim:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(255,255,255,.12); --rim-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 26px -10px rgba(0,0,0,.7); --sheen:radial-gradient(ellipse 62% 75% at 50% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%); --tint-a:#8ADDCE; --tint-b:#5CC3B1; --tint-glow:rgba(92,195,177,.35); --tab-on:rgba(255,255,255,.13); --ambient:radial-gradient(60% 42% at 0% 0%,rgba(92,195,177,.17),transparent 70%),radial-gradient(48% 36% at 100% 24%,rgba(242,193,78,.07),transparent 70%),radial-gradient(62% 46% at 28% 100%,rgba(80,130,210,.13),transparent 70%);}}
+:root[data-theme=dark]{--glass:rgba(36,50,47,.5); --glass-bar:rgba(28,40,37,.78); --glass-hi:rgba(44,60,57,.62); --glass-thumb:rgba(70,88,84,.85); --rim:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.07),inset 0 0 0 .5px rgba(255,255,255,.12); --rim-shadow:0 1px 2px rgba(0,0,0,.35),0 10px 26px -10px rgba(0,0,0,.7); --sheen:radial-gradient(ellipse 62% 75% at 50% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 70%); --tint-a:#8ADDCE; --tint-b:#5CC3B1; --tint-glow:rgba(92,195,177,.35); --tab-on:rgba(255,255,255,.13); --ambient:radial-gradient(60% 42% at 0% 0%,rgba(92,195,177,.17),transparent 70%),radial-gradient(48% 36% at 100% 24%,rgba(242,193,78,.07),transparent 70%),radial-gradient(62% 46% at 28% 100%,rgba(80,130,210,.13),transparent 70%);}
+
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ambient)}
+
+/* clear glass: secondary buttons, round buttons, chips, fields, quick actions */
+.btn.secondary,.icon-btn,.chip,.sel,.search input,.sheet-close,.back,.task,.toc a{
+  background-color:var(--glass-hi);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border-color:transparent;box-shadow:var(--rim),var(--rim-shadow)}
+.btn.secondary{border:0}
+.back{min-height:40px;padding:0 14px 0 6px;border-radius:999px;margin-left:-2px}
+.search input:focus{border-color:transparent;box-shadow:var(--rim),0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
+
+/* the sheen: light pooling under the top rim */
+.btn:not(.plain),.icon-btn,.task{position:relative;isolation:isolate}
+.btn:not(.plain)::after,.icon-btn::after,.task::after,.tabbar::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--sheen);pointer-events:none}
+
+/* coloured glass: the main action in the app's green, "Find a facility" in gold */
+.btn{border:0;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tint-a) 95%,transparent),color-mix(in srgb,var(--tint-b) 97%,transparent));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,0,0,.16),inset 0 0 0 .5px rgba(255,255,255,.22),0 10px 22px -10px var(--tint-glow),0 1px 2px rgba(0,0,0,.1)}
+.btn:not(.plain)::after{opacity:.55}
+.btn.gold{background:linear-gradient(180deg,color-mix(in srgb,#F9DB86 95%,transparent),color-mix(in srgb,#F0BC42 97%,transparent));color:var(--accent-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(120,80,0,.18),inset 0 0 0 .5px rgba(255,255,255,.4),0 10px 22px -10px rgba(170,120,10,.55),0 1px 2px rgba(0,0,0,.1)}
+.btn.gold::after{opacity:.8}
+.btn.secondary{background:var(--glass-hi);color:var(--brand)}
+.btn.danger{background:color-mix(in srgb,var(--danger-bg) 82%,transparent);color:var(--danger);box-shadow:var(--rim),var(--rim-shadow)}
+.btn.glass{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 0 .5px rgba(255,255,255,.38),0 10px 24px -10px rgba(0,0,0,.45)}
+.btn.glass::after{opacity:.5}
+.btn.plain{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn.down:not(.plain){filter:brightness(1.07) saturate(1.08)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,var(--tint-a),var(--tint-b));border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.2),0 8px 18px -10px var(--tint-glow)}
+
+/* segmented control: a glass track with a brighter glass thumb */
+.seg{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--rim),inset 0 1px 3px rgba(22,33,31,.06);border-radius:999px}
+.seg button,.seg-thumb{border-radius:999px}
+.seg-thumb{background:var(--glass-thumb);box-shadow:var(--rim),0 2px 8px rgba(22,33,31,.12)}
+
+/* the tab bar: a glass capsule floating over the page, the current tab a lit pill */
+.tabbar{background:var(--glass-bar);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:0;box-shadow:var(--rim),var(--float)}
+.tabbar::after{opacity:.75}
+.tabbar a{color:var(--ink-2)}
+.tabbar a[aria-current=page]{color:var(--brand);background:var(--tab-on);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 .5px rgba(255,255,255,.45),0 2px 8px -2px rgba(22,33,31,.12)}
+:root[data-theme=dark] .tabbar a[aria-current=page]{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabbar a[aria-current=page]{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.1)}}
+
+/* sidebar on wide screens: a glass panel, the current page in coloured glass */
+@media (min-width:960px){
+  .side{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-right:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.6),1px 0 0 var(--line-2)}
+  .side a[aria-current=page]{background:linear-gradient(180deg,var(--tint-a),var(--tint-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 18px -10px var(--tint-glow)}
+  .side-foot{background:var(--glass-hi);border:0;box-shadow:var(--rim)}
+}
+:root[data-theme=dark] .side a[aria-current=page],:root[data-theme=dark] .side a[aria-current=page] .i{color:#06201C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .side a[aria-current=page],:root:not([data-theme=light]) .side a[aria-current=page] .i{color:#06201C}}
+
+/* sheets and toasts: thicker glass, lit along the top edge */
+.sheet{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--shadow-lg)}
+:root[data-theme=dark] .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow-lg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--shadow-lg)}}
+.toast{background:rgba(18,44,40,.8);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.28)}
+
 /* ---------- motion & material preferences ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
@@ -465,12 +538,17 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
   .press.down,.btn.down{transform:none}
 }
 @media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--bar-solid);--glass-bar:var(--bar-solid);--glass-hi:var(--surface);--glass-thumb:var(--surface)}
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .nav::after{background:var(--bar-solid);-webkit-mask-image:none;mask-image:none;bottom:0}
+  .sheet{background:var(--surface)} .toast{background:#14302C}
   .nav.stuck,.tabbar,.banner,.btn.glass{background:var(--bar-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
   .btn.glass{background:rgba(6,30,27,.7)}
 }
 @media (prefers-contrast:more){
   :root{--ink-2:#26302E;--ink-3:#36413F;--line:#8C948F}
   .group,.card,.media,.fac,.stat{border:1px solid var(--line)}
+  .btn.secondary,.icon-btn,.chip,.sel,.search input,.task,.back,.seg,.tabbar{border:1px solid var(--line)}
   .nav.stuck,.tabbar{background:var(--bar-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
   .tabbar{border-color:var(--line)}
 }
@@ -479,7 +557,7 @@ footer.foot{margin-top:36px;padding:18px 4px 0;border-top:1px solid var(--line);
 @media (max-width:389px){.lt h1{font-size:calc(1.875*var(--u))}.tabbar{left:8px;right:8px;padding:4px;gap:0}.hero-c{padding:20px 16px 18px}.hero .btn{padding-inline:14px}.hero .btn .i{margin-right:-2px}}
 /* hairline separators on sharp screens, as on iOS */
 @media (min-resolution:2dppx){
-  .row+.row::before,.nav::after{height:.5px}
+  .row+.row::before{height:.5px}
   .tabbar{border-width:.5px}
   .check+.check,.card-actions{border-top-width:.5px}
 }
