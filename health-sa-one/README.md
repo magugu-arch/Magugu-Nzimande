@@ -17,7 +17,7 @@ with the demo profile" is the only sign-in).
 | What | Where |
 | --- | --- |
 | Interactive app on claude.ai | https://claude.ai/artifact/HLCDzDS5LaiiVbfv48oEWN (private until the owner shares it: Share → anyone with the link) |
-| Single-file app | `Health_SA_One_Concept_App.html` (2.9 MB). All 40 images, icons and metadata are embedded; it works offline. |
+| Single-file app | `Health_SA_One_Concept_App.html` (3 MB). All 40 images, the typeface, icons and metadata are embedded; it works offline. |
 | Installable site build | `site/`: the app as `index.html` with a web app manifest, an offline service worker and home-screen icons. Upload the folder to any web host to get a public link. |
 | Social preview image | `og-image.jpg` (1200 × 630) |
 | The 40 photographs | `photos/hsa-01.jpg` … `hsa-40.jpg`, with titles and sources in `photos/photos.json` |
@@ -82,6 +82,25 @@ Built on Apple's fluid-interface principles, for the web:
   data saver. 44 px touch targets and visible keyboard focus.
 - With JavaScript off (iPhone Files, WhatsApp document preview) the page reads
   as one long document with every screen and list filled in.
+
+### Type
+
+- **San Francisco on iPhone, iPad and Mac** (the system font, through
+  `-apple-system`), and **Inter** everywhere else. Inter is embedded in the file
+  as one 73 KB variable font (Latin, weights 100 to 900, optical sizes), so
+  Android, Windows and WhatsApp's preview show the same face offline. Its
+  licence (SIL Open Font License 1.1) is in `src/fonts/Inter-OFL.txt`.
+- Sizes follow the iOS text styles: large title 34, title 2 22, title 3 20,
+  body 17, callout 16, subheadline 15, footnote 13, caption 12. Nothing in the
+  app is smaller than 12.
+- Tracking is set per size, as Apple does: tighter as text grows, slightly open
+  at caption size. San Francisco and Inter each get their own values.
+- Body text is weight 500, headings 600 to 700, with tight leading on titles
+  and 1.47 on body copy. Numbers and times use tabular figures; headings are
+  balanced across lines so no word is left alone.
+- On iPhone the app follows the phone's own text size (Settings → Display &
+  Brightness → Text Size), and the in-app Text size setting adds to it. All
+  spacing is in `rem`, so larger text reflows rather than overflows.
 
 ## Rebuilding
 

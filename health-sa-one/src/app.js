@@ -524,7 +524,7 @@
   }
   function openProfile(trigger) {
     Sheet.show(`
-      <div class="card" style="display:flex;gap:14px;align-items:center"><span class="avatar" style="width:56px;height:56px;font-size:1.125rem" aria-hidden="true">TM</span><div style="flex:1"><h3>Thandi Mokoena</h3><p class="small muted">Demo profile · not a real person or patient registration</p></div></div>
+      <div class="card" style="display:flex;gap:14px;align-items:center"><span class="avatar" style="width:56px;height:56px;font-size:calc(1.125*var(--u))" aria-hidden="true">TM</span><div style="flex:1"><h3>Thandi Mokoena</h3><p class="small muted">Demo profile · not a real person or patient registration</p></div></div>
       <div class="group">
         <button class="row press" type="button" data-act="display"><span class="ico t6">${ic('globe')}</span><span class="row-m"><strong>Language, text size &amp; data</strong><span>${esc($('#dispSummary').textContent)}</span></span>${ic('chev', 'i chev')}</button>
         <a class="row press" href="#messages" data-act="nav"><span class="ico t2">${ic('bell')}</span><span class="row-m"><strong>How we contact you</strong><span>Channels and quiet hours</span></span>${ic('chev', 'i chev')}</a>
@@ -624,7 +624,7 @@
       if (f.step === 3) main = `<div class="opts" role="radiogroup" aria-labelledby="flowH">${WHEN.map(([w]) => opt('when', w, w, '', f.when === w)).join('')}</div>${note('<strong>The facility chooses the date and time</strong>You can accept it, or ask for another.')}`;
       if (f.step === 4) main = `${kv([['For', esc(PEOPLE[f.who].name)], ['Where', esc(FAC[f.fac].name)], ['Visit', esc(f.reason)], ['Preferred', esc(f.when)], f.note ? ['Note', esc(f.note)] : null])}${note('<strong>This is a request, not a booking</strong>It shows as “Request received” until the facility confirms a date and time.', 'info', 'info')}`;
       if (f.step === 5) {
-        return `<div class="center"><div class="done-mark">${ic('check')}</div><h3 id="flowH" tabindex="-1" style="margin-top:10px;font-size:1.25rem">Request received</h3><p class="muted" style="margin-top:6px">Reference <strong>${esc(f.ref)}</strong>. This is not a booking yet. You’ll get a secure update in Messages when ${esc(FAC[f.fac].name)} confirms a date and time.</p></div>
+        return `<div class="center"><div class="done-mark">${ic('check')}</div><h3 id="flowH" tabindex="-1" style="margin-top:10px;font-size:var(--fs-t3)">Request received</h3><p class="muted" style="margin-top:6px">Reference <strong>${esc(f.ref)}</strong>. This is not a booking yet. You’ll get a secure update in Messages when ${esc(FAC[f.fac].name)} confirms a date and time.</p></div>
           <div style="display:grid;gap:10px"><button class="btn block press" type="button" data-act="see">See your appointments</button><button class="btn secondary block press" type="button" data-act="close">Done</button></div>`;
       }
       return `${steps(f.step, 5)}<h3 id="flowH" tabindex="-1">${STEPS[f.step]}</h3>${main}
@@ -718,7 +718,7 @@
     const tlHtml = `<ol class="tl">${medHist(m).map(([s, w]) => `<li class="${w === 'Done' ? 'done' : w === 'Now' ? 'now' : ''}"><span class="dot">${w === 'Done' ? ic('check', 'i sm') : ''}</span><div><strong>${esc(s)}</strong><span>${w === 'Now' ? 'Now' : w === 'Done' ? 'Done' : ''}</span></div></li>`).join('')}</ol>`;
     let html = `<p class="small muted">The name, dose and instructions come only from the prescribing system. This sample doesn’t show any.</p>`;
     if (m.step >= 0) {
-      html += `<div>${pill(m.status, m.label)}</div>${kv([['Collect at', esc(FAC[m.where].name)], m.ref ? ['Reference', `<strong style="font-size:1.25rem;letter-spacing:.04em">${esc(m.ref)}</strong>`] : null])}<h3>Progress</h3>${tlHtml}`;
+      html += `<div>${pill(m.status, m.label)}</div>${kv([['Collect at', esc(FAC[m.where].name)], m.ref ? ['Reference', `<strong style="font-size:var(--fs-t3);letter-spacing:.04em">${esc(m.ref)}</strong>`] : null])}<h3>Progress</h3>${tlHtml}`;
       if (m.step === 3) html += `<button class="btn block press" type="button" data-act="collected">${ic('check')}I’ve collected it</button>`;
     } else {
       html += `${kv([['Last collected', esc(m.label.replace('Last collected ', ''))], ['Usual place', esc(FAC[m.where].name)]])}
@@ -746,7 +746,7 @@
     if (m.unread) { m.unread = false; save(); renderInbox(); updateGlobal(); }
     Sheet.show(`
       ${kv([['From', esc(m.from)], ['Received', esc(`${dayLong(m.at)} · ${hm(m.at)}`)]])}
-      <p style="font-size:1.0625rem;line-height:1.55">${esc(m.body)}</p>
+      <p style="font-size:var(--fs-body);line-height:1.55">${esc(m.body)}</p>
       ${note('<strong>Replies aren’t part of this concept</strong>To talk to someone, use Help &amp; feedback.')}
       <a class="btn secondary block press" href="#help" data-act="close">Help &amp; feedback</a>`, { title: m.subject, trigger, act() { Sheet.close(); } });
   }
@@ -875,7 +875,7 @@
   function openUSSD(trigger) {
     Sheet.show(`
       <p>USSD menus work on any phone, without data or a smartphone.</p>
-      <div class="card" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:.9375rem;line-height:1.7;background:var(--sunk)">Health SA One<br>1. Find a facility<br>2. My appointments<br>3. Medicine collection<br>4. Health information<br>5. Talk to someone</div>
+      <div class="card" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:var(--fs-sub);line-height:1.7;background:var(--sunk)">Health SA One<br>1. Find a facility<br>2. My appointments<br>3. Medicine collection<br>4. Health information<br>5. Talk to someone</div>
       ${note('<strong>Short code to be assigned</strong>The dial code would be published once it is approved. Sample menu only.')}`, { title: 'USSD on any phone', trigger });
   }
   function openFeedback(trigger) {
@@ -883,7 +883,7 @@
     const KINDS = [['Compliment', 'Something went well'], ['Complaint', 'Something went wrong'], ['Suggestion', 'An idea to make things better'], ['About this app', 'Something in Health SA One']];
     function body() {
       if (f.step === 3) {
-        return `<div class="center"><div class="done-mark">${ic('check')}</div><h3 id="flowH" tabindex="-1" style="margin-top:10px;font-size:1.25rem">Thank you — received</h3><p class="muted" style="margin-top:6px">Reference <strong>${esc(f.ref)}</strong>. It goes to ${f.fac === 'none' ? 'the Health SA One team' : esc(FAC[f.fac].name) + ' and its district office'}. You can follow it under Help &amp; feedback.</p></div><button class="btn block press" type="button" data-act="close">Done</button>`;
+        return `<div class="center"><div class="done-mark">${ic('check')}</div><h3 id="flowH" tabindex="-1" style="margin-top:10px;font-size:var(--fs-t3)">Thank you — received</h3><p class="muted" style="margin-top:6px">Reference <strong>${esc(f.ref)}</strong>. It goes to ${f.fac === 'none' ? 'the Health SA One team' : esc(FAC[f.fac].name) + ' and its district office'}. You can follow it under Help &amp; feedback.</p></div><button class="btn block press" type="button" data-act="close">Done</button>`;
       }
       const ready = [f.kind, f.fac, f.text.trim().length >= 10][f.step];
       let main = '';

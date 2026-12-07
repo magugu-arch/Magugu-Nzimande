@@ -177,9 +177,18 @@ def main():
         for x in assets)
 
     icon = HERE / "pwa" / "apple-touch-icon.png"
+    # Inter (SIL OFL 1.1) with optical-size and weight axes, for Android and
+    # Windows; Apple devices use San Francisco, listed first in --font.
+    inter = base64.b64encode((HERE / "fonts" / "inter-latin-opsz-normal.woff2").read_bytes()).decode("ascii")
+    fonts = (
+        '@font-face{font-family:"Inter var";font-style:normal;font-weight:100 900;font-display:swap;'
+        f'src:url(data:font/woff2;base64,{inter}) format("woff2");'
+        "unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,"
+        "U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"
+    )
     share = "Health SA One — a concept app for public health services (sample data, not an official service)" + (f"\n{app_url}" if app_url else "")
     page = (
-        head.replace("__FONTS__", "").replace("__STYLES__", css).replace("__ASSET_CSS__", "\n".join(asset_css))
+        head.replace("__FONTS__", fonts).replace("__STYLES__", css).replace("__ASSET_CSS__", "\n".join(asset_css))
             .replace("__APPLE_TOUCH_ICON__", base64.b64encode(icon.read_bytes()).decode("ascii"))
             .replace("__JSON_LD__", json_ld_text)
             .replace("__PWA_LINKS__", '<link rel="manifest" href="manifest.webmanifest">' if a.pwa else "")
