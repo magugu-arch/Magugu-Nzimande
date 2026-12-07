@@ -24,6 +24,8 @@ Medicines in dark mode.
 | In-app Text size: Larger gives 19 px body, Largest 21 px, with no sideways overflow on any screen at 320 px wide | Pass |
 | iPhone text size, simulated by setting the root to the system body size: 17 px root gives 17 px body, 23 px root gives 23 px body | Pass |
 | Tab bar labels stay on one line at every text size | Pass |
+| Floating tab bar: labels fit their tabs from 320 to 430 px wide | Pass |
+| Home hero buttons sit on one row from 360 px wide (they stack on 320 px) | Pass |
 
 ## Fixed during testing
 
@@ -41,6 +43,8 @@ Medicines in dark mode.
   text would have been 18 px, and the in-app Text size setting replaced the
   phone's setting instead of adding to it. Sizes now use one scale unit that
   corrects for both.
+- Capsule buttons are wider, which pushed the hero's "Health info" button onto
+  a second row on iPhone; the hero buttons now use slightly less padding.
 - At the largest text size the tab bar labels wrapped ("Find / care"). The
   tab bar now stays one size, as it does on iOS.
 - The service picker on Find care shrank to an empty pill; the hero headline

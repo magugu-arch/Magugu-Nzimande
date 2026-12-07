@@ -718,7 +718,7 @@
     const tlHtml = `<ol class="tl">${medHist(m).map(([s, w]) => `<li class="${w === 'Done' ? 'done' : w === 'Now' ? 'now' : ''}"><span class="dot">${w === 'Done' ? ic('check', 'i sm') : ''}</span><div><strong>${esc(s)}</strong><span>${w === 'Now' ? 'Now' : w === 'Done' ? 'Done' : ''}</span></div></li>`).join('')}</ol>`;
     let html = `<p class="small muted">The name, dose and instructions come only from the prescribing system. This sample doesn’t show any.</p>`;
     if (m.step >= 0) {
-      html += `<div>${pill(m.status, m.label)}</div>${kv([['Collect at', esc(FAC[m.where].name)], m.ref ? ['Reference', `<strong style="font-size:var(--fs-t3);letter-spacing:.04em">${esc(m.ref)}</strong>`] : null])}<h3>Progress</h3>${tlHtml}`;
+      html += `<div>${pill(m.status, m.label)}</div>${kv([['Collect at', esc(FAC[m.where].name)], m.ref ? ['Reference', `<strong class="ref">${esc(m.ref)}</strong>`] : null])}<h3>Progress</h3>${tlHtml}`;
       if (m.step === 3) html += `<button class="btn block press" type="button" data-act="collected">${ic('check')}I’ve collected it</button>`;
     } else {
       html += `${kv([['Last collected', esc(m.label.replace('Last collected ', ''))], ['Usual place', esc(FAC[m.where].name)]])}
@@ -1077,7 +1077,7 @@
   (function greet() {
     const hr = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: TZ }).format(new Date()));
     $('#greet').textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-    $('#today').textContent = dayLong(Date.now());
+    $('#today').textContent = fmt(Date.now(), { weekday: 'long', day: 'numeric', month: 'long' });
   })();
   setupGetApp();
   if ('__PWA__' === 'on' && /^https?:$/.test(location.protocol) && !inViewer() && 'serviceWorker' in navigator) {

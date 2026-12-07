@@ -76,8 +76,16 @@ Built on Apple's fluid-interface principles, for the web:
 - Sheets follow the finger 1:1, rubber-band past the top, use the release
   velocity to decide whether to close, and can be grabbed mid-animation.
 - Screens slide in and out with critically damped springs; tabs fade up in place.
-- Buttons respond on touch-down; translucent navigation and tab bars, with
-  solid fallbacks when the phone asks for reduced transparency or more contrast.
+- Buttons respond on touch-down. The navigation bar turns to frosted glass as
+  content scrolls under it, and the tab bar floats as a glass capsule over the
+  page, as in iOS 26, with the current tab marked by a soft pill. Both turn
+  solid when the phone asks for reduced transparency or more contrast.
+- Capsule buttons and search field; sheets with large, phone-like corners.
+  Icon tiles use Apple's corner ratio with a faint top light, and cards sit on
+  a hairline edge with a soft shadow rather than a border.
+- The concept notice is two calm lines on every screen ("Concept prototype ·
+  sample data only", then "Not an official Department of Health service"),
+  with an ⓘ button that explains it.
 - Reduced motion turns the movement off. Dark mode, three text sizes, and a
   data saver. 44 px touch targets and visible keyboard focus.
 - With JavaScript off (iPhone Files, WhatsApp document preview) the page reads
@@ -98,6 +106,9 @@ Built on Apple's fluid-interface principles, for the web:
 - Body text is weight 500, headings 600 to 700, with tight leading on titles
   and 1.47 on body copy. Numbers and times use tabular figures; headings are
   balanced across lines so no word is left alone.
+- Dates, counts and reference numbers that are the point of a card use SF Pro
+  Rounded on Apple devices, as Apple Health does. Home opens with the date in
+  small capitals over the greeting, as in Apple's Today views.
 - On iPhone the app follows the phone's own text size (Settings → Display &
   Brightness → Text Size), and the in-app Text size setting adds to it. All
   spacing is in `rem`, so larger text reflows rather than overflows.
