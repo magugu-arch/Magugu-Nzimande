@@ -172,7 +172,11 @@ def main() -> None:
     js = (HERE / "app.js").read_text(encoding="utf-8")
 
     meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
-    js = js.replace("{{IMG_META}}", json.dumps(meta, ensure_ascii=False)).replace("{{ICON_JSON}}", json.dumps(ICONS))
+    # app.js carries each value as a marker comment and an empty object, so it parses (and lints) unbuilt.
+    for token, value in (("/*{{IMG_META}}*/ {}", json.dumps(meta, ensure_ascii=False)), ("/*{{ICON_JSON}}*/ {}", json.dumps(ICONS))):
+        if js.count(token) != 1:
+            raise SystemExit(f"app.js must hold {token} exactly once")
+        js = js.replace(token, value)
 
 
     body = smart_quotes(body)

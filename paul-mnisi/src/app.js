@@ -6,8 +6,10 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  const IMG = {{IMG_META}};
-  const ICON = {{ICON_JSON}};
+  /* build.py writes the image sizes and alt text, and the icon set, over these two empty
+     objects. They are written this way so the file is valid JavaScript before it is built. */
+  const IMG = /*{{IMG_META}}*/ {};
+  const ICON = /*{{ICON_JSON}}*/ {};
 
   /* Images travel inside this file, each already in the <img> that shows it, so they
      appear even where no script runs (a phone's file preview). Anything the script draws

@@ -66,7 +66,9 @@ node make_assets.mjs      # only after a design change: icons and the share imag
 ```
 
 Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
-build stops if any template placeholder is left unfilled. Photographs are in
+build stops if any template placeholder is left unfilled. `app.js` is valid JavaScript
+before it is built (its two build-time values are marker comments beside empty objects),
+so the repository's lint check on GitHub can read it. Photographs are in
 `src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`. The build
 writes each photograph into every image tag that shows it, so phone previews that run
 no scripts still show it; the script reuses those for the gallery and story pages.

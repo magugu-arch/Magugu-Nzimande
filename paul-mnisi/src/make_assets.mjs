@@ -58,7 +58,7 @@ async function shot(html, w, h, out, opts = {}) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: out, ...opts });
   await page.close();
-  console.log('wrote', path.relative(here, out));
+  process.stdout.write(`wrote ${path.relative(here, out)}\n`);
 }
 await shot(icon(32, 'favicon', 0.9), 32, 32, path.join(here, 'assets', 'icon-32.png'));
 await shot(icon(180, 'compact', 0.72), 180, 180, path.join(here, 'assets', 'apple-touch-icon.png'));
