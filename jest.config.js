@@ -12,6 +12,11 @@ module.exports = {
   ],
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.d.ts'],
   // soweto-towers/ is a separate Next.js project with its own test runner.
-  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/soweto-towers/'],
+  // health-sa-one/src/test.js is a Playwright smoke script run with node, not a Jest suite.
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '<rootDir>/soweto-towers/',
+    '<rootDir>/health-sa-one/',
+  ],
   modulePathIgnorePatterns: ['<rootDir>/soweto-towers/'],
 };

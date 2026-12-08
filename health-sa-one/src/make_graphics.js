@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
+/* global __dirname -- Node sets it for this CommonJS script; the repository's lint config, written for the Expo app, does not list it. */
 const HERE = __dirname;
 const MARK = `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 50s-17-10.4-17-22.6A9.4 9.4 0 0 1 32 22a9.4 9.4 0 0 1 17 5.4C49 39.6 32 50 32 50Z" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M14 34h9l4-7 6 14 4-7h13" fill="none" stroke="#F2C14E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif`;
