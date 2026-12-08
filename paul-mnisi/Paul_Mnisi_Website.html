@@ -646,8 +646,14 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .pillar .media img { transition: transform 1.2s var(--ease-out); }
 .pillar:hover .media img { transform: scale(1.04); }
 .pillar::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14, 13, 11, .96) 0%, rgba(14, 13, 11, .8) 36%, rgba(14, 13, 11, .2) 64%, rgba(14, 13, 11, 0) 82%); }
-.pillar-copy { padding: clamp(20px, 2.6vw, 36px); display: flex; flex-direction: column; gap: .6rem; max-width: 34rem; text-shadow: 0 1px 14px rgba(14, 13, 11, .6); }
+.pillar-copy { --pad: clamp(20px, 2.6vw, 36px); padding: var(--pad); display: flex; flex-direction: column; gap: .6rem; max-width: 34rem; text-shadow: 0 1px 14px rgba(14, 13, 11, .6); }
 .pillar-copy p:last-child { color: var(--ivory-2); }
+/* The shade follows the words. However many lines the copy runs to, the gold label above the
+   title sits on shade deep enough to read, instead of riding up onto a white shirt on a phone.
+   It reaches full depth just above the label, so the face above the words stays in the light. */
+.pillar-copy { position: relative; }
+.pillar-copy::before { content: ""; position: absolute; z-index: -1; left: 0; right: -100vmax; top: -2.5rem; bottom: 0; background: linear-gradient(180deg, rgba(14, 13, 11, 0) 0, rgba(14, 13, 11, .78) calc(2.5rem + var(--pad) - 4px), rgba(14, 13, 11, .88) 100%); pointer-events: none; }
+.pillar-copy .eyebrow { color: var(--gold-hi); }
 .pillar-copy .h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); letter-spacing: -.012em; line-height: 1.04; }
 .pillar.wide { aspect-ratio: 16 / 9; }
 .pillar.tall { grid-row: span 2; min-height: 560px; }
@@ -816,6 +822,9 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .player { position: relative; }
 .player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 13, 11, .88), rgba(14, 13, 11, .15) 55%); }
 .player-note { position: absolute; z-index: 1; left: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; color: var(--ivory); font-weight: 600; }
+/* The same for the player's note: its shade is tied to the note, so the tag and sentence hold over any frame. */
+.player-note::before { content: ""; position: absolute; z-index: -1; left: -100vmax; right: -100vmax; top: -2.5rem; bottom: -100vmax; background: linear-gradient(180deg, rgba(14, 13, 11, 0) 0, rgba(14, 13, 11, .64) 2.5rem, rgba(14, 13, 11, .74) 100%); pointer-events: none; }
+.player-note .tag-status { background: rgba(14, 13, 11, .6); }
 .story-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: clamp(40px, 6vw, 80px); }
 .story-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
 .story-aside { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
@@ -895,9 +904,6 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .liner li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid rgba(14, 13, 11, .18); font: 600 clamp(1.45rem, 1.28rem + .55vw, 1.72rem)/1.2 var(--font-display); letter-spacing: -.004em; color: var(--paper-ink); }
 .liner li span { font: var(--w-label) .8125rem/1.6 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-mute); text-align: right; }
 @media (max-width: 799px) { .liner { grid-template-columns: 1fr; } }
-.portrait-real { position: relative; background: #000; }
-.portrait-real img { width: 100%; height: auto; }
-.portrait-real::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0, rgba(14, 13, 11, 0) 18%, rgba(14, 13, 11, 0) 82%, var(--ink) 100%), linear-gradient(0deg, var(--ink) 0, rgba(14, 13, 11, 0) 26%); pointer-events: none; }
 
 /* Forms */
 .form { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -1072,6 +1078,16 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .socials a span { color: var(--brass); text-transform: uppercase; letter-spacing: .18em; font-size: .8125rem; }
 .socials a:hover { color: var(--ivory); }
 @media (max-width: 799px) { .menu-body { grid-template-columns: 1fr; } }
+/* A phone held sideways: all eight pages show at once, in two columns of smaller type,
+   read down the first column and then the second. The side column scrolls beneath. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .menu-body { padding-block: 12px 16px; row-gap: 18px; }
+  .menu-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: clamp(20px, 4vw, 40px); align-content: start; }
+  .menu-list a { grid-template-columns: 2.1rem minmax(0, 1fr) auto; padding: .34rem 0; }
+  .menu-list a::before { font-size: 1rem; }
+  .menu-list a span { font-size: 1.7rem; }
+  .menu-list a svg { width: 18px; height: 18px; }
+}
 
 /* Footer: the arch pattern from the back cover, then the sign-off, and the lockup to close. */
 .site-footer { position: relative; overflow: hidden; padding-bottom: 40px; }
@@ -1194,10 +1210,12 @@ html:not(.js) .topbar { --edge: 1; }
 /* Print and the transparency settings turn the glass solid: some print engines (iPhone among
    them) draw blur, translucency and soft shadows as grey blocks. */
 @media print {
-  .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
+  .skip, .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal .ln { stroke-dashoffset: 0 !important; animation: none !important; }
   .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon, .foot-actions .opt { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .music-figure .stamp, .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
+  .board { box-shadow: inset 0 0 0 6px #110E0B !important; }
   .btn-primary { background: var(--ink) !important; color: var(--gold) !important; border: 1px solid var(--gold) !important; }
   .btn-line, .btn-quiet, .onair-chip, .chips { background: var(--ink) !important; border: 1px solid var(--ivory) !important; }
   .input, .option { background: var(--ink) !important; }
@@ -1564,7 +1582,8 @@ html:not(.js) .topbar { --edge: 1; }
         <h2 class="h2" id="list-title">One story, one insight, and <em>what’s coming next.</em></h2>
         <p class="muted">A short email from Paul when there’s something worth your time: new episodes, events and the occasional record you should hear. Unsubscribe whenever you like.</p>
       </div>
-      <form class="form" id="list-form" data-form="list" data-result="list-result" novalidate>
+      <div class="note nojs-only"><span class="tag">Preview</span><p>Joining the list needs a web browser. This file preview shows the page without the form. Open the site in Chrome, Safari or another browser to sign up.</p></div>
+      <form class="form js-only" id="list-form" data-form="list" data-result="list-result" novalidate>
         <div class="error-summary" tabindex="-1" hidden><h3>Check this before joining</h3><ul></ul></div>
         <div class="field">
           <label for="list-email">Email address</label>
@@ -1604,7 +1623,7 @@ html:not(.js) .topbar { --edge: 1; }
     <div class="note js-only" style="margin-top:24px"><span class="tag tag-sample">Sample</span><p>Every story below is sample content showing the layout. Nothing here describes a real episode, guest or date.</p></div>
     <h2 class="sr-only js-only" id="stories-all-title">All stories</h2>
     <div id="series-intro" class="sec-head" style="margin:48px 0 0" hidden></div>
-    <div class="cards band-tight" id="stories-grid"></div>
+    <div class="cards band-tight js-only" id="stories-grid"></div>
     <!-- Without scripts (a phone's file preview), the three series stand in for the sample cards. -->
     <ol class="series-list band-tight nojs-only">
       <li id="stories-culture-files"><p class="eyebrow">Understand</p><h2 class="serif-title">The Culture Files</h2><p>Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.</p></li>
@@ -1752,7 +1771,7 @@ html:not(.js) .topbar { --edge: 1; }
         <li class="rv"><span class="when">2013</span><div class="what"><h3>Power FM 98.7 · Powerburo</h3><p>Headhunted for the weekend breakfast show, 06:00 to 09:00. Guests include Femi Kuti, Richard Bona, Dr Philip Tabane, Oliver Mtukudzi and Sibongile Khumalo.</p></div></li>
         <li class="rv"><span class="when">2009</span><div class="what"><h3>The Kids Are Alright and Kwela Express</h3><p>Returns to television with the game show The Kids Are Alright (Endemol International), nominated for Best Game Show at the 2010 SAFTAs. The same year he hosts Kwela Express, commissioned by the Department of Transport, on the country’s roads, public transport and readiness for the 2010 FIFA World Cup.</p></div></li>
         <li class="rv"><span class="when">2007</span><div class="what"><h3>Lilizela Mlilizeli · SABC2</h3><p>Back on television as presenter of the music game show.</p></div></li>
-        <li class="rv"><span class="when">On screen</span><div class="what"><h3>Soul City, Amandla! and The Lion’s Trial</h3><p>Features in Soul City, Amandla! A Revolution in Four-Part Harmony, and The Lion’s Trial, a documentary about “Mbube”, the song composed by Solomon Linda.</p></div></li>
+        <li class="rv"><span class="when">On screen</span><div class="what"><h3>Soul City, Amandla! and A Lion’s Trail</h3><p>Features in Soul City, Amandla! A Revolution in Four-Part Harmony, and A Lion’s Trail, a documentary about “Mbube”, the song composed by Solomon Linda.</p></div></li>
         <li class="rv"><span class="when">2002 to 2004</span><div class="what"><h3>Editor, Ymag</h3><p>Under his editorship, Ymag wins best youth magazine at the Sappi Pica Awards two years running, and best consumer magazine overall, while he stays on air at YFM. In 2003 he receives the Arts and Culture Trust Award for best supporting media in arts and culture.</p></div></li>
         <li class="rv"><span class="when">2001</span><div class="what"><h3>His own company</h3><p>Opens an entertainment company offering event management, music production, voice-over artistry and creative direction.</p></div></li>
         <li class="rv"><span class="when">1999 to 2001</span><div class="what"><h3>Jam Alley · SABC1</h3><p>Presents the long-running youth music and entertainment show, alongside talent such as Vinoliah Mashego.</p></div></li>
@@ -1901,7 +1920,8 @@ html:not(.js) .topbar { --edge: 1; }
       <div class="book-main">
         <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
-        <form class="form" id="book-form" data-form="book" data-result="book-result" novalidate>
+        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a booking enquiry.</p></div>
+        <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
             <legend class="legend">What would you like to book Paul for?</legend>
@@ -2027,7 +2047,8 @@ html:not(.js) .topbar { --edge: 1; }
       </aside>
       <div class="book-main">
         <h2 class="h2" id="partner-form-title" style="margin-bottom:28px">Partnership enquiry</h2>
-        <form class="form" id="partner-form" data-form="partner" data-result="partner-result" novalidate>
+        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a partnership enquiry.</p></div>
+        <form class="form js-only" id="partner-form" data-form="partner" data-result="partner-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
             <div class="field">
@@ -2187,7 +2208,8 @@ html:not(.js) .topbar { --edge: 1; }
       </aside>
       <div class="book-main">
         <h2 class="h2" id="contact-form-title" style="margin-bottom:28px">Send a message</h2>
-        <form class="form" id="contact-form" data-form="contact" data-result="contact-result" novalidate>
+        <div class="note nojs-only"><span class="tag">Preview</span><p>The message form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a message.</p></div>
+        <form class="form js-only" id="contact-form" data-form="contact" data-result="contact-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
             <div class="field">
@@ -3362,6 +3384,9 @@ html:not(.js) .topbar { --edge: 1; }
       focusEl.focus({ preventScroll: true });
       c.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
     });
+
+    // Start again hands back a fresh form: no errors until the next attempt to send.
+    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();

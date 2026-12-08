@@ -32,6 +32,9 @@ Paul is not to be called that any more.
 It works with a keyboard and a screen reader, respects reduced motion, reduced
 transparency and higher contrast settings, and prints cleanly. Every page passes
 html-validate and an axe-core check against WCAG 2.2 AA, with scripts on and off.
+Text set over a photograph is measured separately, against the picture behind it,
+and clears 4.5:1 on phones and desktops. On a phone held sideways the menu shows
+all eight pages at once, in two columns.
 
 ## Opening it on a phone or from WhatsApp
 
@@ -44,6 +47,8 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
   the page goes to its section. The gallery shows its photographs as a grid, and the
   three series stand in for the sample story cards. The things that need scripts
   (filters, lightbox, forms, copy buttons, the on-air light) are hidden in that view.
+  Where a form would be, a short note says it needs a web browser, so nobody fills in
+  a form that cannot send.
 - **Android.** Opening the file in Chrome or another browser gives the full site. A
   plain HTML viewer shows the same long page as the iPhone.
 - **The full site** (one page at a time, the menu panel, forms) needs a browser that
@@ -180,6 +185,11 @@ editorial; only what floats above it is rounded.
   filter close into full rows; recheck the grid after adding or moving a photograph.
 - Photographs develop in as their section scrolls into view (opacity and scale only).
   With Reduce Motion on, and in print, they are simply there.
+- **Words over photographs.** The home page's photo cards and the story player carry a
+  shade tied to the words themselves (`.pillar-copy::before`, `.player-note::before` in
+  `styles.css`), not to a fixed share of the picture. However many lines the copy wraps
+  to, the label above the title stays readable and the face above it stays in the light.
+  Recheck the contrast if a photograph is replaced with a brighter one.
 
 ## Before launch
 
@@ -199,7 +209,8 @@ editorial; only what floats above it is rounded.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
-   Mohamed, Sibongile Khumalo, Würzburg. Check they match what Paul wants.
+   Mohamed, Sibongile Khumalo, Würzburg. The 2002 film is given as *A Lion's Trail*;
+   the profile has "The Lion's Trial". Check they match what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
 7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts

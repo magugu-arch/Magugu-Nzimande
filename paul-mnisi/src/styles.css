@@ -546,8 +546,14 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .pillar .media img { transition: transform 1.2s var(--ease-out); }
 .pillar:hover .media img { transform: scale(1.04); }
 .pillar::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(14, 13, 11, .96) 0%, rgba(14, 13, 11, .8) 36%, rgba(14, 13, 11, .2) 64%, rgba(14, 13, 11, 0) 82%); }
-.pillar-copy { padding: clamp(20px, 2.6vw, 36px); display: flex; flex-direction: column; gap: .6rem; max-width: 34rem; text-shadow: 0 1px 14px rgba(14, 13, 11, .6); }
+.pillar-copy { --pad: clamp(20px, 2.6vw, 36px); padding: var(--pad); display: flex; flex-direction: column; gap: .6rem; max-width: 34rem; text-shadow: 0 1px 14px rgba(14, 13, 11, .6); }
 .pillar-copy p:last-child { color: var(--ivory-2); }
+/* The shade follows the words. However many lines the copy runs to, the gold label above the
+   title sits on shade deep enough to read, instead of riding up onto a white shirt on a phone.
+   It reaches full depth just above the label, so the face above the words stays in the light. */
+.pillar-copy { position: relative; }
+.pillar-copy::before { content: ""; position: absolute; z-index: -1; left: 0; right: -100vmax; top: -2.5rem; bottom: 0; background: linear-gradient(180deg, rgba(14, 13, 11, 0) 0, rgba(14, 13, 11, .78) calc(2.5rem + var(--pad) - 4px), rgba(14, 13, 11, .88) 100%); pointer-events: none; }
+.pillar-copy .eyebrow { color: var(--gold-hi); }
 .pillar-copy .h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h2); letter-spacing: -.012em; line-height: 1.04; }
 .pillar.wide { aspect-ratio: 16 / 9; }
 .pillar.tall { grid-row: span 2; min-height: 560px; }
@@ -716,6 +722,9 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .player { position: relative; }
 .player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 13, 11, .88), rgba(14, 13, 11, .15) 55%); }
 .player-note { position: absolute; z-index: 1; left: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; color: var(--ivory); font-weight: 600; }
+/* The same for the player's note: its shade is tied to the note, so the tag and sentence hold over any frame. */
+.player-note::before { content: ""; position: absolute; z-index: -1; left: -100vmax; right: -100vmax; top: -2.5rem; bottom: -100vmax; background: linear-gradient(180deg, rgba(14, 13, 11, 0) 0, rgba(14, 13, 11, .64) 2.5rem, rgba(14, 13, 11, .74) 100%); pointer-events: none; }
+.player-note .tag-status { background: rgba(14, 13, 11, .6); }
 .story-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: clamp(40px, 6vw, 80px); }
 .story-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
 .story-aside { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }
@@ -795,9 +804,6 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .liner li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid rgba(14, 13, 11, .18); font: 600 clamp(1.45rem, 1.28rem + .55vw, 1.72rem)/1.2 var(--font-display); letter-spacing: -.004em; color: var(--paper-ink); }
 .liner li span { font: var(--w-label) .8125rem/1.6 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-mute); text-align: right; }
 @media (max-width: 799px) { .liner { grid-template-columns: 1fr; } }
-.portrait-real { position: relative; background: #000; }
-.portrait-real img { width: 100%; height: auto; }
-.portrait-real::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0, rgba(14, 13, 11, 0) 18%, rgba(14, 13, 11, 0) 82%, var(--ink) 100%), linear-gradient(0deg, var(--ink) 0, rgba(14, 13, 11, 0) 26%); pointer-events: none; }
 
 /* Forms */
 .form { display: flex; flex-direction: column; gap: 1.5rem; }
@@ -972,6 +978,16 @@ dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
 .socials a span { color: var(--brass); text-transform: uppercase; letter-spacing: .18em; font-size: .8125rem; }
 .socials a:hover { color: var(--ivory); }
 @media (max-width: 799px) { .menu-body { grid-template-columns: 1fr; } }
+/* A phone held sideways: all eight pages show at once, in two columns of smaller type,
+   read down the first column and then the second. The side column scrolls beneath. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .menu-body { padding-block: 12px 16px; row-gap: 18px; }
+  .menu-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: clamp(20px, 4vw, 40px); align-content: start; }
+  .menu-list a { grid-template-columns: 2.1rem minmax(0, 1fr) auto; padding: .34rem 0; }
+  .menu-list a::before { font-size: 1rem; }
+  .menu-list a span { font-size: 1.7rem; }
+  .menu-list a svg { width: 18px; height: 18px; }
+}
 
 /* Footer: the arch pattern from the back cover, then the sign-off, and the lockup to close. */
 .site-footer { position: relative; overflow: hidden; padding-bottom: 40px; }
@@ -1094,10 +1110,12 @@ html:not(.js) .topbar { --edge: 1; }
 /* Print and the transparency settings turn the glass solid: some print engines (iPhone among
    them) draw blur, translucency and soft shadows as grey blocks. */
 @media print {
-  .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
+  .skip, .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal .ln { stroke-dashoffset: 0 !important; animation: none !important; }
   .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon, .foot-actions .opt { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .music-figure .stamp, .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
+  .board { box-shadow: inset 0 0 0 6px #110E0B !important; }
   .btn-primary { background: var(--ink) !important; color: var(--gold) !important; border: 1px solid var(--gold) !important; }
   .btn-line, .btn-quiet, .onair-chip, .chips { background: var(--ink) !important; border: 1px solid var(--ivory) !important; }
   .input, .option { background: var(--ink) !important; }

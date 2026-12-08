@@ -1003,6 +1003,9 @@
       c.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
     });
 
+    // Start again hands back a fresh form: no errors until the next attempt to send.
+    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       attempted = true;
