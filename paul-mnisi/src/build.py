@@ -42,9 +42,9 @@ IMAGES = {
     "culture-files-vertical-promo": (1520, 2688, "Paul Mnisi in a white shirt, seated behind a podcast microphone in a dark studio, looking just off camera."),
     "paul-mnisi-contact-background": (2688, 1520, "Paul Mnisi seated in a leather chair on the right of the frame, against a dark background lit by a single warm lamp."),
     "paul-mnisi-press-portrait": (1792, 2240, "Head-and-shoulders portrait of Paul Mnisi in a black jacket and open-collared white shirt against a grey backdrop."),
-    "paul-mnisi-culture-connector": (2688, 1520, "Paul Mnisi in a black beret and black shirt, touching the brim and looking into the camera, warmly lit against a black background."),
+    "paul-mnisi-culture-connector": (2688, 1520, "Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background."),
     "paul-mnisi-partnership-workshop": (2688, 1520, "Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet."),
-    # Studio still lifes: concept imagery for atmosphere, with no people in frame.
+    # Studio still lifes: concept imagery for atmosphere, with no faces in frame.
     "studio-microphone": (2000, 848, "A quiet studio at dusk: a microphone with a pop filter, headphones hanging from the stand and a lamp lit on the desk by the window."),
     "listening-still-life": (1000, 1250, "Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table."),
     "reel-to-reel-archive": (1600, 900, "An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk."),

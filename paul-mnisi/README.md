@@ -25,7 +25,7 @@ Paul is not to be called that any more.
 | **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
 | **About** | Paul's story from his first broadcast in 1995 to now, a departures board of international stages, awards, and the people he has shared a stage with. |
-| **Book Paul** | Services and an enquiry form. `#book-dj` and `#book-voice` open the form with the service already chosen. |
+| **Book Paul** | Services and an enquiry form that offers each of them, plus *Something else*. `#book-dj` and `#book-voice` open the form with the service already chosen. |
 | **Partner** | The six formats for brands and institutions, and a partnership enquiry form. |
 | **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
 
@@ -73,7 +73,9 @@ so the repository's lint check on GitHub can read it. Photographs are in
 writes each photograph into every image tag that shows it, so phone previews that run
 no scripts still show it; the script reuses those for the gallery and story pages.
 Body ids match the link addresses (`#music`, `#now`, `#on-air`), so links work with
-scripts off too. Keep them matched when adding a page or section.
+scripts off too. Keep them matched when adding a page or section. The `claude:search`
+line straight after the title in `head.html` describes the page for the hosted preview;
+keep it there, and update it if the site's purpose or look changes.
 
 ## Identity
 
@@ -130,6 +132,10 @@ editorial; only what floats above it is rounded.
   over photographs and the lightbox controls are glass too. Each has a lit rim, brightest at
   the top left with a gold catch at the bottom right. The selected filter is a polished
   ivory lens.
+- **Room under the dock.** On phones and tablets the footer ends with extra space, so the
+  closing lockup scrolls clear of the dock. The form pages, which have no dock, keep the
+  plain footer. That rule has to stay after the footer's own padding in `styles.css`; put
+  before it, it does nothing and the dock covers the lockup.
 - **Buttons are clear-glass capsules.** The main action (*Book Paul*, *Enter the stories*, the
   form buttons) is gold glass: clear glass warmed with a thin wash of gold, a gold rim, gold
   lettering and gold light pooling at the base, with a gleam that crosses it under the pointer.
@@ -171,7 +177,7 @@ editorial; only what floats above it is rounded.
 - **Crops follow the faces.** Each placement's `object-position` (in `body.html`, and `pos` in
   `STORIES` in `app.js`) is set to where Paul is in that frame. Recheck them if a photograph is
   replaced with one framed differently.
-- **Five studio still lifes** (no people in frame) set the atmosphere where a page had
+- **Five studio still lifes** (no faces in frame) set the atmosphere where a page had
   no photograph of its own:
 
   | Image | Where |
@@ -211,8 +217,10 @@ editorial; only what floats above it is rounded.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
-   Mohamed, Sibongile Khumalo, Würzburg. The 2002 film is given as *A Lion's Trail*;
-   the profile has "The Lion's Trial". Check they match what Paul wants.
+   Mohamed, Sibongile Khumalo, Vinolia Mashego, Würzburg. The 2002 film is given as
+   *A Lion's Trail*; the profile has "The Lion's Trial". The Power FM breakfast show is
+   given as the profile spells it, "Powerburo"; confirm the name. Check they all match
+   what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
 7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts

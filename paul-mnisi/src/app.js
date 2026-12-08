@@ -150,7 +150,7 @@
     { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '45% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
   const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
-  const CONCEPT = 'Concept image · replaced before launch';
+  const CONCEPT = 'Concept image · to be replaced before launch';
   const GALLERY = [
     // The order is the layout: each run of frames closes into full rows of the four-column
     // grid (two wides; a wide and two portraits; two wides and two portraits beside the tall
@@ -455,6 +455,8 @@
       if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
     }
     applyMeta(r);
+    // The form pages have no dock, so their footer does not leave room for one (see .site-footer in styles.css).
+    document.documentElement.classList.toggle('no-dock', FORM_PAGES.has(r.page));
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     if (r.anchor) {
@@ -1030,7 +1032,7 @@
     book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team and emails you a copy. An enquiry is not a confirmed booking.'],
     partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team and emails you a copy.'],
     contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
-    list: ['Almost there', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
+    list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
   };
   function showResult(form, result) {
     const [title, body] = RESULT_COPY[form.dataset.form];
@@ -1086,9 +1088,16 @@
     const label = $('span', b);
     const original = label ? label.textContent : '';
     const done = (msg) => { if (label) { label.textContent = msg; setTimeout(() => { label.textContent = original; }, 1800); } };
+    // Where the Clipboard API is refused (some framed previews), select the text and try the older
+    // copy command. If that fails too, the text stays selected, and the label says so in words that
+    // suit a phone as well as a keyboard.
     const fallback = () => {
-      if (srcEl) { const r = document.createRange(); r.selectNodeContents(srcEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); done('Selected, press Ctrl+C'); }
-      else done('Copy from the address bar');
+      if (!srcEl) { done('Copy from the address bar'); return; }
+      const r = document.createRange(); r.selectNodeContents(srcEl);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+      if (copied) { sel.removeAllRanges(); done('Copied'); } else done('Selected. Now copy it');
     };
     try {
       navigator.clipboard.writeText(text).then(() => done('Copied'), fallback);
