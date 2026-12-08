@@ -38,7 +38,16 @@ Text set over a photograph is measured separately, against the picture behind it
 and clears 4.5:1 on phones and desktops. On a phone held sideways the menu shows
 all eight pages at once, in two columns. Back and Forward return to the place the
 visitor left on each page, so a half-filled form is still in view after a look at the
-privacy notice; a link followed in the page opens the next page at the top.
+privacy notice; a link followed in the page opens the next page at the top. An address
+typed by hand opens at the top too, or at its section, in browsers that tell a page
+which kind of move it is (Chrome and Edge do, and so does the current WebKit that
+Safari is built on); in a browser that does not, a typed address for a page already
+seen reopens it where it was left.
+
+The pages were also run in WebKit, the engine family behind Safari, at phone and desktop
+widths: every page, the menu, the photo viewer, the forms, and Back and Forward. That
+run uses WebKit on Linux, which is close to Safari but is not Safari itself, so a look
+on a real iPhone is still worth five minutes before launch.
 
 ## Opening it on a phone or from WhatsApp
 
@@ -158,7 +167,9 @@ editorial; only what floats above it is rounded.
   rests on the gold line where the arch pattern ends and is reflected on the floor below it.
   The monogram is drawn in its compact cut, which suits that size.
 - Glass becomes solid when Reduce Transparency is on (in the browsers that report it,
-  see above) and when printing. With Increase
+  see above), when printing, and in a browser that cannot blur what lies behind the glass
+  (Opera Mini and some older Android browsers), where the page's own text would otherwise
+  show straight through the bar, the dock and the menu. With Increase
   Contrast on it becomes solid with a clear outline, and with Reduce Motion on the dock fades
   in instead of rising.
 

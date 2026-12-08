@@ -437,6 +437,10 @@
   let linkAt = -Infinity; // when a link in the page was last clicked
   window.addEventListener('scroll', () => { if (location.hash === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) linkAt = performance.now(); }, true);
+  // Newer browsers say what kind of move each one is, and only Back and Forward are a 'traverse'. Where a
+  // browser does not say (older versions of Safari and Firefox), the clock above decides instead.
+  let told = null;
+  if (window.navigation) window.navigation.addEventListener('navigate', (e) => { told = { url: e.destination.url, traverse: e.navigationType === 'traverse' }; });
   const routeSpring = new Spring(1, { precision: 0.002 });
   function animateIn(el) {
     routeSpring.onUpdate = (v) => {
@@ -503,8 +507,10 @@
     onScroll();
   }
   window.addEventListener('hashchange', () => {
-    // No link in the page was clicked just before: this is Back, Forward or an address typed by hand.
-    const back = performance.now() - linkAt > 1000;
+    // Back and Forward put the visitor where they were. The browser's own word is taken where it gives one;
+    // otherwise no link clicked just before means Back, Forward or an address typed by hand.
+    const back = told && told.url === location.href ? told.traverse : performance.now() - linkAt > 1000;
+    told = null;
     linkAt = -Infinity;
     if (menuDlg.open) closeMenu(0);
     dropLightbox();
