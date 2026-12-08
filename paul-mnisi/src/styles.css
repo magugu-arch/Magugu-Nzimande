@@ -608,6 +608,8 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .card h3 a::after { content: ""; position: absolute; inset: 0; }
 .card h3 a:focus-visible { outline: none; }
 .card:has(h3 a:focus-visible) { outline: 2px solid var(--brass); outline-offset: 6px; }
+/* A browser without :has() keeps the ring on the title itself, so the keyboard focus is never invisible. */
+@supports not selector(:has(a)) { .card h3 a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; } }
 .card .h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.55rem, 1.38rem + .55vw, 1.9rem); line-height: 1.12; letter-spacing: -.01em; }
 .card-excerpt { color: var(--mute); font-size: var(--fs-small); line-height: 1.6; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 3vw, 46px) var(--gap); }
@@ -920,6 +922,8 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 /* Lightbox */
 dialog.lb, dialog.menu-dlg { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ivory); overflow: hidden; }
 dialog.lb::backdrop, dialog.menu-dlg::backdrop { background: transparent; }
+/* Browsers do this themselves. One with no <dialog> (iOS before 15.4) would otherwise lay both over the page. */
+dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .lb-scrim { position: absolute; inset: 0; background: #070605; opacity: 0; }
 .lb-stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .lb-stage:active { cursor: grabbing; }

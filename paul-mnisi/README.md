@@ -29,12 +29,16 @@ Paul is not to be called that any more.
 | **Partner** | The six formats for brands and institutions, and a partnership enquiry form. |
 | **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
 
-It works with a keyboard and a screen reader, respects reduced motion, reduced
-transparency and higher contrast settings, and prints cleanly. Every page passes
+It works with a keyboard and a screen reader, respects reduced motion and higher
+contrast settings, and prints cleanly. It follows Reduce Transparency too, in browsers
+that pass that setting on to websites (Chrome and Edge do; at the time of writing Safari
+and Firefox do not, so there the glass stays as designed). Every page passes
 html-validate and an axe-core check against WCAG 2.2 AA, with scripts on and off.
 Text set over a photograph is measured separately, against the picture behind it,
 and clears 4.5:1 on phones and desktops. On a phone held sideways the menu shows
-all eight pages at once, in two columns.
+all eight pages at once, in two columns. Back and Forward return to the place the
+visitor left on each page, so a half-filled form is still in view after a look at the
+privacy notice; a link followed in the page opens the next page at the top.
 
 ## Opening it on a phone or from WhatsApp
 
@@ -66,7 +70,9 @@ node make_assets.mjs      # only after a design change: icons and the share imag
 ```
 
 Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
-build stops if any template placeholder is left unfilled. `app.js` is valid JavaScript
+build stops if any template placeholder is left unfilled, if a photograph's file is not
+the size `IMAGES` declares for it, or if `app.js` names a photograph that is not in
+`IMAGES`. `app.js` is valid JavaScript
 before it is built (its two build-time values are marker comments beside empty objects),
 so the repository's lint check on GitHub can read it. Photographs are in
 `src/assets/`, with their sizes and alt text in `IMAGES` in `build.py`. The build
@@ -151,7 +157,8 @@ editorial; only what floats above it is rounded.
 - **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
   rests on the gold line where the arch pattern ends and is reflected on the floor below it.
   The monogram is drawn in its compact cut, which suits that size.
-- Glass becomes solid when Reduce Transparency is on and when printing. With Increase
+- Glass becomes solid when Reduce Transparency is on (in the browsers that report it,
+  see above) and when printing. With Increase
   Contrast on it becomes solid with a clear outline, and with Reduce Motion on the dock fades
   in instead of rising.
 
@@ -234,7 +241,9 @@ editorial; only what floats above it is rounded.
 
 1. **Forms.** The booking, partner, contact and Culture List forms validate but are
    not connected. On submit they say honestly that nothing was sent. Connect them to
-   an inbox or a form service, and the Culture List to the mailing tool.
+   an inbox or a form service, and the Culture List to the mailing tool. Then test each
+   form with a password manager and the browser's autofill switched on: each has a hidden
+   anti-spam field (`name="website"`), and a form does nothing if that field is filled.
 2. **Search engines.** The page is set to `noindex, nofollow` while it is a draft.
    Remove that line from `head.html` at launch.
 3. **Share image and address.** Host `paul-mnisi-share.jpg` next to the page. Then,

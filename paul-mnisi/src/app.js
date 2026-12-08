@@ -394,8 +394,9 @@
     intro: { page: 'home', anchor: 'intro' },
     now: { page: 'about', anchor: 'now' },
     stages: { page: 'about', anchor: 'stages' },
-    'book-dj': { page: 'book', preset: 'DJ set or live performance' },
-    'book-voice': { page: 'book', preset: 'Voice-over' },
+    // The presets land on the form itself. Without the anchor that depended on the browser retrying its own jump.
+    'book-dj': { page: 'book', preset: 'DJ set or live performance', anchor: 'booking-form-title' },
+    'book-voice': { page: 'book', preset: 'Voice-over', anchor: 'booking-form-title' },
     privacy: { page: 'policies', anchor: 'privacy' },
     cookies: { page: 'policies', anchor: 'cookies' },
     terms: { page: 'policies', anchor: 'terms' },
@@ -405,7 +406,9 @@
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
     if (!h || h === 'home') return { page: 'home' };
-    if (h === 'stories') return { page: 'stories', filter: 'all' };
+    // The 'All stories' chip points at #stories-all, not #stories: #stories is the id of the page itself, so
+    // the browser jumped to the top of the page for that one chip while the others left the visitor in place.
+    if (h === 'stories' || h === 'stories-all') return { page: 'stories', filter: 'all' };
     if (h.startsWith('stories-') && SERIES[h.slice(8)]) return { page: 'stories', filter: h.slice(8) };
     if (STORY[h]) return { page: 'story', slug: h };
     if (ALIAS[h]) return { ...ALIAS[h] };
@@ -427,6 +430,13 @@
   let current = null;
   let firstRender = true;
   let pendingFocus = null;
+  // Back and Forward return the visitor to where they were on that page, as a browser does between
+  // separate pages. A link clicked in the page starts the next page at the top, or at its section.
+  const scrollMemory = new Map(); // address -> how far down the visitor was when they left it
+  let hereKey = location.hash; // the address the current scroll position belongs to
+  let linkAt = -Infinity; // when a link in the page was last clicked
+  window.addEventListener('scroll', () => { if (location.hash === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) linkAt = performance.now(); }, true);
   const routeSpring = new Spring(1, { precision: 0.002 });
   function animateIn(el) {
     routeSpring.onUpdate = (v) => {
@@ -437,7 +447,7 @@
     routeSpring.to(1, { damping: 1, response: RM ? 0.25 : 0.42, onRest: () => { el.style.opacity = ''; el.style.transform = ''; } });
   }
 
-  function render(again = false) {
+  function render(again = false, back = false) {
     const r = resolve();
     const el = pages[r.page];
     const changed = current !== el || r.page === 'story';
@@ -459,28 +469,47 @@
     document.documentElement.classList.toggle('no-dock', FORM_PAGES.has(r.page));
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    if (r.anchor) {
-      requestAnimationFrame(() => { const t = document.getElementById(r.anchor); if (t) t.scrollIntoView({ behavior: RM || changed ? 'auto' : 'smooth', block: 'start' }); });
+    const kept = back ? scrollMemory.get(location.hash) : undefined;
+    const target = r.anchor ? document.getElementById(r.anchor) : null;
+    if (kept !== undefined) {
+      window.scrollTo(0, kept);
+    } else if (target) {
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: RM || changed ? 'auto' : 'smooth', block: 'start' }));
     } else if (changed && !firstRender) {
       window.scrollTo(0, 0);
     } else if (again) {
       window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
     }
-    if (changed && !firstRender) {
-      animateIn(el);
-      const h = $('.page-title', el);
-      if (h && !r.anchor) {
+    if (changed && !firstRender) animateIn(el);
+    // Focus goes to the page title, or to the heading of the section a link points at, so a screen
+    // reader says where the visitor has landed. Before, a link to a section left the focus on the
+    // body, because the link that was followed had disappeared with its page.
+    if (!firstRender && (changed || target)) {
+      let h = $('.page-title', el);
+      if (target) {
+        const head = target.matches('h1, h2, h3') ? target : document.getElementById(target.getAttribute('aria-labelledby') || '');
+        if (head) { if (!head.hasAttribute('tabindex')) head.tabIndex = -1; h = head; }
+      }
+      if (h) {
         if (menuDlg.open) pendingFocus = h;
         else h.focus({ preventScroll: true });
       }
     }
     current = el;
     firstRender = false;
+    hereKey = location.hash;
     parallax.scan();
     observeReveals();
     onScroll();
   }
-  window.addEventListener('hashchange', () => { if (menuDlg.open) closeMenu(0); render(); });
+  window.addEventListener('hashchange', () => {
+    // No link in the page was clicked just before: this is Back, Forward or an address typed by hand.
+    const back = performance.now() - linkAt > 1000;
+    linkAt = -Infinity;
+    if (menuDlg.open) closeMenu(0);
+    dropLightbox();
+    render(false, back);
+  });
   // A link to the page you are already on still does something: back to the top, or to its section.
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -490,6 +519,7 @@
     const same = href === location.hash || (href === '#home' && !location.hash);
     if (!same) return;
     e.preventDefault();
+    if (a.classList.contains('chip')) return; // a filter that is already chosen stays where it is
     if (menuDlg.open) closeMenu(0);
     render(true);
   });
@@ -631,6 +661,8 @@
   });
   function openMenu() {
     if (menuDlg.open) return;
+    // A browser with no <dialog> (iOS before 15.4) goes to the page list in the footer instead.
+    if (!menuDlg.showModal) { $('.foot-grid').scrollIntoView({ block: 'start' }); return; }
     menuDlg.showModal();
     menuBtn.setAttribute('aria-expanded', 'true');
     panelH = panel.offsetHeight + panel.offsetTop + 24; // the sheet floats below the safe area; clear it and its shadow
@@ -677,10 +709,11 @@
     menuTrack.reset();
     menuTrack.add(e.clientX, e.clientY, e.timeStamp);
     if (panelY.active) {
-      // Caught mid-flight: the panel stops under the finger.
+      // Caught mid-flight: the panel stops under the finger. It becomes a drag only once the
+      // finger moves; a press that does not move is still a tap on whatever is under it. Before,
+      // a link or Close pressed in the half second after opening was swallowed as a drag.
       md.start = panelY.stop();
-      md.active = true;
-      panel.setPointerCapture(e.pointerId);
+      md.caught = true;
     }
   });
   panel.addEventListener('pointermove', (e) => {
@@ -688,7 +721,7 @@
     menuTrack.add(e.clientX, e.clientY, e.timeStamp);
     if (!md.active) {
       const dy = e.clientY - md.y0, dx = e.clientX - md.x0;
-      if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx)) return;
+      if (Math.abs(dy) < (md.caught ? 4 : 10) || Math.abs(dy) < Math.abs(dx)) return;
       md.active = true;
       md.y0 = e.clientY;
       panel.setPointerCapture(e.pointerId);
@@ -699,9 +732,13 @@
   });
   function endMenuDrag(e) {
     if (!md || e.pointerId !== md.id) return;
-    const wasActive = md.active;
+    const wasActive = md.active, caught = md.caught;
     md = null;
-    if (!wasActive) return;
+    if (!wasActive) {
+      // A tap on the moving panel: it finishes its journey, and the tap goes through.
+      if (caught) { if (panelY.value < -panelH * 0.4) closeMenu(0); else panelY.to(0, { damping: 1, response: 0.32 }); }
+      return;
+    }
     suppressClick = true;
     setTimeout(() => { suppressClick = false; }, 0);
     menuTrack.add(e.clientX, e.clientY, e.timeStamp);
@@ -798,13 +835,20 @@
     $('#lb-count').textContent = `${idx + 1} of ${items.length}`;
     $('#lb-title').textContent = items[idx].title;
     $('#lb-credit').textContent = items[idx].credit || '';
-    $('#lb-prev').disabled = idx === 0;
-    $('#lb-next').disabled = idx === items.length - 1;
+    // A button about to switch off hands the focus on first. Left on a disabled button, the focus
+    // fell out of the lightbox and the arrow keys stopped at the first and last photograph.
+    const prev = $('#lb-prev'), next = $('#lb-next');
+    const first = idx === 0, last = idx === items.length - 1;
+    if (first && document.activeElement === prev) (last ? $('#lb-close') : next).focus();
+    if (last && document.activeElement === next) (first ? $('#lb-close') : prev).focus();
+    prev.disabled = first;
+    next.disabled = last;
     slides.forEach((sl, i) => sl.setAttribute('aria-hidden', String(i !== idx)));
   }
   function setChrome(on) { lb.classList.toggle('ui-hidden', !on); }
 
   function openLightbox(list, i) {
+    if (!lb.showModal) return; // no <dialog> in this browser: the grid stays as it is
     items = list;
     idx = i;
     closing = false;
@@ -858,6 +902,16 @@
     lbP.to(1, { velocity: pv, damping: 1, response: 0.38, onRest: finish });
   }
 
+  // The address changed while a photograph was open (Back, on a phone usually an edge swipe). The
+  // lightbox goes at once, so the page behind it and the picture in front of it never disagree.
+  function dropLightbox() {
+    if (!lb.open) return;
+    lbP.stop(); lbX.stop(); lbY.stop();
+    closing = false;
+    lb.close(); // its close listener puts the thumbnail back
+    lbScrim.style.opacity = 0;
+  }
+
   function goTo(i, v = 0) {
     i = clamp(i, 0, items.length - 1);
     if (i !== idx) {
@@ -891,7 +945,9 @@
   });
   window.addEventListener('resize', () => {
     if (lb.open && !closing) { layoutLightbox(); const img = curImg(); if (img) applyGeo(img, REST); lbY.set(0); }
-    if (current === pages.stories) renderStories(resolve().filter || 'all');
+    // Only the pill moves. Rebuilding the cards here replaced them every time a phone's toolbar
+    // collapsed or the phone was turned, dropping the keyboard focus and each picture's drift.
+    if (current === pages.stories) storiesPill.moveTo($('#stories-chips .chip[aria-current="true"]'), true);
     if (current === pages.gallery) galleryPill.moveTo($(`#gallery-chips .chip[data-cat="${galleryCat}"]`), true);
   });
 
@@ -1079,6 +1135,7 @@
   if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', light, { passive: true });
 
   /* Copy buttons: immediate status feedback, with a select-the-text fallback. */
+  const copyRest = new WeakMap(); // button -> its resting label and the timer that brings it back
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
@@ -1086,8 +1143,11 @@
     const srcEl = key === 'url' ? null : document.getElementById(key);
     const text = key === 'url' ? (pageUrl() || location.href) : srcEl.textContent.trim();
     const label = $('span', b);
-    const original = label ? label.textContent : '';
-    const done = (msg) => { if (label) { label.textContent = msg; setTimeout(() => { label.textContent = original; }, 1800); } };
+    // The resting label is read once. Read on every press, a second press caught "Copied" as the
+    // label to go back to, and the button said "Copied" for good.
+    if (!copyRest.has(b)) copyRest.set(b, { text: label ? label.textContent : '', timer: 0 });
+    const rest = copyRest.get(b);
+    const done = (msg) => { if (!label) return; label.textContent = msg; clearTimeout(rest.timer); rest.timer = setTimeout(() => { label.textContent = rest.text; }, 1800); };
     // Where the Clipboard API is refused (some framed previews), select the text and try the older
     // copy command. If that fails too, the text stays selected, and the label says so in words that
     // suit a phone as well as a keyboard.

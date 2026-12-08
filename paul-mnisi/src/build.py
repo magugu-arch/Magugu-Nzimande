@@ -84,6 +84,27 @@ def image_uri(key: str) -> str:
     return data_uri(ASSETS / f"{key}.webp", "image/webp")
 
 
+def check_sources(js: str) -> None:
+    """Stops the build on slips that would otherwise ship unnoticed."""
+    problems = []
+    # Every image tag, and the lightbox, is laid out from the sizes declared in IMAGES, so a
+    # photograph replaced with one of another shape would be stretched without a word.
+    for key, (w, h, _alt) in IMAGES.items():
+        path = ASSETS / f"{key}.webp"
+        if not path.exists():
+            problems.append(f"{key}: no file at assets/{key}.webp")
+            continue
+        with Image.open(path) as im:
+            if im.size != (w, h):
+                problems.append(f"{key}: IMAGES says {w} x {h}, the file is {im.size[0]} x {im.size[1]}")
+    # Every photograph the script names must be one the build knows.
+    for key in sorted(set(re.findall(r"\bimg: '([^']+)'", js))):
+        if key not in IMAGES:
+            problems.append(f"app.js uses the image '{key}', which is not in IMAGES")
+    if problems:
+        raise SystemExit("Build stopped:\n  " + "\n  ".join(problems))
+
+
 def smart_quotes(html: str) -> str:
     """Typographer's quotes in the page's text: ’ for apostrophes, “ ” and ‘ ’ for quotes.
 
@@ -170,6 +191,7 @@ def main() -> None:
     body = (HERE / "body.html").read_text(encoding="utf-8")
     css = (HERE / "styles.css").read_text(encoding="utf-8")
     js = (HERE / "app.js").read_text(encoding="utf-8")
+    check_sources(js)
 
     meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
     # app.js carries each value as a marker comment and an empty object, so it parses (and lints) unbuilt.
@@ -202,7 +224,9 @@ def main() -> None:
     )
 
     html = head + body
-    left = re.findall(r"\{\{[A-Z_]+(?::[^}]*)?\}\}", html)
+    # Nothing in the finished page uses double braces, so any that remain are a placeholder
+    # that was not filled, whatever its spelling or case.
+    left = re.findall(r"\{\{[^{}\n]{0,60}\}{0,2}", html)
     if left:
         raise SystemExit(f"Unfilled placeholders: {sorted(set(left))}")
     OUT.write_text(html, encoding="utf-8")
