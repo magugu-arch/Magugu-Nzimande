@@ -337,18 +337,22 @@ export default function CheckoutScreen() {
        *
        * `track` never throws, so nothing here can come between a paid order
        * and its confirmation screen.
+       *
+       * From `totalsNow`, like the charge itself: the render's `totals` can be
+       * a voucher out of date by the time of the tap, and a purchase event
+       * that disagrees with the amount on the card cannot be reconciled.
        */
       track('purchase', {
         orderId: outcome.order.id,
-        value: totals.total,
+        value: totalsNow.total,
         // Through the rand helpers, not `+`. These figures are reconciled
         // against takings, and a float that drifts a cent per order is a
         // discrepancy somebody has to chase at month end.
-        fees: sumRand([totals.deliveryFee, totals.serviceFee]),
+        fees: sumRand([totalsNow.deliveryFee, totalsNow.serviceFee]),
         // Both kinds. A voucher and a redeemed reward are separate fields and
         // separate business decisions, but to a discount chart they are money
         // that did not arrive.
-        discount: sumRand([totals.discount, totals.rewardsDiscount]),
+        discount: sumRand([totalsNow.discount, totalsNow.rewardsDiscount]),
         itemCount: lines.length,
         fulfilment: fulfilmentType,
         storeId: store.id,

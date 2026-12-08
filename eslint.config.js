@@ -33,10 +33,47 @@ module.exports = defineConfig([
     },
   },
   {
-    // Build and audit scripts are CLI tools — their whole job is to print.
-    files: ['scripts/**/*.mjs', 'scripts/**/*.js'],
+    // Build and audit scripts are CLI tools — their whole job is to print. So
+    // are the static sites' render, prerender and live-check scripts.
+    files: [
+      'scripts/**/*.mjs',
+      'scripts/**/*.js',
+      'bulls-one/presentation/src/render.js',
+      'bulls-one/src/prerender.js',
+      'bulls-one/tests/**/*.js',
+    ],
     rules: {
       'no-console': 'off',
+    },
+  },
+  {
+    /**
+     * Bulls One's browser script is shipped. Both built files hold it word for
+     * word, were tested on devices (bulls-one/TESTING.md), and cannot be rebuilt
+     * here: the build reads the client's briefing document, which is not in this
+     * repository. So its style findings are not acted on — statements written as
+     * ternaries, and one `order` list that is assigned and never read — because
+     * changing the source alone would leave it out of step with what shipped.
+     * Everything else in the file is still reported.
+     */
+    files: ['bulls-one/src/app.js'],
+    rules: {
+      // eslint-config-expo's own options for these two rules, plus the two allowances.
+      'no-unused-expressions': [
+        'warn',
+        { allowShortCircuit: true, allowTernary: true, enforceForJSX: true },
+      ],
+      'no-unused-vars': [
+        'warn',
+        {
+          vars: 'all',
+          args: 'none',
+          ignoreRestSiblings: true,
+          caughtErrors: 'all',
+          caughtErrorsIgnorePattern: '^_',
+          varsIgnorePattern: '^order$',
+        },
+      ],
     },
   },
   {
