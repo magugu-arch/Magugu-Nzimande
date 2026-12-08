@@ -44,10 +44,17 @@ which kind of move it is (Chrome and Edge do, and so does the current WebKit tha
 Safari is built on); in a browser that does not, a typed address for a page already
 seen reopens it where it was left.
 
-The pages were also run in WebKit, the engine family behind Safari, at phone and desktop
-widths: every page, the menu, the photo viewer, the forms, and Back and Forward. That
-run uses WebKit on Linux, which is close to Safari but is not Safari itself, so a look
-on a real iPhone is still worth five minutes before launch.
+The pages were also run in WebKit, the engine family behind Safari, and in Firefox, at
+phone and desktop widths: every page, the menu, the photo viewer, the forms, and Back and
+Forward. The WebKit run uses WebKit on Linux, which is close to Safari but is not Safari
+itself, so a look on a real iPhone is still worth five minutes before launch.
+
+In a Windows high-contrast theme (or any setting that swaps in the visitor's own colours)
+the glass becomes plain solid surfaces with drawn edges, in those colours. The filter in
+use takes the theme's selection colours, a form field in use gets a solid ring, the logo
+and the small drawn marks take the colour of the text around them, and on a phone the
+cover photograph ends above the logo instead of running behind it. This was checked with
+a dark and a light theme in Chrome's emulation of that setting, not on a Windows machine.
 
 ## Opening it on a phone or from WhatsApp
 
@@ -172,6 +179,9 @@ editorial; only what floats above it is rounded.
   show straight through the bar, the dock and the menu. With Increase
   Contrast on it becomes solid with a clear outline, and with Reduce Motion on the dock fades
   in instead of rising.
+- **The dock is out of reach while it is out of sight.** Before it has risen, and with
+  scripts off, its two buttons are hidden outright, so the Tab key never stops on something
+  nobody can see.
 
 ## Photography
 

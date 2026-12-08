@@ -186,7 +186,7 @@ body {
   font: 500 var(--fs-body)/1.65 var(--font-body);
   font-kerning: normal; font-optical-sizing: auto; font-feature-settings: "kern", "liga"; text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
+  overflow-x: hidden; overflow-x: clip; /* hidden is for browsers that do not know clip (Safari before 16) */
 }
 img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
@@ -373,7 +373,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 
 /* Top bar */
 .skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(-160%); background: var(--gold); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
-.skip:focus-visible { transform: none; }
+/* Plain :focus, because a browser that has never heard of :focus-visible would otherwise never show the link. */
+.skip:focus { transform: none; }
 /* The bar floats: a glass capsule held off the edges of the screen. Over the cover it is
    nearly clear; once the page moves under it, its tint deepens and the content beneath
    fades out towards the top edge (a scroll-edge effect, in place of a divider). */
@@ -446,9 +447,12 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
   box-shadow: var(--glass-depth), 0 22px 48px -12px rgba(0, 0, 0, .7), 0 2px 8px rgba(0, 0, 0, .3);
   /* Glass arrives as a material: it rises, grows into place and clears, rather than sliding in flat. */
   opacity: 0; transform: translate3d(0, calc(100% + 24px), 0) scale(.94); transform-origin: 50% 100%;
-  transition: transform .6s var(--ease-out), opacity .35s ease;
+  /* Hidden outright once it has left, so the Tab key never lands on two buttons nobody can see. The script also
+     marks it inert, but older browsers ignore that, and without scripting nothing would mark it at all. */
+  visibility: hidden;
+  transition: transform .6s var(--ease-out), opacity .35s ease, visibility 0s linear .6s;
 }
-.dock.is-shown { opacity: 1; transform: none; }
+.dock.is-shown { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 .dock .btn { flex: 1 1 0; min-width: 0; min-height: 50px; justify-content: center; white-space: nowrap; font-size: .8125rem; letter-spacing: .14em; padding: 0 .9em; gap: .6em; }
 /* Inside the dock, the outline button is a lens on the glass, not a second blur. */
 .dock .btn-line { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(180deg, var(--lens-hi), var(--lens)); box-shadow: inset 0 1px 0 rgba(255, 252, 245, .14); }
@@ -1287,6 +1291,40 @@ html:not(.js) .topbar { --edge: 1; }
   .chips { box-shadow: inset 0 0 0 1px var(--line-strong); }
   .foot-pattern { opacity: .5; }
 }
+/* Windows high-contrast themes, and any other setting that swaps in the visitor's own colours, remove fills,
+   gradients and shadows, which is how the glass here draws its surfaces and its edges. Each control gets a plain
+   surface and a drawn edge in those colours, and anything that was shown by a fill alone is shown another way. */
+@media (forced-colors: active) {
+  .topbar-inner, .dock, .menu-panel, .icon-btn, .onair-chip, .btn-line, .btn-quiet, .btn-primary { -webkit-backdrop-filter: none; backdrop-filter: none; background: Canvas; }
+  .topbar::before, .topbar-inner::before { display: none; }
+  .topbar-inner, .dock, .menu-panel, .chips { border: 1px solid CanvasText; }
+  .menu-btn, .icon-btn, .onair-chip { border: 1px solid; }
+  /* The plus, the cross, the short rules beside a label and the menu's grip are bars drawn as fills. A border
+     survives where a fill does not. */
+  .menu-btn .plus::before, .menu-btn .plus::after { height: 0; margin-top: -1px; background: none; border-top: 2px solid; }
+  .eyebrow.ruled::before, .eyebrow.flank::before, .eyebrow.flank::after { height: 0; background: none; border-top: 1px solid; }
+  .menu-grip span { height: 0; background: none; border-top: 4px solid; }
+  /* The filter in use was a pale lens under dark type. Here it takes the visitor's own selection colours. */
+  .pill { display: none; }
+  .chip[aria-current="true"], .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .chip[aria-current="true"]:focus-visible, .chip[aria-pressed="true"]:focus-visible { outline-color: HighlightText; }
+  /* A field in use was marked by a glow and a change of border colour, and neither survives. */
+  .input:focus { outline: 3px solid Highlight; outline-offset: 2px; }
+  /* The on-air light keeps its own colour when lit, since it means something only as a light. */
+  .tally { forced-color-adjust: none; background: CanvasText; }
+  /* Drawn artwork keeps the colours it was given, and gold or ivory on what may now be a white ground is hard or
+     impossible to see. The logo's name and WE MVULA, the footer logo, the ticks beside the partnership promises
+     and the arrows in the menu take the colour of the text around them instead. */
+  .pm-wordmark .we, .pm-lockup .nm, .pm-lockup .we { fill: currentColor; }
+  .pm-lockup .mk { stroke: currentColor; }
+  .foot-brand .lk-s .pm-wordmark, .principles svg, .menu-list a svg { color: inherit; }
+}
+/* On a phone the logo sits over the foot of the cover photograph, on a shade of ink that fades the photograph out.
+   That shade is a gradient, so it goes, and the logo would be left on the bare photograph in whatever colour the
+   visitor's theme gives it. The photograph stops above the logo instead. */
+@media (forced-colors: active) and (max-width: 899px) {
+  .hero-home .hero-media { top: 0; bottom: auto; height: calc(var(--nav-h) + 28vh - 16px); -webkit-mask-image: none; mask-image: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
   .ticker-track, .scroll-cue i::after, .is-live .tally::after { animation: none !important; }
@@ -1308,7 +1346,7 @@ html:not(.js) .topbar { --edge: 1; }
   .pillar:hover .media img, .card:hover .media img { transform: none; }
   .btn:active, .card:active, .pillar:active, .option:active, .g-btn:active, .menu-btn:active, .icon-btn:active { transform: none; }
   /* The dock simply fades in and out; it does not rise or grow. */
-  .dock { transform: none; transition: opacity .2s ease; }
+  .dock { transform: none; transition: opacity .2s ease, visibility 0s linear .2s; }
   .btn-primary:hover { background-position: 100% 0; } /* no gleam crossing the gold glass */
   .px picture, .px[data-ps="1.24"] picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
 }
