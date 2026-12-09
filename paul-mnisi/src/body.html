@@ -15,6 +15,8 @@
     <a class="menu-btn nojs-only" href="#site-index">Menu <span class="plus" aria-hidden="true"></span></a>
     <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
   </div>
+  <!-- Empty unless something is asked for before the whole site has arrived; the script in the head writes here. -->
+  <p class="wait-note" id="wait-note" role="status"></p>
 </header>
 
 <main id="main" tabindex="-1">
@@ -217,7 +219,7 @@
     </div>
   </section>
 
-  <section class="band alt js-only" aria-labelledby="latest-title">
+  <section class="band alt app-only" aria-labelledby="latest-title">
     <div class="wrap">
       <div class="sec-head">
         <div class="stack rv">
@@ -863,7 +865,7 @@
   </header>
   <section class="band-tight" aria-labelledby="bios-title">
     <div class="wrap two-col">
-      <div class="stack"><p class="eyebrow ruled">Biographies</p><h2 class="h2" id="bios-title"><span style="white-space:nowrap">Copy-ready</span> bios</h2></div>
+      <div class="stack"><p class="eyebrow ruled">Biographies</p><h2 class="h2" id="bios-title"><span class="nobr">Copy-ready</span> bios</h2></div>
       <div class="stack" style="--s:1.5rem">
         <div class="panel stack" style="--s:1rem">
           <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short">{{I:copy}}<span>Copy</span></button></div>

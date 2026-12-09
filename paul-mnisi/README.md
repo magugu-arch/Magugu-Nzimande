@@ -56,6 +56,25 @@ and the small drawn marks take the colour of the text around them, and on a phon
 cover photograph ends above the logo instead of running behind it. This was checked with
 a dark and a light theme in Chrome's emulation of that setting, not on a Windows machine.
 
+On a slow connection the first screen is up long before the whole file has arrived: the
+script that runs the site comes last, after the photographs. Until it arrives, the sections
+show without their entrance, and a press on **Menu**, on a link to another page or on a form's
+button gets a short line under the bar saying that the site is still loading. The menu or the
+page then opens by itself when it is ready, and nobody is moved who did not ask to be. If the
+script never arrives, cannot run, or the connection goes quiet for half a minute, the page
+becomes the plain version that needs no script, with a line asking for a reload if part of
+the file is missing. This was checked in Chrome, WebKit and Firefox, with the file sent at a
+fixed slow speed and with the connection cut part-way, not over a real mobile network.
+
+On a phone, a link reached with the keyboard is scrolled clear of the dock at the foot of the
+screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
+zoomed to 400%), where it and the top bar took half the height, and on a screen that is
+narrow as well as short the menu lists its pages in one column. With the browser's text at
+twice its usual size, or a phone's page zoom at 200%, no words run off the side of the
+screen and nothing scrolls sideways; at normal sizes the layout is unchanged. Past that (text
+at two and a half times its size on a phone), the name in the top bar is cut short inside the
+bar and one booking choice is a little wider than the screen.
+
 ## Opening it on a phone or from WhatsApp
 
 Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole.
@@ -156,7 +175,7 @@ editorial; only what floats above it is rounded.
   ivory lens.
 - **Room under the dock.** On phones and tablets the footer ends with extra space, so the
   closing lockup scrolls clear of the dock. The form pages, which have no dock, keep the
-  plain footer. That rule has to stay after the footer's own padding in `styles.css`; put
+  plain footer, and so do screens under 481px tall, where the dock stands down. That rule has to stay after the footer's own padding in `styles.css`; put
   before it, it does nothing and the dock covers the lockup.
 - **Buttons are clear-glass capsules.** The main action (*Book Paul*, *Enter the stories*, the
   form buttons) is gold glass: clear glass warmed with a thin wash of gold, a gold rim, gold
@@ -169,7 +188,7 @@ editorial; only what floats above it is rounded.
   booking choices are glass tiles that light gold when chosen. Labels such as *Monthly* and
   *Sample* are capsules.
 - **The footer actions** stand as one even column of full-width capsules on a phone, each on
-  one line. The download button's *HTML* is a small chip inside it.
+  one line (on a very narrow layout, a button may take two). The download button's *HTML* is a small chip inside it.
 - **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
   rests on the gold line where the arch pattern ends and is reflected on the floor below it.
   The monogram is drawn in its compact cut, which suits that size.

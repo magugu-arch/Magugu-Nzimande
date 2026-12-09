@@ -92,7 +92,57 @@
   ]
 }
 </script>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* The script that runs this site is the last thing in the file, behind every photograph, so on a slow
+   connection it starts long after the first screen is up. Until it does, nothing is left waiting on it.
+   After a moment the sections show without their entrance. A press on Menu, on a link to another page or
+   on a form's button is answered with a line saying the site is still loading, and the menu or the page
+   opens when it is ready. If the script never arrives or cannot run, or the connection goes quiet for half
+   a minute, this becomes the plain page that needs no script. */
+(function (d, w) {
+  var root = d.documentElement, pm = w.__pm = { ask: '', link: false };
+  var WAIT = 'The site is still loading. ';
+  var count = 0, quiet = 0;
+  function say(t) { var n = d.getElementById('wait-note'); if (n) n.textContent = t; }
+  function shown(id) { var el = id && d.getElementById(id); return !!(el && el.getClientRects().length); }
+  function plain() {
+    if (pm.ready) return;
+    clearTimeout(pm.timer);
+    clearInterval(pm.watch);
+    pm.plain = true;
+    root.classList.remove('js', 'waiting');
+    /* The list of images is the last thing in the file before the script. If the script never began and
+       that list is not here either, part of the page is missing. */
+    say(pm.begun || d.getElementById('img-data') ? '' : 'This page did not finish loading. Reload it to see the rest.');
+  }
+  root.classList.add('js');
+  pm.timer = setTimeout(function () {
+    if (pm.ready || pm.plain) return;
+    root.classList.add('waiting');
+    var h = location.hash.slice(1);
+    if (h && h !== 'home' && !pm.ask && !shown(h)) say(WAIT + 'The page you asked for will open as soon as it is ready.');
+  }, 1200);
+  /* A connection that drops part-way leaves some browsers waiting for ever. The page is still arriving for as
+     long as it keeps growing; six looks in a row with nothing new, and it is taken to have stopped. */
+  pm.watch = setInterval(function () {
+    if (pm.ready || pm.plain || d.readyState === 'complete') { clearInterval(pm.watch); return; }
+    var n = d.getElementsByTagName('*').length;
+    if (n !== count) { count = n; quiet = 0; } else if (++quiet >= 6) plain();
+  }, 5000);
+  d.addEventListener('click', function (e) {
+    if (pm.ready || pm.plain || !e.target.closest) return;
+    var el = e.target.closest('#menu-btn, a[href^="#"]');
+    if (!el) return;
+    var menu = el.id === 'menu-btn';
+    if (!menu && shown(el.getAttribute('href').slice(1))) return; /* already on screen: the browser's own jump works */
+    pm.ask = menu ? 'menu' : 'link';
+    if (!menu) pm.link = true;
+    say(WAIT + (menu ? 'The menu will open as soon as it is ready.' : 'That page will open as soon as it is ready.'));
+  });
+  d.addEventListener('submit', function (e) { if (!pm.ready && !pm.plain) { e.preventDefault(); say(WAIT + 'Please send this again in a moment.'); } });
+  w.addEventListener('load', plain);
+})(document, window);
+</script>
 <style>
 /* Jost and Cormorant Garamond, the typefaces of the Paul Mnisi · We Mvula identity (both SIL Open Font License), embedded so the file works offline. */
 {{FONT_FACES}}

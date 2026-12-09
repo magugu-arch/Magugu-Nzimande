@@ -5,6 +5,13 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const root = document.documentElement;
+  /* What happened before this script arrived, kept by the short script in the head of the page. */
+  const boot = window.__pm || {};
+  /* So little arrived for so long that the head of the page gave up and showed the plain page, which needs no
+     script. It stays that way for this visit: changing the page under someone a second time helps nobody. */
+  if (boot.plain) return;
+  boot.begun = true;
 
   /* build.py writes the image sizes and alt text, and the icon set, over these two empty
      objects. They are written this way so the file is valid JavaScript before it is built. */
@@ -451,12 +458,12 @@
     routeSpring.to(1, { damping: 1, response: RM ? 0.25 : 0.42, onRest: () => { el.style.opacity = ''; el.style.transform = ''; } });
   }
 
-  function render(again = false, back = false) {
+  function render(again = false, back = false, stay = false) {
     const r = resolve();
     const el = pages[r.page];
     const changed = current !== el || r.page === 'story';
     // The logo reveal plays once: after the first visit to Home it stays drawn.
-    if (current === pages.home && el !== pages.home) document.documentElement.classList.add('settled');
+    if (current === pages.home && el !== pages.home) root.classList.add('settled');
     if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
     // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it.
     if (!current) Object.values(pages).forEach((p) => { if (p !== el) p.hidden = true; });
@@ -470,11 +477,11 @@
     }
     applyMeta(r);
     // The form pages have no dock, so their footer does not leave room for one (see .site-footer in styles.css).
-    document.documentElement.classList.toggle('no-dock', FORM_PAGES.has(r.page));
+    root.classList.toggle('no-dock', FORM_PAGES.has(r.page));
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     const kept = back ? scrollMemory.get(location.hash) : undefined;
-    const target = r.anchor ? document.getElementById(r.anchor) : null;
+    const target = r.anchor && !stay ? document.getElementById(r.anchor) : null;
     if (kept !== undefined) {
       window.scrollTo(0, kept);
     } else if (target) {
@@ -1241,6 +1248,37 @@
     }).catch(() => {});
   }
 
-  render();
-  revealHero();
+  /* Start. On a slow connection this script arrives long after the first screen is up. By then the head of
+     the page has let the sections show without their entrance, and may have told the visitor that the menu
+     or a page will open when the site is ready. What has been on screen stays as it is, the visitor stays
+     where they are unless they asked to go somewhere, and what they asked for now opens. */
+  clearTimeout(boot.timer);
+  clearInterval(boot.watch);
+  const late = root.classList.contains('waiting');
+  if (late) {
+    const foot = window.innerHeight;
+    $$('.rv, .board, .unveil').forEach((el) => {
+      if (el.getClientRects().length && el.getBoundingClientRect().top < foot) { el.classList.add('in', 'seen'); revealSeen.add(el); }
+    });
+    root.classList.add('snap');
+    root.classList.remove('waiting');
+    root.getBoundingClientRect(); // the change is applied before the fades are allowed back
+    root.classList.remove('snap');
+  }
+  const went = !!boot.link; // a link to another page was pressed while the site was arriving
+  // Home has been on screen all this time, so a move to another page now is a move from Home: top of the page, title in focus.
+  if (late || went) { current = pages.home; firstRender = false; }
+  render(false, false, late && !went && resolve().page === 'home');
+  if (!late) revealHero();
+  boot.ready = true;
+  root.classList.add('ready');
+  const waitNote = $('#wait-note');
+  if (waitNote) waitNote.textContent = '';
+  if (boot.ask === 'menu') openMenu();
+  // When the file has finished arriving the browser makes its own jump to the address, and drops the focus as
+  // it does. Whatever was given the focus just now (the new page's title, or the menu) gets it back.
+  const landed = document.activeElement;
+  if ((late || went) && landed && landed !== document.body && document.readyState !== 'complete') {
+    window.addEventListener('load', () => { if (document.activeElement === document.body && landed.isConnected) landed.focus({ preventScroll: true }); }, { once: true });
+  }
 })();
