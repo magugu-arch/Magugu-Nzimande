@@ -287,20 +287,22 @@ editorial; only what floats above it is rounded.
    drafts linked one-underscore handles, which are not the profiles found. In Jost the two
    underscores run into one line, so the page spaces them slightly (`.uu` in `styles.css`);
    copied text is still the exact handle. The YouTube links go to the *House of Sankofa*
-   playlist on The Hustlers Corner SA Podcast channel (nine episodes, one naming Paul; the
-   newest about three years old, as of 9 December 2026). The House of Sankofa channel named
-   in those videos' descriptions (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer
-   opens (other channels open by the same kind of address), `@HouseOfSankofa` does not exist,
-   and Vision View's House of Sankofa page (watch.visionview.tv) fails for every visitor
-   with a Cloudflare error. The latest sign of the podcast found is a post of Paul's on X
-   tagged #HouseofSankofa, on 19 September 2024. Whether it is still being made could not be
-   confirmed, so the copy says where its episodes are without calling it current: "His
-   podcast, House of Sankofa, is on YouTube." If it continues, send its current address; if
-   it has ended, it can move to past work as Space and Time did. The copy follows Paul's
-   profile, which says he hosts it. The episodes sit on The Hustlers Corner SA channel, and
-   one episode's title names DJ Sbu beside Paul: if DJ Sbu co-hosts and Paul wants him
-   credited, say "the podcast he hosts with DJ Sbu" in the timeline, both bios and the press
-   facts in `body.html`. There is no Facebook link: no official
+   playlist on The Hustlers Corner SA Podcast channel, DJ Sbu's channel. Its nine episodes,
+   and a tenth found by searching the channel (Dr Tu Nokwe), say "House of Sankofa" and
+   were published from 6 October to 22 December 2022, about weekly. Read on
+   9 December 2026, the channel posts almost daily but has published no House of Sankofa
+   episode since. The House of Sankofa channel named in the descriptions
+   (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer opens (other channels open by
+   the same kind of address), `@HouseOfSankofa` does not exist, and Vision View's House of
+   Sankofa page (watch.visionview.tv) fails for every visitor with a Cloudflare error. The
+   latest sign of it found is a post of Paul's on X tagged #HouseofSankofa, on 19 September
+   2024. So the site treats it as a 2022 series, as Space and Time is treated as past work:
+   "Podcast · past episodes" on its card, a 2022 entry in the timeline, "His 2022 podcast"
+   in the short bio, and "2022 episodes" in the ticker. If a new season is being made,
+   send its address and put it back in the timeline's Now entry. The copy follows Paul's
+   profile, which says he hosts it; one episode's title names DJ Sbu beside Paul. If DJ Sbu
+   co-hosts and Paul wants him credited, add "with DJ Sbu" to the timeline entry, both bios
+   and the press facts in `body.html`. There is no Facebook link: no official
    page could be confirmed, and the earlier link, a Facebook search, showed logged-out
    desktop visitors an error page (HTTP 400). `facebook.com/paulweMvula` is a candidate, but
    Facebook would not show it without a login, and a web search finds only other people
