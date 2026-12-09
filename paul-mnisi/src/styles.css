@@ -884,6 +884,9 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .error-summary h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
 .error-summary ul { display: flex; flex-direction: column; gap: .35rem; }
 .error-summary button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--danger); text-decoration: underline; text-underline-offset: .2em; text-align: left; font-weight: 600; }
+.error-summary li { font-weight: 500; }
+/* While a form is on its way to the server, its button says Sending… and does not send it twice. */
+.btn[aria-disabled="true"] { cursor: progress; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-foot .hint { flex: 1 1 16rem; }

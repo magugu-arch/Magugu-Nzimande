@@ -1,0 +1,72 @@
+# Paul Mnisi website: rules for Hostinger's web server (LiteSpeed, which reads Apache's .htaccess).
+# Written by src/build.py from src/server/htaccess into hosted/.htaccess; edit the source, not the copy.
+# The Content-Security-Policy below names the page's own scripts by their hash, so it is rebuilt with them.
+
+Options -Indexes
+DirectoryIndex index.php index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.php
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddCharset utf-8 .webmanifest .txt .xml .json
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address for the site: https, and no "www." (switch the second rule round if www. is preferred).
+  # Left alone on this computer's own test server, which has no certificate.
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # The page has one address: /index.html and /index.php go to /.
+  RewriteCond %{THE_REQUEST} \s/+index\.(?:html|php)[\s?]
+  RewriteRule ^index\.(?:html|php)$ / [R=301,L]
+
+  # robots.txt and sitemap.xml are written for the address the site is on (see the .php files).
+  RewriteRule ^robots\.txt$ robots.php [L]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  # Browsers and apps that ask for these names without reading the page get the site's icons.
+  RewriteRule ^favicon\.ico$ icon-32.png [L]
+  RewriteRule ^apple-touch-icon-precomposed\.png$ apple-touch-icon.png [L]
+
+  # Hidden files are never served, except the folder the SSL certificate checks use.
+  RewriteRule (^|/)\.(?!well-known/) - [R=404,L]
+</IfModule>
+
+# Files the server uses but nobody should fetch. 404.html is sent only as the "not found" page, by 404.php.
+<FilesMatch "^(_site\.php|404\.html|.*\.(bak|log|ini|sh|md|sql|dist|orig|swp)|\.ht.*)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-CM26GW3IY8B/mGL1/r8emXfJxQVDY5uf6rYlOjl3m8w=' 'sha256-LxSO/7GXMn8bYl47QBWnrjh8RIZ2850DeH7V5WQ9aZI=' 'sha256-pSzXn633AAJ3Y3sptrhm60AmamoU8o8oEyKgn9C6kT4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header always unset X-Powered-By
+
+  # Photographs, icons and the manifest are named in the page with a version (?v=...), which changes
+  # whenever the file does, so browsers and the CDN may keep them for a year. The page is checked
+  # with the server every time, so an update shows at once (index.php and the other .php files set
+  # their own Cache-Control; this covers index.html if PHP is ever switched off).
+  <FilesMatch "\.(webp|png|jpg|jpeg|webmanifest)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/json application/manifest+json image/svg+xml
+</IfModule>

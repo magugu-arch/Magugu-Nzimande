@@ -9,6 +9,8 @@ This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
+- **Hosting on Hostinger:** [DEPLOY.md](DEPLOY.md). The `hosted/` folder is the site for
+  a web address, with the server's part (security headers, form sending, 404 page).
 - **Website:** `Paul_Mnisi_Website.html`, about 7 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp, a
   phone's Files app or a USB stick, and can be uploaded to any host as `index.html`.
@@ -137,7 +139,10 @@ node make_assets.mjs      # only after a design change: icons and the share imag
 Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. It
 builds the page twice from the same templates: the single file for sharing, and the
 `hosted/` folder for the web address, where the photographs, icons and manifest are files
-beside the page. Never edit either output by hand; both are rebuilt each time. The
+beside the page, each named with a fingerprint of its contents (`?v=...`) so it can be
+cached for a year. The build also copies the server files from `src/server/` into
+`hosted/` and writes its `.htaccess`, with a Content-Security-Policy that names the page's
+scripts by their hashes, and `404.html`. Never edit either output by hand; both are rebuilt each time. The
 build stops if any template placeholder is left unfilled, if a photograph's file is not
 the size `IMAGES` declares for it, or if `app.js` names a photograph that is not in
 `IMAGES`. `app.js` is valid JavaScript
@@ -358,21 +363,26 @@ editorial; only what floats above it is rounded.
 
 ### Technical steps
 
-1. **Forms.** The booking, partner, contact and Culture List forms validate but are
-   not connected. On submit they say honestly that nothing was sent. Connect them to
-   an inbox or a form service, and the Culture List to the mailing tool. Then test each
-   form with a password manager and the browser's autofill switched on: each has a hidden
-   anti-spam field (`name="website"`), and a form does nothing if that field is filled.
-2. **Search engines.** The page is set to `noindex, nofollow` while it is a draft.
-   Remove that line from `head.html` at launch.
-3. **Share image and address.** `paul-mnisi-share.jpg` is already in `hosted/`, next
-   to the page. In `head.html`, change `og:image` and `twitter:image` to its full `https://`
-   address and add `og:url` and `<link rel="canonical">` with the confirmed domain.
-   Link previews do not load an image from a relative address.
+1. **Forms.** On Hostinger the booking, partner, contact and Culture List forms are sent
+   by `contact.php`, which emails each one to the addresses in the server's settings file
+   (see [DEPLOY.md](DEPLOY.md)). Until that file is in place, and in the single file, they
+   say honestly that nothing was sent. A Culture List sign-up goes to the team, who add it
+   to the mailing tool. Test each form with a password manager and the browser's autofill
+   switched on: each has a hidden anti-spam field (`name="website"`), and a form does
+   nothing if that field is filled.
+2. **Search engines.** The page is kept out of search engines while it is a draft. On
+   Hostinger, `'indexing' => true` in the settings file opens it at launch: `index.php`
+   changes the page's robots tag, and `robots.txt` and `sitemap.xml` follow.
+3. **Share image and address.** On Hostinger, `index.php` fills in the full `https://`
+   address of `paul-mnisi-share.jpg`, `og:url` and `<link rel="canonical">` from the
+   address the site is on, so `head.html` needs no edit. On another host without PHP,
+   make those edits in `head.html` with the confirmed domain: link previews do not load
+   an image from a relative address.
 4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
    need legal review.
-5. **Hosting.** Upload the contents of `hosted/` as they are, keeping `img/` beside
-   `index.html`, then rebuild and upload again after every change (step 3's edit too). That
+5. **Hosting.** For Hostinger, follow [DEPLOY.md](DEPLOY.md): the plan and server location,
+   the settings file, SSL, the CDN, uploading the contents of `hosted/` (its `.htaccess`,
+   PHP files and `img/` included), and the checks after each upload. That
    page is the same site as the single file, made for a web address: each photograph is its
    own file, fetched only as the visitor nears it, so opening Home costs 0.7 MB rather than
    6.7 MB, and the site is running about ten times sooner on slow mobile data and six times

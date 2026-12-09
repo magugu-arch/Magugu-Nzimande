@@ -7,8 +7,11 @@
     ../hosted/                   the same page for the web address: index.html with the
                                  photographs beside it in img/, each loaded only when it is
                                  about to be seen, the share image, the home-screen icons
-                                 and manifest.webmanifest. Upload the folder's contents as
-                                 they are.
+                                 and manifest.webmanifest, plus the server's part for
+                                 Hostinger (src/server/): .htaccess, index.php, 404.php,
+                                 404.html, contact.php, robots.php and sitemap.php. Upload
+                                 the folder's contents, the hidden .htaccess included, into
+                                 public_html as they are (see ../DEPLOY.md).
 
     python3 build.py
 
@@ -22,6 +25,7 @@ Shorthands in the templates:
     {{LOCKUP:form|class}}              a lockup as supplied (form: primary or horizontal)
 """
 import base64
+import hashlib
 import json
 import re
 import shutil
@@ -37,6 +41,8 @@ HOSTED = HERE.parent / "hosted"
 SHARE_IMAGE = HERE.parent / "paul-mnisi-share.jpg"
 ASSETS = HERE / "assets"
 FONTS = HERE / "fonts"
+SERVER = HERE / "server"
+SERVER_FILES = ("index.php", "404.php", "contact.php", "robots.php", "sitemap.php", "_site.php")
 
 # Width, height and description for every photograph. Alt text says what is in the frame.
 IMAGES = {
@@ -90,9 +96,16 @@ def data_uri(path: Path, mime: str) -> str:
     return f"data:{mime};base64,{b64(path.read_bytes())}"
 
 
+def version(path: Path) -> str:
+    """A short fingerprint of a file. The hosted page names each file with it (photo.webp?v=...), so
+    browsers and the CDN may keep a file for a year and still fetch a new one the day it changes."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
 def image_uri(key: str, hosted: bool = False) -> str:
     # The hosted page points at the photograph beside it; the single file carries it inside.
-    return f"img/{key}.webp" if hosted else data_uri(ASSETS / f"{key}.webp", "image/webp")
+    path = ASSETS / f"{key}.webp"
+    return f"img/{key}.webp?v={version(path)}" if hosted else data_uri(path, "image/webp")
 
 
 def check_sources(js: str) -> None:
@@ -171,7 +184,7 @@ MANIFEST_FILE = "manifest.webmanifest"
 
 
 def icon_uri(name: str, hosted: bool = False) -> str:
-    return name if hosted else data_uri(ASSETS / name, "image/png")
+    return f"{name}?v={version(ASSETS / name)}" if hosted else data_uri(ASSETS / name, "image/png")
 
 
 def manifest(hosted: bool = False) -> str:
@@ -251,11 +264,18 @@ def render(hosted: bool) -> str:
         head.replace("{{HERO_HINT}}\n", hint)
         .replace("{{ICON32}}", icon_uri("icon-32.png", hosted))
         .replace("{{APPLE_ICON}}", icon_uri("apple-touch-icon.png", hosted))
-        .replace("{{MANIFEST}}", MANIFEST_FILE if hosted else manifest())
+        .replace("{{MANIFEST}}", f"{MANIFEST_FILE}?v={hashlib.sha256(manifest(hosted=True).encode()).hexdigest()[:10]}" if hosted else manifest())
         .replace("{{FONT_FACES}}", font_faces())
         .replace("{{PATTERN}}", brand.data_uri(brand.pattern_tile("#41361F")))
         .replace("{{CSS}}", css)
     )
+
+    if hosted:
+        # The share image is named with its fingerprint too (link previews keep it by its address).
+        share = f'"{SHARE_IMAGE.name}"'
+        if head.count(share) != 4:
+            raise SystemExit(f"head.html should name {SHARE_IMAGE.name} 4 times (og, twitter, JSON-LD image and contentUrl)")
+        head = head.replace(share, f'"{SHARE_IMAGE.name}?v={version(SHARE_IMAGE)}"')
 
     html = head + body
     # Nothing in the finished page uses double braces, so any that remain are a placeholder
@@ -264,6 +284,85 @@ def render(hosted: bool) -> str:
     if left:
         raise SystemExit(f"Unfilled placeholders: {sorted(set(left))}")
     return html
+
+
+# ---------------------------------------------------------------------------------------------
+# The server's part of the hosted folder (Hostinger: LiteSpeed reading .htaccess, and PHP)
+# ---------------------------------------------------------------------------------------------
+
+# What index.php rewrites in the page with the site's full address. If the head changes so that
+# one of these is gone, the build stops rather than ship a page whose link previews quietly break.
+INDEX_PHP_NEEDS = (
+    '<meta property="og:image" content="paul-mnisi-share.jpg',
+    '<meta name="twitter:image" content="paul-mnisi-share.jpg',
+    '<meta property="og:type"',
+    '<script type="application/ld+json">',
+    '"@id": "#website",',
+    '"@id": "#home",',
+    '"image": "paul-mnisi-share.jpg',
+    '"contentUrl": "paul-mnisi-share.jpg',
+    '<meta name="robots" content="noindex, nofollow">',
+    'Change to "index, follow" at launch.',
+)
+
+
+def not_found_page(page: str) -> str:
+    """404.html: the hosted page, opened on its own "page not found" page at whatever address was asked
+    for. <base> makes its photographs and links resolve from the site's root, so every link on it leads
+    back into the site; the small script sets the address's #part before the router reads it."""
+    tag = '<meta charset="utf-8">\n'
+    if page.count(tag) != 1:
+        raise SystemExit("index.html must start its head with <meta charset=\"utf-8\"> exactly once")
+    script = "<script>history.replaceState(null, '', location.pathname + location.search + '#not-found');</script>\n"
+    # The cover photograph is not on this page, so it is not fetched ahead.
+    page = re.sub(r'<link rel="preload" as="image"[^>]*>\n', "", page, count=1)
+    return page.replace(tag, tag + '<base href="/">\n' + script, 1)
+
+
+def script_hashes(*pages: str) -> list[str]:
+    """CSP hashes of every script that runs inline in the pages (JSON and JSON-LD blocks do not run)."""
+    found = []
+    for page in pages:
+        for attrs, code in re.findall(r"<script(\s[^>]*)?>(.*?)</script>", page, re.S):
+            if re.search(r'type="application/(ld\+)?json"', attrs or ""):
+                continue
+            if "src=" in (attrs or ""):
+                raise SystemExit("The CSP in src/server/htaccess allows no script files; inline the script")
+            h = "'sha256-" + base64.b64encode(hashlib.sha256(code.encode("utf-8")).digest()).decode() + "'"
+            if h not in found:
+                found.append(h)
+    return found
+
+
+def csp(*pages: str) -> str:
+    return "; ".join([
+        "default-src 'self'",
+        "script-src 'self' " + " ".join(script_hashes(*pages)),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+        "manifest-src 'self'",
+        "media-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'self'",
+    ])
+
+
+def write_server(page: str) -> None:
+    missing = [n for n in INDEX_PHP_NEEDS if n not in page]
+    if missing:
+        raise SystemExit("index.php looks for these in the page, and they are gone:\n  " + "\n  ".join(missing))
+    not_found = not_found_page(page)
+    (HOSTED / "404.html").write_text(not_found, encoding="utf-8")
+    for name in SERVER_FILES:
+        shutil.copyfile(SERVER / name, HOSTED / name)
+    rules = (SERVER / "htaccess").read_text(encoding="utf-8")
+    if rules.count("{{CSP}}") != 1:
+        raise SystemExit("src/server/htaccess must hold {{CSP}} exactly once")
+    (HOSTED / ".htaccess").write_text(rules.replace("{{CSP}}", csp(page, not_found)), encoding="utf-8")
 
 
 def main() -> None:
@@ -281,9 +380,12 @@ def main() -> None:
         shutil.copyfile(ASSETS / name, HOSTED / name)
     (HOSTED / MANIFEST_FILE).write_text(manifest(hosted=True), encoding="utf-8")
     page = HOSTED / "index.html"
-    page.write_text(render(hosted=True), encoding="utf-8")
+    html = render(hosted=True)
+    page.write_text(html, encoding="utf-8")
     photos = sum(f.stat().st_size for f in (HOSTED / "img").iterdir())
     print(f"Wrote hosted/index.html: {page.stat().st_size / 1e6:.2f} MB, and {len(IMAGES)} photographs in hosted/img: {photos / 1e6:.2f} MB")
+    write_server(html)
+    print("Wrote hosted/.htaccess, 404.html and the PHP files for Hostinger")
 
 
 if __name__ == "__main__":

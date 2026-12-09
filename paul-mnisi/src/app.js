@@ -1027,8 +1027,24 @@
 
   /* ---------------------------------------------------------------------------
      Forms: inline validation as people go, an error summary on submit, and an
-     honest result. Nothing is sent from this concept.
+     honest result. On the website each form goes to contact.php, which emails it
+     to Paul's team (src/server/). Opened as a file, or on a host where that is
+     not set up yet, nothing is sent, and the result says so.
   --------------------------------------------------------------------------- */
+  const ONLINE = /^https?:$/.test(location.protocol);
+  const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
+
+  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all.
+  function post(form) {
+    const data = new FormData(form);
+    data.set('form', form.dataset.form);
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl && setTimeout(() => ctrl.abort(), SEND_WAIT);
+    return fetch('contact.php', { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+      .then((res) => res.json().then((body) => ({ status: res.status, body }), () => ({ status: res.status, body: null })))
+      .catch(() => ({ status: 0, body: null }))
+      .finally(() => clearTimeout(timer));
+  }
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const today = new Date();
   const todayISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -1059,8 +1075,28 @@
   $$('form[data-form]').forEach((form) => {
     const controls = $$('[data-v]', form);
     const summary = $('.error-summary', form);
+    const summaryHead = $('h3', summary);
+    const checkThese = summaryHead.textContent;
     const result = document.getElementById(form.dataset.result);
+    const submit = $('button[type="submit"]', form);
+    const submitText = [...submit.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    const submitLabel = submitText.textContent;
     let attempted = false;
+    let sending = false;
+
+    // problems: [control or null, message]. A control gets a link that takes the visitor to it.
+    function listProblems(problems, heading = checkThese) {
+      summaryHead.textContent = heading;
+      $('ul', summary).innerHTML = problems.map(([c, m]) => (c ? `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>` : `<li>${esc(m)}</li>`)).join('');
+      summary.hidden = false;
+      summary.focus();
+    }
+    function busy(on) {
+      sending = on;
+      submitText.textContent = on ? 'Sending… ' : submitLabel;
+      if (on) { submit.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true'); }
+      else { submit.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy'); }
+    }
 
     controls.forEach((c) => {
       const check = () => showError(c, messageFor(c));
@@ -1082,34 +1118,53 @@
     });
 
     // Start again hands back a fresh form: no errors until the next attempt to send.
-    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; });
+    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; summaryHead.textContent = checkThese; });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (sending) return;
       attempted = true;
       const hp = $('.hp', form);
       const errs = controls.map((c) => [c, messageFor(c)]).filter(([, m]) => m);
       controls.forEach((c) => showError(c, messageFor(c)));
-      if (errs.length) {
-        $('ul', summary).innerHTML = errs.map(([c, m]) => `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>`).join('');
-        summary.hidden = false;
-        summary.focus();
-        return;
-      }
+      if (errs.length) { listProblems(errs); return; }
       summary.hidden = true;
       if (hp && hp.value) return; // Likely a bot: accept quietly, do nothing.
-      showResult(form, result);
+      if (!ONLINE) { showResult(form, result, false); return; }
+      busy(true);
+      post(form).then(({ status, body }) => {
+        busy(false);
+        if (status === 200 && body && body.ok) { showResult(form, result, true); return; }
+        // A field the server would not take (the page checks the same things, so this is rare).
+        if (status === 422 && body && body.field) {
+          const c = controls.find((x) => x.name === body.field || (x.dataset.v === 'group' && $(`input[name="${body.field}"]`, x)));
+          if (c) { showError(c, body.message); listProblems([[c, body.message]]); return; }
+        }
+        // No form handler here: a host without PHP, or the settings file not in place yet. Nothing was sent.
+        if ((status === 503 && body && body.error === 'not_configured') || (!body && [200, 404, 405, 501].includes(status))) { showResult(form, result, false); return; }
+        const notSent = 'This hasn’t been sent';
+        if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
+        else listProblems([[null, status ? 'Something went wrong on our side, so nothing was sent. Please try again in a minute.' : 'The connection dropped or took too long, so nothing was sent. Check that you are online and try again.']], notSent);
+      });
     });
   });
 
+  // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
   const RESULT_COPY = {
-    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team and emails you a copy. An enquiry is not a confirmed booking.'],
-    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team and emails you a copy.'],
+    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team. An enquiry is not a confirmed booking.'],
+    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team.'],
     contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
     list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
   };
-  function showResult(form, result) {
-    const [title, body] = RESULT_COPY[form.dataset.form];
+  // Shown once contact.php has emailed the form to Paul's team.
+  const SENT_COPY = {
+    book: ['Your enquiry has been sent', 'Paul’s bookings team will reply by email. An enquiry is not a confirmed booking.'],
+    partner: ['Your partnership enquiry has been sent', 'Paul’s partnerships team will reply by email.'],
+    contact: ['Your message has been sent', 'Paul’s team will reply by email.'],
+    list: ['You’re on the list', 'Your address has gone to Paul’s team, who will add you to the Culture List.'],
+  };
+  function showResult(form, result, sent) {
+    const [title, body] = (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
       if (c.classList.contains('hp') || c.type === 'checkbox' || !c.name) return;

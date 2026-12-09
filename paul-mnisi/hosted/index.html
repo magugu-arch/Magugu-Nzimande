@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="image" href="img/paul-mnisi-home-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/paul-mnisi-home-hero.webp?v=72c74dc051" fetchpriority="high">
 <title>Paul Mnisi · The Culture Connector</title>
 <meta name="claude:search" content="The personal website of Paul Mnisi, a South African broadcaster, host and music maker, shown as a concept draft. Visitors read his story, see when he is on air, browse sample stories, his music, a photo gallery and a press kit, and fill in booking, partnership and contact enquiry forms. It is a dark, editorial site in black, ivory and gold, with serif headlines and glass buttons. It can also be described as an artist website, a portfolio site or a media kit.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -22,19 +22,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Paul Mnisi">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=5638c62877">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=e9e8e6dce4">
+<link rel="manifest" href="manifest.webmanifest?v=7d176fa971">
 <!-- WhatsApp, Facebook, LinkedIn and iMessage link previews (Open Graph).
-     At launch: paul-mnisi-share.jpg is already beside the hosted page (hosted/); make og:image an absolute
-     https:// address and add og:url plus <link rel="canonical"> with the confirmed domain.
+     On Hostinger, index.php (src/server/) makes og:image a full https:// address and adds og:url and
+     <link rel="canonical"> for the address the site is on. On a host without PHP, make those edits here.
      Link previews cannot read images embedded in the page, so the share image must be hosted. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paul Mnisi">
 <meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="Paul Mnisi · The Culture Connector">
 <meta property="og:description" content="On air since 1995. Conversations, memories and new voices shaping South African culture.">
-<meta property="og:image" content="paul-mnisi-share.jpg">
+<meta property="og:image" content="paul-mnisi-share.jpg?v=372e5473d5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Paul Mnisi · The Culture Connector">
 <meta name="twitter:description" content="On air since 1995. Conversations, memories and new voices shaping South African culture.">
-<meta name="twitter:image" content="paul-mnisi-share.jpg">
+<meta name="twitter:image" content="paul-mnisi-share.jpg?v=372e5473d5">
 <meta name="twitter:image:alt" content="Paul Mnisi in a black beret, beside his name set large and the words The Culture Connector.">
 <script type="application/ld+json">
 {
@@ -60,7 +60,7 @@
       "description": "South African broadcaster, MC, music maker and former magazine editor whose work spans radio, television, print, music and live events since 1995.",
       "birthPlace": { "@type": "Place", "name": "Katlehong, South Africa" },
       "nationality": { "@type": "Country", "name": "South Africa" },
-      "image": "paul-mnisi-share.jpg",
+      "image": "paul-mnisi-share.jpg?v=372e5473d5",
       "award": [
         "Arts and Culture Trust Award, best supporting media in arts and culture (2003)",
         "Liberty Radio Awards, Best Internet Radio Show, Home Run (2019)"
@@ -88,7 +88,7 @@
       "inLanguage": "en-ZA",
       "isPartOf": { "@id": "#website" },
       "about": { "@id": "#paul" },
-      "primaryImageOfPage": { "@type": "ImageObject", "contentUrl": "paul-mnisi-share.jpg", "width": 1200, "height": 630 }
+      "primaryImageOfPage": { "@type": "ImageObject", "contentUrl": "paul-mnisi-share.jpg?v=372e5473d5", "width": 1200, "height": 630 }
     }
   ]
 }
@@ -1036,6 +1036,9 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .error-summary h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
 .error-summary ul { display: flex; flex-direction: column; gap: .35rem; }
 .error-summary button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--danger); text-decoration: underline; text-underline-offset: .2em; text-align: left; font-weight: 600; }
+.error-summary li { font-weight: 500; }
+/* While a form is on its way to the server, its button says Sending… and does not send it twice. */
+.btn[aria-disabled="true"] { cursor: progress; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-foot .hint { flex: 1 1 16rem; }
@@ -1495,7 +1498,7 @@ html:not(.js) .topbar { --edge: 1; }
          name and the opening line arrive first, instead of waiting for the picture's data to finish arriving. -->
     <div class="hero-media" id="hero-media">
       <picture>
-        <img src="img/paul-mnisi-home-hero.webp" width="2688" height="1520" alt="Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio, amber lamps behind him." fetchpriority="high" decoding="async" id="hero-img">
+        <img src="img/paul-mnisi-home-hero.webp?v=72c74dc051" width="2688" height="1520" alt="Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio, amber lamps behind him." fetchpriority="high" decoding="async" id="hero-img">
       </picture>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -1542,7 +1545,7 @@ html:not(.js) .topbar { --edge: 1; }
 
   <section class="alt" id="on-air" aria-labelledby="onair-title">
     <div class="cinema">
-      <div class="cinema-media media px unveil"><picture><img src="img/studio-microphone.webp" data-k="studio-microphone" width="2000" height="848" alt="" loading="lazy" decoding="async" style="object-position:72% 50%"></picture></div>
+      <div class="cinema-media media px unveil"><picture><img src="img/studio-microphone.webp?v=f68291ad2a" data-k="studio-microphone" width="2000" height="848" alt="" loading="lazy" decoding="async" style="object-position:72% 50%"></picture></div>
       <div class="wrap cinema-copy">
         <div class="stack rv">
           <p class="eyebrow ruled">On air</p>
@@ -1580,7 +1583,7 @@ html:not(.js) .topbar { --edge: 1; }
 
   <section class="band" aria-labelledby="feat-title">
     <div class="wrap feat">
-      <div class="feat-media media px r-16x9 rv unveil"><picture><img src="img/culture-files-interview-master.webp" data-k="culture-files-interview-master" width="2688" height="1520" alt="Paul Mnisi in a white shirt, gesturing from a leather armchair as he talks with a guest across a low table, in a studio lined with records." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div>
+      <div class="feat-media media px r-16x9 rv unveil"><picture><img src="img/culture-files-interview-master.webp?v=5a58c39898" data-k="culture-files-interview-master" width="2688" height="1520" alt="Paul Mnisi in a white shirt, gesturing from a leather armchair as he talks with a guest across a low table, in a studio lined with records." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div>
       <div class="feat-copy">
         <div class="stack rv" style="--i:1">
           <p class="eyebrow ruled">Flagship series</p>
@@ -1605,15 +1608,15 @@ html:not(.js) .topbar { --edge: 1; }
       </div>
       <div class="pillars">
         <a class="pillar tall rv" href="#stories-culture-files">
-          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi in a white shirt, seated behind a podcast microphone in a dark studio, looking just off camera." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div>
+          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp?v=f5104140f8" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi in a white shirt, seated behind a podcast microphone in a dark studio, looking just off camera." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Understand</p><h3 class="h3">The Culture Files</h3><p>Conversations that go past the headline to the context and the consequences.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:1" href="#stories-origins">
-          <div class="media px"><picture><img src="img/the-origins-archive.webp" data-k="the-origins-archive" width="2688" height="1520" alt="Paul Mnisi at a desk lit by a brass lamp, studying a vinyl record among cassettes, old photographs and open notebooks." loading="lazy" decoding="async" style="object-position:55% 25%"></picture></div>
+          <div class="media px"><picture><img src="img/the-origins-archive.webp?v=b4a1207d73" data-k="the-origins-archive" width="2688" height="1520" alt="Paul Mnisi at a desk lit by a brass lamp, studying a vinyl record among cassettes, old photographs and open notebooks." loading="lazy" decoding="async" style="object-position:55% 25%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Remember</p><h3 class="h3">The Origins</h3><p>Researched stories behind the moments that shaped the culture.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:2" href="#stories-next-voice">
-          <div class="media px"><picture><img src="img/the-next-voice-feature.webp" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi taking notes while a young creative speaks across a round table, in a music studio with a drum kit and keyboard behind them." loading="lazy" decoding="async" style="object-position:12% 30%"></picture></div>
+          <div class="media px"><picture><img src="img/the-next-voice-feature.webp?v=02a617d1ce" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi taking notes while a young creative speaks across a round table, in a music studio with a drum kit and keyboard behind them." loading="lazy" decoding="async" style="object-position:12% 30%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Advance</p><h3 class="h3">The Next Voice</h3><p>Emerging South African creatives, with proper credit for their work.</p></div>
         </a>
       </div>
@@ -1691,7 +1694,7 @@ html:not(.js) .topbar { --edge: 1; }
   <section class="band music-band" aria-labelledby="music-teaser-title">
     <div class="wrap music">
       <figure class="music-figure rv">
-        <div class="media r-4x5 px unveil"><picture><img src="img/tonearm-closeup.webp" data-k="tonearm-closeup" width="1500" height="1000" alt="A hand lowering the tonearm of a turntable onto a spinning record." loading="lazy" decoding="async" style="object-position:68% 50%"></picture></div>
+        <div class="media r-4x5 px unveil"><picture><img src="img/tonearm-closeup.webp?v=f57d67e55e" data-k="tonearm-closeup" width="1500" height="1000" alt="A hand lowering the tonearm of a turntable onto a spinning record." loading="lazy" decoding="async" style="object-position:68% 50%"></picture></div>
         <span class="stamp" aria-hidden="true"><svg class="pm-mark" viewBox="-25.5 -25.5 1051 815.5" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="butt"><defs><mask id="pmk12" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1200"><rect x="-200" y="-200" width="1500" height="1200" fill="#fff"/><path d="M0 640V250A250 250 0 0 1 500 250V640" fill="none" stroke="#000" stroke-width="86"/></mask></defs><path d="M-17 620V250A267 267 0 0 1 517 250V620"/><path d="M17 620V250A233 233 0 0 1 483 250V620"/><g mask="url(#pmk12)"><path d="M1017 620V250A267 267 0 0 0 483 250"/><path d="M983 620V250A233 233 0 0 0 517 250"/></g><path d="M68 790V250A182 182 0 1 1 250 432H128"/><path d="M102 790V250A148 148 0 1 1 250 398H128"/></svg></span>
       </figure>
       <div class="stack rv" style="--i:1">
@@ -1707,8 +1710,8 @@ html:not(.js) .topbar { --edge: 1; }
   <section class="band coal" aria-labelledby="about-teaser-title">
     <div class="wrap about-pair">
       <div class="figs rv">
-        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop." loading="lazy" decoding="async" style="object-position:45% 32%"></picture></div>
-        <div class="media px px-float r-16x9"><picture><img src="img/paul-mnisi-radio-heritage.webp" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console." loading="lazy" decoding="async" style="object-position:40% 40%"></picture></div>
+        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp?v=5750814cc7" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop." loading="lazy" decoding="async" style="object-position:45% 32%"></picture></div>
+        <div class="media px px-float r-16x9"><picture><img src="img/paul-mnisi-radio-heritage.webp?v=c777224808" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console." loading="lazy" decoding="async" style="object-position:40% 40%"></picture></div>
       </div>
       <div class="stack rv" style="--i:1">
         <p class="eyebrow ruled">About Paul</p>
@@ -1743,11 +1746,11 @@ html:not(.js) .topbar { --edge: 1; }
       </div>
       <div class="split">
         <a class="pillar rv" href="#book">
-          <div class="media px"><picture><img src="img/paul-mnisi-live-moderation.webp" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." loading="lazy" decoding="async" style="object-position:35% 30%"></picture></div>
+          <div class="media px"><picture><img src="img/paul-mnisi-live-moderation.webp?v=2d4dbb2569" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." loading="lazy" decoding="async" style="object-position:35% 30%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Book Paul</p><h3 class="h3">Host, moderator, speaker, DJ</h3><p>MC and hosting, panel moderation, talks, voice-over in English and isiZulu, and DJ sets.</p></div>
         </a>
         <a class="pillar rv" style="--i:1" href="#partner">
-          <div class="media px"><picture><img src="img/paul-mnisi-partnership-workshop.webp" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet." loading="lazy" decoding="async" style="object-position:45% 30%"></picture></div>
+          <div class="media px"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=8a3e45a2f6" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet." loading="lazy" decoding="async" style="object-position:45% 30%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Partner with Paul</p><h3 class="h3">Stories made with brands and institutions</h3><p>Series sponsorship, branded storytelling and live recordings, always clearly disclosed.</p></div>
         </a>
       </div>
@@ -1789,7 +1792,7 @@ html:not(.js) .topbar { --edge: 1; }
       <h1 class="h1 page-title" tabindex="-1">The stories behind the <em>culture.</em></h1>
       <p class="lead">Conversations, cultural history and new voices, in three series.</p>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 60%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp?v=a11cff5eb3" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 60%"></picture></figure>
   </header>
   <div class="wrap">
     <nav class="chips js-only" id="stories-chips" aria-label="Filter stories by series">
@@ -1835,7 +1838,7 @@ html:not(.js) .topbar { --edge: 1; }
 
   <section class="fullbleed cine" aria-label="The studio">
     <figure>
-      <div class="media px unveil" data-ps="1.24"><picture><img src="img/analogue-studio.webp" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" decoding="async" style="object-position:55% 55%"></picture></div>
+      <div class="media px unveil" data-ps="1.24"><picture><img src="img/analogue-studio.webp?v=eb39831d96" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" decoding="async" style="object-position:55% 55%"></picture></div>
       <figcaption class="wrap cap">Concept image. To be replaced with approved photography before launch.</figcaption>
     </figure>
   </section>
@@ -1883,7 +1886,7 @@ html:not(.js) .topbar { --edge: 1; }
       <div class="stack rv" style="--s:1.4rem; --i:1">
         <p class="lead">Paul’s digital-meets-live sets put the decks and live musicianship in the same room, a format he has taken to Oppikoppi and to Macufe in Bloemfontein. He has also played the Miss World Coronation Ball in Sandton.</p>
         <p class="muted">Abroad, he has played and presented on stages in ten countries, from the Red Bull Music Academy in São Paulo and Seattle to the Africa Festival in Würzburg and the Cannes Film Festival.</p>
-        <figure class="stack" style="--s:.6rem; max-width:560px"><div class="media px r-16x9"><picture><img src="img/paul-mnisi-culture-connector.webp" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div><figcaption class="small muted">Concept image · The Culture Connector</figcaption></figure>
+        <figure class="stack" style="--s:.6rem; max-width:560px"><div class="media px r-16x9"><picture><img src="img/paul-mnisi-culture-connector.webp?v=0312ec4801" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:50% 40%"></picture></div><figcaption class="small muted">Concept image · The Culture Connector</figcaption></figure>
         <div class="row"><a class="btn btn-primary" href="#book-dj">Book a DJ set <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></div>
       </div>
     </div>
@@ -1898,7 +1901,7 @@ html:not(.js) .topbar { --edge: 1; }
       <h1 class="h1 page-title" tabindex="-1">Paul Mvulane Mnisi. <em>Born in Katlehong. Raised on radio.</em></h1>
       <p class="lead">A broadcaster, MC, producer and DJ whose work has moved across radio, television, print, music and live events for three decades.</p>
     </div>
-    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop." fetchpriority="high" loading="lazy" decoding="async" style="object-position:45% 30%"></picture></figure>
+    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp?v=5750814cc7" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop." fetchpriority="high" loading="lazy" decoding="async" style="object-position:45% 30%"></picture></figure>
   </header>
 
   <section class="band-tight" id="now" aria-labelledby="now-title">
@@ -1927,7 +1930,7 @@ html:not(.js) .topbar { --edge: 1; }
 
   <section class="fullbleed" aria-label="Radio and broadcasting">
     <figure>
-      <div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-radio-heritage.webp" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console." loading="lazy" decoding="async" style="object-position:38% 0%"></picture></div>
+      <div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-radio-heritage.webp?v=c777224808" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console." loading="lazy" decoding="async" style="object-position:38% 0%"></picture></div>
       <figcaption class="wrap cap">Concept image. To be replaced with approved photography before launch.</figcaption>
     </figure>
   </section>
@@ -1939,7 +1942,7 @@ html:not(.js) .topbar { --edge: 1; }
         <h2 class="h2" id="career-title">Thirty years, <em>in order</em></h2>
         <p class="muted small">From Paul’s official profile.</p>
         <figure class="career-figure">
-          <div class="media r-16x9 unveil"><picture><img src="img/reel-to-reel-archive.webp" data-k="reel-to-reel-archive" width="1600" height="900" alt="An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk." loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
+          <div class="media r-16x9 unveil"><picture><img src="img/reel-to-reel-archive.webp?v=592b77236e" data-k="reel-to-reel-archive" width="1600" height="900" alt="An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk." loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
           <figcaption class="cap">From the archive · concept image</figcaption>
         </figure>
       </div>
@@ -2033,7 +2036,7 @@ html:not(.js) .topbar { --edge: 1; }
       <h1 class="h1 page-title" tabindex="-1">Live <em>conversations.</em></h1>
       <p class="lead">Talks, appearances, live recordings and DJ sets with Paul. Every confirmed event gets a permanent page.</p>
     </div>
-    <figure class="media px r-16x9"><picture><img src="img/paul-mnisi-live-moderation.webp" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." fetchpriority="high" loading="lazy" decoding="async" style="object-position:35% 30%"></picture></figure>
+    <figure class="media px r-16x9"><picture><img src="img/paul-mnisi-live-moderation.webp?v=2d4dbb2569" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." fetchpriority="high" loading="lazy" decoding="async" style="object-position:35% 30%"></picture></figure>
   </header>
   <section class="wrap band-tight" style="padding-top:0" aria-labelledby="upcoming-title">
     <h2 class="h3" id="upcoming-title" style="margin-bottom:20px">Upcoming</h2>
@@ -2052,7 +2055,7 @@ html:not(.js) .topbar { --edge: 1; }
       <p class="muted small">Layout example only. This is not a real event, and its buttons are inactive.</p>
     </div>
     <div class="event-example" inert>
-      <div class="media px"><picture><img src="img/paul-mnisi-live-moderation.webp" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." loading="lazy" decoding="async" style="object-position:35% 30%"></picture></div>
+      <div class="media px"><picture><img src="img/paul-mnisi-live-moderation.webp?v=2d4dbb2569" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground." loading="lazy" decoding="async" style="object-position:35% 30%"></picture></div>
       <div class="body">
         <div class="row"><span class="tag tag-sample">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
         <h3 class="h2">Event title</h3>
@@ -2094,7 +2097,7 @@ html:not(.js) .topbar { --edge: 1; }
   <section class="wrap band" style="padding-top:clamp(32px,5vw,64px)" aria-labelledby="booking-form-title">
     <div class="book">
       <aside class="book-aside" aria-label="Before you enquire">
-        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue." loading="lazy" decoding="async" style="object-position:45% 18%"></picture></div>
+        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp?v=c91f98f2fc" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue." loading="lazy" decoding="async" style="object-position:45% 18%"></picture></div>
         <p class="muted small">An enquiry is not a confirmed booking. The team checks availability and replies with a quote or next step. A calendar invitation follows only once both sides have agreed.</p>
       </aside>
       <div class="book-main">
@@ -2201,7 +2204,7 @@ html:not(.js) .topbar { --edge: 1; }
       <p class="lead">Work with Paul on series, branded storytelling and live recordings that respect the audience and the culture.</p>
     </div>
   </header>
-  <div class="fullbleed"><div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-partnership-workshop.webp" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 28%"></picture></div></div>
+  <div class="fullbleed"><div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=8a3e45a2f6" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 28%"></picture></div></div>
   <section class="band" aria-labelledby="formats-title">
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow ruled">Formats</p><h2 class="h2" id="formats-title">Ways to work together</h2></div><p class="muted small">Formats are proposals. Scope is agreed with each partner.</p></div>
@@ -2296,9 +2299,9 @@ html:not(.js) .topbar { --edge: 1; }
     </div>
     <ul class="g-grid" id="gallery-grid" style="margin-top:28px"></ul>
     <ul class="g-grid g-static nojs-only" style="margin-top:28px">
-      <li class="g-item tall"><figure class="g-fig"><picture><img src="img/culture-files-listening-closeup.webp" data-k="culture-files-listening-closeup" width="1792" height="2240" alt="Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him." loading="lazy" decoding="async" style="object-position:45% 27%"></picture><figcaption class="g-cap">Listening</figcaption></figure></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-culture-connector.webp" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:60% 35%"></picture><figcaption class="g-cap">The Culture Connector</figcaption></figure></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-behind-the-scenes.webp" data-k="paul-mnisi-behind-the-scenes" width="2688" height="1520" alt="Paul Mnisi in conversation with a director on a film set, a cinema camera in the foreground and crew behind them." loading="lazy" decoding="async" style="object-position:45% 30%"></picture><figcaption class="g-cap">On set</figcaption></figure></li>
+      <li class="g-item tall"><figure class="g-fig"><picture><img src="img/culture-files-listening-closeup.webp?v=ccb03a028d" data-k="culture-files-listening-closeup" width="1792" height="2240" alt="Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him." loading="lazy" decoding="async" style="object-position:45% 27%"></picture><figcaption class="g-cap">Listening</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-culture-connector.webp?v=0312ec4801" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:60% 35%"></picture><figcaption class="g-cap">The Culture Connector</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-behind-the-scenes.webp?v=4f9c05a5ff" data-k="paul-mnisi-behind-the-scenes" width="2688" height="1520" alt="Paul Mnisi in conversation with a director on a film set, a cinema camera in the foreground and crew behind them." loading="lazy" decoding="async" style="object-position:45% 30%"></picture><figcaption class="g-cap">On set</figcaption></figure></li>
     </ul>
     <p class="muted small nojs-only" style="margin-top:20px">Every other photograph appears on the other pages.</p>
     <template id="g-brand-tpl"><svg class="pm-mark" viewBox="-25 -25 1050 815" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="butt"><defs><mask id="pmk14" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1200"><rect x="-200" y="-200" width="1500" height="1200" fill="#fff"/><path d="M0 640V250A250 250 0 0 1 500 250V640" fill="none" stroke="#000" stroke-width="70"/></mask></defs><path d="M-20 620V250A270 270 0 0 1 520 250V620"/><path d="M0 620V250A250 250 0 0 1 500 250V620"/><path d="M20 620V250A230 230 0 0 1 480 250V620"/><g mask="url(#pmk14)"><path d="M1020 620V250A270 270 0 0 0 480 250"/><path d="M1000 620V250A250 250 0 0 0 500 250"/><path d="M980 620V250A230 230 0 0 0 520 250"/></g><path d="M60 790V250A190 190 0 1 1 250 440H115"/><path d="M80 790V250A170 170 0 1 1 250 420H115"/><path d="M100 790V250A150 150 0 1 1 250 400H115"/></svg><p>Paul Mnisi</p></template>
@@ -2315,7 +2318,7 @@ html:not(.js) .topbar { --edge: 1; }
       <p class="lead">Biographies, facts and portraits for articles, programmes and event materials.</p>
       <div class="row"><span class="tag tag-verify">Draft · awaiting Paul’s approval</span></div>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-culture-connector.webp" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." fetchpriority="high" loading="lazy" decoding="async" style="object-position:100% 50%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-culture-connector.webp?v=0312ec4801" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." fetchpriority="high" loading="lazy" decoding="async" style="object-position:100% 50%"></picture></figure>
   </header>
   <section class="band-tight" aria-labelledby="bios-title">
     <div class="wrap two-col">
@@ -2352,9 +2355,9 @@ html:not(.js) .topbar { --edge: 1; }
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow ruled">Photography</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">All three are concept images for this draft, to be replaced with approved, credited photography.</p></div>
       <div class="cards">
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:100% 50%"></picture></div><figcaption class="small muted">Concept image · The Culture Connector</figcaption></figure>
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black jacket and open-collared white shirt against a grey backdrop." loading="lazy" decoding="async" style="object-position:45% 30%"></picture></div><figcaption class="small muted">Concept image · press portrait</figcaption></figure>
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue." loading="lazy" decoding="async" style="object-position:45% 18%"></picture></div><figcaption class="small muted">Concept image · on stage</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=0312ec4801" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background." loading="lazy" decoding="async" style="object-position:100% 50%"></picture></div><figcaption class="small muted">Concept image · The Culture Connector</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp?v=9eb6f6e56b" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black jacket and open-collared white shirt against a grey backdrop." loading="lazy" decoding="async" style="object-position:45% 30%"></picture></div><figcaption class="small muted">Concept image · press portrait</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp?v=c91f98f2fc" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue." loading="lazy" decoding="async" style="object-position:45% 18%"></picture></div><figcaption class="small muted">Concept image · on stage</figcaption></figure>
       </div>
     </div>
   </section>
@@ -2363,7 +2366,7 @@ html:not(.js) .topbar { --edge: 1; }
 <!-- ============================== CONTACT ============================== -->
 <div class="page" id="contact" data-route="contact" hidden>
   <section class="hero hero-sm" aria-labelledby="contact-title">
-    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" decoding="async" style="object-position:80% 30%"></picture></div>
+    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp?v=e4a5b71247" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" decoding="async" style="object-position:80% 30%"></picture></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <div class="stack">
@@ -3587,8 +3590,24 @@ html:not(.js) .topbar { --edge: 1; }
 
   /* ---------------------------------------------------------------------------
      Forms: inline validation as people go, an error summary on submit, and an
-     honest result. Nothing is sent from this concept.
+     honest result. On the website each form goes to contact.php, which emails it
+     to Paul's team (src/server/). Opened as a file, or on a host where that is
+     not set up yet, nothing is sent, and the result says so.
   --------------------------------------------------------------------------- */
+  const ONLINE = /^https?:$/.test(location.protocol);
+  const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
+
+  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all.
+  function post(form) {
+    const data = new FormData(form);
+    data.set('form', form.dataset.form);
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const timer = ctrl && setTimeout(() => ctrl.abort(), SEND_WAIT);
+    return fetch('contact.php', { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+      .then((res) => res.json().then((body) => ({ status: res.status, body }), () => ({ status: res.status, body: null })))
+      .catch(() => ({ status: 0, body: null }))
+      .finally(() => clearTimeout(timer));
+  }
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const today = new Date();
   const todayISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -3619,8 +3638,28 @@ html:not(.js) .topbar { --edge: 1; }
   $$('form[data-form]').forEach((form) => {
     const controls = $$('[data-v]', form);
     const summary = $('.error-summary', form);
+    const summaryHead = $('h3', summary);
+    const checkThese = summaryHead.textContent;
     const result = document.getElementById(form.dataset.result);
+    const submit = $('button[type="submit"]', form);
+    const submitText = [...submit.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    const submitLabel = submitText.textContent;
     let attempted = false;
+    let sending = false;
+
+    // problems: [control or null, message]. A control gets a link that takes the visitor to it.
+    function listProblems(problems, heading = checkThese) {
+      summaryHead.textContent = heading;
+      $('ul', summary).innerHTML = problems.map(([c, m]) => (c ? `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>` : `<li>${esc(m)}</li>`)).join('');
+      summary.hidden = false;
+      summary.focus();
+    }
+    function busy(on) {
+      sending = on;
+      submitText.textContent = on ? 'Sending… ' : submitLabel;
+      if (on) { submit.setAttribute('aria-disabled', 'true'); form.setAttribute('aria-busy', 'true'); }
+      else { submit.removeAttribute('aria-disabled'); form.removeAttribute('aria-busy'); }
+    }
 
     controls.forEach((c) => {
       const check = () => showError(c, messageFor(c));
@@ -3642,34 +3681,53 @@ html:not(.js) .topbar { --edge: 1; }
     });
 
     // Start again hands back a fresh form: no errors until the next attempt to send.
-    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; });
+    form.addEventListener('reset', () => { attempted = false; summary.hidden = true; summaryHead.textContent = checkThese; });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (sending) return;
       attempted = true;
       const hp = $('.hp', form);
       const errs = controls.map((c) => [c, messageFor(c)]).filter(([, m]) => m);
       controls.forEach((c) => showError(c, messageFor(c)));
-      if (errs.length) {
-        $('ul', summary).innerHTML = errs.map(([c, m]) => `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>`).join('');
-        summary.hidden = false;
-        summary.focus();
-        return;
-      }
+      if (errs.length) { listProblems(errs); return; }
       summary.hidden = true;
       if (hp && hp.value) return; // Likely a bot: accept quietly, do nothing.
-      showResult(form, result);
+      if (!ONLINE) { showResult(form, result, false); return; }
+      busy(true);
+      post(form).then(({ status, body }) => {
+        busy(false);
+        if (status === 200 && body && body.ok) { showResult(form, result, true); return; }
+        // A field the server would not take (the page checks the same things, so this is rare).
+        if (status === 422 && body && body.field) {
+          const c = controls.find((x) => x.name === body.field || (x.dataset.v === 'group' && $(`input[name="${body.field}"]`, x)));
+          if (c) { showError(c, body.message); listProblems([[c, body.message]]); return; }
+        }
+        // No form handler here: a host without PHP, or the settings file not in place yet. Nothing was sent.
+        if ((status === 503 && body && body.error === 'not_configured') || (!body && [200, 404, 405, 501].includes(status))) { showResult(form, result, false); return; }
+        const notSent = 'This hasn’t been sent';
+        if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
+        else listProblems([[null, status ? 'Something went wrong on our side, so nothing was sent. Please try again in a minute.' : 'The connection dropped or took too long, so nothing was sent. Check that you are online and try again.']], notSent);
+      });
     });
   });
 
+  // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
   const RESULT_COPY = {
-    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team and emails you a copy. An enquiry is not a confirmed booking.'],
-    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team and emails you a copy.'],
+    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team. An enquiry is not a confirmed booking.'],
+    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team.'],
     contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
     list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
   };
-  function showResult(form, result) {
-    const [title, body] = RESULT_COPY[form.dataset.form];
+  // Shown once contact.php has emailed the form to Paul's team.
+  const SENT_COPY = {
+    book: ['Your enquiry has been sent', 'Paul’s bookings team will reply by email. An enquiry is not a confirmed booking.'],
+    partner: ['Your partnership enquiry has been sent', 'Paul’s partnerships team will reply by email.'],
+    contact: ['Your message has been sent', 'Paul’s team will reply by email.'],
+    list: ['You’re on the list', 'Your address has gone to Paul’s team, who will add you to the Culture List.'],
+  };
+  function showResult(form, result, sent) {
+    const [title, body] = (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
       if (c.classList.contains('hp') || c.type === 'checkbox' || !c.name) return;
