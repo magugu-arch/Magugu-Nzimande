@@ -65,6 +65,12 @@ script never arrives, cannot run, or the connection goes quiet for half a minute
 becomes the plain version that needs no script, with a line asking for a reload if part of
 the file is missing. This was checked in Chrome, WebKit and Firefox, with the file sent at a
 fixed slow speed and with the connection cut part-way, not over a real mobile network.
+Measured on an emulated mid-range phone (processor slowed four times) over slow mobile data
+(1.6 Mbit/s): the bar is up at about 2 seconds, the cover photograph at about 3 and its words
+at about 3.5; the whole 6.7 MB file takes about 34 seconds, and only then is everything
+running. Over ordinary 4G (9 Mbit/s) the whole file takes about 6.5 seconds. The cover's words
+come before its photograph in the file, so they do not wait for the picture to arrive.
+Scrolling stayed at full speed on the slowed processor.
 
 On a phone, a link reached with the keyboard is scrolled clear of the dock at the foot of the
 screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
@@ -292,3 +298,9 @@ editorial; only what floats above it is rounded.
    Link previews do not load an image from a relative address.
 4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
    need legal review.
+5. **Hosting.** About a third of the file (2.2 MB of 6.7 MB) is repeat copies of photographs
+   used in more than one place. They are there so that previews which run no scripts, such as
+   an iPhone opening the file from WhatsApp, show every picture. On the hosted site, serving
+   the photographs as separate files that load as the visitor scrolls would make the site
+   load several times faster on mobile data. That needs a second build of the page for
+   hosting; the single file stays as it is for sharing.

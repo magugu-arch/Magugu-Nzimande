@@ -24,12 +24,6 @@
 <!-- ============================== HOME ============================== -->
 <div class="page" id="home" data-route="home">
   <section class="hero hero-home" aria-labelledby="home-title">
-    <div class="hero-media" id="hero-media">
-      <picture>
-        <img src="{{IMG:paul-mnisi-home-hero}}" width="2688" height="1520" alt="Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio, amber lamps behind him." fetchpriority="high" decoding="async" id="hero-img">
-      </picture>
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
     <p class="rail rail-top" aria-hidden="true">Katlehong · Since 1995</p>
     <div class="wrap hero-copy">
       <div class="stack">
@@ -46,6 +40,14 @@
         </div>
       </div>
     </div>
+    <!-- The photograph comes after the words in the file, though it is drawn behind them: on a slow connection the
+         name and the opening line arrive first, instead of waiting for the picture's data to finish arriving. -->
+    <div class="hero-media" id="hero-media">
+      <picture>
+        <img src="{{IMG:paul-mnisi-home-hero}}" width="2688" height="1520" alt="Paul Mnisi in a dark jacket and black crewneck, seated in a warmly lit studio, amber lamps behind him." fetchpriority="high" decoding="async" id="hero-img">
+      </picture>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
     <a class="scroll-cue" href="#intro" aria-label="Scroll to the introduction"><span aria-hidden="true">Scroll to discover</span><i aria-hidden="true"></i></a>
   </section>
 
