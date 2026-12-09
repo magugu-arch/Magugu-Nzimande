@@ -3595,7 +3595,9 @@ html:not(.js) .topbar { --edge: 1; }
      to Paul's team (src/server/). Opened as a file, or on a host where that is
      not set up yet, nothing is sent, and the result says so.
   --------------------------------------------------------------------------- */
-  const ONLINE = /^https?:$/.test(location.protocol);
+  // The hosted build names its form handler here; the single file has none beside it, so it never posts.
+  const FORM_URL = "contact.php";
+  const ONLINE = FORM_URL !== '' && /^https?:$/.test(location.protocol);
   const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
 
   // Resolves with the server's answer: { status, body }; status 0 when no answer came at all.
@@ -3604,7 +3606,7 @@ html:not(.js) .topbar { --edge: 1; }
     data.set('form', form.dataset.form);
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl && setTimeout(() => ctrl.abort(), SEND_WAIT);
-    return fetch('contact.php', { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
+    return fetch(FORM_URL, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
       .then((res) => res.json().then((body) => ({ status: res.status, body }), () => ({ status: res.status, body: null })))
       .catch(() => ({ status: 0, body: null }))
       .finally(() => clearTimeout(timer));

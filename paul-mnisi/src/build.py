@@ -236,8 +236,10 @@ def render(hosted: bool) -> str:
     check_sources(js)
 
     meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
-    # app.js carries each value as a marker comment and an empty object, so it parses (and lints) unbuilt.
-    for token, value in (("/*{{IMG_META}}*/ {}", json.dumps(meta, ensure_ascii=False)), ("/*{{ICON_JSON}}*/ {}", json.dumps(ICONS))):
+    # app.js carries each value as a marker comment and an empty value, so it parses (and lints) unbuilt.
+    # Only the hosted page has contact.php beside it to send the forms; the single file says nothing was sent.
+    form_url = json.dumps("contact.php" if hosted else "")
+    for token, value in (("/*{{IMG_META}}*/ {}", json.dumps(meta, ensure_ascii=False)), ("/*{{ICON_JSON}}*/ {}", json.dumps(ICONS)), ("/*{{FORM_URL}}*/ ''", form_url)):
         if js.count(token) != 1:
             raise SystemExit(f"app.js must hold {token} exactly once")
         js = js.replace(token, value)
