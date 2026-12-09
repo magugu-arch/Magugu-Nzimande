@@ -346,8 +346,9 @@
   --------------------------------------------------------------------------- */
   const SHOWS = [
     { id: 'drive', name: 'The Drive Connection', days: [1, 2, 3, 4, 5], start: 15 * 60, end: 18 * 60 },
-    { id: 'space', name: 'Space and Time', days: [6], start: 12 * 60, end: 15 * 60 },
   ];
+  // Space and Time, Paul's Saturday show, is not on Radio 2000's line-up (checked 9 December 2026), so it
+  // shows as past episodes and never lights up. Put it back here, with its card's status, if it returns.
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const hhmm = (min) => String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
   function sastNow() {

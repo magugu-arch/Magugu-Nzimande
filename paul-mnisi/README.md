@@ -272,13 +272,17 @@ editorial; only what floats above it is rounded.
 2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
    currently open a search. Send the exact page and channel addresses: a web search on
    9 December 2026 found no official Facebook page and no House of Sankofa channel.
-3. **Schedule.** Confirm the slots and times for *The Drive Connection* and *Space and
-   Time* with Radio 2000. The on-air light depends on them (`SHOWS` in `app.js`). The
-   times match Radio 2000's show pages and the SABC's 2023/24 line-up. Each show's link
-   goes to its own page on radio2000.co.za (`/radio2000/podcasts/the-drive-connection/` and
-   `/space-and-time/`), and the About page's link to the station's Shows page. A web search
-   found these, but they could not be opened from the build machine: click each once. No
-   presenter page for Paul turned up; if Radio 2000 has one, it can replace the Shows link.
+3. **Schedule.** Radio 2000's Shows page, read on 9 December 2026, lists *The Drive
+   Connection* on weekdays from 15:00 to 18:00 with Paul, Lonwabo Miso and Isaac Gampu, and
+   no *Space and Time*: Saturday from 12:00 to 15:00 is now another presenter's show. The
+   site therefore gives The Drive Connection as Paul's show, and Space and Time as past
+   episodes on Radio 2000's podcast page; the on-air light follows the weekday show only
+   (`SHOWS` in `app.js`). Confirm this with Paul, and put Space and Time back in `SHOWS`
+   (and on its card) if it returns. Each show's link goes to its own page on radio2000.co.za,
+   and the About page's link to the station's Shows page; all three were opened and name
+   Paul. The station's presenter profiles do not include one for him; if one is added, it
+   can replace the Shows link. The timeline dates his Radio 2000 start to 2023 from his
+   profile; the SABC announced his weekend shows in its 2022/23 line-up, so check the year.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
