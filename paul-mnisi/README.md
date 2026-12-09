@@ -70,7 +70,10 @@ Measured on an emulated mid-range phone (processor slowed four times) over slow 
 at about 3.5; the whole 6.7 MB file takes about 34 seconds, and only then is everything
 running. Over ordinary 4G (9 Mbit/s) the whole file takes about 6.5 seconds. The cover's words
 come before its photograph in the file, so they do not wait for the picture to arrive.
-Scrolling stayed at full speed on the slowed processor.
+Scrolling stayed at full speed on the slowed processor. The hosted version (see *Hosting*
+under Before launch) costs 0.7 MB to open instead of 6.7: on the same slow connection the
+whole cover, words and photograph, shows at about 2.2 seconds and the site is running at
+about 3.2; over ordinary 4G, at about 0.6 and 1 second.
 
 On a phone, a link reached with the keyboard is scrolled clear of the dock at the foot of the
 screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
@@ -106,11 +109,14 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
 
 ```bash
 cd paul-mnisi/src
-python3 build.py          # writes ../Paul_Mnisi_Website.html (needs Pillow)
+python3 build.py          # writes ../Paul_Mnisi_Website.html and ../hosted/ (needs Pillow)
 node make_assets.mjs      # only after a design change: icons and the share image (needs Playwright and Python 3)
 ```
 
-Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. The
+Edit `head.html`, `body.html`, `styles.css` and `app.js`, then run `build.py`. It
+builds the page twice from the same templates: the single file for sharing, and the
+`hosted/` folder for the web address, where the photographs, icons and manifest are files
+beside the page. Never edit either output by hand; both are rebuilt each time. The
 build stops if any template placeholder is left unfilled, if a photograph's file is not
 the size `IMAGES` declares for it, or if `app.js` names a photograph that is not in
 `IMAGES`. `app.js` is valid JavaScript
@@ -292,15 +298,22 @@ editorial; only what floats above it is rounded.
    anti-spam field (`name="website"`), and a form does nothing if that field is filled.
 2. **Search engines.** The page is set to `noindex, nofollow` while it is a draft.
    Remove that line from `head.html` at launch.
-3. **Share image and address.** Host `paul-mnisi-share.jpg` next to the page. Then,
-   in `head.html`, change `og:image` and `twitter:image` to its full `https://`
+3. **Share image and address.** `paul-mnisi-share.jpg` is already in `hosted/`, next
+   to the page. In `head.html`, change `og:image` and `twitter:image` to its full `https://`
    address and add `og:url` and `<link rel="canonical">` with the confirmed domain.
    Link previews do not load an image from a relative address.
 4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
    need legal review.
-5. **Hosting.** About a third of the file (2.2 MB of 6.7 MB) is repeat copies of photographs
-   used in more than one place. They are there so that previews which run no scripts, such as
-   an iPhone opening the file from WhatsApp, show every picture. On the hosted site, serving
-   the photographs as separate files that load as the visitor scrolls would make the site
-   load several times faster on mobile data. That needs a second build of the page for
-   hosting; the single file stays as it is for sharing.
+5. **Hosting.** Upload the contents of `hosted/` as they are, keeping `img/` beside
+   `index.html`, then rebuild and upload again after every change (step 3's edit too). That
+   page is the same site as the single file, made for a web address: each photograph is its
+   own file, fetched only as the visitor nears it, so opening Home costs 0.7 MB rather than
+   6.7 MB, and the site is running about ten times sooner on slow mobile data and six times
+   sooner on ordinary 4G. The cover photograph
+   is named at the top of the page so it arrives with the words. With all its photographs
+   in, every page was checked to look the same as the single file, pixel for pixel, with
+   scripts on and off. The only addition is the **Share on WhatsApp** button, which shows
+   wherever the page has a real web address. A visitor with scripts off gets every photograph
+   at once, as browsers do not hold photographs back then. Chrome fetches any photograph
+   still waiting before it prints; other browsers were not checked for that. Keep sending
+   the single file for sharing: it is the one that opens offline and in WhatsApp.

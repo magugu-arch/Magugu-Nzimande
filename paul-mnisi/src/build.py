@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Builds Paul_Mnisi_Website.html: one self-contained file with every font, image
-and script inside it, so it opens offline and can be sent as a single attachment.
+"""Builds the site twice from the same templates:
+
+    ../Paul_Mnisi_Website.html   one self-contained file with every font, image and script
+                                 inside it, so it opens offline and can be sent as a single
+                                 attachment
+    ../hosted/                   the same page for the web address: index.html with the
+                                 photographs beside it in img/, each loaded only when it is
+                                 about to be seen, the share image, the home-screen icons
+                                 and manifest.webmanifest. Upload the folder's contents as
+                                 they are.
 
     python3 build.py
 
@@ -16,6 +24,7 @@ Shorthands in the templates:
 import base64
 import json
 import re
+import shutil
 from pathlib import Path
 
 from PIL import Image
@@ -24,6 +33,8 @@ import brand
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "Paul_Mnisi_Website.html"
+HOSTED = HERE.parent / "hosted"
+SHARE_IMAGE = HERE.parent / "paul-mnisi-share.jpg"
 ASSETS = HERE / "assets"
 FONTS = HERE / "fonts"
 
@@ -80,8 +91,9 @@ def data_uri(path: Path, mime: str) -> str:
     return f"data:{mime};base64,{b64(path.read_bytes())}"
 
 
-def image_uri(key: str) -> str:
-    return data_uri(ASSETS / f"{key}.webp", "image/webp")
+def image_uri(key: str, hosted: bool = False) -> str:
+    # The hosted page points at the photograph beside it; the single file carries it inside.
+    return f"img/{key}.webp" if hosted else data_uri(ASSETS / f"{key}.webp", "image/webp")
 
 
 def check_sources(js: str) -> None:
@@ -153,7 +165,18 @@ def brand_mark(match: re.Match) -> str:
     return brand.mark(cut, cls, reveal="reveal" in flags)
 
 
-def manifest() -> str:
+# The home-screen icons. The single file carries them inside; the hosted page names the files
+# beside it, so the 80 KB they weigh no longer sits ahead of the cover's words and photograph.
+ICON_FILES = ("icon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png")
+MANIFEST_FILE = "manifest.webmanifest"
+
+
+def icon_uri(name: str, hosted: bool = False) -> str:
+    return name if hosted else data_uri(ASSETS / name, "image/png")
+
+
+def manifest(hosted: bool = False) -> str:
+    """The web app manifest: as a data: URI for the single file, as the file's own text for the hosted page."""
     m = {
         "name": "Paul Mnisi",
         "short_name": "Paul Mnisi",
@@ -163,30 +186,37 @@ def manifest() -> str:
         "background_color": "#0E0D0B",
         "theme_color": "#0E0D0B",
         "icons": [
-            {"src": data_uri(ASSETS / "icon-192.png", "image/png"), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-            {"src": data_uri(ASSETS / "icon-512.png", "image/png"), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+            {"src": icon_uri("icon-192.png", hosted), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": icon_uri("icon-512.png", hosted), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
         ],
     }
-    return "data:application/manifest+json;base64," + b64(json.dumps(m, separators=(",", ":")).encode())
+    text = json.dumps(m, separators=(",", ":"))
+    return text if hosted else "data:application/manifest+json;base64," + b64(text.encode())
 
 
-def pic(match: re.Match) -> str:
+def pic(match: re.Match, hosted: bool = False) -> str:
     parts = match.group(1).split("|")
     key, pos, flags = parts[0], (parts[1] if len(parts) > 1 else ""), set(parts[2:])
     w, h, alt = IMAGES[key]
     # The image itself is in the src, at every place it is used: phone file previews
     # (iPhone Quick Look, which WhatsApp and Mail open files in, and Android's HTML
     # viewer) run no scripts, so nothing may depend on script to show a photograph.
-    attrs = [f'src="{image_uri(key)}"', f'data-k="{key}"', f'width="{w}"', f'height="{h}"', f'alt="{"" if "deco" in flags else alt}"']
+    # On the hosted page the src is the photograph's address, and the browser fetches it
+    # only when it is about to come into view (pages not on show are never fetched). A page's
+    # lead photograph ("hi") is lazy there too, or opening Home would fetch every other page's
+    # lead at the cover's own priority; its high priority puts it first once its page opens.
+    attrs = [f'src="{image_uri(key, hosted)}"', f'data-k="{key}"', f'width="{w}"', f'height="{h}"', f'alt="{"" if "deco" in flags else alt}"']
     if "hi" in flags:
         attrs.append('fetchpriority="high"')
+    if hosted:
+        attrs.append('loading="lazy"')
     attrs.append('decoding="async"')
     if pos:
         attrs.append(f'style="object-position:{pos}"')
     return f"<picture><img {' '.join(attrs)}></picture>"
 
 
-def main() -> None:
+def render(hosted: bool) -> str:
     head = (HERE / "head.html").read_text(encoding="utf-8")
     body = (HERE / "body.html").read_text(encoding="utf-8")
     css = (HERE / "styles.css").read_text(encoding="utf-8")
@@ -202,22 +232,27 @@ def main() -> None:
 
 
     body = smart_quotes(body)
-    body = re.sub(r"\{\{PIC:([^}]+)\}\}", pic, body)
-    body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1)), body)
+    body = re.sub(r"\{\{PIC:([^}]+)\}\}", lambda m: pic(m, hosted), body)
+    body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1), hosted), body)
     body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)
     body = re.sub(r"\{\{MARK:([^}]+)\}\}", brand_mark, body)
     body = re.sub(r"\{\{WORDMARK:([^}]+)\}\}", lambda m: brand.wordmark(m.group(1)), body)
     body = re.sub(r"\{\{LOCKUP:([a-z]+)\|([^}]+)\}\}", lambda m: brand.lockup_inline(m.group(1), m.group(2)), body)
     # Any image the script shows that the page does not already hold travels as data.
     held = set(re.findall(r'data-k="([^"]+)"', body)) | INLINE
-    bundle = {k: image_uri(k) for k in IMAGES if k not in held}
+    bundle = {k: image_uri(k, hosted) for k in IMAGES if k not in held}
     img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
     body = body.replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
 
+    # The hosted page names the cover photograph at its very top, so it is on its way while the page
+    # itself is still arriving: on slow mobile data the whole cover then shows at once, about 0.7 s
+    # sooner than the photograph alone did. The single file carries the photograph, so has nothing to name.
+    hint = f'<link rel="preload" as="image" href="{image_uri("paul-mnisi-home-hero", True)}" fetchpriority="high">\n' if hosted else ""
     head = (
-        head.replace("{{ICON32}}", data_uri(ASSETS / "icon-32.png", "image/png"))
-        .replace("{{APPLE_ICON}}", data_uri(ASSETS / "apple-touch-icon.png", "image/png"))
-        .replace("{{MANIFEST}}", manifest())
+        head.replace("{{HERO_HINT}}\n", hint)
+        .replace("{{ICON32}}", icon_uri("icon-32.png", hosted))
+        .replace("{{APPLE_ICON}}", icon_uri("apple-touch-icon.png", hosted))
+        .replace("{{MANIFEST}}", MANIFEST_FILE if hosted else manifest())
         .replace("{{FONT_FACES}}", font_faces())
         .replace("{{PATTERN}}", brand.data_uri(brand.pattern_tile("#41361F")))
         .replace("{{CSS}}", css)
@@ -229,8 +264,27 @@ def main() -> None:
     left = re.findall(r"\{\{[^{}\n]{0,60}\}{0,2}", html)
     if left:
         raise SystemExit(f"Unfilled placeholders: {sorted(set(left))}")
-    OUT.write_text(html, encoding="utf-8")
+    return html
+
+
+def main() -> None:
+    OUT.write_text(render(hosted=False), encoding="utf-8")
     print(f"Wrote {OUT.name}: {OUT.stat().st_size / 1e6:.2f} MB")
+
+    # The hosted folder is rebuilt from nothing, so a photograph taken out of IMAGES leaves no file behind.
+    if HOSTED.exists():
+        shutil.rmtree(HOSTED)
+    (HOSTED / "img").mkdir(parents=True)
+    for key in IMAGES:
+        shutil.copyfile(ASSETS / f"{key}.webp", HOSTED / "img" / f"{key}.webp")
+    shutil.copyfile(SHARE_IMAGE, HOSTED / SHARE_IMAGE.name)
+    for name in ICON_FILES:
+        shutil.copyfile(ASSETS / name, HOSTED / name)
+    (HOSTED / MANIFEST_FILE).write_text(manifest(hosted=True), encoding="utf-8")
+    page = HOSTED / "index.html"
+    page.write_text(render(hosted=True), encoding="utf-8")
+    photos = sum(f.stat().st_size for f in (HOSTED / "img").iterdir())
+    print(f"Wrote hosted/index.html: {page.stat().st_size / 1e6:.2f} MB, and {len(IMAGES)} photographs in hosted/img: {photos / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":

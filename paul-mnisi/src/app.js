@@ -200,7 +200,10 @@
 
   function pic(name, o = {}) {
     const m = IMG[name];
-    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}" decoding="async"${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
+    // A photograph fetched from its own address (the hosted page) waits until it is near the screen;
+    // one carried inside the file is already here, and is left as it was.
+    const lazy = /^data:/.test(SRC[name]) ? '' : ' loading="lazy"';
+    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}"${lazy} decoding="async"${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
   }
 
   function storyCard(s) {
