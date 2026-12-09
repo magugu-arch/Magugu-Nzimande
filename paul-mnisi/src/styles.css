@@ -1010,8 +1010,10 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .menu-side .btn { width: 100%; }
 .socials { display: grid; gap: .1rem; }
 .socials a { display: flex; flex-wrap: wrap; /* the name of the service drops to its own line when text is set very large */ justify-content: space-between; align-items: center; gap: .1rem 1rem; min-height: 50px; border-bottom: 1px solid var(--line); text-decoration: none; font: 600 .9375rem/1.2 var(--font-label); letter-spacing: .02em; color: var(--ivory-2); transition: color .2s ease; }
-.socials a span { color: var(--brass); text-transform: uppercase; letter-spacing: .18em; font-size: .8125rem; }
+.socials a > span { color: var(--brass); text-transform: uppercase; letter-spacing: .18em; font-size: .8125rem; }
 .socials a:hover { color: var(--ivory); }
+/* Paul's handles have two underscores, which run into one line in Jost; a little tracking keeps them two. Copying still gives the exact handle. */
+.uu { letter-spacing: .14em; }
 @media (max-width: 799px) { .menu-body { grid-template-columns: 1fr; } }
 /* A short screen: smaller type, so more of the list shows at once. */
 @media (max-height: 520px) {

@@ -269,9 +269,17 @@ editorial; only what floats above it is rounded.
    wants a real portrait on the Press page. Paul and the team should approve the likeness before anyone
    outside the team sees the draft. Replace them with commissioned or approved photographs
    (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
-2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
-   currently open a search. Send the exact page and channel addresses: a web search on
-   9 December 2026 found no official Facebook page and no House of Sankofa channel.
+2. **Social links.** Paul's handles have two underscores: Instagram `@mnisi__wemvula`
+   (profile name "Paul Mnisi", broadcaster bio) and X `@Mnisi__weMvula` (bio "Broadcaster
+   @Radio2000_ZA"; Radio 2000's own account tags it on The Drive Connection posts). Earlier
+   drafts linked one-underscore handles, which are not the profiles found. In Jost the two
+   underscores run into one line, so the page spaces them slightly (`.uu` in `styles.css`);
+   copied text is still the exact handle. Facebook and YouTube still
+   open a search. On 9 December 2026 no official Facebook page could be confirmed:
+   `facebook.com/paulweMvula` is a candidate, but Facebook would not show it without a login.
+   The House of Sankofa channel named in an older video description
+   (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer opens as a channel, and
+   `@HouseOfSankofa` does not exist. Send the exact page and channel addresses.
 3. **Schedule.** Radio 2000's Shows page, read on 9 December 2026, lists *The Drive
    Connection* on weekdays from 15:00 to 18:00 with Paul, Lonwabo Miso and Isaac Gampu, and
    no *Space and Time*: Saturday from 12:00 to 15:00 is now another presenter's show. The
@@ -279,10 +287,14 @@ editorial; only what floats above it is rounded.
    episodes on Radio 2000's podcast page; the on-air light follows the weekday show only
    (`SHOWS` in `app.js`). Confirm this with Paul, and put Space and Time back in `SHOWS`
    (and on its card) if it returns. Each show's link goes to its own page on radio2000.co.za,
-   and the About page's link to the station's Shows page; all three were opened and name
-   Paul. The station's presenter profiles do not include one for him; if one is added, it
-   can replace the Shows link. The timeline dates his Radio 2000 start to 2023 from his
-   profile; the SABC announced his weekend shows in its 2022/23 line-up, so check the year.
+   and the About page's link to his presenter page there ("Meet Paul Mnisi", which lists
+   The Drive Connection, Monday to Friday, 15:00 to 18:00); all three were opened and name
+   Paul. The presenter page is also in the page's search-engine data (`sameAs` in
+   `head.html`). The timeline dates his Radio 2000 start to 2023 from his profile. Search
+   results point earlier: a 2022 news headline says he was added to the station's line-up
+   that year, and an SABC statement announced his return to the weekend schedule with a
+   Friday evening show. Those pages could not be opened from here, so confirm the year
+   with Paul.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
