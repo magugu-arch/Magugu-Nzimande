@@ -212,7 +212,7 @@ editorial; only what floats above it is rounded.
   booking choices are glass tiles that light gold when chosen. Labels such as *Monthly* and
   *Sample* are capsules.
 - **The footer actions** stand as one even column of full-width capsules on a phone, each on
-  one line (on a very narrow layout, a button may take two). The download button's *HTML* is a small chip inside it.
+  one line (on a very narrow layout, a button may take two).
 - **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
   rests on the gold line where the arch pattern ends and is reflected on the floor below it.
   The monogram is drawn in its compact cut, which suits that size.

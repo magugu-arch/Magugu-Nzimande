@@ -1074,21 +1074,18 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .signoff { font: 500 clamp(2.5rem, 1.4rem + 4.5vw, 5.6rem)/1 var(--font-display); letter-spacing: -.018em; color: var(--ivory); text-wrap: balance; max-width: 15em; }
 .signoff em { font-style: italic; font-weight: 500; color: var(--brass); }
 .foot-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.foot-actions .opt { font: 600 .8125rem/1 var(--font-label); letter-spacing: .06em; padding: .42em .7em; border-radius: var(--pill-r); background: rgba(255, 250, 240, .08); box-shadow: inset 0 1px 0 rgba(255, 252, 245, .16), inset 0 0 0 1px rgba(255, 252, 245, .1); color: var(--ivory-2); text-transform: none; }
-.foot-actions #download-btn, .foot-actions #share-link { gap: .9em; }
-.foot-actions #download-btn { padding-right: 1em; } /* the HTML chip sits concentric inside the capsule */
-.foot-actions #download-btn > span:first-of-type, .foot-actions #share-link > span { margin-right: auto; }
+.foot-actions #share-link { gap: .9em; }
+.foot-actions #share-link > span { margin-right: auto; }
 /* On a phone the actions stand as one even column of full-width capsules, each on one line. */
 @media (max-width: 559px) {
   .foot-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .foot-actions .btn { width: 100%; white-space: nowrap; }
-  .foot-actions #download-btn, .foot-actions #share-link { letter-spacing: .12em; padding-left: 1.5em; }
+  .foot-actions #share-link { letter-spacing: .12em; padding-left: 1.5em; }
 }
 @media (max-width: 389px) {
   .foot-actions .btn { letter-spacing: .12em; gap: 1em; padding-inline: 1.45em 1.2em; }
-  .foot-actions #download-btn, .foot-actions #share-link { letter-spacing: .1em; }
+  .foot-actions #share-link { letter-spacing: .1em; }
 }
-@media (max-width: 359px) { .foot-actions .opt { display: none; } }
 /* Very narrow layouts: a phone browser zoomed to 200%, or the browser's text set very large (the width is in em,
    so it follows the visitor's text size). Buttons may take two lines, the short rule before a label stands down,
    and a credit drops under its name, so no words run off the side of the screen. Normal phones are not affected. */
@@ -1192,7 +1189,7 @@ html:not(.js) .topbar { --edge: 1; }
   .skip, .topbar, .dock, .scroll-cue, .rail, .ticker, .foot-pattern, .seal { display: none !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal .ln { stroke-dashoffset: 0 !important; animation: none !important; }
-  .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon, .foot-actions .opt { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
   .music-figure .stamp, .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
   .board { box-shadow: inset 0 0 0 6px #110E0B !important; }
   .btn-primary { background: var(--ink) !important; color: var(--gold) !important; border: 1px solid var(--gold) !important; }

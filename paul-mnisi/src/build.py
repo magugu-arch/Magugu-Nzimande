@@ -79,7 +79,6 @@ ICONS = {
     "check": _SVG.format('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
     "copy": _SVG.format('<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
     "share": _SVG.format('<path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M6 11.5H5a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 5 20.5h14a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 19 11.5h-1"/>'),
-    "download": _SVG.format('<path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M4 16.5v2A2 2 0 0 0 6 20.5h12a2 2 0 0 0 2-2v-2"/>'),
 }
 
 

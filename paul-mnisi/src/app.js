@@ -1222,44 +1222,6 @@
     shareLink.hidden = false;
   }
 
-  /* Download. Inside claude.ai the page can hand the viewer the standalone
-     file. Anywhere else the button stays hidden. */
-  const dlBtn = $('#download-btn');
-  if (window.claude && typeof window.claude.use === 'function') {
-    window.claude.use('downloads').then((downloads) => {
-      if (!downloads) return;
-      dlBtn.hidden = false;
-      const label = $('span', dlBtn);
-      const idle = label.textContent;
-      const say = (t, ms) => { label.textContent = t; if (ms) setTimeout(() => { label.textContent = idle; }, ms); };
-      dlBtn.addEventListener('click', async () => {
-        if (dlBtn.disabled) return;
-        dlBtn.disabled = true;
-        say('Preparing the file…');
-        try {
-          // The page's own address first, then the names it is published under (index.html as an artifact).
-          let res = null;
-          for (const src of [location.href.split('#')[0], 'index.html', 'Paul_Mnisi_Website.html']) {
-            res = await fetch(src).catch(() => null);
-            if (res && res.ok) break;
-          }
-          if (!res || !res.ok) throw { code: 'unavailable' };
-          const blob = await res.blob();
-          say('Confirm the download…');
-          await downloads.save({ filename: 'Paul_Mnisi_Website.html', data: blob });
-          say('Downloaded', 2400);
-        } catch (err) {
-          const code = err && err.code;
-          if (code === 'declined') say(idle);
-          else if (code === 'rate_limited') say('Try again in a moment', 2400);
-          else { say('Download isn’t available here', 3000); setTimeout(() => { dlBtn.hidden = true; }, 3000); }
-        } finally {
-          dlBtn.disabled = false;
-        }
-      });
-    }).catch(() => {});
-  }
-
   /* Start. On a slow connection this script arrives long after the first screen is up. By then the head of
      the page has let the sections show without their entrance, and may have told the visitor that the menu
      or a page will open when the site is ready. What has been on screen stays as it is, the visitor stays
