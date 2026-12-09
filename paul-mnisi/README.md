@@ -114,8 +114,17 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
 - **The full site** (one page at a time, the menu panel, forms) needs a browser that
   runs scripts: a desktop browser, Chrome on Android, or the hosted address once the
   site is live.
-- **Link previews** in WhatsApp come from the hosted share image, not from the file.
-  See *Share image and address* under Before launch.
+- **Mac.** Double-clicking the file opens the full site in Safari or Chrome; pressing the
+  space bar on it in Finder or Mail shows the same long page as the iPhone.
+- **What travels with it.** The file holds its photographs, fonts, title, description and
+  home-screen icons inside itself, so nothing is lost when it is forwarded on its own.
+- **Link previews** (the picture card under a link) appear in WhatsApp only for a web
+  address: WhatsApp fetches the preview picture from that address and never reads one from
+  a file. A file sent as a Document shows as a file card with its name and size. So the
+  preview needs the hosted page, with `paul-mnisi-share.jpg` (1200 by 630) beside it. The
+  picture is deliberately not stored inside the file: it would sit ahead of the page and
+  hold back the first screen by about two seconds on slow mobile data, for no gain. See
+  *Share image and address* under Before launch.
 
 ## Build
 
