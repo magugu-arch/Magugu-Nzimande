@@ -193,7 +193,7 @@
     partner: ['Partner with Paul · Paul Mnisi', 'Series sponsorship, branded storytelling and live recordings with Paul Mnisi.'],
     gallery: ['Gallery · Paul Mnisi', 'Portraits, conversations and production moments with Paul Mnisi.'],
     press: ['Press and media kit · Paul Mnisi', 'Biographies, facts and portraits of Paul Mnisi.'],
-    contact: ['Contact · Paul Mnisi', 'Get in touch with Paul Mnisi’s team, or find him on Instagram, X, Facebook and YouTube.'],
+    contact: ['Contact · Paul Mnisi', 'Get in touch with Paul Mnisi’s team, or find him on Instagram, X and YouTube.'],
     policies: ['Policies · Paul Mnisi', 'Privacy, cookies, terms and accessibility for the Paul Mnisi website.'],
     notfound: ['Page not found · Paul Mnisi', 'This page could not be found.'],
   };

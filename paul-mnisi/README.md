@@ -47,7 +47,19 @@ seen reopens it where it was left.
 The pages were also run in WebKit, the engine family behind Safari, and in Firefox, at
 phone and desktop widths: every page, the menu, the photo viewer, the forms, and Back and
 Forward. The WebKit run uses WebKit on Linux, which is close to Safari but is not Safari
-itself, so a look on a real iPhone is still worth five minutes before launch.
+itself, so a look on a real iPhone is still worth five minutes before launch. Open the
+hosted address (or the artifact link) in Safari, then in Chrome on an Android phone, and
+check:
+
+1. Home: the gold monogram draws in, the photograph fills the screen, and the bar at the
+   top and the dock at the foot sit clear of the notch and the home indicator.
+2. **Menu** opens and closes, and a page chosen from it opens at its top.
+3. On Stories, the series chips scroll sideways with a finger and the pill follows.
+4. A photo in the Gallery opens full screen, swipes to the next, and closes with Back.
+5. On Book, tapping a field does not zoom the page, and the keyboard does not hide the
+   field being typed in.
+6. On Contact, the Instagram and X links open Paul's profiles (two underscores).
+7. Turn the phone sideways once: nothing runs off the screen.
 
 In a Windows high-contrast theme (or any setting that swaps in the visitor's own colours)
 the glass becomes plain solid surfaces with drawn edges, in those colours. The filter in
@@ -283,10 +295,13 @@ editorial; only what floats above it is rounded.
    with a Cloudflare error. Whether the podcast is still being made could not be confirmed,
    so the copy says where its episodes are without calling it current: "His podcast, House
    of Sankofa, is on YouTube." If it continues, send its current address; if it has ended,
-   it can move to past work as Space and Time did. Facebook still opens a search: no
-   official page could be confirmed. `facebook.com/paulweMvula` is a candidate, but
+   it can move to past work as Space and Time did. There is no Facebook link: no official
+   page could be confirmed, and the earlier link, a Facebook search, showed logged-out
+   desktop visitors an error page (HTTP 400). `facebook.com/paulweMvula` is a candidate, but
    Facebook would not show it without a login, and a web search finds only other people
-   named Mnisi WeMvula. Send the page address.
+   named Mnisi WeMvula. Once Paul sends his page's address, add it beside Instagram and X
+   in the two `socials` lists and the footer's Follow list in `body.html`, and to `sameAs`
+   in `head.html`.
 3. **Schedule.** Radio 2000's Shows page, read on 9 December 2026, lists *The Drive
    Connection* on weekdays from 15:00 to 18:00 with Paul, Lonwabo Miso and Isaac Gampu, and
    no *Space and Time*: Saturday from 12:00 to 15:00 is now another presenter's show. The
@@ -304,9 +319,11 @@ editorial; only what floats above it is rounded.
    Saturdays 12:00 to 15:00 and *Indaba Ye Ngoma* on Sundays 22:00 to 00:00; from
    1 April 2023 (statement of 30 March 2023) he took over the weekday afternoon drive with
    The Drive Connection, 15:00 to 18:00, and kept Space and Time. His profile's "2023"
-   was the year of The Drive Connection, not of his start at the station. The SABC spells
-   the Sunday show *Indaba Ye Ngoma*; the site keeps the profile's *Indaba Yengoma*:
-   confirm which Paul prefers.
+   was the year of The Drive Connection, not of his start at the station. The SABC billed
+   the Sunday show as *Indaba Ye Ngoma*; the site keeps *Indaba Yengoma*, the spelling in
+   Paul's own profile and the standard conjunctive isiZulu form. Radio 2000's site no
+   longer lists the show. If Paul prefers the station's billing, change it in the timeline
+   and the long bio in `body.html`.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
