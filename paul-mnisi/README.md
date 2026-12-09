@@ -270,9 +270,15 @@ editorial; only what floats above it is rounded.
    outside the team sees the draft. Replace them with commissioned or approved photographs
    (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
 2. **Social links.** Instagram and X (`@mnisi_wemvula`) are set. Facebook and YouTube
-   currently open a search. Send the exact page and channel addresses.
+   currently open a search. Send the exact page and channel addresses: a web search on
+   9 December 2026 found no official Facebook page and no House of Sankofa channel.
 3. **Schedule.** Confirm the slots and times for *The Drive Connection* and *Space and
-   Time* with Radio 2000. The on-air light depends on them (`SHOWS` in `app.js`).
+   Time* with Radio 2000. The on-air light depends on them (`SHOWS` in `app.js`). The
+   times match Radio 2000's show pages and the SABC's 2023/24 line-up. Each show's link
+   goes to its own page on radio2000.co.za (`/radio2000/podcasts/the-drive-connection/` and
+   `/space-and-time/`), and the About page's link to the station's Shows page. A web search
+   found these, but they could not be opened from the build machine: click each once. No
+   presenter page for Paul turned up; if Radio 2000 has one, it can replace the Shows link.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
