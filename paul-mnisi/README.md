@@ -274,12 +274,15 @@ editorial; only what floats above it is rounded.
    @Radio2000_ZA"; Radio 2000's own account tags it on The Drive Connection posts). Earlier
    drafts linked one-underscore handles, which are not the profiles found. In Jost the two
    underscores run into one line, so the page spaces them slightly (`.uu` in `styles.css`);
-   copied text is still the exact handle. Facebook and YouTube still
-   open a search. On 9 December 2026 no official Facebook page could be confirmed:
-   `facebook.com/paulweMvula` is a candidate, but Facebook would not show it without a login.
-   The House of Sankofa channel named in an older video description
-   (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer opens as a channel, and
-   `@HouseOfSankofa` does not exist. Send the exact page and channel addresses.
+   copied text is still the exact handle. The YouTube links go to the *House of Sankofa*
+   playlist on The Hustlers Corner SA Podcast channel (nine episodes, one naming Paul; the
+   newest about three years old, as of 9 December 2026). The House of Sankofa channel named
+   in those videos' descriptions (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer
+   opens, and `@HouseOfSankofa` does not exist. The site calls the podcast current ("today",
+   and the *Now* line of the timeline): confirm it is, or send its current address; if it
+   has ended, move it to past work as was done for Space and Time. Facebook still opens a
+   search: no official page could be confirmed. `facebook.com/paulweMvula` is a candidate,
+   but Facebook would not show it without a login. Send the page address.
 3. **Schedule.** Radio 2000's Shows page, read on 9 December 2026, lists *The Drive
    Connection* on weekdays from 15:00 to 18:00 with Paul, Lonwabo Miso and Isaac Gampu, and
    no *Space and Time*: Saturday from 12:00 to 15:00 is now another presenter's show. The

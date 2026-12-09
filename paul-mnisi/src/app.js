@@ -436,6 +436,7 @@
     setMeta('meta[property="og:description"]', 'content', desc);
     setMeta('meta[name="twitter:title"]', 'content', title);
     setMeta('meta[name="twitter:description"]', 'content', desc);
+    refreshShare();
   }
 
   let current = null;
@@ -1194,6 +1195,13 @@
   function shareHref() {
     const url = pageUrl();
     return url ? 'https://wa.me/?text=' + encodeURIComponent(`${document.title} ${url}`) : null;
+  }
+  /* The share links carry the page's title and address, so they are rebuilt each time the page changes:
+     a story is drawn before its title is set, and the footer's link was otherwise fixed at the first page.
+     A long press or "open in new tab" uses the link as it stands, without the click handler below. */
+  function refreshShare() {
+    const href = shareHref();
+    if (href) $$('#share-link, [data-share]').forEach((a) => { a.href = href; });
   }
   function shareLabel() { return navigator.share ? 'Share' : 'Share on WhatsApp'; }
   document.addEventListener('click', (e) => {
