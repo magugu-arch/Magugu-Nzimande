@@ -292,10 +292,15 @@ editorial; only what floats above it is rounded.
    in those videos' descriptions (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer
    opens (other channels open by the same kind of address), `@HouseOfSankofa` does not exist,
    and Vision View's House of Sankofa page (watch.visionview.tv) fails for every visitor
-   with a Cloudflare error. Whether the podcast is still being made could not be confirmed,
-   so the copy says where its episodes are without calling it current: "His podcast, House
-   of Sankofa, is on YouTube." If it continues, send its current address; if it has ended,
-   it can move to past work as Space and Time did. There is no Facebook link: no official
+   with a Cloudflare error. The latest sign of the podcast found is a post of Paul's on X
+   tagged #HouseofSankofa, on 19 September 2024. Whether it is still being made could not be
+   confirmed, so the copy says where its episodes are without calling it current: "His
+   podcast, House of Sankofa, is on YouTube." If it continues, send its current address; if
+   it has ended, it can move to past work as Space and Time did. The copy follows Paul's
+   profile, which says he hosts it. The episodes sit on The Hustlers Corner SA channel, and
+   one episode's title names DJ Sbu beside Paul: if DJ Sbu co-hosts and Paul wants him
+   credited, say "the podcast he hosts with DJ Sbu" in the timeline, both bios and the press
+   facts in `body.html`. There is no Facebook link: no official
    page could be confirmed, and the earlier link, a Facebook search, showed logged-out
    desktop visitors an error page (HTTP 400). `facebook.com/paulweMvula` is a candidate, but
    Facebook would not show it without a login, and a web search finds only other people
