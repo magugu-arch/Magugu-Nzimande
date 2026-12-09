@@ -278,26 +278,35 @@ editorial; only what floats above it is rounded.
    playlist on The Hustlers Corner SA Podcast channel (nine episodes, one naming Paul; the
    newest about three years old, as of 9 December 2026). The House of Sankofa channel named
    in those videos' descriptions (`youtube.com/channel/UCoIYWYAXFQElox2-ahEnCBA`) no longer
-   opens, and `@HouseOfSankofa` does not exist. The site calls the podcast current ("today",
-   and the *Now* line of the timeline): confirm it is, or send its current address; if it
-   has ended, move it to past work as was done for Space and Time. Facebook still opens a
-   search: no official page could be confirmed. `facebook.com/paulweMvula` is a candidate,
-   but Facebook would not show it without a login. Send the page address.
+   opens (other channels open by the same kind of address), `@HouseOfSankofa` does not exist,
+   and Vision View's House of Sankofa page (watch.visionview.tv) fails for every visitor
+   with a Cloudflare error. Whether the podcast is still being made could not be confirmed,
+   so the copy says where its episodes are without calling it current: "His podcast, House
+   of Sankofa, is on YouTube." If it continues, send its current address; if it has ended,
+   it can move to past work as Space and Time did. Facebook still opens a search: no
+   official page could be confirmed. `facebook.com/paulweMvula` is a candidate, but
+   Facebook would not show it without a login, and a web search finds only other people
+   named Mnisi WeMvula. Send the page address.
 3. **Schedule.** Radio 2000's Shows page, read on 9 December 2026, lists *The Drive
    Connection* on weekdays from 15:00 to 18:00 with Paul, Lonwabo Miso and Isaac Gampu, and
    no *Space and Time*: Saturday from 12:00 to 15:00 is now another presenter's show. The
    site therefore gives The Drive Connection as Paul's show, and Space and Time as past
    episodes on Radio 2000's podcast page; the on-air light follows the weekday show only
-   (`SHOWS` in `app.js`). Confirm this with Paul, and put Space and Time back in `SHOWS`
-   (and on its card) if it returns. Each show's link goes to its own page on radio2000.co.za,
+   (`SHOWS` in `app.js`); its podcast feed (below) stops in March 2026 too. Put Space and
+   Time back in `SHOWS` (and on its card) if it returns. Each show's link goes to its own page on radio2000.co.za,
    and the About page's link to his presenter page there ("Meet Paul Mnisi", which lists
    The Drive Connection, Monday to Friday, 15:00 to 18:00); all three were opened and name
    Paul. The presenter page is also in the page's search-engine data (`sameAs` in
-   `head.html`). The timeline dates his Radio 2000 start to 2023 from his profile. Search
-   results point earlier: a 2022 news headline says he was added to the station's line-up
-   that year, and an SABC statement announced his return to the weekend schedule with a
-   Friday evening show. Those pages could not be opened from here, so confirm the year
-   with Paul.
+   `head.html`). Space and Time's last episodes on its podcast feed (omny.fm) date from
+   March 2026; The Drive Connection's run to the day before this check. The timeline
+   follows the SABC's own line-up statements: from 1 April 2022 (statement of 31 March
+   2022) Paul presented *Classic Society* on Fridays 19:00 to 22:00, *Space and Time* on
+   Saturdays 12:00 to 15:00 and *Indaba Ye Ngoma* on Sundays 22:00 to 00:00; from
+   1 April 2023 (statement of 30 March 2023) he took over the weekday afternoon drive with
+   The Drive Connection, 15:00 to 18:00, and kept Space and Time. His profile's "2023"
+   was the year of The Drive Connection, not of his start at the station. The SABC spells
+   the Sunday show *Indaba Ye Ngoma*; the site keeps the profile's *Indaba Yengoma*:
+   confirm which Paul prefers.
 4. **Pukkelpop.** The profile places it in Brussels. The festival is held in Hasselt,
    so the site gives the country (Belgium) only. Confirm the city.
 5. **Spellings.** These names were corrected from the profile: Zim Ngqawana, Pops
