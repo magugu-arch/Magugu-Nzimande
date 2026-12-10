@@ -52,7 +52,7 @@ ErrorDocument 404 /404.php
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-CM26GW3IY8B/mGL1/r8emXfJxQVDY5uf6rYlOjl3m8w=' 'sha256-u7FKNtEuYkUOW/3myoBEeSOlBgHT1bJxyPz4hKb8WCo=' 'sha256-pSzXn633AAJ3Y3sptrhm60AmamoU8o8oEyKgn9C6kT4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-CM26GW3IY8B/mGL1/r8emXfJxQVDY5uf6rYlOjl3m8w=' 'sha256-mqyfR39i4ZL3qvCINU8Ltkv+/bWXaoL1jo8iYweNZAs=' 'sha256-pSzXn633AAJ3Y3sptrhm60AmamoU8o8oEyKgn9C6kT4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   Header always unset X-Powered-By
 
   # Photographs, icons and the manifest are named in the page with a version (?v=...), which changes

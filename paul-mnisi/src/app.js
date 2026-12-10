@@ -271,7 +271,7 @@
     $('#story-root').innerHTML = `
       <header class="wrap page-head" style="padding-bottom:clamp(28px,4vw,48px)">
         <div class="stack" style="max-width:60rem">
-          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
           <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
           <p class="eyebrow ruled"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
@@ -483,6 +483,9 @@
     applyMeta(r);
     // The form pages have no dock, so their footer does not leave room for one (see .site-footer in styles.css).
     root.classList.toggle('no-dock', FORM_PAGES.has(r.page));
+    // On Home itself the footer's way back home has nowhere to go. Without scripts every page is one long
+    // page, and the button takes the visitor back to its top.
+    $('#foot-home').hidden = r.page === 'home';
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     const kept = back ? scrollMemory.get(location.hash) : undefined;
@@ -1179,7 +1182,7 @@
       <h3 class="h3">${title}</h3>
       <p class="muted">${body}</p>
       ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-      <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button></div>`;
+      <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
     form.hidden = true;
     result.hidden = false;
     result.focus({ preventScroll: true });

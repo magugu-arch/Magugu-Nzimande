@@ -31,6 +31,12 @@ Paul is not to be called that any more.
 | **Partner** | The six formats for brands and institutions, and a partnership enquiry form. |
 | **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
 
+**The way home.** Besides the logo in the bar, every page other than Home opens with a **‹ Home**
+link above its title (story pages start their trail with *Home*), ends with a **Back to home**
+button in the footer, and the booking, partnership and contact forms offer **Back to home** once
+an enquiry is sent. The footer button is hidden on Home itself; without scripts it returns to the
+top of the long page.
+
 It works with a keyboard and a screen reader, respects reduced motion and higher
 contrast settings, and prints cleanly. It follows Reduce Transparency too, in browsers
 that pass that setting on to websites (Chrome and Edge do; at the time of writing Safari

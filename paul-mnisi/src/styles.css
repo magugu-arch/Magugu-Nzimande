@@ -743,6 +743,15 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .crumbs li + li::before { content: "/"; margin-right: .4rem; color: var(--brass); }
 .crumbs a { color: var(--ivory-2); text-decoration: none; }
 .crumbs a:hover { color: var(--brass); }
+/* The way back home at the top of every inner page, set in the breadcrumb's type: a chevron and "Home", like the
+   back button at the top left of a phone screen. The tap area is 44px tall; the negative margins keep the line
+   where the type sits, so the label and heading below stay where they were. */
+.back-home { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 44px; margin-block: -12px; padding-right: .75rem; font: var(--w-label) .8125rem/1.4 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--ivory-2); text-decoration: none; }
+.back-home svg { width: 1.25em; height: 1.25em; margin-left: -.2em; flex: none; transition: transform .3s var(--ease-out); }
+.back-home:hover, .back-home:active { color: var(--brass); }
+.back-home:hover svg { transform: translateX(-3px); }
+.back-home:active svg { transform: translateX(-3px); transition-duration: .1s; }
+.hero .back-home { text-shadow: 0 1px 22px rgba(14, 13, 11, .85); }
 .meta-row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .meta-row dt, .credits dt, .facts dt { font: var(--w-label) .8125rem/1.3 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
 .meta-row dd, .credits dd { margin-top: .3rem; color: var(--ivory-2); }
@@ -1077,17 +1086,17 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .signoff { font: 500 clamp(2.5rem, 1.4rem + 4.5vw, 5.6rem)/1 var(--font-display); letter-spacing: -.018em; color: var(--ivory); text-wrap: balance; max-width: 15em; }
 .signoff em { font-style: italic; font-weight: 500; color: var(--brass); }
 .foot-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.foot-actions #share-link { gap: .9em; }
-.foot-actions #share-link > span { margin-right: auto; }
+.foot-actions :is(#share-link, #foot-home) { gap: .9em; }
+.foot-actions :is(#share-link, #foot-home) > span { margin-right: auto; }
 /* On a phone the actions stand as one even column of full-width capsules, each on one line. */
 @media (max-width: 559px) {
   .foot-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .foot-actions .btn { width: 100%; white-space: nowrap; }
-  .foot-actions #share-link { letter-spacing: .12em; padding-left: 1.5em; }
+  .foot-actions :is(#share-link, #foot-home) { letter-spacing: .12em; padding-left: 1.5em; }
 }
 @media (max-width: 389px) {
   .foot-actions .btn { letter-spacing: .12em; gap: 1em; padding-inline: 1.45em 1.2em; }
-  .foot-actions #share-link { letter-spacing: .1em; }
+  .foot-actions :is(#share-link, #foot-home) { letter-spacing: .1em; }
 }
 /* Very narrow layouts: a phone browser zoomed to 200%, or the browser's text set very large (the width is in em,
    so it follows the visitor's text size). Buttons may take two lines, the short rule before a label stands down,
