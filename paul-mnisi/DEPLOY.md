@@ -37,7 +37,7 @@ repository and never where the web server can serve it.
 | Database | None. Form messages go by email; nothing is stored apart from an hour's count per connection for the rate limit, kept in `private/`, with each IP address hashed. |
 | Domain | Paul's own domain, pointed at Hostinger (the plan's free domain, or Hostinger's nameservers for one he has). The site answers on the bare domain; `www.` is sent there. |
 | SSL / HTTPS | Hostinger's free certificate, set up in hPanel > Security > SSL. `.htaccess` sends every `http://` request to `https://` and adds HSTS. |
-| Email | A mailbox on the domain for the site to send from, such as `website@<domain>` (hPanel > Emails). The forms go to whatever addresses Paul chooses (a booking agent, a team inbox). |
+| Email | A mailbox on the domain for the site to send from, such as `website@<domain>` (hPanel > Emails). Booking enquiries go to Paul's own booking address, the one that manages his bookings; the other forms go there too until other addresses are chosen. That address is set only in the private settings file (step 6), never in this public repository. |
 
 ## What the plan cannot do, and what the site does instead
 
@@ -72,9 +72,13 @@ repository and never where the web server can serve it.
    contents with 7-Zip, or upload them in File Manager, and make sure `.htaccess` goes too.
 6. **Write the settings.** In hPanel > Files > File Manager, open `domains/<domain>/` (the folder
    that holds `public_html`). Make a folder named `private` beside `public_html`, not inside it.
-   Upload `paul-mnisi/server-settings.example.php` into it, rename it `paul-mnisi.php`, and fill in:
+   Upload the prepared settings file `paul-mnisi.php` into it (sent privately on 10 December 2026,
+   with Paul's booking address already in `mail_to`; it is kept out of this public repository). Without
+   that file, upload `paul-mnisi/server-settings.example.php`, rename it `paul-mnisi.php` and put Paul's
+   booking address in `mail_to`. Then fill in:
    - `site_url`: `https://<domain>` (or leave it empty while on the temporary address);
-   - `mail_to`: who gets each form;
+   - `mail_to`: who gets each form (in the prepared file, bookings and, for now, every other form go to
+     Paul's booking address);
    - `mail_from` and `smtp.user`: the website mailbox; `smtp.pass`: its password;
    - leave `indexing` at `false` until Paul has approved the site.
 
