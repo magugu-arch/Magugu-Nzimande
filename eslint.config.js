@@ -24,6 +24,8 @@ module.exports = defineConfig([
       '.preview-shots/**',
       // A separate Next.js project with its own ESLint config, dependencies and CI job.
       'soweto-towers/**',
+      // A standalone HTML showcase; its build and check scripts run with plain Node and Playwright.
+      'kwa-sankofa/**',
     ],
   },
   {
