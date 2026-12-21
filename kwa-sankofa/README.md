@@ -7,7 +7,7 @@ account.
 
 | File | What it is |
 | --- | --- |
-| `Kwa-Sankofa-Social-Showcase_V04.html` | The page as one file (970 KB). Every image, the icon and all metadata are embedded. Send it on WhatsApp, email it or open it in any browser. |
+| `Kwa-Sankofa-Social-Showcase_V04.html` | The page as one file (about 1 MB). Every image, the icon and all metadata are embedded. Send it on WhatsApp, email it or open it in any browser. |
 | `site/` | The same page ready to upload: `index.html`, `og-image.jpg` (the link-preview picture) and `.htaccess` (security settings for the folder). |
 | `TESTING.md` | Device and viewer test results. |
 | `src/` | Build scripts, the 11 images from V03 and the YouTube playlist data. |
@@ -20,15 +20,28 @@ account.
 | iPhone and iPad | Tap to preview, or Share → Save to Files. Links open YouTube. |
 | Android | Opens in Chrome, or any browser or HTML viewer. |
 | Computer | Any browser. Print or save as PDF from the browser's print menu. |
+| Claude link | https://claude.ai/artifact/38onPiB4Ay2jUqfm9Eimxs (created 21 December 2026, private until shared from its Share menu on claude.ai). |
 | A web link | Upload `site/` (below). WhatsApp, Facebook, X and LinkedIn then show a preview card with the picture, title and description. |
 
-The page needs no JavaScript. Choosing a header direction and switching
-between phone and wide previews use plain HTML and CSS, so they also work in
-viewers that don't run scripts (WhatsApp on iPhone, the Files app). The only
-script adds a **Play here on this page** button for the YouTube player, and
-only when the page is opened from a web address. Opened as a file, YouTube
-links open the YouTube app or site instead, because YouTube refuses to play
-embedded videos inside a page opened from a file.
+The page needs no JavaScript. Everything that responds to a tap is plain
+HTML and CSS, so it also works in viewers that don't run scripts (WhatsApp on
+iPhone, the Files app):
+
+- the six header directions and the phone/wide preview switch;
+- in each preview: Subscribe or Follow (switches to Subscribed or Following),
+  the tabs (each opens its own panel), Like, and Message (shows a note that
+  the profile is a concept, with a link to the playlist);
+- every tile, Comment and playlist card opens the House of Sankofa playlist
+  on YouTube, and Share opens WhatsApp with the playlist link filled in;
+- the menu, buttons and episode list link to their sections and videos.
+
+Links are plain links, which WhatsApp's viewer, Quick Look and Claude's viewer
+open outside the page. In a normal browser tab, a small script makes links to
+other sites open in a new tab, and, from a web address, adds a **Play here on
+this page** button for the YouTube player. Opened as a file or inside Claude's
+viewer, YouTube opens in the YouTube app or site instead: YouTube refuses to
+play inside a page opened from a file, and Claude's viewer blocks embedded
+players.
 
 ## Hosting it as a link
 
@@ -72,6 +85,8 @@ node src/build.mjs --site-url https://example.com/kwa-sankofa/
 - A 1200 × 630 link-preview picture (`og-image.jpg`, 106 KB), a home-screen
   icon, and complete title, description, Open Graph, X card and schema.org
   metadata.
+- Every button and tab in the previews works, with no JavaScript needed
+  (in V03 they needed scripts, which WhatsApp's iPhone viewer doesn't run).
 - Heavier, darker text, larger tap targets and descriptions for screen
   readers. axe-core finds no WCAG 2.2 AA issues.
 

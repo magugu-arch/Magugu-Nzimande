@@ -97,6 +97,10 @@ const icon = {
 const ext = `${icon.ext}<span class="sr-only"> (opens YouTube)</span>`;
 
 // ---- Mock social profiles -------------------------------------------------
+// Every control in the previews works without JavaScript, so it also works in
+// WhatsApp's viewer: Subscribe, Follow and Like are checkboxes, Message shows a
+// note, tabs are radio buttons that switch panels with sibling selectors (no
+// :has() needed), and every tile, Comment and Share is a real link.
 const NAME = 'Kwa Sankofa · Paul Mnisi';
 const HANDLE = '@kwasankofa';
 const BIO = 'Conversations / Culture / Creativity';
@@ -105,72 +109,112 @@ const samples = [
   'From the listening room', 'Culture in conversation', 'Behind the sound',
   'Discover the archive', 'A closer look', 'Stories worth sharing',
 ];
-const tabs = (list) => `<div class="ptabs">${list.map((t, i) => `<span${i === 0 ? ' class="on"' : ''}>${t}</span>`).join('')}</div>`;
-const thumb = (i) => `<span class="th t${i % 4}"></span>`;
+const PL = esc(playlistUrl);
+const OPEN = '<span class="sr-only">Open the House of Sankofa playlist on YouTube</span>';
+const shareUrl = esc(`https://wa.me/?text=${encodeURIComponent(`${yt.playlist.title} on YouTube: ${playlistUrl}`)}`);
+const toggle = (cls, off, on) =>
+  `<label class="tog ${cls}"><input type="checkbox"><span class="off">${off}</span><span class="on">${on}</span></label>`;
 const bar = (mark, search = true) =>
-  `<div class="pbar">${mark}${search ? '<span class="psearch">Search</span>' : ''}<span class="picons">${icon.search}${icon.menu}</span></div>`;
+  `<div class="pbar" aria-hidden="true">${mark}${search ? '<span class="psearch">Search</span>' : ''}<span class="picons">${icon.search}${icon.menu}</span></div>`;
+const banner = '<span class="pbanner" role="img" aria-label="Kwa Sankofa header, showing the selected direction"></span>';
+const vgrid = (order) => `<div class="vgrid">${order.map((i) => `<a class="vt" href="${PL}"><span class="th t${i % 4}"></span><b>${samples[i]}</b><span>Concept content</span></a>`).join('')}</div>`;
+const sgrid = (order, vertical = false) =>
+  `<div class="sgrid${vertical ? ' vert' : ''}">${order.map((i) => `<a class="sq" href="${PL}"><span class="th t${i % 4}"></span>${OPEN}</a>`).join('')}</div>`;
 const post = (i, meta) => `<div class="post"><div class="post-head"><span class="pav"></span><div><b>${NAME}</b><span>${meta}</span></div></div>` +
-  `<p>${samples[i]}. Explore the music, stories and conversations that connect us.</p>${thumb(i)}` +
-  `<div class="pacts"><span>Like</span><span>Comment</span><span>Share</span></div></div>`;
+  `<p>${samples[i]}. Explore the music, stories and conversations that connect us.</p><a class="pmedia" href="${PL}"><span class="th t${i % 4}"></span>${OPEN}</a>` +
+  `<div class="pacts">${toggle('act', 'Like', 'Liked')}<a class="act" href="${PL}">Comment<span class="sr-only"> on YouTube</span></a><a class="act" href="${shareUrl}">Share<span class="sr-only"> on WhatsApp</span></a></div></div>`;
+const about = `<div class="pabout"><b>About Kwa Sankofa</b><p>Concept brand presence for Paul Mnisi, exploring music and cultural storytelling.</p><a href="${PL}">${esc(yt.playlist.title)} on YouTube</a></div>`;
+const playlistCard = `<a class="plist" href="${PL}"><span class="th t0"></span><span class="plist-text"><b>${esc(yt.playlist.title)}</b><span>${yt.episodes.length} videos · ${esc(yt.playlist.channel.trim())}</span><span class="plink">View full playlist</span></span></a>`;
+const note = (text) => `<p class="pnote">${text}</p>`;
+const pad = (html, title) => `<div class="pbody">${title ? `<b class="psec">${title}</b>` : ''}${html}</div>`;
+const tabset = (id, list) =>
+  `<div class="tabset">${list.map((_, i) => `<input type="radio" name="${id}-tab" id="${id}-t${i}" class="t${i}"${i === 0 ? ' checked' : ''}>`).join('')}` +
+  `<div class="ptabs">${list.map(([n], i) => `<label for="${id}-t${i}" class="l${i}">${n}</label>`).join('')}</div>` +
+  `<div class="panels">${list.map(([, html], i) => `<div class="panel p${i}">${html}</div>`).join('')}</div></div>`;
+const message = (id) =>
+  `<input type="checkbox" id="${id}-msg" class="msg-tog"><div class="btnrow">${toggle('pbtn', 'Follow', 'Following')}<label for="${id}-msg" class="pbtn alt msg">Message</label></div>` +
+  `<p class="msg-note">This is a concept profile, so messages aren't connected. <a href="${PL}">Watch ${esc(yt.playlist.title)} on YouTube</a></p>`;
 
 const channels = [
   {
     id: 'youtube', name: 'YouTube', purpose: 'Channel banner and video library',
-    label: 'YouTube channel concept for Kwa Sankofa · Paul Mnisi: the selected header across the top, the Sankofa bird avatar, a Subscribe button and four featured videos.',
-    screen: `<div class="screen yt">${bar(`<span class="pmark">${icon.yt}YouTube</span>`)}<span class="pbanner"></span>` +
-      `<div class="pprof"><span class="pav"></span><div class="pid"><b>${NAME}</b><span>${HANDLE} · Concept profile</span></div><span class="pbtn">Subscribe</span></div>` +
-      `<p class="pbio">${BIO}<br><span class="plink">Explore the House of Sankofa playlist</span></p>` +
-      tabs(['Home', 'Videos', 'Shorts', 'Playlists', 'About']) +
-      `<div class="pbody"><b class="psec">Featured content</b><div class="vgrid">${[0, 1, 2, 3, 4, 5].map((i) => `<div class="vt">${thumb(i)}<b>${samples[i]}</b><span>Concept content</span></div>`).join('')}</div></div></div>`,
+    screen: `<div class="screen yt">${bar(`<span class="pmark">${icon.yt}YouTube</span>`)}${banner}` +
+      `<div class="pprof"><span class="pav"></span><div class="pid"><b>${NAME}</b><span>${HANDLE} · Concept profile</span></div>${toggle('pbtn', 'Subscribe', 'Subscribed')}</div>` +
+      `<p class="pbio">${BIO}<br><a class="plink" href="${PL}">Explore the House of Sankofa playlist</a></p>` +
+      tabset('youtube', [
+        ['Home', pad(vgrid([0, 1, 2, 3, 4, 5]), 'Featured content')],
+        ['Videos', pad(vgrid([6, 7, 8, 1, 2, 3]), 'Latest')],
+        ['Shorts', sgrid([1, 2, 3, 5, 6, 7], true)],
+        ['Playlists', pad(playlistCard, 'Created playlists')],
+        ['About', pad(about)],
+      ]) + '</div>',
   },
   {
     id: 'linkedin', name: 'LinkedIn', purpose: 'Professional profile and editorial updates',
-    label: 'LinkedIn page concept for Kwa Sankofa · Paul Mnisi: the selected header, the avatar overlapping it, a Follow button and an editorial post with artwork.',
-    screen: `<div class="screen li">${bar(`<span class="pmark">${icon.li}</span>`)}<div class="card"><span class="pbanner"></span>` +
-      `<div class="pprof lift"><span class="pav"></span><span class="pbtn">Follow</span></div>` +
+    screen: `<div class="screen li">${bar(`<span class="pmark">${icon.li}</span>`)}<div class="card">${banner}` +
+      `<div class="pprof lift"><span class="pav"></span>${toggle('pbtn', 'Follow', 'Following')}</div>` +
       `<div class="pprof"><div class="pid"><b>${NAME}</b><span>${BIO} · Concept page</span></div></div>` +
-      `<p class="pbio"><span class="plink">Music and cultural storytelling</span></p>` +
-      tabs(['Home', 'About', 'Posts', 'Media']) + `</div><div class="pfeed">${post(1, 'Concept post')}</div></div>`,
+      `<p class="pbio"><a class="plink" href="${PL}">Music and cultural storytelling</a></p></div>` +
+      tabset('linkedin', [
+        ['Home', post(1, 'Concept post')],
+        ['About', `<div class="card">${pad(about)}</div>`],
+        ['Posts', post(5, 'Concept post') + post(7, 'Concept post')],
+        ['Media', sgrid([1, 2, 3, 0, 2, 1])],
+      ]) + '</div>',
   },
   {
     id: 'instagram', name: 'Instagram', purpose: 'Visual grid and short-form storytelling',
-    label: 'Instagram profile concept for Kwa Sankofa · Paul Mnisi: the avatar, name, Follow and Message buttons, and a three-by-three grid of portrait, guitar and heritage images.',
     screen: `<div class="screen ig">${bar(`<span class="pmark">kwasankofa</span>`, false)}` +
       `<div class="pprof"><span class="pav"></span><div class="pid"><b>${NAME}</b><span>Concept profile</span></div></div>` +
-      `<p class="pbio">${BIO}</p><div class="btnrow"><span class="pbtn">Follow</span><span class="pbtn alt">Message</span></div>` +
-      tabs(['Posts', 'Reels', 'Tagged']) + `<div class="sgrid">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(thumb).join('')}</div></div>`,
+      `<p class="pbio">${BIO}</p>${message('instagram')}` +
+      tabset('instagram', [
+        ['Posts', sgrid([0, 1, 2, 3, 4, 5, 6, 7, 8])],
+        ['Reels', sgrid([1, 3, 2, 5, 7, 6], true)],
+        ['Tagged', note('Photos and videos that tag Kwa Sankofa would appear here.')],
+      ]) + '</div>',
   },
   {
     id: 'x', name: 'X', purpose: 'Conversation and cultural commentary',
-    label: 'X profile concept for Kwa Sankofa · Paul Mnisi in dark mode: the selected header, the avatar overlapping it, a Follow button and a post with artwork.',
-    screen: `<div class="screen xx">${bar(`<span class="pmark">X</span>`)}<span class="pbanner"></span>` +
-      `<div class="pprof lift"><span class="pav"></span><div class="pid"></div><span class="pbtn">Follow</span></div>` +
+    screen: `<div class="screen xx">${bar(`<span class="pmark">X</span>`)}${banner}` +
+      `<div class="pprof lift"><span class="pav"></span><div class="pid"></div>${toggle('pbtn', 'Follow', 'Following')}</div>` +
       `<div class="pprof"><div class="pid"><b>${NAME}</b><span>${HANDLE} · Concept profile</span></div></div>` +
-      `<p class="pbio">${BIO}</p>` + tabs(['Posts', 'Replies', 'Media']) + `<div class="pfeed">${post(4, `${HANDLE} · Concept`)}</div></div>`,
+      `<p class="pbio">${BIO}</p>` +
+      tabset('x', [
+        ['Posts', post(4, `${HANDLE} · Concept`)],
+        ['Replies', post(8, `${HANDLE} · Concept reply`)],
+        ['Media', sgrid([3, 1, 2, 0, 1, 3])],
+      ]) + '</div>',
   },
   {
     id: 'facebook', name: 'Facebook', purpose: 'Community page and content feed',
-    label: 'Facebook page concept for Kwa Sankofa · Paul Mnisi: the selected cover image, the avatar overlapping it, a Follow button and a community post with artwork.',
-    screen: `<div class="screen fb">${bar(`<span class="pmark" lang="en">facebook</span>`)}<div class="card"><span class="pbanner"></span>` +
-      `<div class="pprof lift"><span class="pav"></span><div class="pid"></div><span class="pbtn">Follow</span></div>` +
+    screen: `<div class="screen fb">${bar(`<span class="pmark">facebook</span>`)}<div class="card">${banner}` +
+      `<div class="pprof lift"><span class="pav"></span><div class="pid"></div>${toggle('pbtn', 'Follow', 'Following')}</div>` +
       `<div class="pprof"><div class="pid"><b>${NAME}</b><span>Concept page · Music and culture</span></div></div>` +
-      `<p class="pbio">${BIO}</p>` + tabs(['Posts', 'About', 'Photos', 'Videos']) + `</div><div class="pfeed">${post(2, 'Concept post')}</div></div>`,
+      `<p class="pbio">${BIO}</p></div>` +
+      tabset('facebook', [
+        ['Posts', post(2, 'Concept post')],
+        ['About', `<div class="card">${pad(about)}</div>`],
+        ['Photos', sgrid([1, 3, 2, 0, 3, 1])],
+        ['Videos', `<div class="card">${pad(vgrid([0, 4, 5, 6]))}</div>`],
+      ]) + '</div>',
   },
   {
     id: 'tiktok', name: 'TikTok', purpose: 'Vertical video and discovery',
-    label: 'TikTok profile concept for Kwa Sankofa · Paul Mnisi: a centred avatar, handle, Follow and Message buttons and a grid of six vertical videos.',
     screen: `<div class="screen tt">${bar(`<span class="pmark">TikTok</span>`, false)}` +
       `<div class="center"><span class="pav"></span><b>${HANDLE}</b><span>${NAME} · Concept profile</span></div>` +
-      `<div class="btnrow"><span class="pbtn">Follow</span><span class="pbtn alt">Message</span></div>` +
-      `<p class="pbio">${BIO}</p>` +
-      tabs(['Videos', 'Reposts', 'Liked']) + `<div class="sgrid">${[1, 2, 3, 0, 1, 3].map((i) => thumb(i)).join('')}</div></div>`,
+      `${message('tiktok')}<p class="pbio">${BIO}</p>` +
+      tabset('tiktok', [
+        ['Videos', sgrid([1, 2, 3, 0, 1, 3], true)],
+        ['Reposts', sgrid([3, 0, 2, 1, 3, 2], true)],
+        ['Liked', note("This account's liked videos are private.")],
+      ]) + '</div>',
   },
 ];
 
 const channelHtml = channels.map((c, i) => `
 <article class="channel" id="${c.id}" aria-labelledby="${c.id}-title">
 <div class="channel-head"><p class="eyebrow">${num(i)} / 06</p><h3 id="${c.id}-title">${c.name}</h3><p>${c.purpose}</p></div>
-<div class="device" role="img" aria-label="${esc(c.label)}">${c.screen}</div>
+<div class="device" role="group" aria-label="${c.name} concept profile, interactive preview">${c.screen}</div>
 </article>`).join('');
 
 const directionHtml = directions.map(([name, desc], i) => `
@@ -189,12 +233,19 @@ const episodes = yt.episodes.map((e) => {
   return { ...e, guest: parts[0], topics: parts.slice(1).join(' · ') };
 });
 const episodeHtml = episodes.map((e, i) => `
-<li><a href="${esc(watchUrl(e.id, i + 1))}" target="_blank" rel="noopener"><span class="ep-num">${num(i)}</span><span class="ep-body"><span class="ep-top"><span class="ep-guest">${esc(e.guest)}</span><span class="ep-time"><span class="sr-only">Running time </span><time datetime="${isoDuration(e.duration)}">${e.duration}</time>${ext}</span></span><span class="ep-topics">${esc(e.topics)}</span></span></a></li>`).join('');
+<li><a href="${esc(watchUrl(e.id, i + 1))}"><span class="ep-num">${num(i)}</span><span class="ep-body"><span class="ep-top"><span class="ep-guest">${esc(e.guest)}</span><span class="ep-time"><span class="sr-only">Running time </span><time datetime="${isoDuration(e.duration)}">${e.duration}</time>${ext}</span></span><span class="ep-topics">${esc(e.topics)}</span></span></a></li>`).join('');
 
 const checkedDate = new Date(`${yt.checked}T12:00:00Z`).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-// ---- Script: in-page player only when served over http(s) ---------------------
-const script = `(function(){var p=document.getElementById('player');if(!p||!/^https?:$/.test(location.protocol)||!p.replaceChildren)return;` +
+// ---- Script (optional extras; the page works without it) ---------------------
+// Only when the page is the top-level window (a browser tab, not Claude's
+// viewer or another frame): links to other sites open in a new tab, and over
+// http(s) a "Play here" button can load the YouTube player in the page.
+// Without the script, links are plain links, which WhatsApp's viewer, Quick
+// Look and Claude's viewer all open outside the page.
+const script = `(function(){if(window.top!==window.self)return;` +
+  `document.querySelectorAll('a[href^="https:"]').forEach(function(a){a.target='_blank';a.rel='noopener';});` +
+  `var p=document.getElementById('player');if(!p||!/^https?:$/.test(location.protocol)||!p.replaceChildren)return;` +
   `var row=document.createElement('div');row.className='player-actions';var b=document.createElement('button');b.type='button';b.className='btn btn-gold';b.textContent='Play here on this page';` +
   `b.addEventListener('click',function(){var w=document.createElement('div');w.className='video-wrap';var f=document.createElement('iframe');` +
   `f.src=${JSON.stringify(embedUrl)};f.title='House of Sankofa playlist, YouTube player';` +
@@ -204,6 +255,7 @@ const script = `(function(){var p=document.getElementById('player');if(!p||!/^ht
 // ---- Metadata -------------------------------------------------------------------
 const TITLE = 'Kwa Sankofa · Paul Mnisi | Social identity showcase';
 const DESC = 'A heritage-led identity for Paul Mnisi: concept profiles on six social channels, six header directions and the House of Sankofa playlist on YouTube.';
+const SEARCH = 'A concept social identity showcase for Kwa Sankofa and Paul Mnisi in charcoal, ivory and heritage gold. Mock profiles on YouTube, LinkedIn, Instagram, X, Facebook and TikTok update when you pick one of six header artworks, and their Follow buttons, tabs and tiles work. Ends with a linked list of the House of Sankofa podcast episodes on YouTube. Like a brand guidelines microsite or social media mock-up board.';
 const OG_ALT = 'Kwa Sankofa campaign header for Paul Mnisi in charcoal and heritage gold, with the words Social identity showcase';
 const ogImage = siteUrl ? `${siteUrl}og-image.jpg` : null;
 const ld = {
@@ -232,6 +284,7 @@ const head = [
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
   `<title>${esc(TITLE)}</title>`,
+  `<meta name="claude:search" content="${esc(SEARCH)}">`,
   `<meta name="description" content="${esc(DESC)}">`,
   '<meta name="color-scheme" content="only light">',
   '<meta name="theme-color" content="#171717">',
@@ -272,7 +325,7 @@ const body = `<a class="skip" href="#main">Skip to content</a>
 <h1 id="page-title">Kwa Sankofa, across six social channels</h1>
 <p class="lede">A heritage-led identity for Paul Mnisi in charcoal, ivory and heritage gold, shown as concept profiles on YouTube, LinkedIn, Instagram, X, Facebook and TikTok.</p>
 <p class="concept-tag">Concept only · not connected to any social account</p>
-<div class="cta-row"><a class="btn btn-dark" href="#directions">Choose a header</a><a class="btn btn-line" href="${esc(playlistUrl)}" target="_blank" rel="noopener">Watch on YouTube${ext}</a></div>
+<div class="cta-row"><a class="btn btn-dark" href="#directions">Choose a header</a><a class="btn btn-line" href="${esc(playlistUrl)}">Watch on YouTube${ext}</a></div>
 </div>
 <figure class="hero-art"><span class="art-banner" role="img" aria-label="The selected Kwa Sankofa header artwork"></span><figcaption>Selected header: ${selName}</figcaption></figure>
 </div></section>
@@ -303,11 +356,11 @@ const body = `<a class="skip" href="#main">Skip to content</a>
 <p class="eyebrow">Listen / Watch</p>
 <h2 id="watch-title">${esc(yt.playlist.title)} on YouTube</h2>
 <p class="section-lede">The supplied playlist: ${episodes.length} long-form conversations, published by ${esc(yt.playlist.channel.trim())}. Videos play on YouTube and need an internet connection.</p>
-<div class="player" id="player"><a class="poster" href="${esc(playlistUrl)}" target="_blank" rel="noopener"><span class="poster-art" aria-hidden="true"></span><span class="poster-row"><span class="play" aria-hidden="true">${icon.play}</span><span class="poster-text"><b>Play the playlist on YouTube${ext}</b><span>${episodes.length} episodes · ${esc(yt.playlist.channel.trim())}</span></span></span></a></div>
+<div class="player" id="player"><a class="poster" href="${esc(playlistUrl)}"><span class="poster-art" aria-hidden="true"></span><span class="poster-row"><span class="play" aria-hidden="true">${icon.play}</span><span class="poster-text"><b>Play the playlist on YouTube${ext}</b><span>${episodes.length} episodes · ${esc(yt.playlist.channel.trim())}</span></span></span></a></div>
 <h3 class="sr-only">Episodes</h3>
 <ol class="episodes">${episodeHtml}
 </ol>
-<div class="watch-links"><a class="btn btn-gold" href="${esc(playlistUrl)}" target="_blank" rel="noopener">Open the full playlist${ext}</a><a class="btn btn-line" href="${esc(yt.playlist.channelUrl)}" target="_blank" rel="noopener">${esc(yt.playlist.channel.trim())} channel${ext}</a></div>
+<div class="watch-links"><a class="btn btn-gold" href="${esc(playlistUrl)}">Open the full playlist${ext}</a><a class="btn btn-line" href="${esc(yt.playlist.channelUrl)}">${esc(yt.playlist.channel.trim())} channel${ext}</a></div>
 <p class="checked">Episode titles and running times as listed on YouTube on ${checkedDate}.</p>
 </div></section>
 

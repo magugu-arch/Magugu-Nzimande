@@ -44,7 +44,9 @@ async function blockNetwork(ctx) {
 async function staticChecks(page, where) {
   const r = await page.evaluate(() => {
     const bgSel = '.art-banner,.dir-img,.pbanner,.th,.pav,.poster-art';
-    const els = [...document.querySelectorAll(bgSel)];
+    // Pictures in closed tabs are not drawn until the tab is opened; the link
+    // checks open every tab and check those.
+    const els = [...document.querySelectorAll(bgSel)].filter((e) => !e.closest('.panel') || getComputedStyle(e.closest('.panel')).display !== 'none');
     const missing = els.filter((e) => {
       const s = getComputedStyle(e);
       const r = e.getBoundingClientRect();
@@ -206,7 +208,228 @@ try {
     server.close();
   }
 
-  // 5. Link-preview metadata (WhatsApp, Facebook, X, LinkedIn).
+  // 5. Every link and button, clicked. Requests to other sites get "204 No
+  //    Content", so the browser records where a link goes but stays on the page.
+  const yt = JSON.parse(readFileSync(join(root, 'src', 'youtube.json'), 'utf8'));
+  const LIST = yt.playlist.id;
+  const expected = new Set([
+    `https://www.youtube.com/playlist?list=${LIST}`,
+    yt.playlist.channelUrl,
+    ...yt.episodes.map((e, i) => `https://www.youtube.com/watch?v=${e.id}&list=${LIST}&index=${i + 1}`),
+  ]);
+  const isExpected = (u) => expected.has(u) || /^https:\/\/wa\.me\/\?text=.+/.test(u);
+
+  async function clickLink(page, loc, navs) {
+    const href = await loc.getAttribute('href');
+    await loc.scrollIntoViewIfNeeded();
+    const covered = await loc.evaluate((a) => {
+      const r = a.getClientRects()[0];
+      if (!r || r.width < 1 || r.height < 1) return 'not visible';
+      const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return el && (el === a || a.contains(el)) ? '' : `covered by ${el && el.className}`;
+    });
+    if (covered) return `${href}: ${covered}`;
+    const before = navs.length;
+    await loc.click();
+    for (let i = 0; i < 40 && navs.length === before; i++) await page.waitForTimeout(25);
+    const got = navs[navs.length - 1];
+    if (navs.length === before) return `${href}: no navigation`;
+    if (got !== href) return `${href}: went to ${got}`;
+    return '';
+  }
+
+  async function exerciseAll(page, navs, where) {
+    const problems = [];
+    let linksClicked = 0;
+    // Tabs: open each one, check its panel, click every link in it.
+    const tabsets = page.locator('.tabset');
+    const nTabsets = await tabsets.count();
+    let tabCount = 0;
+    for (let t = 0; t < nTabsets; t++) {
+      const ts = tabsets.nth(t);
+      const labels = ts.locator('.ptabs label');
+      const n = await labels.count();
+      for (let i = 0; i < n; i++) {
+        await labels.nth(i).scrollIntoViewIfNeeded();
+        await labels.nth(i).click();
+        tabCount++;
+        const vis = await ts.evaluate((el, i) => [...el.querySelectorAll(':scope>.panels>.panel')].map((p, j) => (getComputedStyle(p).display !== 'none') === (j === i)).every(Boolean)
+          && el.querySelector(`:scope>input.t${i}`).checked, i);
+        if (!vis) problems.push(`tab ${await labels.nth(i).textContent()} in tabset ${t + 1} did not show its panel`);
+        const links = ts.locator(`.panels>.p${i} a[href]`);
+        for (let k = 0; k < await links.count(); k++) {
+          const err = await clickLink(page, links.nth(k), navs);
+          linksClicked++;
+          if (err) problems.push(err);
+        }
+      }
+      await labels.nth(0).click();
+    }
+    // Message buttons reveal a note with a link.
+    const msgs = page.locator('label.msg');
+    for (let i = 0; i < await msgs.count(); i++) {
+      await msgs.nth(i).scrollIntoViewIfNeeded();
+      await msgs.nth(i).click();
+      const note = msgs.nth(i).locator('xpath=ancestor::div[contains(@class,"screen")]').locator('.msg-note');
+      if (!(await note.isVisible())) problems.push('Message note did not open');
+      const err = await clickLink(page, note.locator('a'), navs);
+      linksClicked++;
+      if (err) problems.push(err);
+      await msgs.nth(i).click();
+      if (await note.isVisible()) problems.push('Message note did not close');
+    }
+    // Every other visible link to another site.
+    const rest = page.locator('a[href^="https:"]:not(.panels a):not(.msg-note a)');
+    for (let i = 0; i < await rest.count(); i++) {
+      const err = await clickLink(page, rest.nth(i), navs);
+      linksClicked++;
+      if (err) problems.push(err);
+    }
+    // Toggles: Subscribe / Follow / Like switch on and back off.
+    const togs = page.locator('label.tog');
+    let togOk = 0;
+    const nTogs = await togs.count();
+    for (let i = 0; i < nTogs; i++) {
+      const tg = togs.nth(i);
+      if (!(await tg.isVisible())) {
+        // Like buttons in panels not open: open the panel first.
+        await tg.evaluate((el) => {
+          const panel = el.closest('.panel');
+          if (!panel) return;
+          const k = [...panel.parentElement.children].indexOf(panel);
+          const ts = panel.closest('.tabset');
+          ts.querySelector(`:scope>.ptabs>.l${k}`).click();
+        });
+      }
+      await tg.scrollIntoViewIfNeeded();
+      const off = (await tg.locator('.off').textContent()).trim();
+      const on = (await tg.locator('.on').textContent()).trim();
+      await tg.click();
+      const a = (await tg.innerText()).trim() === on && (await tg.locator('input').isChecked());
+      await tg.click();
+      const b = (await tg.innerText()).trim() === off && !(await tg.locator('input').isChecked());
+      if (a && b) togOk++; else problems.push(`toggle "${off}" did not switch`);
+    }
+    const allLinks = await page.locator('a[href^="https:"]').count();
+    const wrong = [...new Set(navs)].filter((u) => !isExpected(u));
+    record(where, 'Every tab in the six previews opens its own panel', problems.filter((p) => p.startsWith('tab')).length === 0, `${tabCount} tabs`);
+    record(where, 'Subscribe, Follow and Like switch on and off; Message opens and closes its note', togOk === nTogs && !problems.some((p) => /toggle|Message/.test(p)), `${togOk}/${nTogs} toggles · ${await msgs.count()} Message notes`);
+    record(where, 'Every link to another site is uncovered and goes where it says', problems.filter((p) => p.includes('http')).length === 0 && linksClicked >= allLinks && wrong.length === 0,
+      `${linksClicked} clicks over ${allLinks} links · ${new Set(navs).size} addresses${problems.length ? ` · ${problems.slice(0, 3).join(' ; ')}` : ''}${wrong.length ? ` · unexpected: ${wrong.join(', ')}` : ''}`);
+  }
+
+  async function inPageLinks(page, where) {
+    const anchors = await page.$$eval('a[href^="#"]', (as) => as.map((a) => a.getAttribute('href')));
+    const missing = anchors.filter((h) => h.length > 1).filter(() => false);
+    const bad = [];
+    for (const [i, h] of anchors.entries()) {
+      const exists = await page.evaluate((h) => !!document.getElementById(h.slice(1)), h);
+      if (!exists) { bad.push(`${h} has no target`); continue; }
+      const a = page.locator('a[href^="#"]').nth(i);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+      if (await a.evaluate((el) => el.classList.contains('skip'))) {
+        await a.focus();
+        await page.keyboard.press('Enter');
+      } else {
+        await a.scrollIntoViewIfNeeded();
+        await a.click();
+      }
+      await page.waitForTimeout(60);
+      const top = await page.evaluate((h) => document.getElementById(h.slice(1)).getBoundingClientRect().top, h);
+      if (top < -2 || top > 140) bad.push(`${h} landed at ${Math.round(top)} px`);
+    }
+    record(where, 'Every in-page link (menu, buttons, skip link, back to top) reaches its section', bad.length === 0 && missing.length === 0, bad.length ? bad.join(', ') : `${anchors.length} links`);
+  }
+
+  async function routeOthers(ctx, navs, allowPrefix) {
+    await ctx.route('**/*', (route) => {
+      const u = route.request().url();
+      if (u.startsWith('file:') || u.startsWith('data:') || (allowPrefix && u.startsWith(allowPrefix))) return route.continue();
+      navs.push(u);
+      return route.fulfill({ status: 204, body: '' });
+    });
+  }
+
+  {
+    const where = 'iPhone · WhatsApp document (no JavaScript): links and buttons';
+    const ctx = await browser.newContext({ ...iPhone, javaScriptEnabled: false, reducedMotion: 'reduce' });
+    const navs = [];
+    await routeOthers(ctx, navs);
+    const page = await ctx.newPage();
+    await page.goto(fileUrl);
+    const targets = await page.locator('a[target]').count();
+    record(where, 'Links open as plain links (no new-tab target, which some viewers block)', targets === 0, `${targets} with a target`);
+    await inPageLinks(page, where);
+    await exerciseAll(page, navs, where);
+    await ctx.close();
+  }
+  {
+    const where = 'Android · Chrome opening the file: links and buttons';
+    const ctx = await browser.newContext({ ...pixel, reducedMotion: 'reduce' });
+    const navs = [];
+    // Answer with a small page (an empty 204 answer stops Chrome opening the tab).
+    await ctx.route('**/*', (route) => {
+      const u = route.request().url();
+      if (u.startsWith('file:') || u.startsWith('data:')) return route.continue();
+      navs.push(u);
+      return route.fulfill({ status: 200, contentType: 'text/html', body: '<title>YouTube</title>' });
+    });
+    const page = await ctx.newPage();
+    await page.goto(fileUrl);
+    const t = await page.$$eval('a[href^="https:"]', (as) => as.filter((a) => a.target === '_blank' && a.rel.includes('noopener')).length + '/' + as.length);
+    const [a, b] = t.split('/');
+    record(where, 'In a browser tab, links to other sites open in a new tab', a === b, `${t} links`);
+    let opened = 0;
+    ctx.on('page', () => opened++);
+    await page.locator('.hero .btn-line').click();
+    for (let i = 0; i < 60 && !navs.length; i++) await page.waitForTimeout(25);
+    await page.waitForTimeout(200);
+    const tabs = ctx.pages().map((x) => x.url());
+    record(where, '"Watch on YouTube" opens the playlist in a new tab and keeps the showcase open', opened === 1 && tabs[0] === fileUrl && tabs[1] === `https://www.youtube.com/playlist?list=${LIST}`, `${tabs.length} tabs · ${tabs[1] || 'no new tab'}`);
+    for (const x of ctx.pages().slice(1)) await x.close();
+    await inPageLinks(page, where);
+    await ctx.close();
+  }
+  {
+    // Claude's viewer shows a page inside a sandboxed frame and opens plain
+    // links outside it. Emulate the frame: the page must keep plain links and
+    // must not offer the in-page player (iframes of other sites are refused).
+    const where = 'Inside a sandboxed frame (as in Claude\'s viewer)';
+    const site = readFileSync(FILE);
+    const server = createServer((req, res) => {
+      if (req.url === '/frame') {
+        res.writeHead(200, { 'content-type': 'text/html' });
+        return res.end('<!DOCTYPE html><title>frame</title><iframe id="f" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="/page" style="width:100%;height:900px;border:0"></iframe>');
+      }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      res.end(site);
+    });
+    await new Promise((r) => server.listen(0, '127.0.0.1', r));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const ctx = await browser.newContext({ ...iPhone, reducedMotion: 'reduce' });
+    const navs = [];
+    await routeOthers(ctx, navs, base);
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${base}/frame`);
+    const frame = page.frameLocator('#f');
+    await frame.locator('footer').waitFor();
+    const f = page.frames().find((x) => x.url().endsWith('/page'));
+    const state = await f.evaluate(() => ({ targets: document.querySelectorAll('a[target]').length, player: document.querySelectorAll('.player-actions').length }));
+    record(where, 'Plain links and no in-page player inside a frame', state.targets === 0 && state.player === 0 && errors.length === 0, `${state.targets} targets · ${state.player} player buttons · ${errors.length} errors`);
+    await f.locator('label', { hasText: 'Playlists' }).click();
+    const card = f.locator('.plist');
+    const shown = await card.isVisible();
+    const before = navs.length;
+    await card.click();
+    await page.waitForTimeout(300);
+    record(where, 'Tabs and links respond inside the frame', shown && navs.length > before && navs[navs.length - 1] === `https://www.youtube.com/playlist?list=${LIST}`, navs[navs.length - 1] || 'no request');
+    await ctx.close();
+    server.close();
+  }
+
+  // 6. Link-preview metadata (WhatsApp, Facebook, X, LinkedIn).
   {
     const where = 'WhatsApp · link preview tags';
     const html = readFileSync(FILE, 'utf8');
@@ -220,7 +443,7 @@ try {
     record('Single file', 'Self-contained file size', fileKb < 1024, `${fileKb} KB`);
   }
 
-  // 6. Print / Save as PDF.
+  // 7. Print / Save as PDF.
   {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     await blockNetwork(ctx);

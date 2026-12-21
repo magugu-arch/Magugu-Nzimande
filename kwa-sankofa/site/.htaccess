@@ -5,7 +5,7 @@
 # Rebuild with src/build.mjs after any change to the page: the hashes change.
 <IfModule mod_headers.c>
   Header unset Content-Security-Policy
-  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'sha256-9QZCfZBdV/Ib/9AU40AmIGEoeh1sUzyfIIf1yjt8m8I='; script-src 'sha256-zIgYR0zfY7Jf0mLepA7BbDU2ebHvKJ7GkQrz18+tHwI='; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'sha256-IvopxIrlL8MeewF8KSezjdKAtj12VvQRDsByDwx7t5E='; script-src 'sha256-X/oh9qc3CqEWeuMhzUKNjEwrIyc+HNOIMZ0N6K/6slg='; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 </IfModule>
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
