@@ -22,7 +22,7 @@ Paul is not to be called that any more.
 
 | Page | What it does |
 | --- | --- |
-| **Home** | A cover: the Ripple monogram draws itself above the PAUL MNISI · WE MVULA wordmark, beside Paul's portrait, with an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
+| **Home** | A cover: Paul's signature writes itself beside his portrait, with an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
 | **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
 | **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
@@ -59,7 +59,7 @@ itself, so a look on a real iPhone is still worth five minutes before launch. Op
 hosted address (or the artifact link) in Safari, then in Chrome on an Android phone, and
 check:
 
-1. Home: the gold monogram draws in, the photograph fills the screen, and the bar at the
+1. Home: the signature writes itself, the photograph fills the screen, and the bar at the
    top and the dock at the foot sit clear of the notch and the home indicator.
 2. **Menu** opens and closes, and a page chosen from it opens at its top.
 3. On Stories, the series chips scroll sideways with a finger and the pill follows.
@@ -164,78 +164,74 @@ keep it there, and update it if the site's purpose or look changes.
 
 ## Identity
 
-The site follows the *Paul Mnisi · We Mvula Identity Specification* (v1.0, December
-2026). The specification PDF itself is not stored in this repository.
+The site follows Paul's corporate identity (C.I.) board of December 2026. It replaces the
+earlier *Paul Mnisi · We Mvula* identity on every page. The board itself is not stored in this
+repository; every mark is redrawn as vector artwork in `src/brand.py`, and the signature's
+outlines, traced from the board, are in `src/brand/signature.json`.
 
-- **Logo.** The Ripple monogram (a lowercase p inside the arches of an m, every stroke
-  three parallel lines) is rebuilt in `src/brand.py` from the specification's own
-  geometry, including the crossing where the right arch passes behind the left. The
-  PAUL MNISI / WE MVULA wordmark is the supplied artwork, stored as outlines in
-  `src/brand/wordmark.json`; it is never retyped.
-- **Cuts by size, as specified.** The one-line favicon cut in the top bar and the 32 px
-  icon, the two-line compact cut for the touch icons and for the stamp on the turntable
-  photograph in the home page's music section, and the full three-line cut in the hero,
-  the Music page, the gallery and the 512 px icon. The footer closes with the horizontal
-  lockup exactly as supplied; on phones it switches to the stacked arrangement.
-- **Logo reveal.** On first load the monogram draws itself in 1.4 s, line by line, as the
-  specification describes. With Reduce Motion on, it fades in over 300 ms instead.
-- **Colour.** Night Ink `#0E0D0B`, Ivory `#F2EDE3`, Storm Charcoal `#232323` and
-  Mvula Gold `#C6A15B`, with deep gold `#7A5F2A` for gold type on Ivory.
-- **Type.** **Cormorant Garamond** for headlines and quotes, **Jost** for the name, labels
-  and all reading text. Both are under the SIL Open Font License; the licences are in
-  `src/fonts/`.
-- **Changes made for legibility on a phone.** Reading text is Jost Medium (500), not the
-  specification's Light, and no text is smaller than 13 px. Smaller Cormorant titles use
-  Semibold, and all Cormorant figures are lining. Where the full lockup would make
-  WE MVULA too small to read, the monogram is paired with the wordmark drawn larger.
-- **Stand-firsts.** The sentence or two beneath each page headline is set in Cormorant
-  Garamond Medium, larger, the way a magazine sets the line under a headline. Its emphasis
-  turns to gold italic, as the headlines do. This goes beyond the specification, which gives
-  all reading text to Jost; body text, labels and buttons stay in Jost.
-- **Tracking follows size.** Cormorant headlines tighten as they grow (by 1.8% on the
-  largest). Button capitals are 13 px, tracked a little less than the labels.
+- **The marks, and where each one goes.**
+  - *Primary badge* (woven name between two bead strips): the top bar and the menu in a small
+    cut with flat blocks and bolder stitches, and the foot of every page in full, with its beads.
+  - *Signature*: the Home cover, and the Live Performance banner on the Music page.
+  - *PM monogram*, always on cream as on the board: the app and browser icons, the stamp on the
+    turntable photograph and the tile that closes the gallery grid.
+  - *Round badge*: the footer, standing on the embroidered band.
+- **The cover is the board's Live Performance banner**: the upright border down the left edge,
+  the signature on black, a line of capitals over a row of orange dots, and the bead strip along
+  the foot. On phones and small tablets the border stands down and the portrait goes on top.
+- **The signature writes itself** on first load, stroke after stroke, then the brush line is
+  drawn and the three rays go up. With Reduce Motion on, it fades in over 300 ms instead.
+- **Colour.** Orange `#E75B22`, yellow `#E9A832`, black `#171512`, cream `#F5EBDD`, green
+  `#174A38` and red `#B52B2A`. Orange is for the main action and the italic turn in headlines,
+  yellow for labels, and red and green come in with the beads and the doors on Home. The
+  Culture List stands on the green, and the programme on the cream.
+- **Shades worked from the palette**, only where type or a thin line would be hard to see: burnt
+  orange `#A93C0E` for orange type on cream, and a lighter green `#2C7A5D` for thin green lines
+  on black.
+- **Type.** **Playfair Display Bold** for headlines and quotes, **Montserrat** for everything
+  else: SemiBold for labels, buttons and the sentence under each headline, Medium (500) for
+  long paragraphs, where SemiBold tires the eye. Nothing is smaller than 13 px. Both are under
+  the SIL Open Font License; the licences are in `src/fonts/`.
+- **Patterns.** The kente bead strip, the embroidered zigzag band and the upright border are
+  drawn once in `brand.py` and laid by `styles.css` (`--kente`, `--zigzag`, `--border`). The
+  badge's running stitch edges the buttons and separates sections, and the four-colour bar of
+  the monogram opens every section label.
+- *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
+  caption no longer describes the old monogram.
 - **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
-  text into curly ones (*don’t*, *Paul’s*). In Cormorant, straight marks look like typewriter
+  text into curly ones (*don’t*, *Paul’s*). In Playfair Display, straight marks look like typewriter
   ticks. Attributes and scripts are left as written. Safari also hangs quotation marks
   outside the text edge.
-- The old Mnisi We Mvula badge is retired; the music pages now show the monogram.
-- The back-cover arch pattern runs along the top of the footer, and behind the monogram
-  tile that closes the gallery grid.
 
 ## Glass
 
-The controls float above the page on a layer of glass. The page itself stays square-cut and
-editorial; only what floats above it is rounded.
+The controls that float above the page sit on a layer of dark glass. Their corners are the
+badge's: slightly rounded, like a cloth label.
 
-- **The bar** is a glass capsule held off the edges of the screen. Over the cover it is
+- **The bar** is a strip of glass held off the edges of the screen, with the kente band along its
+  foot. Over the cover it is
   nearly clear. Once the page moves under it, the tint deepens and the content beneath fades
   towards the top edge. That fade replaces the old divider line.
 - **The menu** is a thicker sheet of the same glass that grows down out of the bar, with the
   same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
   throw the menu back up.
-- **The phone dock**, the story and gallery filters, the on-air chip, the outline buttons
-  over photographs and the lightbox controls are glass too. Each has a lit rim, brightest at
-  the top left with a gold catch at the bottom right. The selected filter is a polished
-  ivory lens.
+- **The phone dock**, the story and gallery filters, the on-air chip and the lightbox controls
+  are glass too. Each has a lit rim, brightest at the top left and warming to yellow at the
+  bottom right. The selected filter is solid orange.
 - **Room under the dock.** On phones and tablets the footer ends with extra space, so the
-  closing lockup scrolls clear of the dock. The form pages, which have no dock, keep the
+  closing badge scrolls clear of the dock. The form pages, which have no dock, keep the
   plain footer, and so do screens under 481px tall, where the dock stands down. That rule has to stay after the footer's own padding in `styles.css`; put
-  before it, it does nothing and the dock covers the lockup.
-- **Buttons are clear-glass capsules.** The main action (*Book Paul*, *Enter the stories*, the
-  form buttons) is gold glass: clear glass warmed with a thin wash of gold, a gold rim, gold
-  lettering and gold light pooling at the base, with a gleam that crosses it under the pointer.
-  Every other button is clear glass, almost untinted, with bright top and bottom edges and a
-  soft shadow. Over a photograph it keeps a little tint so the type stays readable.
-- **Light follows the pointer.** A soft highlight moves with the pointer across the glass and
-  gold buttons. On a phone it appears where the finger lands.
-- **Forms.** Fields are recessed wells with rounded corners and a gold glow when in use. The
-  booking choices are glass tiles that light gold when chosen. Labels such as *Monthly* and
-  *Sample* are capsules.
-- **The footer actions** stand as one even column of full-width capsules on a phone, each on
+  before it, it does nothing and the dock covers the badge.
+- **Buttons are cloth labels.** The main action (*Book Paul*, *Enter the stories*, the form
+  buttons) is solid orange with black lettering and a black running stitch; it turns yellow under
+  the pointer. Every other button is dark cloth edged with a cream stitch. Over a photograph it is
+  thin enough to show a little of the picture, blurred, so the type stays readable.
+- **Light follows the pointer.** A soft highlight moves with the pointer across the buttons and
+  the glass. On a phone it appears where the finger lands.
+- **Forms.** Fields are recessed wells with rounded corners and a yellow glow when in use. The
+  booking choices light up when chosen.
+- **The footer actions** stand as one even column of full-width buttons on a phone, each on
   one line (on a very narrow layout, a button may take two).
-- **The seal.** In the footer, the monogram sits in gold inside a lens of clear glass. The lens
-  rests on the gold line where the arch pattern ends and is reflected on the floor below it.
-  The monogram is drawn in its compact cut, which suits that size.
 - Glass becomes solid when Reduce Transparency is on (in the browsers that report it,
   see above), when printing, and in a browser that cannot blur what lies behind the glass
   (Opera Mini and some older Android browsers), where the page's own text would otherwise
@@ -310,7 +306,7 @@ editorial; only what floats above it is rounded.
 2. **Social links.** Paul's handles have two underscores: Instagram `@mnisi__wemvula`
    (profile name "Paul Mnisi", broadcaster bio) and X `@Mnisi__weMvula` (bio "Broadcaster
    @Radio2000_ZA"; Radio 2000's own account tags it on The Drive Connection posts). Earlier
-   drafts linked one-underscore handles, which are not the profiles found. In Jost the two
+   drafts linked one-underscore handles, which are not the profiles found. In Montserrat the two
    underscores run into one line, so the page spaces them slightly (`.uu` in `styles.css`);
    copied text is still the exact handle. The YouTube links go to the *House of Sankofa*
    playlist on The Hustlers Corner SA Podcast channel, DJ Sbu's channel. Its nine episodes,
@@ -366,12 +362,10 @@ editorial; only what floats above it is rounded.
    what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
    formats. Story pages hold sample content until the first episodes exist.
-7. **Identity check.** Ask the identity designer to check the rebuilt monogram, the cuts
-   used at each size, the legibility changes and the Cormorant stand-firsts listed under
-   *Identity*. Ask them to check
-   the glass as well: the capsule buttons (the site's buttons were square-cut until now), the
-   main action in gold glass with gold lettering instead of solid gold, and the glass seal
-   around the monogram in the footer.
+7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
+   here are redrawn from the picture of the board, so compare them with the originals, or swap
+   those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
+   small cuts without beads, the two worked shades, and Montserrat Medium for long paragraphs.
 
 ### Technical steps
 

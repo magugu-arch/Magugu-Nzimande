@@ -20,9 +20,9 @@ Shorthands in the templates:
     {{PIC:key|object-position|flags}}  a <picture> for an image (flags: hi = load first, deco = no alt text)
     {{IMG:key}}                        an image as a data: URI (used for the hero, which must paint first)
     {{I:name}}                         an inline SVG icon
-    {{MARK:cut|class[|reveal]}}        the monogram (cut: full, compact or favicon; see brand.py)
-    {{WORDMARK:class}}                 PAUL MNISI / WE MVULA, the supplied artwork
-    {{LOCKUP:form|class}}              a lockup as supplied (form: primary or horizontal)
+    {{SPRITE}}                         every mark of the C.I. once, hidden (see brand.py)
+    {{MARK:name|class}}                a mark drawn from the sprite: badge, badge-s, mono, mono-m, mono-s or round
+    {{SIGNATURE:class[|reveal]}}       the signature; with reveal it is written in, stroke by stroke
 """
 import base64
 import hashlib
@@ -167,7 +167,7 @@ def smart_quotes(html: str) -> str:
     """Typographer's quotes in the page's text: ’ for apostrophes, “ ” and ‘ ’ for quotes.
 
     Only text between tags changes; attributes, scripts and styles are left as written.
-    The straight marks read as typewriter ticks in Cormorant Garamond."""
+    The straight marks read as typewriter ticks in Playfair Display."""
 
     def fix(text: str) -> str:
         text = re.sub(r"(?<=\w)'(?=\w)", "\u2019", text)             # don't, Paul's
@@ -191,13 +191,13 @@ def smart_quotes(html: str) -> str:
 
 
 def font_faces() -> str:
-    # The identity's two typefaces: Jost (wght 100-900) and Cormorant Garamond
-    # (wght 300-700, roman and italic). Both SIL Open Font License; the licences sit
-    # beside the files in fonts/.
+    # The C.I.'s two typefaces: Playfair Display (wght 400-900, roman and italic) and
+    # Montserrat (wght 100-900), the Latin files as Google Fonts serves them. Both SIL Open
+    # Font License; the licences sit beside the files in fonts/.
     faces = [
-        ("Jost", "jost-var.woff2", "100 900", "normal"),
-        ("Cormorant Garamond", "cormorant-garamond-var.woff2", "300 700", "normal"),
-        ("Cormorant Garamond", "cormorant-garamond-var-italic.woff2", "300 700", "italic"),
+        ("Montserrat", "montserrat-var.woff2", "100 900", "normal"),
+        ("Playfair Display", "playfair-display-var.woff2", "400 900", "normal"),
+        ("Playfair Display", "playfair-display-var-italic.woff2", "400 900", "italic"),
     ]
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
@@ -207,8 +207,13 @@ def font_faces() -> str:
 
 
 def brand_mark(match: re.Match) -> str:
-    cut, cls, *flags = match.group(1).split("|")
-    return brand.mark(cut, cls, reveal="reveal" in flags)
+    name, cls = match.group(1).split("|")
+    return brand.use(name, cls)
+
+
+def brand_signature(match: re.Match) -> str:
+    cls, *flags = match.group(1).split("|")
+    return brand.signature(cls, reveal="reveal" in flags)
 
 
 # The home-screen icons. The single file carries them inside; the hosted page names the files
@@ -229,8 +234,8 @@ def manifest(hosted: bool = False) -> str:
         "description": "Paul Mnisi: South African broadcaster, host and music maker.",
         "start_url": ".",
         "display": "standalone",
-        "background_color": "#0E0D0B",
-        "theme_color": "#0E0D0B",
+        "background_color": "#171512",
+        "theme_color": "#171512",
         "icons": [
             {"src": icon_uri("icon-192.png", hosted), "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
             {"src": icon_uri("icon-512.png", hosted), "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
@@ -284,8 +289,8 @@ def render(hosted: bool) -> str:
     body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1), hosted), body)
     body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)
     body = re.sub(r"\{\{MARK:([^}]+)\}\}", brand_mark, body)
-    body = re.sub(r"\{\{WORDMARK:([^}]+)\}\}", lambda m: brand.wordmark(m.group(1)), body)
-    body = re.sub(r"\{\{LOCKUP:([a-z]+)\|([^}]+)\}\}", lambda m: brand.lockup_inline(m.group(1), m.group(2)), body)
+    body = re.sub(r"\{\{SIGNATURE:([^}]+)\}\}", brand_signature, body)
+    body = body.replace("{{SPRITE}}", brand.sprite())
     # Any image the script shows that the page does not already hold travels as data.
     held = set(re.findall(r'data-k="([^"]+)"', body)) | INLINE
     bundle = {k: image_uri(k, hosted) for k in IMAGES if k not in held}
@@ -302,7 +307,9 @@ def render(hosted: bool) -> str:
         .replace("{{APPLE_ICON}}", icon_uri("apple-touch-icon.png", hosted))
         .replace("{{MANIFEST}}", f"{MANIFEST_FILE}?v={hashlib.sha256(manifest(hosted=True).encode()).hexdigest()[:10]}" if hosted else manifest())
         .replace("{{FONT_FACES}}", font_faces())
-        .replace("{{PATTERN}}", brand.data_uri(brand.pattern_tile("#41361F")))
+        .replace("{{KENTE}}", brand.data_uri(brand.strip()))
+        .replace("{{ZIGZAG}}", brand.data_uri(brand.band()))
+        .replace("{{BORDER}}", brand.data_uri(brand.border()))
         .replace("{{CSS}}", css)
     )
 

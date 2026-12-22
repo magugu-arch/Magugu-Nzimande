@@ -1219,7 +1219,7 @@
     });
   }
 
-  /* Glass and gold catch the light where the pointer is, or where a finger lands. Only two
+  /* Buttons and glass catch the light where the pointer is, or where a finger lands. Only two
      custom properties change; the highlight itself is drawn in CSS. */
   const LIT = '.btn, .menu-btn, .icon-btn, .onair-chip';
   function light(e) {
