@@ -46,7 +46,7 @@ SERVER_FILES = ("index.php", "404.php", "contact.php", "robots.php", "sitemap.ph
 
 # Width, height and description for every photograph. Alt text says what is in the frame.
 IMAGES = {
-    "paul-mnisi-home-hero": (2688, 1520, "Paul Mnisi in a black beret and a black suit, seated in a leather chair in a warmly lit studio, looking into the camera."),
+    "paul-mnisi-home-hero": (2688, 1520, "Paul Mnisi seated in a leather armchair in a warmly lit studio, in a bright green beret, a black neck cord, beaded bracelets and a white T-shirt printed with a blue line drawing of a face with red earrings."),
     "paul-mnisi-about-portrait": (1792, 2240, "Portrait of Paul Mnisi smiling in a red knitted beanie and a black tunic with bright embroidery, against a terracotta backdrop."),
     "paul-mnisi-about-lead": (1792, 2240, "Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall."),
     "paul-mnisi-on-air": (2688, 1520, "Paul Mnisi laughing at a studio microphone, a hand on his headphones, in a patchwork bucket hat and a grey sweatshirt."),

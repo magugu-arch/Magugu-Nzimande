@@ -73,7 +73,7 @@ In a Windows high-contrast theme (or any setting that swaps in the visitor's own
 the glass becomes plain solid surfaces with drawn edges, in those colours. The filter in
 use takes the theme's selection colours, a form field in use gets a solid ring, the logo
 and the small drawn marks take the colour of the text around them, and on a phone the
-cover photograph ends above the logo instead of running behind it. This was checked with
+cover photograph ends above the logo instead of fading out behind it. This was checked with
 a dark and a light theme in Chrome's emulation of that setting, not on a Windows machine.
 
 On a slow connection the first screen is up long before the whole file has arrived: the
@@ -88,12 +88,12 @@ fixed slow speed and with the connection cut part-way, not over a real mobile ne
 Measured on an emulated mid-range phone (processor slowed four times) over slow mobile data
 (1.6 Mbit/s): the bar is up at about 2 seconds, the cover photograph at about 3 and its words
 at about 3.5; the whole 8 MB file takes about 41 seconds, and only then is everything
-running. Over ordinary 4G (9 Mbit/s) the whole file takes about 7.7 seconds. The cover's words
+running. Over ordinary 4G (9 Mbit/s) the whole file takes about 7.9 seconds. The cover's words
 come before its photograph in the file, so they do not wait for the picture to arrive.
 Scrolling stayed at full speed on the slowed processor. The hosted version (see *Hosting*
 under Before launch) costs 0.7 MB to open instead of 8: on the same slow connection the
-whole cover, words and photograph, shows at about 2.3 seconds and the site is running at
-about 3.3; over ordinary 4G, at about 0.7 and 1 second.
+whole cover, words and photograph, shows at about 2.5 seconds and the site is running at
+about 3.5; over ordinary 4G, at about 0.8 and 1 second.
 
 On a phone, a link reached with the keyboard is scrolled clear of the dock at the foot of the
 screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
@@ -251,7 +251,7 @@ editorial; only what floats above it is rounded.
 - **The concept set.** Twenty-seven pictures, made in December 2026 at 2K from photographs
   Paul supplied, so they follow how he looks and dresses: berets and beanies in green, red
   and black, bucket hats and flat caps, embroidered and woven tops, patterned knitwear,
-  bracelets and an ankh pendant. Twenty-six show Paul; the twenty-seventh is an empty theatre
+  bracelets, an ankh pendant and a printed T-shirt. Twenty-six show Paul; the twenty-seventh is an empty theatre
   stage. They replace the earlier set of fifteen, under the same file names where a picture
   took over an existing place. Each is kept at the size it was made at (2688 × 1520;
   1792 × 2240 for the portraits; 1520 × 2688 for the vertical promo), so it stays sharp on
@@ -265,8 +265,11 @@ editorial; only what floats above it is rounded.
   repeated, is missing from the gallery, or is on no page.
 - **Link preview.** `paul-mnisi-share.jpg` is made from `paul-mnisi-culture-connector`: Paul in
   a green beret and a woven kente shirt. Rebuild it with `make_assets.mjs` if that picture changes.
-- **Phones.** The home cover uses the same landscape portrait on every screen, cropped to Paul
-  on a phone so the monogram sits on his black shirt and jacket.
+- **The home cover.** Paul wears what he wore in one of his own photographs: the green beret,
+  the white T-shirt with its printed line drawing, the neck cord and three bracelets. The
+  shades in `styles.css` (`.hero-home .hero-shade`) stop short of the print and the beads. On
+  phones and tablets the picture is cropped from the beret to the bracelets and the words start
+  below the T-shirt, so nothing sits on the print (`--pic` sets the picture's height).
 - **Crops follow the faces.** Each placement's focal point (in `body.html`, and `pos` in
   `STORIES` and `GALLERY` in `app.js`) is set to where Paul is in that picture. The photo viewer
   opens from the same crop. Recheck them if a photograph is replaced with one framed differently.

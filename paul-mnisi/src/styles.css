@@ -449,25 +449,27 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 @media (min-width: 900px) {
   .hero-home { align-items: center; }
   .hero-home .hero-media { left: 44%; }
-  .hero-home .hero-media img { object-position: 72% 30%; }
-  .hero-home .hero-shade { background: linear-gradient(270deg, rgba(14, 13, 11, .62) 0, rgba(14, 13, 11, .5) 84px, rgba(14, 13, 11, 0) 190px), linear-gradient(90deg, var(--ink) 44%, rgba(14, 13, 11, .6) 50%, rgba(14, 13, 11, 0) 62%), linear-gradient(180deg, rgba(14, 13, 11, .7) 0, rgba(14, 13, 11, 0) 190px), linear-gradient(0deg, var(--ink) 0%, rgba(14, 13, 11, 0) 26%); }
+  .hero-home .hero-media img { object-position: 74% 30%; }
+  /* The shades stop short of what he is wearing: the beads at the left edge and the print down to its hem stay clear. */
+  .hero-home .hero-shade { background: linear-gradient(270deg, rgba(14, 13, 11, .74) 0, rgba(14, 13, 11, .68) 88px, rgba(14, 13, 11, 0) 190px), linear-gradient(90deg, var(--ink) 44%, rgba(14, 13, 11, .5) 48%, rgba(14, 13, 11, 0) 56%), linear-gradient(180deg, rgba(14, 13, 11, .7) 0, rgba(14, 13, 11, 0) 190px), linear-gradient(0deg, var(--ink) 0%, rgba(14, 13, 11, 0) 12%); }
   .hero-home .hero-copy.wrap { width: 50%; max-width: none; margin: 0; padding-top: calc(var(--nav-h) + 40px); padding-bottom: 56px; }
   .hero-home .btn { min-width: 16.5rem; }
 }
 @media (max-width: 899px) {
-  .hero-home .hero-media { bottom: 40%; }
-  /* The landscape portrait, cropped to Paul: the monogram then sits on his black suit. */
-  .hero-home .hero-media img { object-position: 78% 0%; }
-  .hero-home .hero-shade { background: linear-gradient(180deg, rgba(14, 13, 11, .72) 0, rgba(14, 13, 11, 0) 150px), linear-gradient(0deg, var(--ink) 0%, var(--ink) 44%, rgba(14, 13, 11, .84) 56%, rgba(14, 13, 11, 0) 73%); }
-  .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--nav-h) + 28vh); padding-bottom: 40px; }
-  .hero-home .hero-copy .stack { --s: 1.2rem; }
-  .hero-brand { gap: clamp(16px, 2.4vh, 26px); }
-  .hero-brand .pm-mark { width: clamp(176px, 26vh, 260px); }
+  /* The photograph takes the top of the screen, cropped to Paul from the beret to the beads on his wrist, and fades in
+     from the ink under the top bar. The words start below the T-shirt, so nothing sits on its print. */
+  .hero-home { --pic: max(54vh, 340px); }
+  @supports (height: 1svh) { .hero-home { --pic: max(54svh, 340px); } }
+  .hero-home .hero-media { top: 34px; bottom: auto; height: var(--pic); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 48px); mask-image: linear-gradient(180deg, transparent 0, #000 48px); }
+  .hero-home .hero-media img { object-position: 74% 0%; }
+  .hero-home .hero-shade { background: linear-gradient(180deg, rgba(14, 13, 11, .72) 0, rgba(14, 13, 11, 0) 110px), linear-gradient(180deg, rgba(14, 13, 11, 0) calc(34px + var(--pic) * .82), rgba(14, 13, 11, .8) calc(34px + var(--pic) * .95), var(--ink) calc(34px + var(--pic))); }
+  .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(34px + var(--pic) * .95); padding-bottom: 32px; }
+  .hero-home .hero-copy .stack { --s: 1rem; }
+  .hero-brand { gap: 16px; }
+  .hero-brand .pm-mark { width: clamp(160px, 18vh, 210px); }
   .hero-home .rail, .hero-home .scroll-cue { display: none; }
 }
 @media (max-width: 719px) {
-  /* A little headroom under the top bar; the photograph fades in from the ink above it. */
-  .hero-home .hero-media { top: 20px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 56px); mask-image: linear-gradient(180deg, transparent 0, #000 56px); }
   /* On a phone the chip earns its place in the cover only while Paul is on air. */
   .hero-home .onair-chip:not(.is-live) { display: none; }
 }
@@ -1287,11 +1289,11 @@ html:not(.js) .topbar { --edge: 1; }
   .pm-lockup .mk { stroke: currentColor; }
   .foot-brand .lk-s .pm-wordmark, .principles svg, .menu-list a svg { color: inherit; }
 }
-/* On a phone the logo sits over the foot of the cover photograph, on a shade of ink that fades the photograph out.
+/* On a phone the logo starts at the foot of the cover photograph, on a shade of ink that fades the photograph out.
    That shade is a gradient, so it goes, and the logo would be left on the bare photograph in whatever colour the
    visitor's theme gives it. The photograph stops above the logo instead. */
 @media (forced-colors: active) and (max-width: 899px) {
-  .hero-home .hero-media { top: 0; bottom: auto; height: calc(var(--nav-h) + 28vh - 16px); -webkit-mask-image: none; mask-image: none; }
+  .hero-home .hero-media { height: calc(var(--pic) * .95 - 16px); -webkit-mask-image: none; mask-image: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
