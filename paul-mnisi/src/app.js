@@ -1232,6 +1232,62 @@
   document.addEventListener('pointerdown', light, { passive: true });
   if (matchMedia('(hover: hover)').matches) document.addEventListener('pointermove', light, { passive: true });
 
+  /* LENS. The edge of thick glass bends what is behind it. For each pane this draws a map of that bend, the size
+     of the pane, with a rounded lip where the picture behind is drawn inwards, and hands it to the browser as an
+     SVG filter on the pane's backdrop. Only Chrome and Edge can filter a backdrop this way (others accept the line
+     and then draw nothing, so it asks which browser this is), and only a computer has the power to spare: phones,
+     Safari and Firefox keep the glass as styles.css draws it. */
+  const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+  const plainGlass = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (hover: none), (max-width: 899px)');
+  if (brands.some((b) => b.brand === 'Chromium') && 'ResizeObserver' in window) {
+    const BENT = { '.topbar-inner': [22, 34, 3], '.hero .onair-chip, .hero .btn-line': [14, 22, 2], '.pillar-copy, .player-note': [26, 44, 9], '.doors .door': [30, 52, 7] };
+    const NS = 'http://www.w3.org/2000/svg';
+    const make = (tag, at, into) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); into.append(n); return n; };
+    const defs = make('svg', { class: 'ci-sprite', 'aria-hidden': 'true', focusable: 'false' }, document.body);
+    const maps = new Map(); // size -> the picture of the bend, so panes of one size share it
+    const bendMap = (w, h, r, lip) => {
+      const key = [w, h, r, lip].join();
+      if (maps.has(key)) return maps.get(key);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); const img = g.createImageData(w, h); const px = img.data;
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+        // Distance in from the rounded edge, and the direction of the nearest point on it.
+        const ax = x + .5 - w / 2; const ay = y + .5 - h / 2;
+        const qx = Math.abs(ax) - (w / 2 - r); const qy = Math.abs(ay) - (h / 2 - r);
+        let nx = 0; let ny = 0; let d;
+        if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); d = r - l; nx = qx / l; ny = qy / l; } else if (qx > qy) { d = r - qx; nx = 1; } else { d = r - qy; ny = 1; }
+        const t = clamp(1 - d / lip, 0, 1); const f = d < 0 ? 0 : t * t * t;
+        px[i] = 128 - nx * Math.sign(ax) * f * 127; px[i + 1] = 128 - ny * Math.sign(ay) * f * 127; px[i + 2] = 128; px[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+      const url = c.toDataURL();
+      maps.set(key, url);
+      return url;
+    };
+    const panes = new Map(); let n = 0;
+    const bend = (el) => {
+      const p = panes.get(el); const w = Math.round(el.offsetWidth); const h = Math.round(el.offsetHeight);
+      if (plainGlass.matches || !w || !h) { el.style.backdropFilter = ''; p.size = ''; return; }
+      if (p.size === `${w}x${h}`) return;
+      p.size = `${w}x${h}`;
+      const [lip, pull, blur] = p.how;
+      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      if (!p.filter) {
+        p.id = `lens-${n += 1}`;
+        p.filter = make('filter', { id: p.id, 'color-interpolation-filters': 'sRGB', filterUnits: 'userSpaceOnUse', x: 0, y: 0 }, defs);
+        p.image = make('feImage', { x: 0, y: 0, result: 'bend', preserveAspectRatio: 'none' }, p.filter);
+        make('feDisplacementMap', { in: 'SourceGraphic', in2: 'bend', scale: pull, xChannelSelector: 'R', yChannelSelector: 'G' }, p.filter);
+      }
+      for (const part of [p.filter, p.image]) { part.setAttribute('width', w); part.setAttribute('height', h); }
+      p.image.setAttribute('href', bendMap(w, h, Math.round(r), Math.min(lip, h / 2)));
+      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(190%)${lip > 25 && el.matches('.pillar-copy, .player-note') ? ' brightness(.7)' : ''}`;
+    };
+    const watch = new ResizeObserver((list) => list.forEach((e) => bend(e.target)));
+    const lens = () => { for (const sel in BENT) $$(sel).forEach((el) => { if (!panes.has(el)) { panes.set(el, { how: BENT[sel], size: '' }); watch.observe(el); } }); };
+    plainGlass.addEventListener('change', () => panes.forEach((p, el) => { p.size = ''; bend(el); }));
+    ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(lens);
+  }
+
   /* Copy buttons: immediate status feedback, with a select-the-text fallback. */
   const copyRest = new WeakMap(); // button -> its resting label and the timer that brings it back
   document.addEventListener('click', (e) => {

@@ -169,16 +169,22 @@ earlier *Paul Mnisi · We Mvula* identity on every page. The board itself is not
 repository; every mark is redrawn as vector artwork in `src/brand.py`, and the signature's
 outlines, traced from the board, are in `src/brand/signature.json`.
 
-- **The idea: black cloth, cream type, one orange thread.** The board is rich in colour and
-  pattern, so the page carries it by holding back. Black, cream and open space do the work.
-  Orange is for the main button, the turn of phrase in a page title, and the page you are on.
-  Before adding a colour or a pattern anywhere else, take one away.
-- **The beads appear in three places only**: a thin line along the foot of the Home cover, the
-  Live Performance banner on the Music page, and the badge that closes every page.
+- **The idea: Paul's stage backdrop.** The page is the black cloth. The beadwork hangs down its
+  left side, the board's colours fall across it as stage light, and panes of coloured glass stand
+  in that light. Colour comes from the beads, the light and the glass. The cloth stays black, the
+  type stays cream and there is open space between, so each colour has room.
+- **The beadwork down the left** is on every page, as on the board's invitation, poster and stage
+  backdrop: a kente check, stitched diamonds, and an ochre and an orange zigzag. It is part of
+  the page and scrolls with it, passing under the glass bar. `--beads` in `styles.css` sets its
+  width: 88 px on a wide screen, 22 px on a phone, where a slimmer cut is drawn.
+- **Beads elsewhere, sparingly**: the line along the foot of the Home cover, the ribbon behind
+  the three doors, the Live Performance banner on the Music page, and the badge.
+- **Stage light.** Two soft lamps to a section, from the board's orange, ochre, green and red
+  (`.lit` and its variants on Home, one pair for each inner page). They never move.
 - **The marks, and where each one goes.**
   - *Primary badge* (the woven name between two bead strips): the foot of every page, in full,
     with the page to itself.
-  - *Its lettering alone*, in cream: the top bar and the menu.
+  - *The same badge, small*, with fewer and larger beads: the top bar and the menu.
   - *Signature*: the Home cover, and the Live Performance banner on the Music page.
   - *PM monogram*: the tile that closes the gallery grid; its letters alone, on black, for the
     app and browser icons.
@@ -187,9 +193,11 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 - **The signature writes itself** on first load, stroke after stroke, then the brush line is
   drawn and the three rays go up. With Reduce Motion on, it fades in over 300 ms instead.
 - **Colour.** Orange `#E75B22`, yellow `#E9A832`, black `#171512`, cream `#F5EBDD`, green
-  `#174A38` and red `#B52B2A`. Yellow, red and green stay in the beads, with two exceptions: the
-  Culture List stands on the green, and the on-air light is a brighter red. The programme and the
-  liner notes stand on the cream.
+  `#174A38` and red `#B52B2A`. Orange is the main button and the turn of phrase in a page
+  title; ochre is the turn of phrase in a section, the small numerals and *Book Paul* in the bar.
+  The Culture List stands on the green, and the programme and the liner notes on the cream. As
+  light and in glass, green and red are lifted a little (`--o`, `--y`, `--g`, `--r`), because
+  light on black reads darker than ink.
 - **Shades worked from the palette**, only where type or a thin line would be hard to see: burnt
   orange `#A93C0E` for orange on cream, a brighter orange for links under the pointer and the
   keyboard focus ring, and quieter creams for labels and long text on black.
@@ -198,9 +206,10 @@ outlines, traced from the board, are in `src/brand/signature.json`.
   for labels and buttons, Medium (500) for reading. Nothing is lighter than 500 or smaller than
   13 px. Capitals are kept for the small line above a headline, the departures board and the
   banner. Both faces are under the SIL Open Font License; the licences are in `src/fonts/`.
-- **Lines.** Sections, lists and tables are separated by hairlines and space, not boxes.
-- **Patterns.** The kente bead strip and the upright border are drawn once in `brand.py` and laid
-  by `styles.css` (`--kente`, `--border`).
+- **Lines.** Lists and tables are separated by hairlines and space, not boxes. A hairline starts
+  with a short length of one of the four colours.
+- **Patterns.** The kente bead strip and the hanging beadwork are drawn once in `brand.py` and laid
+  by `styles.css` (`--kente`, `--hanging`, `--hanging-slim`).
 - *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
   caption no longer describes the old monogram.
 - **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
@@ -210,8 +219,18 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 ## Glass
 
-The controls that float above the page sit on a layer of dark glass with fully rounded ends.
+One material throughout, in the manner of Apple's Liquid Glass: clear dark glass with one C.I.
+colour in it. It blurs and brightens what lies behind it, catches light along its rim, and glows
+faintly inside its lower edge.
 
+- **Coloured panes** hold the on-air cards, the three doors, the press biographies, the current
+  work and the events. Side by side they run orange, ochre, green; the show that is on air turns red.
+  `--tint` sets a pane's colour and `--deep` how dark the glass is behind the words.
+- **Captions on photographs** are glass plates set inside the picture, so the picture shows
+  through them.
+- **The bend at the edge.** In Chrome and Edge on a computer, the rim also refracts what is
+  behind it, as thick glass does (*LENS* in `app.js`). Other browsers and phones have the same
+  glass without the bend. In a scrolling test the typical frame took no longer with it than without.
 - **The bar** is a strip of glass held off the edges of the screen. Over the cover it is
   nearly clear. Once the page moves under it, the tint deepens and the content beneath fades
   towards the top edge. That fade replaces the old divider line.
@@ -219,16 +238,16 @@ The controls that float above the page sit on a layer of dark glass with fully r
   same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
   throw the menu back up.
 - **The phone dock**, the story and gallery filters, the on-air chip and the lightbox controls
-  are glass too. Each has a fine lit rim, brightest at the top left. The selected filter is solid
-  cream.
+  are glass too. Each has a fine lit rim, brightest at the top left. The selected filter is
+  ochre glass.
 - **Room under the dock.** On phones and tablets the footer ends with extra space, so the
   closing badge scrolls clear of the dock. The form pages, which have no dock, keep the
   plain footer, and so do screens under 481px tall, where the dock stands down. That rule has to stay after the footer's own padding in `styles.css`; put
   before it, it does nothing and the dock covers the badge.
 - **Buttons.** One shape: a capsule in sentence case. The main action (*Enter the stories*, *Book
-  Paul* in the menu and the footer, the form buttons) is solid orange with black lettering. Every
-  other button is a cream outline that fills with cream under the pointer. *Book Paul* in the top
-  bar is solid cream, so orange is not on every screen.
+  Paul* in the menu and the footer, the form buttons) is orange glass with black lettering. Every
+  other button is clear glass. *Book Paul* in the top bar is ochre glass, so orange is not on
+  every screen.
 - **Light follows the pointer.** A soft highlight moves with the pointer across the buttons and
   the glass. On a phone it appears where the finger lands.
 - **Forms.** Fields are recessed wells with rounded corners and a cream edge when in use. The
@@ -368,7 +387,7 @@ The controls that float above the page sit on a layer of dark glass with fully r
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap
    those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
-   small cuts without beads, the two worked shades, and Montserrat Medium for long paragraphs.
+   small cuts, the shades worked from the palette, and Montserrat Medium for long paragraphs.
 
 ### Technical steps
 
