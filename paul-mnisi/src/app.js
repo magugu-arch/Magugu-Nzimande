@@ -531,6 +531,7 @@
     firstRender = false;
     hereKey = location.hash;
     parallax.scan();
+    tone.watch();
     observeReveals();
     onScroll();
   }
@@ -601,6 +602,34 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+
+  /* The bar and the dock take their tone from the section passing under them: light glass over the light sections,
+     smoked glass over the dark ones and over photographs (.on-light in styles.css). Each watches one line across the
+     window, through its own middle, and goes by the innermost coloured section on that line. */
+  const tone = (() => {
+    const FIELDS = '.f-cream, .f-orange, .f-ochre, .f-ink, .f-green, .f-wine, .scene, .hero, .foot-sky, .site-footer';
+    const LIGHT = '.f-cream, .f-orange, .f-ochre';
+    const lines = [topbar && $('.topbar-inner', topbar), dock].filter(Boolean).map((el) => ({ el, on: new Set(), io: null, at: -1 }));
+    const middle = (l) => (l.el === dock ? innerHeight - 10 - dock.offsetHeight / 2 : l.el.getBoundingClientRect().top + l.el.offsetHeight / 2);
+    function set(l) {
+      let top = null;
+      l.on.forEach((el) => { if (el.isConnected && (!top || top.contains(el) || (top.compareDocumentPosition(el) & 4 && !el.contains(top)))) top = el; });
+      l.el.classList.toggle('on-light', !!top && top.matches(LIGHT));
+    }
+    function watch() {
+      if (!('IntersectionObserver' in window)) return;
+      lines.forEach((l) => {
+        if (l.io) l.io.disconnect();
+        l.on.clear();
+        const y = Math.round(clamp(middle(l), 1, innerHeight - 2));
+        l.io = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? l.on.add(e.target) : l.on.delete(e.target))); set(l); }, { rootMargin: `${-y}px 0px ${-(innerHeight - y - 1)}px 0px` });
+        $$(FIELDS, $('#main')).concat($$('.site-footer, .foot-sky')).forEach((el) => l.io.observe(el));
+      });
+    }
+    let wait = 0;
+    window.addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(watch, 150); }, { passive: true });
+    return { watch };
+  })();
 
   /* Image parallax. Each framed photo is drawn a little larger than its frame and
      shifted against the scroll, so it moves slower than the page around it. The
@@ -1240,8 +1269,9 @@
   const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
   const plainGlass = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (hover: none), (max-width: 999px)');
   if (brands.some((b) => b.brand === 'Chromium') && 'ResizeObserver' in window) {
-    // For each kind of pane: how wide its lip is, how far it bends, how much it blurs, and how much it dims what is behind.
-    const BENT = { '.topbar-inner': [22, 34, 7, .7], '.hero .onair-chip, .hero .btn-line': [14, 22, 3, .9], '.pillar-copy, .player-note': [28, 48, 9, .5], '.onair-grid .show': [32, 56, 10, .7], '.doors .door': [32, 60, 9, .5] };
+    // For each kind of pane: how wide its lip is, how far it bends, and how much it blurs. How far it turns down
+    // what is behind it is --dim in styles.css.
+    const BENT = { '.topbar-inner': [22, 34, 12], '.hero .onair-chip, .hero .btn-line': [14, 22, 7], '.pillar-copy, .player-note': [28, 48, 13], '.onair-grid .show': [32, 56, 13], '.doors .door': [32, 60, 9] };
     const NS = 'http://www.w3.org/2000/svg';
     const make = (tag, at, into) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); into.append(n); return n; };
     const defs = make('svg', { class: 'ci-sprite', 'aria-hidden': 'true', focusable: 'false' }, document.body);
@@ -1272,8 +1302,7 @@
       if (p.size === `${w}x${h}`) return;
       p.size = `${w}x${h}`;
       const style = getComputedStyle(el);
-      const [lip, pull, blur, shade] = p.how;
-      const dim = style.getPropertyValue('--dim').trim() === '1' ? 1 : shade; // the ochre pane has dark words, so it stays bright
+      const [lip, pull, blur] = p.how;
       const r = Math.min(parseFloat(style.borderTopLeftRadius) || 0, w / 2, h / 2);
       if (!p.filter) {
         p.id = `lens-${n += 1}`;
@@ -1283,7 +1312,7 @@
       }
       for (const part of [p.filter, p.image]) { part.setAttribute('width', w); part.setAttribute('height', h); }
       p.image.setAttribute('href', bendMap(w, h, Math.round(r), Math.min(lip, h / 2)));
-      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(185%) brightness(${dim})`;
+      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(var(--rich, 200%)) brightness(var(--dim, .8))`;
     };
     const watch = new ResizeObserver((list) => list.forEach((e) => bend(e.target)));
     const lens = () => { for (const sel in BENT) $$(sel).forEach((el) => { if (!panes.has(el)) { panes.set(el, { how: BENT[sel], size: '' }); watch.observe(el); } }); };

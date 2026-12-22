@@ -192,10 +192,10 @@ def smart_quotes(html: str) -> str:
 
 
 def font_faces() -> str:
-    # Playfair for headlines (weight 600, optical sizes 16 to 96, roman and italic) and PM Text for everything
+    # Playfair for headlines (weight 550, optical sizes 14 to 34, roman and italic) and Figtree for everything
     # else (weights 500 to 800). Both SIL Open Font License, trimmed to the characters the site uses; see fonts/README.txt.
     faces = [
-        ("PM Text", "pm-text-var.woff2", "500 800", "normal"),
+        ("Figtree", "figtree-var.woff2", "500 800", "normal"),
         ("Playfair", "playfair-var.woff2", "400 900", "normal"),
         ("Playfair", "playfair-var-italic.woff2", "400 900", "italic"),
     ]

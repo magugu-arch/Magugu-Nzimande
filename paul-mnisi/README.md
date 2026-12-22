@@ -5,7 +5,7 @@ and DJ, presenter of *The Drive Connection* on Radio 2000. Positioned as **The
 Culture Connector**: the stories that shaped South African culture, and the people
 making what comes next.
 
-This replaces the earlier site. The old "RudeBoy Paul" name is gone everywhere,
+This replaces the earlier site. The old stage name is gone everywhere,
 including the page copy, metadata, structured data, file names and image alt text.
 Paul is not to be called that any more.
 
@@ -171,8 +171,8 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 - **The idea: the board's own colours, whole.** Each section stands on one flat colour from edge to
   edge: ink, cream, orange, ochre, green or wine (the C.I. red in shade, `#982221`). A page opens on
-  its own colour: Stories wine, Music orange, About and Partner green, Events ochre, Book wine. One
-  colour at a time, with open space around the words, is what keeps it calm. Glass is used only where
+  its own colour: Stories wine, Music orange, About and Partner green, Events ochre, Book wine. A soft
+  light falls across each from one corner (`--glow`), so a large field never looks flat. One colour at a time, with open space around the words, is what keeps it calm. Glass is used only where
   there is a photograph behind it.
 - **How a section takes its colour.** Put `f-ink`, `f-cream`, `f-orange`, `f-ochre`, `f-green` or
   `f-wine` on it. The class sets every colour inside it: headline, text, label, the turn of phrase,
@@ -202,15 +202,17 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 - **Shades worked from the palette**, only where type would be hard to read in the flat colour: burnt
   orange `#A93C0E` for labels on cream, a paler orange for labels on ink, a lighter ochre for labels on
   green and wine.
-- **Type.** **Playfair** for headlines, quotes and figures, at SemiBold (600). It is the newer cut of
+- **Type.** **Playfair** for headlines, quotes and figures, at a weight of 550. It is the newer cut of
   the C.I.'s Playfair Display by the same designer, and it is drawn in optical sizes: a large headline
-  gets fine hairlines and close spacing, a card title gets a sturdier drawing of the same letters.
-  **PM Text** for everything else, from Medium (500) to Bold: a wide, open sans serif, trimmed from
-  Mona Sans and renamed because its licence reserves the name. It stands in for the board's
-  Montserrat. To go back, put the Montserrat file in `src/fonts/`, name it in `font_faces()` in
-  `build.py`, and change `--font-body` and `--font-label` in `styles.css`. Nothing is lighter than 500
-  or smaller than 13 px, and labels are in sentence case. Both faces are under the SIL Open Font
-  License; the licences are in `src/fonts/`.
+  gets fine hairlines and close spacing, a card title gets a sturdier drawing of the same letters, so
+  its thin strokes never fade out. (Every `font:` shorthand resets that size axis; one rule near the
+  end of `styles.css` puts it back.)
+  **Figtree** for everything else, from Medium (500) to ExtraBold (800). It was the clearest at small
+  sizes of ten faces set side by side, and its round letters stay close to the board's Montserrat. To
+  go back, put the Montserrat file in `src/fonts/`, name it in `font_faces()` in `build.py`, and change
+  `--font-body` and `--font-label` in `styles.css`. Running text is 18 px and small text 17 px. Nothing
+  is lighter than 500 or smaller than 13 px, and labels are in sentence case. Both faces are under the
+  SIL Open Font License; the licences are in `src/fonts/`.
 - **Lines.** Lists and tables are separated by hairlines and space, not boxes.
 - *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
   caption no longer describes the old monogram.
@@ -221,14 +223,20 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 ## Glass
 
-One material, in the manner of Apple's Liquid Glass: a clear pane with one C.I. colour in it. It blurs
-and brightens what lies behind it and catches light along its rim. It is used only over a photograph,
-because over a flat colour there is nothing for it to bend.
+One material, in the manner of Apple's Liquid Glass: a clear, frosted pane with one C.I. colour in it.
+It blurs what lies behind it, keeps that picture's colours and light, and catches light along its rim.
+It is used only over a photograph, because over a flat colour there is nothing to see through it.
 
 - **Coloured panes** hold the on-air cards over the studio and the three doors over the bead strands.
-  Side by side they run orange, ochre, green, and the show that is on air turns red. The ochre pane is
-  bright, with dark words. `--t1` and `--t2` set how much colour a pane holds at its top and its foot.
-  Below 1000px the same panes are nearly solid and do not blur, so scrolling on a phone stays light.
+  Side by side they run ember, honey and emerald, all with light words, and the show that is on air
+  turns red. `--t1` and `--t2` set how much colour a pane holds at its top and its foot, and `--dim` how
+  far the picture behind is darkened so the words stay readable. `--frosting` is how strongly the glass
+  blurs: the panes over the beads blur least, so the strands still show as soft shapes. Clearer glass
+  means lower `--t1` and `--t2`; check the contrast again afterwards, with the brightest part of the
+  picture behind the words.
+- **The frost** is a fine grain (`frost()` in `beads.py`, `--frost` in `head.html`) laid over every pane.
+- **On a phone or tablet** the panes are real glass too. The photograph stands still behind the section
+  while the panes slide over it, so each one changes as it passes the light.
 - **On a flat colour** (biographies, current work, the empty events list) the card is solid, a step
   lighter than the section.
 - **Captions on photographs** are glass plates set inside the picture, so the picture shows
@@ -236,8 +244,10 @@ because over a flat colour there is nothing for it to bend.
 - **The bend at the edge.** In Chrome and Edge on a computer, the rim also refracts what is
   behind it, as thick glass does (*LENS* in `app.js`). Other browsers and phones have the same
   glass without the bend. In a scrolling test the typical frame took no longer with it than without.
-- **The bar** is a capsule of dark, warm glass held off the edges of the screen. It reaches out over the
-  beads, so they colour its left-hand end, and it is dark enough to read over every one of the fields.
+- **The bar and the dock take their tone from the page**, as Apple's do: smoked glass with light words
+  over the dark sections and the photographs, milk glass with dark words over cream, orange and ochre
+  (*tone* in `app.js` sets `.on-light`). The bar is held off the edges of the screen and reaches out over
+  the beads, so they colour its left-hand end.
 - **The menu** is a thicker sheet of the same glass that grows down out of the bar, with the
   same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
   throw the menu back up.
@@ -390,7 +400,7 @@ because over a flat colour there is nothing for it to bend.
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap
    those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
-   small cuts, the shades worked from the palette, the newer Playfair, and PM Text in place of
+   small cuts, the shades worked from the palette, the newer Playfair, and Figtree in place of
    Montserrat.
 
 ### Technical steps
