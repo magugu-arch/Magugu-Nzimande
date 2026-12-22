@@ -267,7 +267,7 @@
     else {
       const se = SERIES[filter];
       intro.hidden = false;
-      intro.innerHTML = `<div class="stack"><p class="eyebrow ruled">${se.principle}</p><h2 class="h2">${se.name}</h2></div><p class="muted">${esc(se.blurb)}</p>`;
+      intro.innerHTML = `<div class="stack"><p class="eyebrow">${se.principle}</p><h2 class="h2">${se.name}</h2></div><p class="muted">${esc(se.blurb)}</p>`;
     }
     let sel = null;
     $$('#stories-chips .chip').forEach((a) => {
@@ -286,7 +286,7 @@
         <div class="stack" style="max-width:60rem">
           <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
           <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
-          <p class="eyebrow ruled"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
+          <p class="eyebrow"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
           <p class="lead">${esc(s.excerpt)}</p>
           <dl class="meta-row"><div><dt>Guest</dt><dd>To be announced</dd></div><div><dt>Published</dt><dd>On release</dd></div><div><dt>Format</dt><dd>${esc(s.format)}</dd></div></dl>
@@ -305,7 +305,7 @@
           <p class="muted">A reviewed transcript appears here. Machine transcripts are checked by the team before they are published.</p>
         </div>
         <aside class="story-aside" aria-label="Episode details">
-          <h2 class="eyebrow ruled">Credits</h2>
+          <h2 class="eyebrow">Credits</h2>
           <dl class="credits">
             <div><dt>Host</dt><dd>Paul Mnisi</dd></div>
             <div><dt>Guest</dt><dd>To be announced</dd></div>
@@ -317,7 +317,7 @@
         </aside>
       </div>
       <section class="wrap band-tight" style="padding-top:0" aria-labelledby="related-title">
-        <div class="sec-head" style="margin-bottom:28px"><div class="stack"><p class="eyebrow ruled">Keep exploring</p><h2 class="h2" id="related-title">More stories</h2></div></div>
+        <div class="sec-head" style="margin-bottom:28px"><div class="stack"><p class="eyebrow">Keep exploring</p><h2 class="h2" id="related-title">More stories</h2></div></div>
         <div class="cards">${related.map((r) => storyCard(r)).join('')}</div>
       </section>`;
   }

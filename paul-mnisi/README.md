@@ -169,33 +169,38 @@ earlier *Paul Mnisi · We Mvula* identity on every page. The board itself is not
 repository; every mark is redrawn as vector artwork in `src/brand.py`, and the signature's
 outlines, traced from the board, are in `src/brand/signature.json`.
 
+- **The idea: black cloth, cream type, one orange thread.** The board is rich in colour and
+  pattern, so the page carries it by holding back. Black, cream and open space do the work.
+  Orange is for the main button, the turn of phrase in a page title, and the page you are on.
+  Before adding a colour or a pattern anywhere else, take one away.
+- **The beads appear in three places only**: a thin line along the foot of the Home cover, the
+  Live Performance banner on the Music page, and the badge that closes every page.
 - **The marks, and where each one goes.**
-  - *Primary badge* (woven name between two bead strips): the top bar and the menu in a small
-    cut with flat blocks and bolder stitches, and the foot of every page in full, with its beads.
+  - *Primary badge* (the woven name between two bead strips): the foot of every page, in full,
+    with the page to itself.
+  - *Its lettering alone*, in cream: the top bar and the menu.
   - *Signature*: the Home cover, and the Live Performance banner on the Music page.
-  - *PM monogram*, always on cream as on the board: the app and browser icons, the stamp on the
-    turntable photograph and the tile that closes the gallery grid.
-  - *Round badge*: the footer, standing on the embroidered band.
-- **The cover is the board's Live Performance banner**: the upright border down the left edge,
-  the signature on black, a line of capitals over a row of orange dots, and the bead strip along
-  the foot. On phones and small tablets the border stands down and the portrait goes on top.
+  - *PM monogram*: the tile that closes the gallery grid; its letters alone, on black, for the
+    app and browser icons.
+- **The cover** is the signature on black, a line of capitals beneath it and the bead line along
+  the foot. On phones and small tablets the portrait goes on top.
 - **The signature writes itself** on first load, stroke after stroke, then the brush line is
   drawn and the three rays go up. With Reduce Motion on, it fades in over 300 ms instead.
 - **Colour.** Orange `#E75B22`, yellow `#E9A832`, black `#171512`, cream `#F5EBDD`, green
-  `#174A38` and red `#B52B2A`. Orange is for the main action and the italic turn in headlines,
-  yellow for labels, and red and green come in with the beads and the doors on Home. The
-  Culture List stands on the green, and the programme on the cream.
+  `#174A38` and red `#B52B2A`. Yellow, red and green stay in the beads, with two exceptions: the
+  Culture List stands on the green, and the on-air light is a brighter red. The programme and the
+  liner notes stand on the cream.
 - **Shades worked from the palette**, only where type or a thin line would be hard to see: burnt
-  orange `#A93C0E` for orange type on cream, and a lighter green `#2C7A5D` for thin green lines
-  on black.
-- **Type.** **Playfair Display Bold** for headlines and quotes, **Montserrat** for everything
-  else: SemiBold for labels, buttons and the sentence under each headline, Medium (500) for
-  long paragraphs, where SemiBold tires the eye. Nothing is smaller than 13 px. Both are under
-  the SIL Open Font License; the licences are in `src/fonts/`.
-- **Patterns.** The kente bead strip, the embroidered zigzag band and the upright border are
-  drawn once in `brand.py` and laid by `styles.css` (`--kente`, `--zigzag`, `--border`). The
-  badge's running stitch edges the buttons and separates sections, and the four-colour bar of
-  the monogram opens every section label.
+  orange `#A93C0E` for orange on cream, a brighter orange for links under the pointer and the
+  keyboard focus ring, and quieter creams for labels and long text on black.
+- **Type.** **Playfair Display** for headlines and quotes, at SemiBold (600): the board shows
+  Bold, which is heavy at the size of a page title. **Montserrat** for everything else: SemiBold
+  for labels and buttons, Medium (500) for reading. Nothing is lighter than 500 or smaller than
+  13 px. Capitals are kept for the small line above a headline, the departures board and the
+  banner. Both faces are under the SIL Open Font License; the licences are in `src/fonts/`.
+- **Lines.** Sections, lists and tables are separated by hairlines and space, not boxes.
+- **Patterns.** The kente bead strip and the upright border are drawn once in `brand.py` and laid
+  by `styles.css` (`--kente`, `--border`).
 - *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
   caption no longer describes the old monogram.
 - **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
@@ -205,30 +210,28 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 ## Glass
 
-The controls that float above the page sit on a layer of dark glass. Their corners are the
-badge's: slightly rounded, like a cloth label.
+The controls that float above the page sit on a layer of dark glass with fully rounded ends.
 
-- **The bar** is a strip of glass held off the edges of the screen, with the kente band along its
-  foot. Over the cover it is
+- **The bar** is a strip of glass held off the edges of the screen. Over the cover it is
   nearly clear. Once the page moves under it, the tint deepens and the content beneath fades
   towards the top edge. That fade replaces the old divider line.
 - **The menu** is a thicker sheet of the same glass that grows down out of the bar, with the
   same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
   throw the menu back up.
 - **The phone dock**, the story and gallery filters, the on-air chip and the lightbox controls
-  are glass too. Each has a lit rim, brightest at the top left and warming to yellow at the
-  bottom right. The selected filter is solid orange.
+  are glass too. Each has a fine lit rim, brightest at the top left. The selected filter is solid
+  cream.
 - **Room under the dock.** On phones and tablets the footer ends with extra space, so the
   closing badge scrolls clear of the dock. The form pages, which have no dock, keep the
   plain footer, and so do screens under 481px tall, where the dock stands down. That rule has to stay after the footer's own padding in `styles.css`; put
   before it, it does nothing and the dock covers the badge.
-- **Buttons are cloth labels.** The main action (*Book Paul*, *Enter the stories*, the form
-  buttons) is solid orange with black lettering and a black running stitch; it turns yellow under
-  the pointer. Every other button is dark cloth edged with a cream stitch. Over a photograph it is
-  thin enough to show a little of the picture, blurred, so the type stays readable.
+- **Buttons.** One shape: a capsule in sentence case. The main action (*Enter the stories*, *Book
+  Paul* in the menu and the footer, the form buttons) is solid orange with black lettering. Every
+  other button is a cream outline that fills with cream under the pointer. *Book Paul* in the top
+  bar is solid cream, so orange is not on every screen.
 - **Light follows the pointer.** A soft highlight moves with the pointer across the buttons and
   the glass. On a phone it appears where the finger lands.
-- **Forms.** Fields are recessed wells with rounded corners and a yellow glow when in use. The
+- **Forms.** Fields are recessed wells with rounded corners and a cream edge when in use. The
   booking choices light up when chosen.
 - **The footer actions** stand as one even column of full-width buttons on a phone, each on
   one line (on a very narrow layout, a button may take two).
@@ -275,7 +278,7 @@ badge's: slightly rounded, like a cloth label.
   | Image | Where |
   | --- | --- |
   | `studio-microphone` | Home, behind the *On air* heading |
-  | `tonearm-closeup` | Home, the music section, stamped with the monogram |
+  | `tonearm-closeup` | Home, the music section |
   | `listening-still-life` | Stories, beside the page title |
   | `analogue-studio` | Music, a full-width band before the liner notes |
   | `reel-to-reel-archive` | About, beside the career timeline |

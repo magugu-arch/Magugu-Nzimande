@@ -1,21 +1,20 @@
 """Paul Mnisi's corporate identity (C.I. board, December 2026), redrawn as vector artwork.
 
     badge       the primary logo: PAUL MNISI on black cloth, a stitched line above and below,
-                a beaded kente band along the top and the bottom
-    signature   the handwritten name with its brush underline and three rays
-    monogram    PM: the P in cloth, the M in orange beads with its yellow leg, a row of dots
-                and the four-colour bar
-    round       the round badge, PAUL over MNISI
-    strip       the kente bead strip          \\
-    band        the embroidered zigzag band    > repeating tiles for borders
-    border      the band turned on its side   /
+                a beaded kente band along the top and the bottom. It closes every page
+    name        its lettering alone, in one colour, for the bar
+    signature   the handwritten name with its brush underline and three rays, for the covers
+    mono        the PM monogram: the P in cloth, the M in orange beads with its yellow leg, a row
+                of dots and the four-colour bar; mono-s is the letters alone in flat colour
+    strip       the kente bead strip, a repeating tile
+    border      the embroidered upright border, a repeating tile
 
 The straight letters are drawn from measurements of the board, in the board's own proportions;
 the signature is traced from it (brand/signature.json). Everything the page shows more than once
 is a <symbol> in one hidden sprite at the top of the body, drawn wherever it is needed with <use>.
 
-Two cuts of the badge and the monogram, chosen by size: with beads from about 180 px wide, and
-in flat colour below that, where beads would turn to noise.
+Beads are drawn from about 180 px wide. Below that they would turn to noise, so the small places
+take the one-colour lettering or the flat letters of the monogram instead.
 """
 from __future__ import annotations
 
@@ -154,16 +153,9 @@ def badge() -> tuple[str, str, str]:
     return BADGE_BOX, defs, art
 
 
-def badge_small() -> tuple[str, str, str]:
-    """The same badge at the same proportions with flat blocks and fewer, bolder stitches: for the bar."""
-    defs = '<clipPath id="bsc"><rect x="28" y="27" width="1456" height="602" rx="46"/></clipPath>'
-    fill = lambda k: BEADS[k][1]
-    art = (
-        _badge_shell() + f'<g clip-path="url(#bsc)">{_blocks(28, 28, BW, 137, fill)}{_blocks(28, 503, BW, 126, fill)}</g>'
-        + _stitches(42, 1470, 203, 62, 15, 24) + _stitches(42, 1470, 469, 62, 15, 24)
-        + f'<path fill="{CREAM}" fill-rule="evenodd" d="{PAUL}{MNISI}"/>' + _badge_edge()
-    )
-    return BADGE_BOX, defs, art
+def lettering() -> tuple[str, str, str]:
+    """The badge's capitals alone, in the colour of the text around them: the quiet cut, for the bar."""
+    return "104.5 250 1314.7 176", "", f'<path fill="currentColor" fill-rule="evenodd" d="{PAUL}{MNISI}"/>'
 
 
 def _mono_foot() -> str:
@@ -190,33 +182,6 @@ def monogram_small() -> tuple[str, str, str]:
     return "46 43 927 532", "", art
 
 
-def monogram_flat() -> tuple[str, str, str]:
-    """The whole monogram, dots and bar included, in flat colour: for tiles too small to show beads."""
-    return "46 43 927 738", "", monogram_small()[2] + _mono_foot()
-
-
-def round_badge() -> tuple[str, str, str]:
-    """PAUL over MNISI in a circle: the board's round application."""
-    w, h = 16.4, 18.6
-    defs = _bead_defs("rb", w, h, 86, 0) + '<clipPath id="rbc"><circle cx="459" cy="462" r="441"/></clipPath>'
-    cols = (("o", 9), ("y", 11), ("r", 10), ("g", 9), ("y", 11))  # from the left edge to the right, in beads
-    out, x = [], 86 - 5 * w
-    cols = (("o", 14),) + cols[1:]
-    for k, n in cols:
-        out.append(f'<path fill="url(#rb{k})" d="M{_n(x)} 18.6h{_n(n * w)}v167.4h-{_n(n * w)}zM{_n(x)} 688.2h{_n(n * w)}v223.2h-{_n(n * w)}z"/>')
-        x += n * w
-    # Both words sit on the board's own lines: capitals 281 to 420, then 446 to 592.
-    paul = f'<path transform="translate(125.6 72.9) scale(.847 .8225)" d="{PAUL}"/>'
-    mnisi = f'<path transform="translate(-520 227.4) scale(.9 .864)" d="{MNISI}"/>'
-    art = (
-        f'<circle cx="459" cy="462" r="445" fill="{BLACK}"/><g clip-path="url(#rbc)">{"".join(out)}</g>'
-        + _stitches(113, 813, 226, 42, 12, 18) + _stitches(111, 822, 651, 42, 12, 18)
-        + f'<g fill="{CREAM}" fill-rule="evenodd">{paul}{mnisi}</g>'
-        + f'<circle class="edge" cx="459" cy="462" r="443" fill="none" stroke="{CREAM}" stroke-opacity=".3" stroke-width="4"/>'
-    )
-    return "12 15 894 894", defs, art
-
-
 def signature_art() -> tuple[str, str, str]:
     w, h = SIGNATURE["size"]
     art = f'<path fill="currentColor" fill-rule="evenodd" d="{SIGNATURE["name"]}"/><g fill="{ORANGE}"><path d="{SIGNATURE["underline"]}"/>' \
@@ -225,8 +190,7 @@ def signature_art() -> tuple[str, str, str]:
 
 
 SYMBOLS = {
-    "badge": badge, "badge-s": badge_small, "mono": monogram, "mono-m": monogram_flat,
-    "mono-s": monogram_small, "round": round_badge,
+    "badge": badge, "name": lettering, "mono": monogram, "mono-s": monogram_small,
 }
 
 
@@ -301,42 +265,6 @@ def _satin(d: str, color: str, w: float) -> str:
     )
 
 
-def _zig(x0: int, x1: int, half: float, y_hi: float, y_lo: float, flip: bool = False) -> str:
-    pts, x, up = [], x0, True
-    while x <= x1:
-        y = y_hi if up else y_lo
-        pts.append((x, 418 - y if flip else y))
-        x += half
-        up = not up
-    return "M" + "L".join(f"{_n(px)} {_n(py)}" for px, py in pts)
-
-
-def band() -> str:
-    """The embroidered band: orange and yellow zigzags at both edges, a row of diamonds between, each
-    ringed with cream stitches that cross where two diamonds meet. The tile holds two diamonds, one
-    with a red heart and one with an orange one, and joins itself left to right."""
-    W, H, out = 560, 418, [f'<path fill="{BLACK}" d="M0 0H560V418H0Z"/>']
-    for flip in (False, True):
-        out.append(_satin(_zig(-140, 700, 70, 8, 64, flip), ORANGE, 27))
-        out.append(_satin(_zig(-140, 700, 70, 47, 103, flip), YELLOW, 27))
-    dashes = []
-    for i, heart in enumerate((RED, ORANGE)):
-        cx, cy = 140 + i * 280, H / 2
-        dia = lambda a, b: f"M{_n(cx - a)} {_n(cy)}L{_n(cx)} {_n(cy - b)}L{_n(cx + a)} {_n(cy)}L{_n(cx)} {_n(cy + b)}Z"
-        out.append(f'<path fill="{heart}" d="{dia(52, 42)}"/>' + _satin(dia(34, 27), heart, 14) + _satin(dia(12, 9.5), YELLOW if heart == ORANGE else heart, 7))
-        out.append(_satin(dia(72, 58), YELLOW, 30))
-        for sx in (-1, 1):
-            for sy in (-1, 1):
-                for a, b in ((.14, .3), (.42, .58), (.7, .86)):  # three stitches from the side towards the point
-                    p = lambda t: f"{_n(cx + sx * 140 * (1 - t))} {_n(cy + sy * 112 * t)}"
-                    dashes.append(f"M{p(a)}L{p(b)}")
-        dashes += [f"M{_n(cx)} {_n(cy - 110)}v-1", f"M{_n(cx)} {_n(cy + 110)}v1"]
-    for x in (0, 280, 560):
-        dashes += [f"M{x - 7} {_n(H / 2 - 6)}l14 12", f"M{x - 7} {_n(H / 2 + 6)}l14 -12"]
-    out.append(f'<path fill="none" stroke="{CREAM}" stroke-width="13" stroke-linecap="round" d="{"".join(dashes)}"/>')
-    return _svg(W, H, "".join(out))
-
-
 def border() -> str:
     """The upright border from the Live Performance banner: a red cord, a cream one, a line of stitches
     and a double zigzag. The tile joins itself top to bottom."""
@@ -364,4 +292,4 @@ def standalone(name: str, ink: str = CREAM) -> str:
 if __name__ == "__main__":
     # make_assets.mjs reads the marks from here, so the icons and the share image use the page's own artwork.
     marks = {n: standalone(n) for n in (*SYMBOLS, "signature")}
-    print(json.dumps(marks | {"strip": strip(), "strip7": strip(7), "band": band(), "border": border()}))
+    print(json.dumps(marks | {"strip": strip(), "border": border()}))

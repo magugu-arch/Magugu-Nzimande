@@ -21,7 +21,7 @@ Shorthands in the templates:
     {{IMG:key}}                        an image as a data: URI (used for the hero, which must paint first)
     {{I:name}}                         an inline SVG icon
     {{SPRITE}}                         every mark of the C.I. once, hidden (see brand.py)
-    {{MARK:name|class}}                a mark drawn from the sprite: badge, badge-s, mono, mono-m, mono-s or round
+    {{MARK:name|class}}                a mark drawn from the sprite: badge, name, mono or mono-s
     {{SIGNATURE:class[|reveal]}}       the signature; with reveal it is written in, stroke by stroke
 """
 import base64
@@ -308,7 +308,6 @@ def render(hosted: bool) -> str:
         .replace("{{MANIFEST}}", f"{MANIFEST_FILE}?v={hashlib.sha256(manifest(hosted=True).encode()).hexdigest()[:10]}" if hosted else manifest())
         .replace("{{FONT_FACES}}", font_faces())
         .replace("{{KENTE}}", brand.data_uri(brand.strip()))
-        .replace("{{ZIGZAG}}", brand.data_uri(brand.band()))
         .replace("{{BORDER}}", brand.data_uri(brand.border()))
         .replace("{{CSS}}", css)
     )
