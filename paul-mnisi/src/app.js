@@ -12,6 +12,8 @@
      script. It stays that way for this visit: changing the page under someone a second time helps nobody. */
   if (boot.plain) return;
   boot.begun = true;
+  /* The page controls that stand in for this script where none runs (see views.py). */
+  $$('.v, .tap, .view-end').forEach((el) => el.remove());
 
   /* build.py writes the image sizes and alt text, and the icon set, over these two empty
      objects. They are written this way so the file is valid JavaScript before it is built. */
@@ -410,7 +412,28 @@
 
   /* ---------------------------------------------------------------------------
      Router: plain #tokens, so every page, series and section has a link.
+
+     Where the visitor is comes from the page's address, unless it has none of its own. Chat, mail and
+     preview apps often show a file in a frame whose address is about:srcdoc or blob:. There the browser's
+     answer to a #link is to do nothing, or to load the app's own page in place of the site, so the site
+     keeps the place itself. The same goes for a viewer that turns down a change of address: noticed on the
+     first link that leads nowhere, and handled here from then on.
   --------------------------------------------------------------------------- */
+  let place = boot.inside ? boot.want || '' : null; // '#music' and so on while the site keeps the place itself, otherwise null
+  let first = place || ''; // where the visitor was before the site began to keep the place, for the Back button
+  const here = () => (place === null ? location.hash : place);
+  function moved(back) {
+    if (menuDlg.open) closeMenu(0);
+    dropLightbox();
+    render(false, back);
+  }
+  function goInside(href) {
+    if (place === null) first = location.hash;
+    place = href;
+    linkAt = -Infinity;
+    try { history.pushState({ pm: href }, ''); } catch (_) { /* no Back button here, only the site's own links */ }
+    moved(false);
+  }
   const pages = Object.fromEntries($$('[data-route]').map((el) => [el.dataset.route, el]));
   const ALIAS = {
     'culture-list': { page: 'home', anchor: 'culture-list' },
@@ -427,7 +450,7 @@
     accessibility: { page: 'policies', anchor: 'accessibility' },
   };
   function resolve() {
-    let h = location.hash.slice(1);
+    let h = here().slice(1);
     try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
     if (!h || h === 'home') return { page: 'home' };
     // The 'All stories' chip points at #stories-all, not #stories: #stories is the id of the page itself, so
@@ -458,9 +481,9 @@
   // Back and Forward return the visitor to where they were on that page, as a browser does between
   // separate pages. A link clicked in the page starts the next page at the top, or at its section.
   const scrollMemory = new Map(); // address -> how far down the visitor was when they left it
-  let hereKey = location.hash; // the address the current scroll position belongs to
+  let hereKey = here(); // the address the current scroll position belongs to
   let linkAt = -Infinity; // when a link in the page was last clicked
-  window.addEventListener('scroll', () => { if (location.hash === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
+  window.addEventListener('scroll', () => { if (here() === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) linkAt = performance.now(); }, true);
   // Newer browsers say what kind of move each one is, and only Back and Forward are a 'traverse'. Where a
   // browser does not say (older versions of Safari and Firefox), the clock above decides instead.
@@ -501,7 +524,7 @@
     $('#foot-home').hidden = r.page === 'home';
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    const kept = back ? scrollMemory.get(location.hash) : undefined;
+    const kept = back ? scrollMemory.get(here()) : undefined;
     const target = r.anchor && !stay ? document.getElementById(r.anchor) : null;
     if (kept !== undefined) {
       window.scrollTo(0, kept);
@@ -529,7 +552,7 @@
     }
     current = el;
     firstRender = false;
-    hereKey = location.hash;
+    hereKey = here();
     parallax.scan();
     tone.watch();
     observeReveals();
@@ -541,9 +564,13 @@
     const back = told && told.url === location.href ? told.traverse : performance.now() - linkAt > 1000;
     told = null;
     linkAt = -Infinity;
-    if (menuDlg.open) closeMenu(0);
-    dropLightbox();
-    render(false, back);
+    place = null; // the address does change here, so it says where the visitor is
+    moved(back);
+  });
+  window.addEventListener('popstate', (e) => {
+    if (place === null) return;
+    place = (e.state && e.state.pm) || first;
+    moved(true);
   });
   // A link to the page you are already on still does something: back to the top, or to its section.
   document.addEventListener('click', (e) => {
@@ -551,8 +578,14 @@
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const href = a.getAttribute('href');
     if (href === '#' || a.hasAttribute('data-skip')) return;
-    const same = href === location.hash || (href === '#home' && !location.hash);
-    if (!same) return;
+    const same = href === here() || (href === '#home' && !here());
+    if (!same) {
+      if (place !== null) { e.preventDefault(); goInside(href); return; }
+      // A link that leaves for another address (the hosted 404 page's do) is the browser's to follow.
+      if (a.href.split('#')[0] !== location.href.split('#')[0]) return;
+      setTimeout(() => { if (place === null && location.hash !== href && linkAt > 0) goInside(href); }, 350);
+      return;
+    }
     e.preventDefault();
     if (a.classList.contains('chip')) return; // a filter that is already chosen stays where it is
     if (menuDlg.open) closeMenu(0);
@@ -691,7 +724,7 @@
 
   /* Hero: the photograph comes into focus as the name is set. */
   function revealHero() {
-    if (!heroImg || RM || (location.hash.slice(1) && location.hash.slice(1) !== 'home')) return;
+    if (!heroImg || RM || (here().slice(1) && here().slice(1) !== 'home')) return;
     heroRevealing = true;
     const p = new Spring(0, {
       precision: 0.001,
@@ -1371,7 +1404,7 @@
      link is set); a framed preview or a file opened from a phone has none. */
   function pageUrl() {
     const canonical = $('link[rel="canonical"]');
-    if (canonical) return canonical.href.split('#')[0] + location.hash;
+    if (canonical) return canonical.href.split('#')[0] + here();
     if (window.top !== window.self || !/^https?:$/.test(location.protocol)) return null;
     return location.href;
   }

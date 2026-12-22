@@ -103,6 +103,9 @@
    a minute, this becomes the plain page that needs no script. */
 (function (d, w) {
   var root = d.documentElement, pm = w.__pm = { ask: '', link: false };
+  /* A page shown inside an app has no address of its own, and there a #link can put the app's page in place of
+     this one. So nothing here follows one: the place asked for is kept for the site's own script. */
+  pm.inside = /^(about|blob|data):$/.test(location.protocol);
   var WAIT = 'The site is still loading. ';
   var count = 0, quiet = 0;
   function say(t) { var n = d.getElementById('wait-note'); if (n) n.textContent = t; }
@@ -135,8 +138,9 @@
     if (pm.ready || pm.plain || !e.target.closest) return;
     var el = e.target.closest('#menu-btn, a[href^="#"]');
     if (!el) return;
-    var menu = el.id === 'menu-btn';
-    if (!menu && shown(el.getAttribute('href').slice(1))) return; /* already on screen: the browser's own jump works */
+    var menu = el.id === 'menu-btn', to = menu ? '' : el.getAttribute('href');
+    if (!menu && pm.inside) { e.preventDefault(); if (to.length > 1) pm.want = to; }
+    if (!menu && shown(to.slice(1))) { if (pm.inside) d.getElementById(to.slice(1)).scrollIntoView(); return; } /* already on screen: the browser's own jump works */
     pm.ask = menu ? 'menu' : 'link';
     if (!menu) pm.link = true;
     say(WAIT + (menu ? 'The menu will open as soon as it is ready.' : 'That page will open as soon as it is ready.'));

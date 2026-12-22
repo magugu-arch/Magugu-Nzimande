@@ -1288,9 +1288,11 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 
 /* Without scripts. iPhone opens a file sent in WhatsApp or Mail in Quick Look, and Android
    often opens one in its HTML viewer; neither runs scripts. There every page stands one after
-   another as a single long page, each link jumps to its place in it, Menu opens the same glass sheet
-   (it is the page's :target, so a press on any link in it closes it again), and controls that need
-   script step aside. Some of those viewers refuse font files as well: see svgfonts.py. */
+   another as a single long page, Menu opens the same glass sheet, and controls that need script step
+   aside. In the single file a press on a link opens that page on its own, by a hidden radio button and
+   not by the link, because many of these viewers follow no link: see views.py. For the keyboard, and on
+   the hosted page, a link jumps to its place in the long page and the menu is the page's :target. Some
+   viewers refuse font files as well: see svgfonts.py. */
 .nojs-only { display: none !important; }
 html:not(.js) .nojs-only { display: block !important; }
 html:not(.js) .menu-btn.nojs-only { display: inline-flex !important; text-decoration: none; }
@@ -1298,7 +1300,7 @@ html:not(.js) .series-list.nojs-only, html:not(.js) .g-static.nojs-only { displa
 html:not(.js) .js-only { display: none !important; }
 /* Drawn by the script, so held back until the script is running: a heading over an empty space otherwise. */
 html:not(.ready) .app-only { display: none !important; }
-html:not(.js) .page[hidden]:not(#page-story):not(#page-notfound) { display: block !important; }
+html:not(.js) .page[hidden]:not([data-route="story"], [data-route="notfound"]) { display: block !important; }
 html:not(.js) .topbar { --edge: 1; }
 html:not(.js) .page + .page { border-top: 1px solid rgba(255, 246, 232, .24); } /* two pages of one colour can meet here; a fine line makes the join clean */
 html:not(.js) .topbar-inner { --body: rgba(28, 19, 13, .58); } /* nothing here can tell a pale section from a dark one, so the bar is deeper throughout */
@@ -1307,9 +1309,32 @@ html:not(.js) .note p { flex: none; }
 html:not(.js) .note .btn { max-width: 100%; }
 html:not(.js) dialog.menu-dlg:target { display: block; z-index: 90; }
 html:not(.js) .menu-scrim { opacity: 1; }
-html:not(.js) .menu-panel { transform: none; touch-action: auto; }
+html:not(.js) .menu-panel { z-index: 1; transform: none; touch-action: auto; }
 html:not(.js) .menu-grip { display: none; }
-.menu-away { position: absolute; inset: 0; }
+.menu-away { position: absolute; z-index: 0; inset: 0; } /* a layer of its own, so nothing in it can lie over the sheet */
+/* Pages opened without a script or an address (views.py adds the rules for each page). */
+.tap, .view-end { display: none; }
+html:not(.js) .tap { display: block; position: absolute; z-index: 3; inset: 0; border-radius: inherit; cursor: pointer; }
+html:not(.js) .tap-b { display: none; }
+:where(html:not(.js)) :where(a[href^="#"]) { position: relative; isolation: isolate; }
+:where(html:not(.js)) :where(a.textlink[href^="#"]) { display: inline-block; }
+html:not(.js) .v-m:checked ~ .menu-dlg { display: block; z-index: 90; }
+html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html:not(.js) .v-on:checked ~ .site-footer { display: none; }
+html:not(.js) .v-on:checked ~ main .view-end { display: block; padding-block: clamp(40px, 9vw, 72px) calc(clamp(40px, 9vw, 72px) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.view-end .eyebrow { margin: 0; }
+.view-next { display: inline-flex; align-items: center; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
+.view-next svg { width: .6em; height: .6em; }
+.view-end .foot-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.8rem 0 0; }
+.tap-zoom { cursor: zoom-in; }
+html:not(.js) .zoom:checked + .g-fig { position: fixed; z-index: 95; inset: 0; border-radius: 0; background: #0B0806; }
+html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; }
+html:not(.js) .zoom:checked + .g-fig .tap-zoom { cursor: zoom-out; }
+html:not(.js) .zoom:checked + .g-fig .tap-zoom::after {
+  content: "\00d7"; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+  font: 500 1.9rem/1 var(--font-body); color: var(--head); background: rgba(255, 246, 232, .14); box-shadow: inset 0 0 0 1px rgba(255, 246, 232, .34);
+}
+html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 /* The drawn fonts take no room and are never seen or read out. */
 .drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }

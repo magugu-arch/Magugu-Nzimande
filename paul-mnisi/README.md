@@ -111,8 +111,12 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
 - **iPhone.** Tapping the file in WhatsApp, Mail, Files or a chat app opens it in a viewer
   that shows web pages without running scripts, and some of them refuse embedded font
   files too. The file is built for that: every page appears in turn as one long page,
-  every photograph is written into its own image tag, **Menu** opens the same glass sheet
-  as on the site (it needs no script), and every link inside the page goes to its section.
+  and every photograph is written into its own image tag. **Menu** opens the same glass sheet
+  as on the site, a press on any link opens that page on its own, and a photograph on the
+  Gallery page opens to the whole screen. None of that needs a script or follows a link: many
+  of these viewers do nothing when a link is pressed, or put the app's own page in place of
+  the site, so each link has a label over it that ticks a hidden radio button, and the style
+  sheet shows the page that belongs to it (`src/views.py`).
   The lettering is in the file twice: as fonts, and drawn as shapes for viewers that
   refuse fonts (`src/svgfonts.py`). Links to other sites do not ask for a new tab until a
   script runs, because some viewers ignore a link that asks. The gallery shows its photographs as a grid, and the
@@ -120,6 +124,9 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
   (filters, lightbox, forms, copy buttons, the on-air light) are hidden in that view.
   Where a form would be, a card has a button to the same form on paulmnisi.com. In a
   browser the file shows its forms, with a line above each that leads to the one that sends.
+- **Inside another app's frame.** Where a viewer does run scripts but the page has no address
+  of its own (`about:srcdoc`, `blob:`), or turns down a change of address, the site keeps track
+  of the page itself (see the router in `src/app.js`), so links, Back and Forward still work.
 - **Android.** Opening the file in Chrome or another browser gives the full site. A
   plain HTML viewer shows the same long page as the iPhone.
 - **The full site** (one page at a time, the menu panel, forms) needs a browser that

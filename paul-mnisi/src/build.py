@@ -38,6 +38,7 @@ from PIL import Image
 
 import brand
 import svgfonts
+import views
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "Paul_Mnisi_Website.html"
@@ -350,6 +351,9 @@ def render(hosted: bool) -> str:
         # Every photograph is already in the file, so none waits to be scrolled to; and a link asks for a new tab
         # only where a script runs (the head's script adds it), because some phone viewers ignore a link that asks.
         body = body.replace(' loading="lazy"', "").replace(' target="_blank" rel="noopener"', "")
+        # Links, menu and photographs that also work where a viewer runs no script and follows no link.
+        body, rules = views.apply(body, ICONS)
+        css += "\n" + rules
         # The lettering again, as shapes, for phone viewers that refuse embedded fonts. Last in the page's words,
         # so it is trimmed to exactly the characters they use.
         words = html_text(body)

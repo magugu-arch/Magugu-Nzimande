@@ -103,6 +103,9 @@
    a minute, this becomes the plain page that needs no script. */
 (function (d, w) {
   var root = d.documentElement, pm = w.__pm = { ask: '', link: false };
+  /* A page shown inside an app has no address of its own, and there a #link can put the app's page in place of
+     this one. So nothing here follows one: the place asked for is kept for the site's own script. */
+  pm.inside = /^(about|blob|data):$/.test(location.protocol);
   var WAIT = 'The site is still loading. ';
   var count = 0, quiet = 0;
   function say(t) { var n = d.getElementById('wait-note'); if (n) n.textContent = t; }
@@ -135,8 +138,9 @@
     if (pm.ready || pm.plain || !e.target.closest) return;
     var el = e.target.closest('#menu-btn, a[href^="#"]');
     if (!el) return;
-    var menu = el.id === 'menu-btn';
-    if (!menu && shown(el.getAttribute('href').slice(1))) return; /* already on screen: the browser's own jump works */
+    var menu = el.id === 'menu-btn', to = menu ? '' : el.getAttribute('href');
+    if (!menu && pm.inside) { e.preventDefault(); if (to.length > 1) pm.want = to; }
+    if (!menu && shown(to.slice(1))) { if (pm.inside) d.getElementById(to.slice(1)).scrollIntoView(); return; } /* already on screen: the browser's own jump works */
     pm.ask = menu ? 'menu' : 'link';
     if (!menu) pm.link = true;
     say(WAIT + (menu ? 'The menu will open as soon as it is ready.' : 'That page will open as soon as it is ready.'));
@@ -1448,9 +1452,11 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 
 /* Without scripts. iPhone opens a file sent in WhatsApp or Mail in Quick Look, and Android
    often opens one in its HTML viewer; neither runs scripts. There every page stands one after
-   another as a single long page, each link jumps to its place in it, Menu opens the same glass sheet
-   (it is the page's :target, so a press on any link in it closes it again), and controls that need
-   script step aside. Some of those viewers refuse font files as well: see svgfonts.py. */
+   another as a single long page, Menu opens the same glass sheet, and controls that need script step
+   aside. In the single file a press on a link opens that page on its own, by a hidden radio button and
+   not by the link, because many of these viewers follow no link: see views.py. For the keyboard, and on
+   the hosted page, a link jumps to its place in the long page and the menu is the page's :target. Some
+   viewers refuse font files as well: see svgfonts.py. */
 .nojs-only { display: none !important; }
 html:not(.js) .nojs-only { display: block !important; }
 html:not(.js) .menu-btn.nojs-only { display: inline-flex !important; text-decoration: none; }
@@ -1458,7 +1464,7 @@ html:not(.js) .series-list.nojs-only, html:not(.js) .g-static.nojs-only { displa
 html:not(.js) .js-only { display: none !important; }
 /* Drawn by the script, so held back until the script is running: a heading over an empty space otherwise. */
 html:not(.ready) .app-only { display: none !important; }
-html:not(.js) .page[hidden]:not(#page-story):not(#page-notfound) { display: block !important; }
+html:not(.js) .page[hidden]:not([data-route="story"], [data-route="notfound"]) { display: block !important; }
 html:not(.js) .topbar { --edge: 1; }
 html:not(.js) .page + .page { border-top: 1px solid rgba(255, 246, 232, .24); } /* two pages of one colour can meet here; a fine line makes the join clean */
 html:not(.js) .topbar-inner { --body: rgba(28, 19, 13, .58); } /* nothing here can tell a pale section from a dark one, so the bar is deeper throughout */
@@ -1467,9 +1473,32 @@ html:not(.js) .note p { flex: none; }
 html:not(.js) .note .btn { max-width: 100%; }
 html:not(.js) dialog.menu-dlg:target { display: block; z-index: 90; }
 html:not(.js) .menu-scrim { opacity: 1; }
-html:not(.js) .menu-panel { transform: none; touch-action: auto; }
+html:not(.js) .menu-panel { z-index: 1; transform: none; touch-action: auto; }
 html:not(.js) .menu-grip { display: none; }
-.menu-away { position: absolute; inset: 0; }
+.menu-away { position: absolute; z-index: 0; inset: 0; } /* a layer of its own, so nothing in it can lie over the sheet */
+/* Pages opened without a script or an address (views.py adds the rules for each page). */
+.tap, .view-end { display: none; }
+html:not(.js) .tap { display: block; position: absolute; z-index: 3; inset: 0; border-radius: inherit; cursor: pointer; }
+html:not(.js) .tap-b { display: none; }
+:where(html:not(.js)) :where(a[href^="#"]) { position: relative; isolation: isolate; }
+:where(html:not(.js)) :where(a.textlink[href^="#"]) { display: inline-block; }
+html:not(.js) .v-m:checked ~ .menu-dlg { display: block; z-index: 90; }
+html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html:not(.js) .v-on:checked ~ .site-footer { display: none; }
+html:not(.js) .v-on:checked ~ main .view-end { display: block; padding-block: clamp(40px, 9vw, 72px) calc(clamp(40px, 9vw, 72px) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.view-end .eyebrow { margin: 0; }
+.view-next { display: inline-flex; align-items: center; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
+.view-next svg { width: .6em; height: .6em; }
+.view-end .foot-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.8rem 0 0; }
+.tap-zoom { cursor: zoom-in; }
+html:not(.js) .zoom:checked + .g-fig { position: fixed; z-index: 95; inset: 0; border-radius: 0; background: #0B0806; }
+html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; }
+html:not(.js) .zoom:checked + .g-fig .tap-zoom { cursor: zoom-out; }
+html:not(.js) .zoom:checked + .g-fig .tap-zoom::after {
+  content: "\00d7"; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+  font: 500 1.9rem/1 var(--font-body); color: var(--head); background: rgba(255, 246, 232, .14); box-shadow: inset 0 0 0 1px rgba(255, 246, 232, .34);
+}
+html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 /* The drawn fonts take no room and are never seen or read out. */
 .drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }
@@ -2781,6 +2810,8 @@ html:not(.js) .menu-grip { display: none; }
      script. It stays that way for this visit: changing the page under someone a second time helps nobody. */
   if (boot.plain) return;
   boot.begun = true;
+  /* The page controls that stand in for this script where none runs (see views.py). */
+  $$('.v, .tap, .view-end').forEach((el) => el.remove());
 
   /* build.py writes the image sizes and alt text, and the icon set, over these two empty
      objects. They are written this way so the file is valid JavaScript before it is built. */
@@ -3179,7 +3210,28 @@ html:not(.js) .menu-grip { display: none; }
 
   /* ---------------------------------------------------------------------------
      Router: plain #tokens, so every page, series and section has a link.
+
+     Where the visitor is comes from the page's address, unless it has none of its own. Chat, mail and
+     preview apps often show a file in a frame whose address is about:srcdoc or blob:. There the browser's
+     answer to a #link is to do nothing, or to load the app's own page in place of the site, so the site
+     keeps the place itself. The same goes for a viewer that turns down a change of address: noticed on the
+     first link that leads nowhere, and handled here from then on.
   --------------------------------------------------------------------------- */
+  let place = boot.inside ? boot.want || '' : null; // '#music' and so on while the site keeps the place itself, otherwise null
+  let first = place || ''; // where the visitor was before the site began to keep the place, for the Back button
+  const here = () => (place === null ? location.hash : place);
+  function moved(back) {
+    if (menuDlg.open) closeMenu(0);
+    dropLightbox();
+    render(false, back);
+  }
+  function goInside(href) {
+    if (place === null) first = location.hash;
+    place = href;
+    linkAt = -Infinity;
+    try { history.pushState({ pm: href }, ''); } catch (_) { /* no Back button here, only the site's own links */ }
+    moved(false);
+  }
   const pages = Object.fromEntries($$('[data-route]').map((el) => [el.dataset.route, el]));
   const ALIAS = {
     'culture-list': { page: 'home', anchor: 'culture-list' },
@@ -3196,7 +3248,7 @@ html:not(.js) .menu-grip { display: none; }
     accessibility: { page: 'policies', anchor: 'accessibility' },
   };
   function resolve() {
-    let h = location.hash.slice(1);
+    let h = here().slice(1);
     try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
     if (!h || h === 'home') return { page: 'home' };
     // The 'All stories' chip points at #stories-all, not #stories: #stories is the id of the page itself, so
@@ -3227,9 +3279,9 @@ html:not(.js) .menu-grip { display: none; }
   // Back and Forward return the visitor to where they were on that page, as a browser does between
   // separate pages. A link clicked in the page starts the next page at the top, or at its section.
   const scrollMemory = new Map(); // address -> how far down the visitor was when they left it
-  let hereKey = location.hash; // the address the current scroll position belongs to
+  let hereKey = here(); // the address the current scroll position belongs to
   let linkAt = -Infinity; // when a link in the page was last clicked
-  window.addEventListener('scroll', () => { if (location.hash === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
+  window.addEventListener('scroll', () => { if (here() === hereKey) scrollMemory.set(hereKey, window.scrollY); }, { passive: true });
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) linkAt = performance.now(); }, true);
   // Newer browsers say what kind of move each one is, and only Back and Forward are a 'traverse'. Where a
   // browser does not say (older versions of Safari and Firefox), the clock above decides instead.
@@ -3270,7 +3322,7 @@ html:not(.js) .menu-grip { display: none; }
     $('#foot-home').hidden = r.page === 'home';
     const navKey = r.page === 'story' ? 'stories' : r.page;
     $$('[data-nav]').forEach((a) => (a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    const kept = back ? scrollMemory.get(location.hash) : undefined;
+    const kept = back ? scrollMemory.get(here()) : undefined;
     const target = r.anchor && !stay ? document.getElementById(r.anchor) : null;
     if (kept !== undefined) {
       window.scrollTo(0, kept);
@@ -3298,7 +3350,7 @@ html:not(.js) .menu-grip { display: none; }
     }
     current = el;
     firstRender = false;
-    hereKey = location.hash;
+    hereKey = here();
     parallax.scan();
     tone.watch();
     observeReveals();
@@ -3310,9 +3362,13 @@ html:not(.js) .menu-grip { display: none; }
     const back = told && told.url === location.href ? told.traverse : performance.now() - linkAt > 1000;
     told = null;
     linkAt = -Infinity;
-    if (menuDlg.open) closeMenu(0);
-    dropLightbox();
-    render(false, back);
+    place = null; // the address does change here, so it says where the visitor is
+    moved(back);
+  });
+  window.addEventListener('popstate', (e) => {
+    if (place === null) return;
+    place = (e.state && e.state.pm) || first;
+    moved(true);
   });
   // A link to the page you are already on still does something: back to the top, or to its section.
   document.addEventListener('click', (e) => {
@@ -3320,8 +3376,14 @@ html:not(.js) .menu-grip { display: none; }
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const href = a.getAttribute('href');
     if (href === '#' || a.hasAttribute('data-skip')) return;
-    const same = href === location.hash || (href === '#home' && !location.hash);
-    if (!same) return;
+    const same = href === here() || (href === '#home' && !here());
+    if (!same) {
+      if (place !== null) { e.preventDefault(); goInside(href); return; }
+      // A link that leaves for another address (the hosted 404 page's do) is the browser's to follow.
+      if (a.href.split('#')[0] !== location.href.split('#')[0]) return;
+      setTimeout(() => { if (place === null && location.hash !== href && linkAt > 0) goInside(href); }, 350);
+      return;
+    }
     e.preventDefault();
     if (a.classList.contains('chip')) return; // a filter that is already chosen stays where it is
     if (menuDlg.open) closeMenu(0);
@@ -3460,7 +3522,7 @@ html:not(.js) .menu-grip { display: none; }
 
   /* Hero: the photograph comes into focus as the name is set. */
   function revealHero() {
-    if (!heroImg || RM || (location.hash.slice(1) && location.hash.slice(1) !== 'home')) return;
+    if (!heroImg || RM || (here().slice(1) && here().slice(1) !== 'home')) return;
     heroRevealing = true;
     const p = new Spring(0, {
       precision: 0.001,
@@ -4140,7 +4202,7 @@ html:not(.js) .menu-grip { display: none; }
      link is set); a framed preview or a file opened from a phone has none. */
   function pageUrl() {
     const canonical = $('link[rel="canonical"]');
-    if (canonical) return canonical.href.split('#')[0] + location.hash;
+    if (canonical) return canonical.href.split('#')[0] + here();
     if (window.top !== window.self || !/^https?:$/.test(location.protocol)) return null;
     return location.href;
   }
