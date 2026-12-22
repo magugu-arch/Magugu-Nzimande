@@ -1263,16 +1263,17 @@
 
   /* LENS. The edge of thick glass bends what is behind it. For each pane this draws a map of that bend, the size
      of the pane, with a rounded lip where the picture behind is drawn inwards, and hands it to the browser as an
-     SVG filter on the pane's backdrop. A pane that carries words is etched on its face and polished along its lip:
-     the same filter then blurs and quietens only the face, and lets the lip show the picture sharp and bent. Only Chrome and Edge can filter a backdrop this way (others accept the line
+     SVG filter on the pane's backdrop. The backdrop is frosted first and bent second, so the glass is frosted right
+     to its rim and the bend only moves soft light. Only Chrome and Edge can filter a backdrop this way (others accept the line
      and then draw nothing, so it asks which browser this is), and only a computer has the power to spare: phones,
      Safari and Firefox keep the glass as styles.css draws it. */
   const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
   const plainGlass = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (hover: none), (max-width: 999px)');
   if (brands.some((b) => b.brand === 'Chromium') && 'ResizeObserver' in window) {
-    // For each kind of pane: how wide its lip is, how far it bends, how much it blurs, and whether the lip is
-    // polished. How far it turns down what is behind it is --dim in styles.css.
-    const BENT = { '.topbar-inner': [22, 34, 9], '.hero .onair-chip, .hero .btn-line': [14, 22, 6], '.pillar-copy, .player-note': [18, 48, 13, 1], '.onair-grid .show': [24, 66, 14, 1], '.doors .door': [24, 66, 12, 1] };
+    // For each kind of pane: how wide its lip is, how far it bends, how much it blurs, and whether its frost is a
+    // layer of its own in styles.css (a pane that carries words). The colour, the evening-out and the dimming are
+    // --rich, --soft and --dim in styles.css.
+    const BENT = { '.topbar-inner': [20, 30, 24], '.hero .onair-chip, .hero .btn-line': [14, 20, 12], '.onair-grid .show': [20, 40, 24, 1], '.doors .door': [20, 40, 24, 1] };
     const NS = 'http://www.w3.org/2000/svg';
     const make = (tag, at, into) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); into.append(n); return n; };
     const defs = make('svg', { class: 'ci-sprite', 'aria-hidden': 'true', focusable: 'false' }, document.body);
@@ -1296,23 +1297,6 @@
       maps.set(key, url);
       return url;
     };
-    // Where the frost is: nothing on the lip, all of it on the face, and a soft step between.
-    const faceMap = (w, h, r, lip) => {
-      const key = ['face', w, h, r, lip].join();
-      if (maps.has(key)) return maps.get(key);
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const g = c.getContext('2d'); const img = g.createImageData(w, h); const px = img.data;
-      for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
-        const qx = Math.abs(x + .5 - w / 2) - (w / 2 - r); const qy = Math.abs(y + .5 - h / 2) - (h / 2 - r);
-        const d = qx > 0 && qy > 0 ? r - Math.hypot(qx, qy) : r - Math.max(qx, qy);
-        const t = clamp((d - lip * .26) / (lip * .52), 0, 1);
-        px[i] = 255 * t * t * (3 - 2 * t);
-      }
-      g.putImageData(img, 0, 0);
-      const url = c.toDataURL();
-      maps.set(key, url);
-      return url;
-    };
     const panes = new Map(); let n = 0;
     const bend = (el) => {
       const p = panes.get(el); const w = Math.round(el.offsetWidth); const h = Math.round(el.offsetHeight);
@@ -1320,38 +1304,19 @@
       if (p.size === `${w}x${h}`) return;
       p.size = `${w}x${h}`;
       const style = getComputedStyle(el);
-      const [lip, pull, blur, etched] = p.how;
+      const [lip, pull, blur, layered] = p.how;
       const r = Math.min(parseFloat(style.borderTopLeftRadius) || 0, w / 2, h / 2);
       if (!p.filter) {
         p.id = `lens-${n += 1}`;
         p.filter = make('filter', { id: p.id, 'color-interpolation-filters': 'sRGB', filterUnits: 'userSpaceOnUse', x: 0, y: 0 }, defs);
         p.image = make('feImage', { x: 0, y: 0, result: 'bend', preserveAspectRatio: 'none' }, p.filter);
         p.parts = [p.filter, p.image];
-        make('feDisplacementMap', { in: 'SourceGraphic', in2: 'bend', scale: pull, xChannelSelector: 'R', yChannelSelector: 'G', result: 'lip' }, p.filter);
-        if (etched) {
-          p.face = make('feImage', { x: 0, y: 0, result: 'face', preserveAspectRatio: 'none' }, p.filter);
-          p.parts.push(p.face);
-          make('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: blur }, p.filter);
-          p.rich = make('feColorMatrix', { type: 'saturate' }, p.filter);
-          const turn = make('feComponentTransfer', {}, p.filter);
-          p.dim = ['R', 'G', 'B'].map((k) => make(`feFunc${k}`, { type: 'linear' }, turn));
-          make('feComposite', { in2: 'face', operator: 'in', result: 'frost' }, p.filter);
-          const both = make('feMerge', {}, p.filter);
-          for (const k of ['lip', 'frost']) make('feMergeNode', { in: k }, both);
-        }
+        make('feDisplacementMap', { in: 'SourceGraphic', in2: 'bend', scale: pull, xChannelSelector: 'R', yChannelSelector: 'G' }, p.filter);
       }
       for (const part of p.parts) { part.setAttribute('width', w); part.setAttribute('height', h); }
       p.image.setAttribute('href', bendMap(w, h, Math.round(r), Math.min(lip, h / 2)));
-      if (etched) {
-        p.face.setAttribute('href', faceMap(w, h, Math.round(r), lip));
-        p.rich.setAttribute('values', (parseFloat(style.getPropertyValue('--rich')) || 100) / 100);
-        const dim = +style.getPropertyValue('--dim') || 1; const soft = +style.getPropertyValue('--soft') || 1;
-        p.dim.forEach((f) => { f.setAttribute('slope', dim * soft); f.setAttribute('intercept', dim * (1 - soft) / 2); });
-        el.style.backdropFilter = `url(#${p.id})`;
-        el.classList.add('lensed');
-        return;
-      }
-      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(var(--rich, 200%)) brightness(var(--dim, .8))`;
+      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(var(--rich, 150%)) contrast(var(--soft, 1)) brightness(var(--dim, .8))`;
+      el.classList.toggle('lensed', !!layered);
     };
     const watch = new ResizeObserver((list) => list.forEach((e) => bend(e.target)));
     const lens = () => { for (const sel in BENT) $$(sel).forEach((el) => { if (!panes.has(el)) { panes.set(el, { how: BENT[sel], size: '' }); watch.observe(el); } }); };

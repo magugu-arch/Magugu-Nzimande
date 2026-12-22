@@ -83,14 +83,15 @@ def slim(i, j):
     if v in edge: return edge[v]
     return "k" if v == -1 else "g"
 
-def frost(out, n=160):
-    """The grain of frosted glass: specks of light, too fine to make out one by one. The tile repeats without a
-    seam, and head.html draws it at half its size, so on a sharp screen one speck is one dot of the screen."""
+def frost(out, n=240):
+    """The grain of frosted glass: a whisper of specks, too fine and too faint to make out one by one. It only keeps
+    the glass from looking like plastic and its soft gradients from banding. The tile repeats without a seam, and
+    head.html draws it at a third of its size, so on a phone's sharp screen one speck is one dot of the screen."""
     rng = np.random.default_rng(7)
     g = rng.normal(size=(n, n))
-    a = np.clip(g, 0, 2.6) / 2.6 * 30
+    a = np.clip(g, 0, 2.6) / 2.6 * 13
     im = np.dstack([np.full((n, n), 255), np.full((n, n), 250), np.full((n, n), 240), a]).astype("uint8")
-    Image.fromarray(im, "RGBA").save(out, "WEBP", quality=60, method=6, alpha_quality=40)
+    Image.fromarray(im, "RGBA").save(out, "WEBP", lossless=True, method=6)
     print(out, (n, n), Path(out).stat().st_size)
 
 

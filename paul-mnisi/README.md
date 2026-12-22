@@ -224,30 +224,36 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 One material, in the manner of Apple's Liquid Glass: a clear, frosted pane with one C.I. colour in it.
 It blurs what lies behind it, keeps that picture's colours and light, and catches light along its rim.
-The face of each pane is frosted and its lip is polished, so the picture shows sharp along the edge and soft
-behind the words.
+The frost is even and runs right to the rim: nothing behind a pane shows sharp, anywhere on it. What comes
+through is soft light and colour, never a shape.
 It is used only over a photograph, because over a flat colour there is nothing to see through it.
 
 - **Coloured panes** hold the on-air cards over the studio and the three doors over the bead strands.
   Side by side they run ember, honey and emerald, all with light words, and the show that is on air
-  turns red. The colour (`--tint`) is light, not paint: it gathers in the far corner and along the foot,
-  and leaves the rest of the pane clear. `--glow` sets how strong it is.
+  turns red. The colour (`--tint`) is an even wash through the whole pane, a little deeper towards the
+  foot. `--wash` sets how strong it is, and `--veil` is a thin smoke under it that keeps the pane calm.
 - **Keeping words readable on clear glass.** Two settings do it, both in `styles.css`. `--soft` evens out
   the picture behind the frost: bright spots calm down and shadows lift, as real frosted glass does.
   `--dim` turns the picture down, and is lower for the panes that stand in front of something bright
-  (the lamp, the white room). `--frosting` is how strongly the glass blurs. After any change, or a new
-  photograph, check the contrast again with the brightest part of the picture behind the words.
+  (the lamp, the white room). `--frosting` is how strongly the glass blurs, and `--rich` how much of the
+  picture's colour it keeps. After any change, or a new photograph, check the contrast again with the
+  brightest part of the picture behind the words.
+- **Check glass in a browser that draws it as a phone does.** The plain headless test browser composites in
+  software, and its blur goes thin along the right and bottom of every pane, which a real device never
+  shows. Start it with hardware-style compositing (ANGLE on SwiftShader, new headless) before judging an edge.
 - **Studio lights.** Behind the on-air panes, three soft lights in orange, gold and green are laid over the
   photograph (`.cinema .scene-media::after`), so the glass has something to hold.
-- **The frost** is a fine grain (`frost()` in `beads.py`, `--frost` in `head.html`) laid over every pane.
+- **The frost** is a very fine, faint grain (`frost()` in `beads.py`, `--frost` in `head.html`) laid over
+  every pane. It should be felt, not seen: if it reads as speckle on a phone, it is too strong.
 - **Arriving.** A pane rises as clear glass, then its frost, its rim and its words clear one by one. It never
   fades as a whole: while a pane is fading, a browser cannot frost what is behind it.
 - **On a phone or tablet** the panes are real glass too. The photograph stands still behind the section
   while the panes slide over it, so each one changes as it passes the light.
 - **On a flat colour** (biographies, current work, the empty events list) the card is solid, a step
   lighter than the section.
-- **Captions on photographs** are glass plates set inside the picture, so the picture shows
-  through them.
+- **Captions on photographs** (the three story tiles, the note on the player) are frosted bands that sit
+  flush with the foot of the picture, edge to edge, with one lit line along the top. They are not set
+  in from the edge: a thin strip of sharp picture around a frosted plate reads as a fault.
 - **The bend at the edge.** In Chrome and Edge on a computer, the rim also refracts what is
   behind it, as thick glass does (*LENS* in `app.js`). Other browsers and phones have the same
   glass without the bend. In a scrolling test the typical frame took the same time as before (16.7 ms).
