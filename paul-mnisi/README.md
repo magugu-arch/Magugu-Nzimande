@@ -169,89 +169,92 @@ earlier *Paul Mnisi · We Mvula* identity on every page. The board itself is not
 repository; every mark is redrawn as vector artwork in `src/brand.py`, and the signature's
 outlines, traced from the board, are in `src/brand/signature.json`.
 
-- **The idea: Paul's stage backdrop.** The page is the black cloth. The beadwork hangs down its
-  left side, the board's colours fall across it as stage light, and panes of coloured glass stand
-  in that light. Colour comes from the beads, the light and the glass. The cloth stays black, the
-  type stays cream and there is open space between, so each colour has room.
+- **The idea: the board's own colours, whole.** Each section stands on one flat colour from edge to
+  edge: ink, cream, orange, ochre, green or wine (the C.I. red in shade, `#982221`). A page opens on
+  its own colour: Stories wine, Music orange, About and Partner green, Events ochre, Book wine. One
+  colour at a time, with open space around the words, is what keeps it calm. Glass is used only where
+  there is a photograph behind it.
+- **How a section takes its colour.** Put `f-ink`, `f-cream`, `f-orange`, `f-ochre`, `f-green` or
+  `f-wine` on it. The class sets every colour inside it: headline, text, label, the turn of phrase,
+  lines, cards, fields and buttons (*Colour fields* in `styles.css`). Nothing inside a section names a
+  colour of its own, so a section can change field by changing one word.
 - **The beadwork down the left** is on every page, as on the board's invitation, poster and stage
-  backdrop: a kente check, stitched diamonds, and an ochre and an orange zigzag. It is part of
-  the page and scrolls with it, passing under the glass bar. `--beads` in `styles.css` sets its
-  width: 88 px on a wide screen, 22 px on a phone, where a slimmer cut is drawn.
-- **Beads elsewhere, sparingly**: the line along the foot of the Home cover, the ribbon behind
-  the three doors, the Live Performance banner on the Music page, and the badge.
-- **Stage light.** Two soft lamps to a section, from the board's orange, ochre, green and red
-  (`.lit` and its variants on Home, one pair for each inner page). They never move.
+  backdrop: rows of small glass beads in zigzags of the C.I. colours, with a folded edge. `beads.py`
+  draws it bead by bead into two repeating pictures, `scenes/beads-wide.webp` and `beads-slim.webp`.
+  It is fixed to the window, so it stays while the page moves, and it passes under the glass bar.
+  `--beads` in `styles.css` sets its width: 96 px on a wide screen, 26 px on a phone.
+- **Two scenes**: strands of beads behind the three doors on Home, and the sky at dusk that closes
+  every page. Both were made as pictures in December 2026 and show no real place.
 - **The marks, and where each one goes.**
-  - *Primary badge* (the woven name between two bead strips): the foot of every page, in full,
-    with the page to itself.
+  - *Primary badge* (the woven name between two bead strips): the foot of every page.
   - *The same badge, small*, with fewer and larger beads: the top bar and the menu.
-  - *Signature*: the Home cover, and the Live Performance banner on the Music page.
+  - *Signature*: the Home cover, the link preview, and the Live Performance banner on the Music page.
   - *PM monogram*: the tile that closes the gallery grid; its letters alone, on black, for the
     app and browser icons.
-- **The cover** is the signature on black, a line of capitals beneath it and the bead line along
-  the foot. On phones and small tablets the portrait goes on top.
+- **The cover** is one photograph across the whole screen, with the signature and the opening words on
+  the wall beside Paul. On phones and small tablets the portrait goes on top.
 - **The signature writes itself** on first load, stroke after stroke, then the brush line is
   drawn and the three rays go up. With Reduce Motion on, it fades in over 300 ms instead.
 - **Colour.** Orange `#E75B22`, yellow `#E9A832`, black `#171512`, cream `#F5EBDD`, green
-  `#174A38` and red `#B52B2A`. Orange is the main button and the turn of phrase in a page
-  title; ochre is the turn of phrase in a section, the small numerals and *Book Paul* in the bar.
-  The Culture List stands on the green, and the programme and the liner notes on the cream. As
-  light and in glass, green and red are lifted a little (`--o`, `--y`, `--g`, `--r`), because
-  light on black reads darker than ink.
-- **Shades worked from the palette**, only where type or a thin line would be hard to see: burnt
-  orange `#A93C0E` for orange on cream, a brighter orange for links under the pointer and the
-  keyboard focus ring, and quieter creams for labels and long text on black.
-- **Type.** **Playfair Display** for headlines and quotes, at SemiBold (600): the board shows
-  Bold, which is heavy at the size of a page title. **Montserrat** for everything else: SemiBold
-  for labels and buttons, Medium (500) for reading. Nothing is lighter than 500 or smaller than
-  13 px. Capitals are kept for the small line above a headline, the departures board and the
-  banner. Both faces are under the SIL Open Font License; the licences are in `src/fonts/`.
-- **Lines.** Lists and tables are separated by hairlines and space, not boxes. A hairline starts
-  with a short length of one of the four colours.
-- **Patterns.** The kente bead strip and the hanging beadwork are drawn once in `brand.py` and laid
-  by `styles.css` (`--kente`, `--hanging`, `--hanging-slim`).
+  `#174A38` and red `#B52B2A`. Orange is the main button, except on orange and ochre sections, where
+  it is ink. The turn of phrase in a headline takes the field's own second colour: ochre on ink, green
+  and wine, cream on orange, red on cream, oxblood on ochre.
+- **Shades worked from the palette**, only where type would be hard to read in the flat colour: burnt
+  orange `#A93C0E` for labels on cream, a paler orange for labels on ink, a lighter ochre for labels on
+  green and wine.
+- **Type.** **Playfair** for headlines, quotes and figures, at SemiBold (600). It is the newer cut of
+  the C.I.'s Playfair Display by the same designer, and it is drawn in optical sizes: a large headline
+  gets fine hairlines and close spacing, a card title gets a sturdier drawing of the same letters.
+  **PM Text** for everything else, from Medium (500) to Bold: a wide, open sans serif, trimmed from
+  Mona Sans and renamed because its licence reserves the name. It stands in for the board's
+  Montserrat. To go back, put the Montserrat file in `src/fonts/`, name it in `font_faces()` in
+  `build.py`, and change `--font-body` and `--font-label` in `styles.css`. Nothing is lighter than 500
+  or smaller than 13 px, and labels are in sentence case. Both faces are under the SIL Open Font
+  License; the licences are in `src/fonts/`.
+- **Lines.** Lists and tables are separated by hairlines and space, not boxes.
 - *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
   caption no longer describes the old monogram.
 - **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
-  text into curly ones (*don’t*, *Paul’s*). In Playfair Display, straight marks look like typewriter
+  text into curly ones (*don’t*, *Paul’s*). In Playfair, straight marks look like typewriter
   ticks. Attributes and scripts are left as written. Safari also hangs quotation marks
   outside the text edge.
 
 ## Glass
 
-One material throughout, in the manner of Apple's Liquid Glass: clear dark glass with one C.I.
-colour in it. It blurs and brightens what lies behind it, catches light along its rim, and glows
-faintly inside its lower edge.
+One material, in the manner of Apple's Liquid Glass: a clear pane with one C.I. colour in it. It blurs
+and brightens what lies behind it and catches light along its rim. It is used only over a photograph,
+because over a flat colour there is nothing for it to bend.
 
-- **Coloured panes** hold the on-air cards, the three doors, the press biographies, the current
-  work and the events. Side by side they run orange, ochre, green; the show that is on air turns red.
-  `--tint` sets a pane's colour and `--deep` how dark the glass is behind the words.
+- **Coloured panes** hold the on-air cards over the studio and the three doors over the bead strands.
+  Side by side they run orange, ochre, green, and the show that is on air turns red. The ochre pane is
+  bright, with dark words. `--t1` and `--t2` set how much colour a pane holds at its top and its foot.
+  Below 1000px the same panes are nearly solid and do not blur, so scrolling on a phone stays light.
+- **On a flat colour** (biographies, current work, the empty events list) the card is solid, a step
+  lighter than the section.
 - **Captions on photographs** are glass plates set inside the picture, so the picture shows
   through them.
 - **The bend at the edge.** In Chrome and Edge on a computer, the rim also refracts what is
   behind it, as thick glass does (*LENS* in `app.js`). Other browsers and phones have the same
   glass without the bend. In a scrolling test the typical frame took no longer with it than without.
-- **The bar** is a strip of glass held off the edges of the screen. Over the cover it is
-  nearly clear. Once the page moves under it, the tint deepens and the content beneath fades
-  towards the top edge. That fade replaces the old divider line.
+- **The bar** is a capsule of dark, warm glass held off the edges of the screen. It reaches out over the
+  beads, so they colour its left-hand end, and it is dark enough to read over every one of the fields.
 - **The menu** is a thicker sheet of the same glass that grows down out of the bar, with the
   same edges and corners. *Close* lands exactly where *Menu* was. On a phone you can still
   throw the menu back up.
 - **The phone dock**, the story and gallery filters, the on-air chip and the lightbox controls
   are glass too. Each has a fine lit rim, brightest at the top left. The selected filter is
-  ochre glass.
+  orange.
 - **Room under the dock.** On phones and tablets the footer ends with extra space, so the
   closing badge scrolls clear of the dock. The form pages, which have no dock, keep the
   plain footer, and so do screens under 481px tall, where the dock stands down. That rule has to stay after the footer's own padding in `styles.css`; put
   before it, it does nothing and the dock covers the badge.
 - **Buttons.** One shape: a capsule in sentence case. The main action (*Enter the stories*, *Book
-  Paul* in the menu and the footer, the form buttons) is orange glass with black lettering. Every
-  other button is clear glass. *Book Paul* in the top bar is ochre glass, so orange is not on
-  every screen.
+  Paul* in the menu and the footer, the form buttons) is orange with black lettering, or ink on an orange or ochre section. Every
+  other button is outlined or clear. *Book Paul* in the top bar is ochre.
 - **Light follows the pointer.** A soft highlight moves with the pointer across the buttons and
   the glass. On a phone it appears where the finger lands.
-- **Forms.** Fields are recessed wells with rounded corners and a cream edge when in use. The
-  booking choices light up when chosen.
+- **Forms.** Fields are white wells on cream, with an edge that darkens when in use. The booking
+  choices fill when chosen.
 - **The footer actions** stand as one even column of full-width buttons on a phone, each on
   one line (on a very narrow layout, a button may take two).
 - Glass becomes solid when Reduce Transparency is on (in the browsers that report it,
@@ -328,7 +331,7 @@ faintly inside its lower edge.
 2. **Social links.** Paul's handles have two underscores: Instagram `@mnisi__wemvula`
    (profile name "Paul Mnisi", broadcaster bio) and X `@Mnisi__weMvula` (bio "Broadcaster
    @Radio2000_ZA"; Radio 2000's own account tags it on The Drive Connection posts). Earlier
-   drafts linked one-underscore handles, which are not the profiles found. In Montserrat the two
+   drafts linked one-underscore handles, which are not the profiles found. In most typefaces the two
    underscores run into one line, so the page spaces them slightly (`.uu` in `styles.css`);
    copied text is still the exact handle. The YouTube links go to the *House of Sankofa*
    playlist on The Hustlers Corner SA Podcast channel, DJ Sbu's channel. Its nine episodes,
@@ -387,7 +390,8 @@ faintly inside its lower edge.
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap
    those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
-   small cuts, the shades worked from the palette, and Montserrat Medium for long paragraphs.
+   small cuts, the shades worked from the palette, the newer Playfair, and PM Text in place of
+   Montserrat.
 
 ### Technical steps
 

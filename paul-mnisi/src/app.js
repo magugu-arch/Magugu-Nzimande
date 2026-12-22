@@ -282,22 +282,22 @@
     const related = STORIES.filter((x) => x.slug !== s.slug && x.series === s.series)
       .concat(STORIES.filter((x) => x.series !== s.series)).slice(0, 3);
     $('#story-root').innerHTML = `
-      <header class="wrap page-head" style="padding-bottom:clamp(28px,4vw,48px)">
-        <div class="stack" style="max-width:60rem">
+      <header class="page-head f-wine" style="padding-bottom:clamp(28px,4vw,56px)">
+        <div class="wrap"><div class="stack" style="max-width:60rem">
           <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
           <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
           <p class="eyebrow"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
           <p class="lead">${esc(s.excerpt)}</p>
           <dl class="meta-row"><div><dt>Guest</dt><dd>To be announced</dd></div><div><dt>Published</dt><dd>On release</dd></div><div><dt>Format</dt><dd>${esc(s.format)}</dd></div></dl>
-        </div>
+        </div></div>
       </header>
-      <div class="wrap">
+      <div class="f-wine player-field"><div class="wrap">
         <figure class="player"><div class="media px r-16x9">${pic(s.img, { pos: s.pos })}</div>
           <figcaption class="player-note"><span class="tag tag-status">Player</span><span>The episode plays here once it is published, with captions on by default.</span></figcaption>
         </figure>
-      </div>
-      <div class="wrap story-body">
+      </div></div>
+      <div class="f-cream"><div class="wrap story-body">
         <div class="story-main">
           <h2 class="h3">In this episode</h2>
           <ol class="chapters">${CHAPTERS[s.series].map(([t, d]) => `<li><span class="tc">--:--</span><span><strong>${esc(t)}</strong><span class="d">${esc(d)}</span></span></li>`).join('')}</ol>
@@ -315,11 +315,11 @@
           <div class="taglist">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
           <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-copy="url">${ICON.copy}<span>Copy link</span></button>${shareHref() ? `<a class="btn btn-quiet btn-sm" data-share href="${shareHref()}" target="_blank" rel="noopener">${ICON.share}<span>${shareLabel()}</span></a>` : ''}</div>
         </aside>
-      </div>
-      <section class="wrap band-tight" style="padding-top:0" aria-labelledby="related-title">
-        <div class="sec-head" style="margin-bottom:28px"><div class="stack"><p class="eyebrow">Keep exploring</p><h2 class="h2" id="related-title">More stories</h2></div></div>
+      </div></div>
+      <section class="band f-ink" aria-labelledby="related-title"><div class="wrap">
+        <div class="sec-head"><div class="stack"><p class="eyebrow">Keep exploring</p><h2 class="h2" id="related-title">More stories</h2></div></div>
         <div class="cards">${related.map((r) => storyCard(r)).join('')}</div>
-      </section>`;
+      </div></section>`;
   }
 
   /* Gallery */
@@ -1238,9 +1238,10 @@
      and then draw nothing, so it asks which browser this is), and only a computer has the power to spare: phones,
      Safari and Firefox keep the glass as styles.css draws it. */
   const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
-  const plainGlass = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (hover: none), (max-width: 899px)');
+  const plainGlass = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), (hover: none), (max-width: 999px)');
   if (brands.some((b) => b.brand === 'Chromium') && 'ResizeObserver' in window) {
-    const BENT = { '.topbar-inner': [22, 34, 3], '.hero .onair-chip, .hero .btn-line': [14, 22, 2], '.pillar-copy, .player-note': [26, 44, 9], '.doors .door': [30, 52, 7] };
+    // For each kind of pane: how wide its lip is, how far it bends, how much it blurs, and how much it dims what is behind.
+    const BENT = { '.topbar-inner': [22, 34, 7, .7], '.hero .onair-chip, .hero .btn-line': [14, 22, 3, .9], '.pillar-copy, .player-note': [28, 48, 9, .5], '.onair-grid .show': [32, 56, 10, .7], '.doors .door': [32, 60, 9, .5] };
     const NS = 'http://www.w3.org/2000/svg';
     const make = (tag, at, into) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); into.append(n); return n; };
     const defs = make('svg', { class: 'ci-sprite', 'aria-hidden': 'true', focusable: 'false' }, document.body);
@@ -1270,8 +1271,10 @@
       if (plainGlass.matches || !w || !h) { el.style.backdropFilter = ''; p.size = ''; return; }
       if (p.size === `${w}x${h}`) return;
       p.size = `${w}x${h}`;
-      const [lip, pull, blur] = p.how;
-      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      const style = getComputedStyle(el);
+      const [lip, pull, blur, shade] = p.how;
+      const dim = style.getPropertyValue('--dim').trim() === '1' ? 1 : shade; // the ochre pane has dark words, so it stays bright
+      const r = Math.min(parseFloat(style.borderTopLeftRadius) || 0, w / 2, h / 2);
       if (!p.filter) {
         p.id = `lens-${n += 1}`;
         p.filter = make('filter', { id: p.id, 'color-interpolation-filters': 'sRGB', filterUnits: 'userSpaceOnUse', x: 0, y: 0 }, defs);
@@ -1280,7 +1283,7 @@
       }
       for (const part of [p.filter, p.image]) { part.setAttribute('width', w); part.setAttribute('height', h); }
       p.image.setAttribute('href', bendMap(w, h, Math.round(r), Math.min(lip, h / 2)));
-      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(190%)${lip > 25 && el.matches('.pillar-copy, .player-note') ? ' brightness(.7)' : ''}`;
+      el.style.backdropFilter = `blur(${blur}px) url(#${p.id}) saturate(185%) brightness(${dim})`;
     };
     const watch = new ResizeObserver((list) => list.forEach((e) => bend(e.target)));
     const lens = () => { for (const sel in BENT) $$(sel).forEach((el) => { if (!panes.has(el)) { panes.set(el, { how: BENT[sel], size: '' }); watch.observe(el); } }); };

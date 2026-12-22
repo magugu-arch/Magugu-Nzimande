@@ -6,9 +6,6 @@
     signature   the handwritten name with its brush underline and three rays, for the covers
     mono        the PM monogram: the P in cloth, the M in orange beads with its yellow leg, a row
                 of dots and the four-colour bar; mono-s is the letters alone in flat colour
-    strip       the kente bead strip, a repeating tile
-    hanging     the beadwork that hangs down the left of every page, a repeating tile, with a slim
-                cut for phones
 
 The straight letters are drawn from measurements of the board, in the board's own proportions;
 the signature is traced from it (brand/signature.json). Everything the page shows more than once
@@ -21,7 +18,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from urllib.parse import quote
 
 HERE = Path(__file__).parent
 SIGNATURE = json.loads((HERE / "brand" / "signature.json").read_text(encoding="utf-8"))
@@ -258,79 +254,7 @@ def signature(cls: str = "pm-sign", label: str | None = None, reveal: bool = Fal
     )
 
 
-# --------------------------------------------------------------------------------------------- patterns
-
-def _svg(w: float, h: float, body: str, box: str | None = None) -> str:
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box or f"0 0 {_n(w)} {_n(h)}"}" width="{_n(w)}" height="{_n(h)}">{body}</svg>'
-
-
-def strip(rows: int = 3) -> str:
-    """The kente bead strip: one run of the badge's blocks, 81 beads long, any number of rows deep."""
-    b = 6
-    return _svg(81 * b, rows * b, f'<defs>{_bead_defs("s", b, b)}</defs>' + _blocks(0, 0, b, rows * b, lambda k: f"url(#s{k})"))
-
-
-def _strung(rows: dict[str, list[tuple[float, float, float]]], thick: float) -> str:
-    """Beads as rounded strokes: every bead of one colour is one path, drawn three times over for the
-    shade under it, the bead, and the light along its top. (x, y, length) each; length 0 is a round bead."""
-    defs, art = [], []
-    for k, beads in rows.items():
-        dark, bead, light = ("#8C7F6C", CREAM, "#FFFFFF") if k == "c" else BEADS[k]
-        d = "".join(f"M{_n(x)} {_n(y)}h{_n(n)}" for x, y, n in beads)
-        defs.append(f'<path id="h{k}" d="{d}"/>')
-        art.append(
-            f'<use href="#h{k}" stroke="{dark}" stroke-width="{_n(thick)}"/><use href="#h{k}" y="-.35" stroke="{bead}" stroke-width="{_n(thick * .84)}"/>'
-            f'<use href="#h{k}" x="-.6" y="{_n(-thick * .22)}" stroke="{light}" stroke-width="{_n(thick * .2)}" stroke-opacity=".7"/>'
-        )
-    return f'<defs>{"".join(defs)}</defs><g fill="none" stroke-linecap="round">{"".join(art)}</g>'
-
-
-# The hanging's check strip: colour and depth of each block, in rows of beads: three turns of the zigzag.
-HANGING = (("o", 9), ("y", 7), ("r", 8), ("y", 6), ("g", 9), ("o", 8), ("y", 7))
-HANGING_SLIM = (("o", 6), ("y", 5), ("r", 5), ("y", 4), ("g", 6), ("o", 5), ("y", 5))
-
-
-def hanging(slim: bool = False) -> str:
-    """The beadwork that hangs down the left of every page, as on the board's invitation, poster and
-    stage backdrop: the kente check, a run of stitched diamonds, then an ochre and an orange zigzag
-    side by side. Each row is one string of beads, a step to the right or left of the row above. The
-    tile joins itself top to bottom. The slim cut, for phones, keeps the check and the two zigzags."""
-    # Row height, rows from one fold to the next, columns in the check, then across: where the zigzag's
-    # inner fold stands, its step from row to row, the width of a band and of the black between the two.
-    pitch, turn, cols, foot, step, band, gap = (10, 6, 2, 24, 5.4, 15, 6) if slim else (7, 9, 5, 41, 7.3, 28, 10)
-    rows: dict[str, list[tuple[float, float, float]]] = {k: [] for k in "oyrgc"}
-    block = [k for k, n in (HANGING_SLIM if slim else HANGING) for _ in range(n)]
-    r, mid, wide = pitch / 2, foot + 25, 27                 # the diamonds: their centre line, and half their width
-    for i, k in enumerate(block):
-        y = i * pitch + r
-        rows[k] += [(r + c * pitch, y, 0) for c in range(cols)]
-        at = i % (2 * turn)
-        out = at if at <= turn else 2 * turn - at          # 0 at the inner fold, turn at the outer one
-        x = foot + out * step
-        rows["r" if at in ((2, 3) if slim else (3, 4, 5)) else "y"].append((x + r, y, band - pitch))
-        rows["o"].append((x + band + gap + r, y, band - pitch))
-        if not slim and turn - out <= 2:                    # the diamonds stand in the zigzag's pockets
-            half = 16.5 - (turn - out) * step
-            rows["y"].append((mid - half + r, y, 2 * half - pitch) if half > r else (mid, y, 0))
-            if out == turn:
-                rows["r"].append((mid - 3, y, 6))
-    body = _strung({k: v for k, v in rows.items() if v}, pitch * .95)
-    w, h = foot + turn * step + 2 * band + gap + 2, len(block) * pitch
-    if not slim:                                            # and a run of cream stitches round each, three to a side
-        d, tall = "", wide / step * pitch
-        for t in range(3):
-            cy = (turn + 2 * turn * t) * pitch + r
-            for sx in (-1, 1):
-                for sy in (-1, 1):
-                    for q in (.07, .4, .73):
-                        d += "M" + "L".join(f"{_n(mid + sx * wide * v)} {_n(cy + sy * tall * (1 - v))}" for v in (q, q + .19))
-        body += f'<path d="{d}" fill="none" stroke="{CREAM}" stroke-width="3.4" stroke-linecap="round"/>'
-    return _svg(w, h, f'<path fill="{BLACK}" d="M0 0H{_n(w)}V{_n(h)}H0Z"/>{body}')
-
-
-def data_uri(svg: str) -> str:
-    return "data:image/svg+xml," + quote(svg, safe=" /=:;,-.()'")
-
+# ----------------------------------------------------------------------------------------- on their own
 
 def standalone(name: str, ink: str = CREAM) -> str:
     """A mark as a complete SVG of its own, for the icons and the share image."""
@@ -340,5 +264,4 @@ def standalone(name: str, ink: str = CREAM) -> str:
 
 if __name__ == "__main__":
     # make_assets.mjs reads the marks from here, so the icons and the share image use the page's own artwork.
-    marks = {n: standalone(n) for n in (*SYMBOLS, "signature")}
-    print(json.dumps(marks | {"strip": strip()}))
+    print(json.dumps({n: standalone(n) for n in (*SYMBOLS, "signature")}))

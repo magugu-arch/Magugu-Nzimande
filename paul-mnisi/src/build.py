@@ -42,6 +42,7 @@ SHARE_IMAGE = HERE.parent / "paul-mnisi-share.jpg"
 ASSETS = HERE / "assets"
 FONTS = HERE / "fonts"
 SERVER = HERE / "server"
+SCENES = HERE / "scenes"  # the beadwork (drawn by beads.py) and the two pictures that fill whole sections: decoration, never in the gallery
 SERVER_FILES = ("index.php", "404.php", "contact.php", "robots.php", "sitemap.php", "_site.php")
 
 # Width, height and description for every photograph. Alt text says what is in the frame.
@@ -191,13 +192,12 @@ def smart_quotes(html: str) -> str:
 
 
 def font_faces() -> str:
-    # The C.I.'s two typefaces: Playfair Display (wght 400-900, roman and italic) and
-    # Montserrat (wght 100-900), the Latin files as Google Fonts serves them. Both SIL Open
-    # Font License; the licences sit beside the files in fonts/.
+    # Playfair for headlines (weight 600, optical sizes 16 to 96, roman and italic) and PM Text for everything
+    # else (weights 500 to 800). Both SIL Open Font License, trimmed to the characters the site uses; see fonts/README.txt.
     faces = [
-        ("Montserrat", "montserrat-var.woff2", "100 900", "normal"),
-        ("Playfair Display", "playfair-display-var.woff2", "400 900", "normal"),
-        ("Playfair Display", "playfair-display-var-italic.woff2", "400 900", "italic"),
+        ("PM Text", "pm-text-var.woff2", "500 800", "normal"),
+        ("Playfair", "playfair-var.woff2", "400 900", "normal"),
+        ("Playfair", "playfair-var-italic.woff2", "400 900", "italic"),
     ]
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
@@ -267,6 +267,11 @@ def pic(match: re.Match, hosted: bool = False) -> str:
     return f"<picture><img {' '.join(attrs)}></picture>"
 
 
+def scene_uri(name: str, hosted: bool = False) -> str:
+    path = SCENES / f"{name}.webp"
+    return f"img/{path.name}?v={version(path)}" if hosted else data_uri(path, "image/webp")
+
+
 def render(hosted: bool) -> str:
     head = (HERE / "head.html").read_text(encoding="utf-8")
     body = (HERE / "body.html").read_text(encoding="utf-8")
@@ -307,9 +312,6 @@ def render(hosted: bool) -> str:
         .replace("{{APPLE_ICON}}", icon_uri("apple-touch-icon.png", hosted))
         .replace("{{MANIFEST}}", f"{MANIFEST_FILE}?v={hashlib.sha256(manifest(hosted=True).encode()).hexdigest()[:10]}" if hosted else manifest())
         .replace("{{FONT_FACES}}", font_faces())
-        .replace("{{KENTE}}", brand.data_uri(brand.strip()))
-        .replace("{{HANGING}}", brand.data_uri(brand.hanging()))
-        .replace("{{HANGING_SLIM}}", brand.data_uri(brand.hanging(slim=True)))
         .replace("{{CSS}}", css)
     )
 
@@ -320,7 +322,7 @@ def render(hosted: bool) -> str:
             raise SystemExit(f"head.html should name {SHARE_IMAGE.name} 4 times (og, twitter, JSON-LD image and contentUrl)")
         head = head.replace(share, f'"{SHARE_IMAGE.name}?v={version(SHARE_IMAGE)}"')
 
-    html = head + body
+    html = re.sub(r"\{\{SCENE:([a-z-]+)\}\}", lambda m: scene_uri(m.group(1), hosted), head + body)
     # Nothing in the finished page uses double braces, so any that remain are a placeholder
     # that was not filled, whatever its spelling or case.
     left = re.findall(r"\{\{[^{}\n]{0,60}\}{0,2}", html)
@@ -418,6 +420,8 @@ def main() -> None:
     (HOSTED / "img").mkdir(parents=True)
     for key in IMAGES:
         shutil.copyfile(ASSETS / f"{key}.webp", HOSTED / "img" / f"{key}.webp")
+    for path in sorted(SCENES.glob("*.webp")):
+        shutil.copyfile(path, HOSTED / "img" / path.name)
     shutil.copyfile(SHARE_IMAGE, HOSTED / SHARE_IMAGE.name)
     for name in ICON_FILES:
         shutil.copyfile(ASSETS / name, HOSTED / name)
@@ -426,7 +430,7 @@ def main() -> None:
     html = render(hosted=True)
     page.write_text(html, encoding="utf-8")
     photos = sum(f.stat().st_size for f in (HOSTED / "img").iterdir())
-    print(f"Wrote hosted/index.html: {page.stat().st_size / 1e6:.2f} MB, and {len(IMAGES)} photographs in hosted/img: {photos / 1e6:.2f} MB")
+    print(f"Wrote hosted/index.html: {page.stat().st_size / 1e6:.2f} MB, and {len(IMAGES)} photographs and the scenes in hosted/img: {photos / 1e6:.2f} MB")
     write_server(html)
     print("Wrote hosted/.htaccess, 404.html and the PHP files for Hostinger")
 
