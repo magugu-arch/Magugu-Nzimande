@@ -449,15 +449,15 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 @media (min-width: 900px) {
   .hero-home { align-items: center; }
   .hero-home .hero-media { left: 44%; }
-  .hero-home .hero-media img { object-position: 92% 30%; }
-  .hero-home .hero-shade { background: linear-gradient(90deg, var(--ink) 44%, rgba(14, 13, 11, .6) 50%, rgba(14, 13, 11, 0) 62%), linear-gradient(180deg, rgba(14, 13, 11, .7) 0, rgba(14, 13, 11, 0) 190px), linear-gradient(0deg, var(--ink) 0%, rgba(14, 13, 11, 0) 26%); }
+  .hero-home .hero-media img { object-position: 72% 30%; }
+  .hero-home .hero-shade { background: linear-gradient(270deg, rgba(14, 13, 11, .62) 0, rgba(14, 13, 11, .5) 84px, rgba(14, 13, 11, 0) 190px), linear-gradient(90deg, var(--ink) 44%, rgba(14, 13, 11, .6) 50%, rgba(14, 13, 11, 0) 62%), linear-gradient(180deg, rgba(14, 13, 11, .7) 0, rgba(14, 13, 11, 0) 190px), linear-gradient(0deg, var(--ink) 0%, rgba(14, 13, 11, 0) 26%); }
   .hero-home .hero-copy.wrap { width: 50%; max-width: none; margin: 0; padding-top: calc(var(--nav-h) + 40px); padding-bottom: 56px; }
   .hero-home .btn { min-width: 16.5rem; }
 }
 @media (max-width: 899px) {
   .hero-home .hero-media { bottom: 40%; }
-  /* The landscape portrait, cropped to Paul: the monogram then sits on his black crewneck. */
-  .hero-home .hero-media img { object-position: 90% 0%; }
+  /* The landscape portrait, cropped to Paul: the monogram then sits on his black suit. */
+  .hero-home .hero-media img { object-position: 78% 0%; }
   .hero-home .hero-shade { background: linear-gradient(180deg, rgba(14, 13, 11, .72) 0, rgba(14, 13, 11, 0) 150px), linear-gradient(0deg, var(--ink) 0%, var(--ink) 44%, rgba(14, 13, 11, .84) 56%, rgba(14, 13, 11, 0) 73%); }
   .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--nav-h) + 28vh); padding-bottom: 40px; }
   .hero-home .hero-copy .stack { --s: 1.2rem; }
@@ -531,6 +531,10 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .cinema-copy .h2, .cinema-copy .eyebrow { text-shadow: 0 1px 22px rgba(14, 13, 11, .7); }
 .cinema-note { color: var(--ivory-2); font-size: var(--fs-small); line-height: 1.55; max-width: 30rem; text-shadow: 0 1px 14px rgba(14, 13, 11, .9); }
 .onair-body { padding-top: clamp(8px, 1.6vw, 20px); padding-bottom: var(--band); }
+/* On a tablet the words reach further across the picture, up to the lamp on the desk. */
+@media (min-width: 720px) and (max-width: 999px) {
+  .cinema::after { background: linear-gradient(90deg, rgba(14, 13, 11, .94) 0%, rgba(14, 13, 11, .84) 44%, rgba(14, 13, 11, .5) 66%, rgba(14, 13, 11, 0) 92%), linear-gradient(0deg, var(--ink-2) 0%, rgba(20, 19, 17, 0) 42%); }
+}
 @media (max-width: 719px) {
   .cinema { min-height: 0; padding-top: 58vw; }
   .cinema-media { bottom: auto; height: 78vw; }
@@ -580,7 +584,8 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 @media (max-width: 899px) {
   .pillars { grid-template-columns: minmax(0, 1fr); }
   .pillar.tall { grid-row: auto; min-height: 0; aspect-ratio: 4 / 5; }
-  .pillar.wide { aspect-ratio: 4 / 3.4; }
+  /* Tall enough that the shade behind the words starts below Paul's chin. */
+  .pillar.wide { aspect-ratio: 4 / 4.3; }
 }
 
 /* The programme: a typed running order on paper. */
@@ -683,7 +688,7 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 /* Tall enough that the copy sits below Paul's collar, on the darker half of the frame. */
 .split .pillar { aspect-ratio: 4 / 3.9; }
-/* Paul wears a white shirt in both frames: a deeper shade keeps the gold labels legible on it. */
+/* Paul wears light clothes in both frames, a cream jacket and a white henley: a deeper shade keeps the gold labels legible on it. */
 .split .pillar::after { background: linear-gradient(0deg, rgba(14, 13, 11, .96) 0%, rgba(14, 13, 11, .86) 46%, rgba(14, 13, 11, .5) 62%, rgba(14, 13, 11, 0) 82%); }
 @media (max-width: 799px) { .split { grid-template-columns: minmax(0, 1fr); } .split .pillar { aspect-ratio: 4 / 5; } }
 
@@ -714,6 +719,8 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .with-figure.wide > .stack { grid-column: 1 / span 6; }
 .with-figure.wide > figure { grid-column: 8 / span 5; }
 .hero-sm { min-height: clamp(560px, 76vh, 800px); }
+/* On a phone the words run across Paul's jacket and T-shirt, so the shade starts at the label above the title. */
+@media (max-width: 719px) { .hero-sm .hero-shade { background: linear-gradient(180deg, rgba(14, 13, 11, .72) 0, rgba(14, 13, 11, 0) 90px, rgba(14, 13, 11, 0) 150px, rgba(14, 13, 11, .66) 205px, rgba(14, 13, 11, .8) 300px, rgba(14, 13, 11, .92) 460px, var(--ink) 80%); } }
 @media (max-width: 899px) { .with-figure > .stack, .with-figure > .media, .with-figure > figure, .with-figure.wide > .stack, .with-figure.wide > figure { grid-column: 1 / -1; } .with-figure > .media.r-4x5, .with-figure > figure.r-4x5 { max-width: 440px; } }
 /* A still life reads as well in a landscape crop, and keeps the page's content near the top on a phone. */
 @media (max-width: 719px) { .with-figure > figure.phone-wide { aspect-ratio: 3 / 2; max-width: none; } }
@@ -755,12 +762,17 @@ figcaption.cap { margin-top: .9rem; font: var(--w-label) .8125rem/1.5 var(--font
 .meta-row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .meta-row dt, .credits dt, .facts dt { font: var(--w-label) .8125rem/1.3 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--brass); }
 .meta-row dd, .credits dd { margin-top: .3rem; color: var(--ivory-2); }
-.player { position: relative; }
+.player { position: relative; overflow: hidden; border-radius: var(--r); }
 .player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(14, 13, 11, .88), rgba(14, 13, 11, .15) 55%); }
 .player-note { position: absolute; z-index: 1; left: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; color: var(--ivory); font-weight: 600; }
 /* The same for the player's note: its shade is tied to the note, so the tag and sentence hold over any frame. */
 .player-note::before { content: ""; position: absolute; z-index: -1; left: -100vmax; right: -100vmax; top: -2.5rem; bottom: -100vmax; background: linear-gradient(180deg, rgba(14, 13, 11, 0) 0, rgba(14, 13, 11, .64) 2.5rem, rgba(14, 13, 11, .74) 100%); pointer-events: none; }
 .player-note .tag-status { background: rgba(14, 13, 11, .6); }
+/* On a phone the note would cover most of the picture, faces included, so it goes underneath. */
+@media (max-width: 719px) {
+  .player::after, .player-note::before { content: none; }
+  .player-note { position: static; padding-top: 1rem; }
+}
 .story-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: clamp(40px, 6vw, 80px); }
 .story-main { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 1.2rem; min-width: 0; }
 .story-aside { grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; }

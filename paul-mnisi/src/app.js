@@ -149,37 +149,50 @@
     'next-voice': [['Introduction', 'Who they are and what they make.'], ['The work', 'A close look at one piece.'], ['The process', 'How it was made, and who helped.'], ['What’s next', 'Where to find them and what they’re working on.']],
   };
   const STORIES = [
-    { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-interview-master', pos: '35% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'the-origins-archive', pos: '55% 25%', format: 'Feature', tags: ['Music history', 'Archive'] },
-    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'the-next-voice-feature', pos: '45% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
-    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '45% 27%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '38% 28%', format: 'Feature', tags: ['Radio', 'Archive'] },
-    { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '45% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
+    { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-on-the-sofa', pos: '40% 40%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'origins-record-shop', pos: '60% 30%', format: 'Feature', tags: ['Music history', 'Archive'] },
+    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'next-voice-first-release', pos: '70% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
+    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '40% 30%', format: 'Feature', tags: ['Radio', 'Archive'] },
+    { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '35% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
   const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
   const CONCEPT = 'Concept image · to be replaced before launch';
   const GALLERY = [
-    // The order is the layout: each run of frames closes into full rows of the four-column
-    // grid (two wides; a wide and two portraits; two wides and two portraits beside the tall
-    // promo; a pano; the tall still life beside two wides). Check the grid after reordering.
-    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: CONCEPT },
-    { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: CONCEPT },
-    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: CONCEPT },
-    { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Editorial portrait', credit: CONCEPT },
-    { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: CONCEPT },
-    { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: CONCEPT },
-    { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: CONCEPT },
-    { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: CONCEPT },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: CONCEPT },
-    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: CONCEPT },
-    { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: CONCEPT },
-    { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: CONCEPT },
-    { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: CONCEPT },
-    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: CONCEPT },
-    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: CONCEPT },
+    // Every photograph on the site, once each. The order is the layout: each run of frames closes
+    // into full rows of the four-column grid (two wides; a wide and two portraits; two wides and two
+    // portraits beside the tall promo; a pano; the tall still life beside two wides). Check every
+    // filter after reordering. pos keeps Paul's hat in the frame where the tile crops the picture.
+    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: CONCEPT, pos: '70% 35%' },
+    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: CONCEPT, pos: '30% 20%' },
+    { img: 'paul-mnisi-on-air', cat: 'broadcast', title: 'On air', credit: CONCEPT, pos: '45% 40%' },
+    { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', credit: CONCEPT, pos: '50% 20%' },
+    { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: CONCEPT, pos: '50% 15%' },
+    { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', credit: CONCEPT, pos: '45% 10%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: CONCEPT, pos: '30% 25%' },
+    { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: CONCEPT, pos: '50% 25%' },
+    { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: CONCEPT, pos: '35% 25%' },
+    { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: CONCEPT, pos: '50% 25%' },
+    { img: 'origins-record-shop', cat: 'broadcast', title: 'In the crates', credit: CONCEPT, pos: '60% 20%' },
+    { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Red beanie', credit: CONCEPT, pos: '50% 15%' },
+    { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: CONCEPT, pos: '65% 25%' },
+    { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: CONCEPT, pos: '35% 15%' },
     { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: CONCEPT },
+    { img: 'paul-mnisi-live-set', cat: 'live', title: 'Garden set', credit: CONCEPT, pos: '50% 15%' },
+    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: CONCEPT, pos: '50% 25%' },
+    { img: 'paul-mnisi-green-door', cat: 'portraits', title: 'The green door', credit: CONCEPT, pos: '45% 10%' },
+    { img: 'culture-files-on-the-sofa', cat: 'conversations', title: 'Between takes', credit: CONCEPT, pos: '40% 30%' },
+    { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: CONCEPT, pos: '40% 30%' },
+    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: CONCEPT, pos: '40% 20%' },
+    { img: 'paul-mnisi-studio-visit', cat: 'portraits', title: 'Studio visit', credit: CONCEPT, pos: '35% 5%' },
     { img: 'listening-still-life', cat: 'studio', title: 'Field kit', credit: CONCEPT, shape: 'tall' },
+    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: CONCEPT, pos: '75% 25%' },
     { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: CONCEPT },
+    { img: 'paul-mnisi-partner-table', cat: 'live', title: 'Working session', credit: CONCEPT, pos: '40% 12%' },
+    { img: 'paul-mnisi-on-the-decks', cat: 'live', title: 'On the decks', credit: CONCEPT, pos: '50% 12%' },
+    { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: CONCEPT, pos: '60% 20%' },
+    { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', credit: CONCEPT, pos: '70% 25%' },
+    { img: 'stage-before-doors', cat: 'live', title: 'Before the doors', credit: CONCEPT },
     { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: CONCEPT },
     { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: CONCEPT },
   ];
@@ -280,7 +293,7 @@
         </div>
       </header>
       <div class="wrap">
-        <figure class="player media px r-16x9">${pic(s.img, { pos: s.pos })}
+        <figure class="player"><div class="media px r-16x9">${pic(s.img, { pos: s.pos })}</div>
           <figcaption class="player-note"><span class="tag tag-status">Player</span><span>The episode plays here once it is published, with captions on by default.</span></figcaption>
         </figure>
       </div>
@@ -315,14 +328,14 @@
   let galleryList = GALLERY;
   // Where a view's frames leave one gap in the grid, the monogram closes it. The dense grid
   // places this last tile in the first space it fits.
-  const GALLERY_FILL = { all: 'wide', conversations: 'portrait', live: 'portrait' };
+  const GALLERY_FILL = { all: 'portrait', conversations: 'portrait' };
   const galleryMark = ($('#g-brand-tpl') || { innerHTML: '' }).innerHTML;
   function renderGallery() {
     galleryList = galleryCat === 'all' ? GALLERY : GALLERY.filter((g) => g.cat === galleryCat);
     $('#gallery-grid').innerHTML = galleryList.map((g, i) => {
       const m = IMG[g.img];
       const shape = g.shape || (m.h > m.w * 1.5 ? 'vertical' : m.h > m.w ? 'portrait' : m.w > m.h * 2 ? 'pano' : 'wide');
-      return `<li class="g-item ${shape}"><button class="g-btn" type="button" data-index="${i}" aria-label="View ${esc(g.title)}, image ${i + 1} of ${galleryList.length}">${pic(g.img)}</button><p class="g-cap" aria-hidden="true">${esc(g.title)}</p></li>`;
+      return `<li class="g-item ${shape}"><button class="g-btn" type="button" data-index="${i}" aria-label="View ${esc(g.title)}, image ${i + 1} of ${galleryList.length}">${pic(g.img, { pos: g.pos })}</button><p class="g-cap" aria-hidden="true">${esc(g.title)}</p></li>`;
     }).join('') + (GALLERY_FILL[galleryCat] ? `<li class="g-item g-brand ${GALLERY_FILL[galleryCat]}" aria-hidden="true">${galleryMark}</li>` : '');
     $$('#gallery-chips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === galleryCat)));
     galleryPill.moveTo($(`#gallery-chips .chip[data-cat="${galleryCat}"]`));
@@ -782,7 +795,7 @@
   const lbTrack = $('#lb-track');
   const lbScrim = $('.lb-scrim', lb);
   const GAP = 32;
-  const REST = { dx: 0, dy: 0, s: 1, ix: 0, iy: 0, r: 0, o: 1 };
+  const REST = { dx: 0, dy: 0, s: 1, ix: 0, iy: 0, px: 0.5, py: 0.5, r: 0, o: 1 };
   let items = [], idx = 0, slides = [], step = 0, closing = false;
 
   const lbX = new Spring(0, { precision: 0.5, onUpdate: (v) => { lbTrack.style.transform = `translate3d(${v.toFixed(2)}px, 0, 0)`; } });
@@ -804,7 +817,10 @@
 
   function applyGeo(img, g) {
     img.style.transform = `translate3d(${g.dx.toFixed(2)}px, ${g.dy.toFixed(2)}px, 0) scale(${g.s.toFixed(4)})`;
-    img.style.clipPath = g.ix > 0.5 || g.iy > 0.5 || g.r > 0.5 ? `inset(${Math.max(0, g.iy).toFixed(2)}px ${Math.max(0, g.ix).toFixed(2)}px round ${g.r.toFixed(2)}px)` : '';
+    // ix and iy are half of what the tile crops away; px and py share it between the two sides,
+    // as object-position does, so the picture grows out of the very crop the tile shows.
+    const x = Math.max(0, g.ix) * 2, y = Math.max(0, g.iy) * 2;
+    img.style.clipPath = x > 1 || y > 1 || g.r > 0.5 ? `inset(${(y * g.py).toFixed(2)}px ${(x * (1 - g.px)).toFixed(2)}px ${(y * (1 - g.py)).toFixed(2)}px ${(x * g.px).toFixed(2)}px round ${g.r.toFixed(2)}px)` : '';
     img.style.opacity = g.o.toFixed(3);
   }
   function thumbGeo(i) {
@@ -814,12 +830,16 @@
     const r = t.getBoundingClientRect();
     if (r.width < 2 || r.bottom < 0 || r.top > innerHeight) return { ...REST, s: 0.94, o: 0 };
     const s0 = Math.max(r.width / F.w, r.height / F.h);
+    const ix = (F.w - r.width / s0) / 2, iy = (F.h - r.height / s0) / 2;
+    const [px, py] = (items[i].pos || '50% 50%').split(' ').map((v) => parseFloat(v) / 100);
     return {
-      dx: r.left + r.width / 2 - (F.x + F.w / 2),
-      dy: r.top + r.height / 2 - (F.y + F.h / 2),
+      dx: r.left + r.width / 2 - (F.x + F.w / 2) - (px * 2 - 1) * ix * s0,
+      dy: r.top + r.height / 2 - (F.y + F.h / 2) - (py * 2 - 1) * iy * s0,
       s: s0,
-      ix: (F.w - r.width / s0) / 2,
-      iy: (F.h - r.height / s0) / 2,
+      ix,
+      iy,
+      px,
+      py,
       r: 2 / s0,
       o: 1,
     };

@@ -46,21 +46,33 @@ SERVER_FILES = ("index.php", "404.php", "contact.php", "robots.php", "sitemap.ph
 
 # Width, height and description for every photograph. Alt text says what is in the frame.
 IMAGES = {
-    "paul-mnisi-home-hero": (2688, 1520, "Paul Mnisi in a dark jacket and black crewneck, seated in a leather chair in a warmly lit studio, looking just off camera, amber lamps behind him."),
-    "paul-mnisi-about-portrait": (1792, 2240, "Portrait of Paul Mnisi in a black suit jacket and open-collared white shirt, smiling slightly, against a warm brown backdrop."),
-    "culture-files-interview-master": (2688, 1520, "Paul Mnisi in a white shirt, gesturing from a leather armchair as he talks with a guest across a low table, in a studio lined with records."),
-    "culture-files-listening-closeup": (1792, 2240, "Paul Mnisi listening closely, fingers resting against his cheek, in a dim studio with warm lamps behind him."),
-    "the-origins-archive": (2688, 1520, "Paul Mnisi at a desk lit by a brass lamp, studying a vinyl record among cassettes, old photographs and open notebooks."),
-    "the-next-voice-feature": (2688, 1520, "Paul Mnisi taking notes while a young creative speaks across a round table, in a music studio with a drum kit and keyboard behind them."),
-    "paul-mnisi-radio-heritage": (2688, 1520, "Paul Mnisi wearing headphones at a radio desk, speaking into a broadcast microphone above a lit mixing console."),
-    "paul-mnisi-live-moderation": (2688, 1520, "Paul Mnisi speaking into a handheld microphone from a leather armchair on stage beside a guest, an audience in the foreground."),
-    "paul-mnisi-booking-portrait": (1792, 2240, "Paul Mnisi standing in a dark suit with a handheld microphone, mid-gesture, against a warm blurred venue."),
-    "paul-mnisi-behind-the-scenes": (2688, 1520, "Paul Mnisi in conversation with a director on a film set, a cinema camera in the foreground and crew behind them."),
-    "culture-files-vertical-promo": (1520, 2688, "Paul Mnisi in a white shirt, seated behind a podcast microphone in a dark studio, looking just off camera."),
-    "paul-mnisi-contact-background": (2688, 1520, "Paul Mnisi seated in a leather chair on the right of the frame, against a dark background lit by a single warm lamp."),
-    "paul-mnisi-press-portrait": (1792, 2240, "Head-and-shoulders portrait of Paul Mnisi in a black jacket and open-collared white shirt against a grey backdrop."),
-    "paul-mnisi-culture-connector": (2688, 1520, "Paul Mnisi in a black beret and black shirt, one hand raised to the edge of his beret, looking into the camera, warmly lit against a black background."),
-    "paul-mnisi-partnership-workshop": (2688, 1520, "Paul Mnisi at a table with three creative collaborators, reviewing printed photographs, colour swatches and a tablet."),
+    "paul-mnisi-home-hero": (2688, 1520, "Paul Mnisi in a black beret and a black suit, seated in a leather chair in a warmly lit studio, looking into the camera."),
+    "paul-mnisi-about-portrait": (1792, 2240, "Portrait of Paul Mnisi smiling in a red knitted beanie and a black tunic with bright embroidery, against a terracotta backdrop."),
+    "paul-mnisi-about-lead": (1792, 2240, "Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall."),
+    "paul-mnisi-on-air": (2688, 1520, "Paul Mnisi laughing at a studio microphone, a hand on his headphones, in a patchwork bucket hat and a grey sweatshirt."),
+    "paul-mnisi-studio-visit": (2688, 1520, "Paul Mnisi with his arms folded in front of a large analogue mixing desk, in a black bucket hat, amber glasses and a blue patterned jumper."),
+    "culture-files-interview-master": (2688, 1520, "Paul Mnisi in a black bowler hat and cobalt blue trousers, laughing with a guest across a low table in a studio lined with records."),
+    "culture-files-listening-closeup": (1792, 2240, "Paul Mnisi listening closely, his cheek resting on his hand, in a cream bucket hat and a grey sweatshirt."),
+    "culture-files-on-the-sofa": (2688, 1520, "Paul Mnisi in a green beret and a woven kente shirt, laughing with an older woman in an indigo headwrap on a teal sofa, a piano behind them."),
+    "culture-files-vertical-promo": (1520, 2688, "Paul Mnisi behind a podcast microphone in a dark studio, in a navy newsboy cap and a blue patterned jumper."),
+    "the-origins-archive": (2688, 1520, "Paul Mnisi in round blue glasses, a black beret and a white linen shirt, studying a vinyl record at a desk with cassettes and old sleeves."),
+    "origins-record-shop": (2688, 1520, "Paul Mnisi in a green beret and a plain white T-shirt, a leather satchel across his chest, going through a crate of records in a record shop."),
+    "the-next-voice-feature": (2688, 1520, "Paul Mnisi in a green beanie and a grey hoodie, listening as a young musician talks across a round table in a rehearsal room."),
+    "next-voice-first-release": (2688, 1520, "Paul Mnisi in a red beanie and a white henley, leaning in beside a young producer at a keyboard in a small studio."),
+    "paul-mnisi-radio-heritage": (2688, 1520, "Paul Mnisi in a newsboy cap, headphones and a woven striped shirt, speaking into a broadcast microphone above a lit mixing console."),
+    "paul-mnisi-live-moderation": (2688, 1520, "Paul Mnisi on stage in a tan flat cap, a cream jacket and maroon printed trousers, speaking into a microphone beside a panellist."),
+    "paul-mnisi-on-stage": (2688, 1520, "Paul Mnisi on a festival stage in blue light, a microphone in one hand and the other arm outstretched, in a black tunic with red and gold embroidery."),
+    "paul-mnisi-live-set": (2688, 1520, "Paul Mnisi playing records at a garden party under a flowering jacaranda, in a grey bucket hat, sunglasses and a woven striped shirt."),
+    "paul-mnisi-booking-portrait": (1792, 2240, "Paul Mnisi speaking into a handheld microphone at an evening event, in a black beret, a black suit jacket and an open-collared white shirt."),
+    "paul-mnisi-on-the-decks": (1792, 2240, "Paul Mnisi at a DJ mixer in a red beanie, headphones and a scarf in blocks of red, blue, green and gold."),
+    "paul-mnisi-behind-the-scenes": (2688, 1520, "Paul Mnisi talking with a director on a film set, in a crocheted skullcap, a black quilted jacket and black-and-white printed trousers."),
+    "paul-mnisi-contact-background": (2688, 1520, "Paul Mnisi in an olive flat cap, a navy blazer and a white T-shirt, seated in a leather chair on the right of a dark frame."),
+    "paul-mnisi-press-portrait": (1792, 2240, "Head-and-shoulders portrait of Paul Mnisi in a black bowler hat and a black shirt with knotted buttons, against a grey backdrop."),
+    "paul-mnisi-green-door": (1792, 2240, "Paul Mnisi smiling in front of a weathered green door, a hand on the brim of his flat cap, in a navy blazer and a white T-shirt."),
+    "paul-mnisi-culture-connector": (2688, 1520, "Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background."),
+    "paul-mnisi-partnership-workshop": (2688, 1520, "Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators."),
+    "paul-mnisi-partner-table": (2688, 1520, "Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas."),
+    "stage-before-doors": (2688, 1520, "An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain."),
     # Studio still lifes: concept imagery for atmosphere, with no faces in frame.
     "studio-microphone": (2000, 848, "A quiet studio at dusk: a microphone with a pop filter, headphones hanging from the stand and a lamp lit on the desk by the window."),
     "listening-still-life": (1000, 1250, "Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table."),
@@ -108,9 +120,31 @@ def image_uri(key: str, hosted: bool = False) -> str:
     return f"img/{key}.webp?v={version(path)}" if hosted else data_uri(path, "image/webp")
 
 
-def check_sources(js: str) -> None:
+def repeats(keys: list[str]) -> list[str]:
+    return sorted({k for k in keys if keys.count(k) > 1})
+
+
+def check_sources(js: str, body: str) -> None:
     """Stops the build on slips that would otherwise ship unnoticed."""
     problems = []
+    # Each photograph has one place on the pages, and the gallery shows each of them once. The
+    # gallery's own no-script list stands in for the story pages, which only the script draws.
+    static = body[body.index('<ul class="g-grid g-static'):]
+    static = static[:static.index("</ul>")]
+    pages = re.findall(r"\{\{(?:PIC|IMG):([^}|]+)", body.replace(static, ""))
+    listed = re.findall(r"\{\{PIC:([^}|]+)", static)
+    stories = re.findall(r"\bimg: '([^']+)'", js[js.index("const STORIES = ["):js.index("const GALLERY = [")])
+    gallery = re.findall(r"\bimg: '([^']+)'", js[js.index("const GALLERY = ["):js.index("const META = {")])
+    for key in repeats(pages + stories):
+        problems.append(f"{key} is used in more than one place on the pages")
+    for key in repeats(gallery):
+        problems.append(f"{key} is in the gallery twice")
+    if set(gallery) != set(IMAGES):
+        problems.append(f"the gallery and IMAGES differ: {sorted(set(gallery) ^ set(IMAGES))}")
+    if sorted(listed) != sorted(stories):
+        problems.append(f"the gallery's no-script list and the stories differ: {sorted(set(listed) ^ set(stories))}")
+    if set(pages + stories) != set(IMAGES):
+        problems.append(f"in IMAGES but on no page: {sorted(set(IMAGES) - set(pages + stories))}")
     # Every image tag, and the lightbox, is laid out from the sizes declared in IMAGES, so a
     # photograph replaced with one of another shape would be stretched without a word.
     for key, (w, h, _alt) in IMAGES.items():
@@ -233,7 +267,7 @@ def render(hosted: bool) -> str:
     body = (HERE / "body.html").read_text(encoding="utf-8")
     css = (HERE / "styles.css").read_text(encoding="utf-8")
     js = (HERE / "app.js").read_text(encoding="utf-8")
-    check_sources(js)
+    check_sources(js, body)
 
     meta = {k: {"w": w, "h": h, "alt": alt} for k, (w, h, alt) in IMAGES.items()}
     # app.js carries each value as a marker comment and an empty value, so it parses (and lints) unbuilt.

@@ -11,7 +11,7 @@ Paul is not to be called that any more.
 
 - **Hosting on Hostinger:** [DEPLOY.md](DEPLOY.md). The `hosted/` folder is the site for
   a web address, with the server's part (security headers, form sending, 404 page).
-- **Website:** `Paul_Mnisi_Website.html`, about 7 MB. One self-contained file with
+- **Website:** `Paul_Mnisi_Website.html`, about 8 MB. One self-contained file with
   every font, image and script inside it. It opens offline from email, WhatsApp, a
   phone's Files app or a USB stick, and can be uploaded to any host as `index.html`.
 - **Link-preview image:** `paul-mnisi-share.jpg` (1200 × 630), used by WhatsApp,
@@ -42,8 +42,8 @@ contrast settings, and prints cleanly. It follows Reduce Transparency too, in br
 that pass that setting on to websites (Chrome and Edge do; at the time of writing Safari
 and Firefox do not, so there the glass stays as designed). Every page passes
 html-validate and an axe-core check against WCAG 2.2 AA, with scripts on and off.
-Text set over a photograph is measured separately, against the picture behind it,
-and clears 4.5:1 on phones and desktops. On a phone held sideways the menu shows
+Text set over a photograph is measured separately, against the picture behind it: small
+text clears 4.5:1, and headlines 3:1, on phones, tablets and desktops. On a phone held sideways the menu shows
 all eight pages at once, in two columns. Back and Forward return to the place the
 visitor left on each page, so a half-filled form is still in view after a look at the
 privacy notice; a link followed in the page opens the next page at the top. An address
@@ -87,13 +87,13 @@ the file is missing. This was checked in Chrome, WebKit and Firefox, with the fi
 fixed slow speed and with the connection cut part-way, not over a real mobile network.
 Measured on an emulated mid-range phone (processor slowed four times) over slow mobile data
 (1.6 Mbit/s): the bar is up at about 2 seconds, the cover photograph at about 3 and its words
-at about 3.5; the whole 6.7 MB file takes about 34 seconds, and only then is everything
-running. Over ordinary 4G (9 Mbit/s) the whole file takes about 6.5 seconds. The cover's words
+at about 3.5; the whole 8 MB file takes about 41 seconds, and only then is everything
+running. Over ordinary 4G (9 Mbit/s) the whole file takes about 7.7 seconds. The cover's words
 come before its photograph in the file, so they do not wait for the picture to arrive.
 Scrolling stayed at full speed on the slowed processor. The hosted version (see *Hosting*
-under Before launch) costs 0.7 MB to open instead of 6.7: on the same slow connection the
-whole cover, words and photograph, shows at about 2.2 seconds and the site is running at
-about 3.2; over ordinary 4G, at about 0.6 and 1 second.
+under Before launch) costs 0.7 MB to open instead of 8: on the same slow connection the
+whole cover, words and photograph, shows at about 2.3 seconds and the site is running at
+about 3.3; over ordinary 4G, at about 0.7 and 1 second.
 
 On a phone, a link reached with the keyboard is scrolled clear of the dock at the foot of the
 screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
@@ -248,26 +248,28 @@ editorial; only what floats above it is rounded.
 
 ## Photography
 
-- **The concept set.** All fifteen frames in the *Paul Mnisi Cinematic Image Prompt
-  Book* were generated in December 2026 from a reference photograph of Paul, at 2K. They
-  replace the fourteen photographs carried over from the earlier site, under the same file
-  names, so every placement, crop and caption stays where it was. Each is kept at the full
-  resolution it was made at (2688 × 1520; 1792 × 2240 for the portraits; 1520 × 2688 for the
-  vertical promo), so it stays sharp on high-density screens, in the full-width bands and in
-  the gallery lightbox. The dark, smooth frames are saved at higher quality so their shadows
-  do not band. The prompt book itself is
-  not stored in this repository. The earlier site's "RP" logo is not used: it belonged to the
-  name Paul has retired.
-- **The fifteenth frame**, Paul in a black beret against black (`paul-mnisi-culture-connector`),
-  is the link-preview image (`paul-mnisi-share.jpg`). It also stands in for the official beret
-  portrait, which was only 508 × 326 and looked soft on phones: it heads the Press page, opens
-  the Press portraits and the gallery, and sits beside the live sets on the Music page.
+- **The concept set.** Twenty-seven pictures, made in December 2026 at 2K from photographs
+  Paul supplied, so they follow how he looks and dresses: berets and beanies in green, red
+  and black, bucket hats and flat caps, embroidered and woven tops, patterned knitwear,
+  bracelets and an ankh pendant. Twenty-six show Paul; the twenty-seventh is an empty theatre
+  stage. They replace the earlier set of fifteen, under the same file names where a picture
+  took over an existing place. Each is kept at the size it was made at (2688 × 1520;
+  1792 × 2240 for the portraits; 1520 × 2688 for the vertical promo), so it stays sharp on
+  high-density screens, in the full-width bands and in the gallery lightbox. The dark, smooth
+  pictures are saved at higher quality so their shadows do not band.
+- **They are not photographs of real events.** The scenes and every guest in them are
+  invented. Paul's own photographs are not stored in this repository, and neither is the
+  earlier site's "RP" logo: it belonged to the name Paul has retired.
+- **One picture, one place.** No picture appears twice across the pages and stories, and the
+  gallery shows each one once. `check_sources` in `build.py` stops the build if a picture is
+  repeated, is missing from the gallery, or is on no page.
+- **Link preview.** `paul-mnisi-share.jpg` is made from `paul-mnisi-culture-connector`: Paul in
+  a green beret and a woven kente shirt. Rebuild it with `make_assets.mjs` if that picture changes.
 - **Phones.** The home cover uses the same landscape portrait on every screen, cropped to Paul
-  on a phone so the monogram sits on his black crewneck. The vertical promo frame now appears
-  only in the home page's *Culture Files* card and in the gallery.
-- **Crops follow the faces.** Each placement's `object-position` (in `body.html`, and `pos` in
-  `STORIES` in `app.js`) is set to where Paul is in that frame. Recheck them if a photograph is
-  replaced with one framed differently.
+  on a phone so the monogram sits on his black shirt and jacket.
+- **Crops follow the faces.** Each placement's focal point (in `body.html`, and `pos` in
+  `STORIES` and `GALLERY` in `app.js`) is set to where Paul is in that picture. The photo viewer
+  opens from the same crop. Recheck them if a photograph is replaced with one framed differently.
 - **Five studio still lifes** (no faces in frame) set the atmosphere where a page had
   no photograph of its own:
 
@@ -288,6 +290,7 @@ editorial; only what floats above it is rounded.
   shade tied to the words themselves (`.pillar-copy::before`, `.player-note::before` in
   `styles.css`), not to a fixed share of the picture. However many lines the copy wraps
   to, the label above the title stays readable and the face above it stays in the light.
+  On a phone the player's note sits under its picture, because over it the note covered faces.
   Recheck the contrast if a photograph is replaced with a brighter one.
 
 ## Before launch
@@ -391,7 +394,7 @@ editorial; only what floats above it is rounded.
    PHP files and `img/` included), and the checks after each upload. That
    page is the same site as the single file, made for a web address: each photograph is its
    own file, fetched only as the visitor nears it, so opening Home costs 0.7 MB rather than
-   6.7 MB, and the site is running about ten times sooner on slow mobile data and six times
+   8 MB, and the site is running about twelve times sooner on slow mobile data and eight times
    sooner on ordinary 4G. The cover photograph
    is named at the top of the page so it arrives with the words. With all its photographs
    in, every page was checked to look the same as the single file, pixel for pixel, with

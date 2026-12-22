@@ -33,7 +33,8 @@ body { display: grid; place-items: center; color: ${GOLD}; }
 // read in a chat thumbnail), the beret portrait from the concept set filling the frame, Paul on the right.
 const share = `<!doctype html><html><head><style>${faces}
 html, body { width: 1200px; height: 630px; background: ${INK}; overflow: hidden; }
-.photo { position: absolute; inset: 0; background: #000 url(${img('paul-mnisi-culture-connector.webp', 'image/webp')}) 100% 0% / cover no-repeat; }
+/* Set in from the left so Paul's raised elbow stays clear of the badge. */
+.photo { position: absolute; inset: 0 0 0 44px; background: #000 url(${img('paul-mnisi-culture-connector.webp', 'image/webp')}) 100% 0% / cover no-repeat; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, ${INK} 0%, rgba(14,13,11,.75) 28%, rgba(14,13,11,0) 42%); }
 .copy { position: absolute; left: 0; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
 .pm-mark { width: 250px; height: auto; color: ${GOLD}; }
@@ -51,7 +52,8 @@ html, body { width: 1200px; height: 630px; background: ${INK}; overflow: hidden;
   <p class="tag"><i></i>Radio 2000 · weekdays 15:00</p>
 </div></body></html>`;
 
-const browser = await chromium.launch();
+// CHROMIUM names a browser already on the machine, where it is not the one this Playwright expects.
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 async function shot(html, w, h, out, opts = {}) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   await page.setContent(html);
