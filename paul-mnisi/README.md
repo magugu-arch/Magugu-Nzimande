@@ -91,7 +91,7 @@ at about 3.5; the whole 8 MB file takes about 41 seconds, and only then is every
 running. Over ordinary 4G (9 Mbit/s) the whole file takes about 7.9 seconds. The cover's words
 come before its photograph in the file, so they do not wait for the picture to arrive.
 Scrolling stayed at full speed on the slowed processor. The hosted version (see *Hosting*
-under Before launch) costs 0.7 MB to open instead of 8: on the same slow connection the
+under Before launch) costs 0.8 MB to open instead of 8: on the same slow connection the
 whole cover, words and photograph, shows at about 2.5 seconds and the site is running at
 about 3.5; over ordinary 4G, at about 0.8 and 1 second.
 
@@ -393,7 +393,7 @@ The controls that float above the page sit on a layer of dark glass with fully r
    the settings file, SSL, the CDN, uploading the contents of `hosted/` (its `.htaccess`,
    PHP files and `img/` included), and the checks after each upload. That
    page is the same site as the single file, made for a web address: each photograph is its
-   own file, fetched only as the visitor nears it, so opening Home costs 0.7 MB rather than
+   own file, fetched only as the visitor nears it, so opening Home costs 0.8 MB rather than
    8 MB, and the site is running about twelve times sooner on slow mobile data and eight times
    sooner on ordinary 4G. The cover photograph
    is named at the top of the page so it arrives with the words. With all its photographs
