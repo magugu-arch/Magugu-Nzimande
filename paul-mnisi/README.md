@@ -202,22 +202,21 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 - **Shades worked from the palette**, only where type would be hard to read in the flat colour: burnt
   orange `#A93C0E` for labels on cream, a paler orange for labels on ink, a lighter ochre for labels on
   green and wine.
-- **Type.** **Playfair** for headlines, quotes and figures, at a weight of 550. It is the newer cut of
-  the C.I.'s Playfair Display by the same designer, and it is drawn in optical sizes: a large headline
-  gets fine hairlines and close spacing, a card title gets a sturdier drawing of the same letters, so
-  its thin strokes never fade out. (Every `font:` shorthand resets that size axis; one rule near the
-  end of `styles.css` puts it back.)
+- **Type.** **Playfair Display**, the headline face of the C.I. board, for headlines, quotes and
+  figures: weight 520 at large sizes, 570 on small titles, so both look the same strength. The copy
+  here is trimmed to the letters the site uses, and the font's licence keeps its name for the
+  untouched file, so in the code it is called *PM Headline*.
   **Figtree** for everything else, from Medium (500) to ExtraBold (800). It was the clearest at small
   sizes of ten faces set side by side, and its round letters stay close to the board's Montserrat. To
   go back, put the Montserrat file in `src/fonts/`, name it in `font_faces()` in `build.py`, and change
-  `--font-body` and `--font-label` in `styles.css`. Running text is 18 px and small text 17 px. Nothing
+  `--font-body` and `--font-label` in `styles.css`. Running text is 19 px and small text 18 px. Nothing
   is lighter than 500 or smaller than 13 px, and labels are in sentence case. Both faces are under the
   SIL Open Font License; the licences are in `src/fonts/`.
 - **Lines.** Lists and tables are separated by hairlines and space, not boxes.
 - *Mnisi We Mvula* stays in the text as the name of Paul's music project. The Music page's
   caption no longer describes the old monogram.
 - **Typographer's quotes.** `build.py` turns straight quotes and apostrophes in the page
-  text into curly ones (*don’t*, *Paul’s*). In Playfair, straight marks look like typewriter
+  text into curly ones (*don’t*, *Paul’s*). In Playfair Display, straight marks look like typewriter
   ticks. Attributes and scripts are left as written. Safari also hangs quotation marks
   outside the text edge.
 
@@ -225,16 +224,24 @@ outlines, traced from the board, are in `src/brand/signature.json`.
 
 One material, in the manner of Apple's Liquid Glass: a clear, frosted pane with one C.I. colour in it.
 It blurs what lies behind it, keeps that picture's colours and light, and catches light along its rim.
+The face of each pane is frosted and its lip is polished, so the picture shows sharp along the edge and soft
+behind the words.
 It is used only over a photograph, because over a flat colour there is nothing to see through it.
 
 - **Coloured panes** hold the on-air cards over the studio and the three doors over the bead strands.
   Side by side they run ember, honey and emerald, all with light words, and the show that is on air
-  turns red. `--t1` and `--t2` set how much colour a pane holds at its top and its foot, and `--dim` how
-  far the picture behind is darkened so the words stay readable. `--frosting` is how strongly the glass
-  blurs: the panes over the beads blur least, so the strands still show as soft shapes. Clearer glass
-  means lower `--t1` and `--t2`; check the contrast again afterwards, with the brightest part of the
-  picture behind the words.
+  turns red. The colour (`--tint`) is light, not paint: it gathers in the far corner and along the foot,
+  and leaves the rest of the pane clear. `--glow` sets how strong it is.
+- **Keeping words readable on clear glass.** Two settings do it, both in `styles.css`. `--soft` evens out
+  the picture behind the frost: bright spots calm down and shadows lift, as real frosted glass does.
+  `--dim` turns the picture down, and is lower for the panes that stand in front of something bright
+  (the lamp, the white room). `--frosting` is how strongly the glass blurs. After any change, or a new
+  photograph, check the contrast again with the brightest part of the picture behind the words.
+- **Studio lights.** Behind the on-air panes, three soft lights in orange, gold and green are laid over the
+  photograph (`.cinema .scene-media::after`), so the glass has something to hold.
 - **The frost** is a fine grain (`frost()` in `beads.py`, `--frost` in `head.html`) laid over every pane.
+- **Arriving.** A pane rises as clear glass, then its frost, its rim and its words clear one by one. It never
+  fades as a whole: while a pane is fading, a browser cannot frost what is behind it.
 - **On a phone or tablet** the panes are real glass too. The photograph stands still behind the section
   while the panes slide over it, so each one changes as it passes the light.
 - **On a flat colour** (biographies, current work, the empty events list) the card is solid, a step
@@ -243,7 +250,7 @@ It is used only over a photograph, because over a flat colour there is nothing t
   through them.
 - **The bend at the edge.** In Chrome and Edge on a computer, the rim also refracts what is
   behind it, as thick glass does (*LENS* in `app.js`). Other browsers and phones have the same
-  glass without the bend. In a scrolling test the typical frame took no longer with it than without.
+  glass without the bend. In a scrolling test the typical frame took the same time as before (16.7 ms).
 - **The bar and the dock take their tone from the page**, as Apple's do: smoked glass with light words
   over the dark sections and the photographs, milk glass with dark words over cream, orange and ochre
   (*tone* in `app.js` sets `.on-light`). The bar is held off the edges of the screen and reaches out over
@@ -400,7 +407,7 @@ It is used only over a photograph, because over a flat colour there is nothing t
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap
    those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
-   small cuts, the shades worked from the palette, the newer Playfair, and Figtree in place of
+   small cuts, the shades worked from the palette, and Figtree in place of
    Montserrat.
 
 ### Technical steps

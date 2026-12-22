@@ -1,7 +1,7 @@
-playfair-var.woff2, playfair-var-italic.woff2
-  Playfair (The Playfair Project Authors), SIL Open Font License 1.1: see OFL-playfair.txt.
-  Trimmed to the letters the site uses, weight 550, optical sizes 14 to 34: the cuts drawn for smaller sizes, whose
-  thin strokes stay strong enough to read.
+pm-headline-var.woff2, pm-headline-var-italic.woff2
+  PM Headline: Playfair Display (The Playfair Display Project Authors), the headline face of Paul's C.I. board,
+  trimmed to the letters the site uses, weights 480 to 700. SIL Open Font License 1.1: see OFL-playfair-display.txt.
+  The licence keeps the name "Playfair Display" for the untouched font, so this trimmed copy carries its own name.
 
 figtree-var.woff2
   Figtree (The Figtree Project Authors), SIL Open Font License 1.1: see OFL-figtree.txt.

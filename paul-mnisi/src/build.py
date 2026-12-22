@@ -192,12 +192,12 @@ def smart_quotes(html: str) -> str:
 
 
 def font_faces() -> str:
-    # Playfair for headlines (weight 550, optical sizes 14 to 34, roman and italic) and Figtree for everything
+    # PM Headline (Playfair Display, weights 480 to 700, roman and italic) for headlines and Figtree for everything
     # else (weights 500 to 800). Both SIL Open Font License, trimmed to the characters the site uses; see fonts/README.txt.
     faces = [
         ("Figtree", "figtree-var.woff2", "500 800", "normal"),
-        ("Playfair", "playfair-var.woff2", "400 900", "normal"),
-        ("Playfair", "playfair-var-italic.woff2", "400 900", "italic"),
+        ("PM Headline", "pm-headline-var.woff2", "480 700", "normal"),
+        ("PM Headline", "pm-headline-var-italic.woff2", "480 700", "italic"),
     ]
     return "\n".join(
         f'@font-face {{ font-family: "{fam}"; src: url("{data_uri(FONTS / f, "font/woff2")}") format("woff2"); '
