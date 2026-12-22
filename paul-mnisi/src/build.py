@@ -23,22 +23,27 @@ Shorthands in the templates:
     {{SPRITE}}                         every mark of the C.I. once, hidden (see brand.py)
     {{MARK:name|class}}                a mark drawn from the sprite: badge, badge-s, mono or mono-s
     {{SIGNATURE:class[|reveal]}}       the signature; with reveal it is written in, stroke by stroke
+    {{DRAWN_FONTS}}                    the lettering as shapes, in the single file only (see svgfonts.py)
+    {{FORM_NOTE:form}} {{FORM_AWAY:form}}  what stands in for a form with no script, and the line above one that cannot send
 """
 import base64
 import hashlib
 import json
 import re
 import shutil
+from html import unescape
 from pathlib import Path
 
 from PIL import Image
 
 import brand
+import svgfonts
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "Paul_Mnisi_Website.html"
 HOSTED = HERE.parent / "hosted"
 SHARE_IMAGE = HERE.parent / "paul-mnisi-share.jpg"
+SITE_URL = "https://paulmnisi.com"  # used by the single file only; the hosted page takes its address from the server
 ASSETS = HERE / "assets"
 FONTS = HERE / "fonts"
 SERVER = HERE / "server"
@@ -272,6 +277,45 @@ def scene_uri(name: str, hosted: bool = False) -> str:
     return f"img/{path.name}?v={version(path)}" if hosted else data_uri(path, "image/webp")
 
 
+# What each form is called on its button, and where it is on the website.
+FORMS = {
+    "list": ("culture-list", "Join the list", "The sign-up form is on paulmnisi.com."),
+    "book": ("book", "Open the booking form", "The booking form is on paulmnisi.com. It takes about two minutes."),
+    "partner": ("partner", "Open the partnership form", "The partnership form is on paulmnisi.com."),
+    "contact": ("contact", "Open the message form", "The message form is on paulmnisi.com."),
+}
+
+
+def form_note(kind: str, key: str, hosted: bool) -> str:
+    """NOTE stands in for a form where no script runs. AWAY is the line above a form that cannot send,
+    so nobody fills one in first.
+    The single file has no server behind it, so both lead to the same form on the website."""
+    place, button, line = FORMS[key]
+    if hosted:
+        return "" if kind == "AWAY" else '<div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser\'s settings, then reload the page.</p></div>'
+    href = f"{SITE_URL}/#{place}"
+    if kind == "AWAY":
+        return f'\n        <p class="form-away">This copy of the site can\'t send forms. <a class="textlink" href="{href}">Use the form on paulmnisi.com</a> to send yours.</p>'
+    return f'<div class="note nojs-only"><p>{line}</p><a class="btn btn-primary" href="{href}">{button} {{{{I:ne}}}}</a></div>'
+
+
+def html_text(html: str) -> str:
+    """The words a page shows: no scripts, styles or tags."""
+    html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S)
+    return unescape(re.sub(r"<[^>]+>", "\n", html))
+
+
+def full_addresses(head: str) -> str:
+    """The single file's link-preview tags and structured data with full addresses, so that a link to the page
+    shows its picture in WhatsApp wherever the file is put. On the website index.php does the same per request."""
+    share = f"{SITE_URL}/{SHARE_IMAGE.name}"
+    head = head.replace(f'"{SHARE_IMAGE.name}"', f'"{share}"')
+    head = head.replace('<meta property="og:type"', f'<link rel="canonical" href="{SITE_URL}/">\n<meta property="og:url" content="{SITE_URL}/">\n<meta property="og:type"', 1)
+    for part in ("website", "home"):
+        head = head.replace(f'"@id": "#{part}",', f'"@id": "{SITE_URL}/#{part}",\n      "url": "{SITE_URL}/",')
+    return head.replace('"@id": "#', f'"@id": "{SITE_URL}/#')
+
+
 def render(hosted: bool) -> str:
     head = (HERE / "head.html").read_text(encoding="utf-8")
     body = (HERE / "body.html").read_text(encoding="utf-8")
@@ -283,12 +327,14 @@ def render(hosted: bool) -> str:
     # app.js carries each value as a marker comment and an empty value, so it parses (and lints) unbuilt.
     # Only the hosted page has contact.php beside it to send the forms; the single file says nothing was sent.
     form_url = json.dumps("contact.php" if hosted else "")
-    for token, value in (("/*{{IMG_META}}*/ {}", json.dumps(meta, ensure_ascii=False)), ("/*{{ICON_JSON}}*/ {}", json.dumps(ICONS)), ("/*{{FORM_URL}}*/ ''", form_url)):
+    site_url = json.dumps("" if hosted else SITE_URL)
+    for token, value in (("/*{{IMG_META}}*/ {}", json.dumps(meta, ensure_ascii=False)), ("/*{{ICON_JSON}}*/ {}", json.dumps(ICONS)), ("/*{{FORM_URL}}*/ ''", form_url), ("/*{{SITE_URL}}*/ ''", site_url)):
         if js.count(token) != 1:
             raise SystemExit(f"app.js must hold {token} exactly once")
         js = js.replace(token, value)
 
 
+    body = re.sub(r"\{\{FORM_(NOTE|AWAY):([a-z]+)\}\}", lambda m: form_note(m.group(1), m.group(2), hosted), body)
     body = smart_quotes(body)
     body = re.sub(r"\{\{PIC:([^}]+)\}\}", lambda m: pic(m, hosted), body)
     body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1), hosted), body)
@@ -300,7 +346,15 @@ def render(hosted: bool) -> str:
     held = set(re.findall(r'data-k="([^"]+)"', body)) | INLINE
     bundle = {k: image_uri(k, hosted) for k in IMAGES if k not in held}
     img_data = '<script type="application/json" id="img-data">' + json.dumps(bundle) + "</script>"
-    body = body.replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
+    if not hosted:
+        # Every photograph is already in the file, so none waits to be scrolled to; and a link asks for a new tab
+        # only where a script runs (the head's script adds it), because some phone viewers ignore a link that asks.
+        body = body.replace(' loading="lazy"', "").replace(' target="_blank" rel="noopener"', "")
+        # The lettering again, as shapes, for phone viewers that refuse embedded fonts. Last in the page's words,
+        # so it is trimmed to exactly the characters they use.
+        words = html_text(body)
+        body = body.replace("{{DRAWN_FONTS}}", svgfonts.markup(words))
+    body = body.replace("{{DRAWN_FONTS}}\n", "").replace("{{IMG_DATA}}", img_data).replace("{{APP_JS}}", js)
 
     # The hosted page names the cover photograph at its very top, so it is on its way while the page
     # itself is still arriving: on slow mobile data the whole cover then shows at once, about 0.7 s
@@ -315,6 +369,8 @@ def render(hosted: bool) -> str:
         .replace("{{CSS}}", css)
     )
 
+    if not hosted:
+        head = full_addresses(head)
     if hosted:
         # The share image is named with its fingerprint too (link previews keep it by its address).
         share = f'"{SHARE_IMAGE.name}"'

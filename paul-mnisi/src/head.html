@@ -27,7 +27,8 @@
 <link rel="manifest" href="{{MANIFEST}}">
 <!-- WhatsApp, Facebook, LinkedIn and iMessage link previews (Open Graph).
      On Hostinger, index.php (src/server/) makes og:image a full https:// address and adds og:url and
-     <link rel="canonical"> for the address the site is on. On a host without PHP, make those edits here.
+     <link rel="canonical"> for the address the site is on. The single file carries the website's own
+     address in all of them (SITE_URL in src/build.py).
      Link previews cannot read images embedded in the page, so the share image must be hosted. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paul Mnisi">
@@ -140,6 +141,12 @@
     if (!menu) pm.link = true;
     say(WAIT + (menu ? 'The menu will open as soon as it is ready.' : 'That page will open as soon as it is ready.'));
   });
+  /* Links to other sites open in a new tab. The page itself does not ask for one: some phone viewers that run no
+     scripts do nothing at all when a link asks for a new tab, and a plain link always opens. */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (a && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+  }, true);
   d.addEventListener('submit', function (e) { if (!pm.ready && !pm.plain) { e.preventDefault(); say(WAIT + 'Please send this again in a moment.'); } });
   w.addEventListener('load', plain);
 })(document, window);

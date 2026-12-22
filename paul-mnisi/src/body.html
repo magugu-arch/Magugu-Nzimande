@@ -1,6 +1,7 @@
 <body>
 <a class="skip" href="#main" data-skip>Skip to content</a>
 {{SPRITE}}
+{{DRAWN_FONTS}}
 
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
@@ -13,7 +14,7 @@
       <a href="#press" data-nav="press">Press</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book Paul {{I:ne}}</a>
-    <a class="menu-btn nojs-only" href="#site-index">Menu <span class="plus" aria-hidden="true"></span></a>
+    <a class="menu-btn nojs-only" href="#menu">Menu <span class="plus" aria-hidden="true"></span></a>
     <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
   </div>
   <!-- Empty unless something is asked for before the whole site has arrived; the script in the head writes here. -->
@@ -305,8 +306,8 @@
         <h2 class="h2" id="list-title">One story, one insight, and <em>what's coming next.</em></h2>
         <p class="muted">A short email from Paul when there's something worth your time: new episodes, events and the occasional record you should hear. Unsubscribe whenever you like.</p>
       </div>
-      <div class="note nojs-only"><span class="tag">Preview</span><p>Joining the list needs a web browser. This file preview shows the page without the form. Open the site in Chrome, Safari or another browser to sign up.</p></div>
-      <form class="form js-only" id="list-form" data-form="list" data-result="list-result" novalidate>
+      {{FORM_NOTE:list}}
+      <form class="form js-only" id="list-form" data-form="list" data-result="list-result" novalidate>{{FORM_AWAY:list}}
         <div class="error-summary" tabindex="-1" hidden><h3>Check this before joining</h3><ul></ul></div>
         <div class="field">
           <label for="list-email">Email address</label>
@@ -608,7 +609,7 @@
     <div class="wrap">
     <div class="sec-head">
       <div class="stack"><p class="eyebrow">Event page template</p><h2 class="h2" id="example-title">What every event page shows</h2></div>
-      <p class="muted small">Layout example only. This is not a real event, and its buttons are inactive.</p>
+      <p class="muted small">Layout example only. This is not a real event.</p>
     </div>
     <div class="event-example" inert>
       <div class="media px">{{PIC:stage-before-doors|55% 60%}}</div>
@@ -623,7 +624,7 @@
           <div><dt>Access</dt><dd>Step-free access, seating, captions</dd></div>
           <div><dt>Policy</dt><dd>Refunds and cancellation</dd></div>
         </dl>
-        <div class="row"><span class="fake-btn">Register free</span><span class="fake-btn">Buy tickets</span></div>
+        <div class="stack" style="--s:.5rem"><p class="hint">Buttons a real event carries:</p><div class="statuses"><span class="tag">Register free</span><span class="tag">Buy tickets</span></div></div>
         <div class="stack" style="--s:.5rem"><p class="hint">Status shown on the page and in search results:</p><div class="statuses"><span class="tag tag-status tag-live">Upcoming</span><span class="tag">Sold out</span><span class="tag">Postponed</span><span class="tag">Cancelled</span></div></div>
       </div>
     </div>
@@ -666,8 +667,8 @@
       <div class="book-main">
         <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a booking enquiry.</p></div>
-        <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>
+        {{FORM_NOTE:book}}
+        <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>{{FORM_AWAY:book}}
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
             <legend class="legend">What would you like to book Paul for?</legend>
@@ -798,8 +799,8 @@
       </aside>
       <div class="book-main">
         <h2 class="h2" id="partner-form-title" style="margin-bottom:28px">Partnership enquiry</h2>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a partnership enquiry.</p></div>
-        <form class="form js-only" id="partner-form" data-form="partner" data-result="partner-result" novalidate>
+        {{FORM_NOTE:partner}}
+        <form class="form js-only" id="partner-form" data-form="partner" data-result="partner-result" novalidate>{{FORM_AWAY:partner}}
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
             <div class="field">
@@ -968,8 +969,8 @@
       </aside>
       <div class="book-main">
         <h2 class="h2" id="contact-form-title" style="margin-bottom:28px">Send a message</h2>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The message form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a message.</p></div>
-        <form class="form js-only" id="contact-form" data-form="contact" data-result="contact-result" novalidate>
+        {{FORM_NOTE:contact}}
+        <form class="form js-only" id="contact-form" data-form="contact" data-result="contact-result" novalidate>{{FORM_AWAY:contact}}
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
             <div class="field">
@@ -1102,10 +1103,12 @@
 
 <dialog class="menu-dlg" id="menu" aria-label="Site menu">
   <div class="menu-scrim" data-close></div>
+  <a class="menu-away nojs-only" href="#closed" tabindex="-1" aria-hidden="true"></a>
   <div class="menu-panel" id="menu-panel">
     <div class="wrap menu-head">
       <a class="wordmark" href="#home" aria-label="Paul Mnisi, The Culture Connector: home">{{MARK:badge-s|pm-patch}}</a>
-      <button class="menu-btn" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
+      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
+      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></a>
     </div>
     <div class="wrap menu-body">
       <nav class="menu-list" aria-label="All pages">

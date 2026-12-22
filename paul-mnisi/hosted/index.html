@@ -27,7 +27,8 @@
 <link rel="manifest" href="manifest.webmanifest?v=23c7631fb4">
 <!-- WhatsApp, Facebook, LinkedIn and iMessage link previews (Open Graph).
      On Hostinger, index.php (src/server/) makes og:image a full https:// address and adds og:url and
-     <link rel="canonical"> for the address the site is on. On a host without PHP, make those edits here.
+     <link rel="canonical"> for the address the site is on. The single file carries the website's own
+     address in all of them (SITE_URL in src/build.py).
      Link previews cannot read images embedded in the page, so the share image must be hosted. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paul Mnisi">
@@ -140,6 +141,12 @@
     if (!menu) pm.link = true;
     say(WAIT + (menu ? 'The menu will open as soon as it is ready.' : 'That page will open as soon as it is ready.'));
   });
+  /* Links to other sites open in a new tab. The page itself does not ask for one: some phone viewers that run no
+     scripts do nothing at all when a link asks for a new tab, and a plain link always opens. */
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (a && !a.target) { a.target = '_blank'; a.rel = 'noopener'; }
+  }, true);
   d.addEventListener('submit', function (e) { if (!pm.ready && !pm.plain) { e.preventDefault(); say(WAIT + 'Please send this again in a moment.'); } });
   w.addEventListener('load', plain);
 })(document, window);
@@ -206,8 +213,8 @@
   /* PM Headline is Playfair Display, the headline face of the C.I. board, under the name its licence asks a trimmed
      copy to carry. Tall small letters make it easy to read; strong stems against fine hairlines make it elegant.
      Large headlines take the lighter weight, small titles the sturdier one, so both look the same strength. */
-  --font-display: "PM Headline", "Playfair Display", "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
-  --font-body: "Figtree", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "PM Headline", "PM Headline Drawn", "Playfair Display", "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Figtree Drawn", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-label: var(--font-body);
   --w-label: 600;
   --w-display: 520;
@@ -966,8 +973,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 
 .signup { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
 .signup > .stack:first-child { grid-column: 1 / span 6; --s: 1.2rem; }
-.signup > form, .signup > .result { grid-column: 8 / span 5; }
-@media (max-width: 899px) { .signup { row-gap: 32px; } .signup > .stack:first-child, .signup > form, .signup > .result { grid-column: 1 / -1; } }
+.signup > form, .signup > .result, .signup > .note { grid-column: 8 / span 5; }
+@media (max-width: 899px) { .signup { row-gap: 32px; } .signup > .stack:first-child, .signup > form, .signup > .result, .signup > .note { grid-column: 1 / -1; } }
 
 /* Page headers: each page opens on a colour of its own. */
 .page-head { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(44px, 5.4vw, 92px)); padding-bottom: clamp(52px, 6.4vw, 104px); }
@@ -1189,6 +1196,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-foot .hint { flex: 1 1 16rem; }
+.form-away { margin: 0; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.5; color: var(--text); }
 .result { display: flex; flex-direction: column; gap: 1.1rem; }
 .result-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ok) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
 .result-icon svg { width: 22px; height: 22px; }
@@ -1219,7 +1227,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .event-example .body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 1rem; justify-content: center; min-width: 0; }
 .event-example .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .event-example .facts dd { margin-top: .25rem; color: var(--mute); }
-.fake-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.4em; border-radius: var(--pill-r); border: 1px solid var(--line-strong); color: var(--mute); font: var(--w-label) 1.125rem/1 var(--font-label); }
 @media (max-width: 799px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
 .statuses { display: flex; flex-wrap: wrap; gap: .5rem; }
 
@@ -1441,8 +1448,9 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 
 /* Without scripts. iPhone opens a file sent in WhatsApp or Mail in Quick Look, and Android
    often opens one in its HTML viewer; neither runs scripts. There every page stands one after
-   another as a single long page, each link jumps to its place in it, the Menu button jumps to the
-   index of pages in the footer, and controls that need script step aside. */
+   another as a single long page, each link jumps to its place in it, Menu opens the same glass sheet
+   (it is the page's :target, so a press on any link in it closes it again), and controls that need
+   script step aside. Some of those viewers refuse font files as well: see svgfonts.py. */
 .nojs-only { display: none !important; }
 html:not(.js) .nojs-only { display: block !important; }
 html:not(.js) .menu-btn.nojs-only { display: inline-flex !important; text-decoration: none; }
@@ -1452,6 +1460,18 @@ html:not(.js) .js-only { display: none !important; }
 html:not(.ready) .app-only { display: none !important; }
 html:not(.js) .page[hidden]:not(#page-story):not(#page-notfound) { display: block !important; }
 html:not(.js) .topbar { --edge: 1; }
+html:not(.js) .page + .page { border-top: 1px solid rgba(255, 246, 232, .24); } /* two pages of one colour can meet here; a fine line makes the join clean */
+html:not(.js) .topbar-inner { --body: rgba(28, 19, 13, .58); } /* nothing here can tell a pale section from a dark one, so the bar is deeper throughout */
+html:not(.js) .note.nojs-only { display: flex !important; flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: clamp(1.25rem, 5vw, 1.75rem); font-size: var(--fs-body); }
+html:not(.js) .note p { flex: none; }
+html:not(.js) .note .btn { max-width: 100%; }
+html:not(.js) dialog.menu-dlg:target { display: block; z-index: 90; }
+html:not(.js) .menu-scrim { opacity: 1; }
+html:not(.js) .menu-panel { transform: none; touch-action: auto; }
+html:not(.js) .menu-grip { display: none; }
+.menu-away { position: absolute; inset: 0; }
+/* The drawn fonts take no room and are never seen or read out. */
+.drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }
 .series-list { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .series-list li { display: flex; flex-direction: column; gap: .7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
@@ -1612,7 +1632,7 @@ html:not(.js) .topbar { --edge: 1; }
       <a href="#press" data-nav="press">Press</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book Paul <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-    <a class="menu-btn nojs-only" href="#site-index">Menu <span class="plus" aria-hidden="true"></span></a>
+    <a class="menu-btn nojs-only" href="#menu">Menu <span class="plus" aria-hidden="true"></span></a>
     <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
   </div>
   <!-- Empty unless something is asked for before the whole site has arrived; the script in the head writes here. -->
@@ -1904,7 +1924,7 @@ html:not(.js) .topbar { --edge: 1; }
         <h2 class="h2" id="list-title">One story, one insight, and <em>what’s coming next.</em></h2>
         <p class="muted">A short email from Paul when there’s something worth your time: new episodes, events and the occasional record you should hear. Unsubscribe whenever you like.</p>
       </div>
-      <div class="note nojs-only"><span class="tag">Preview</span><p>Joining the list needs a web browser. This file preview shows the page without the form. Open the site in Chrome, Safari or another browser to sign up.</p></div>
+      <div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></div>
       <form class="form js-only" id="list-form" data-form="list" data-result="list-result" novalidate>
         <div class="error-summary" tabindex="-1" hidden><h3>Check this before joining</h3><ul></ul></div>
         <div class="field">
@@ -2207,7 +2227,7 @@ html:not(.js) .topbar { --edge: 1; }
     <div class="wrap">
     <div class="sec-head">
       <div class="stack"><p class="eyebrow">Event page template</p><h2 class="h2" id="example-title">What every event page shows</h2></div>
-      <p class="muted small">Layout example only. This is not a real event, and its buttons are inactive.</p>
+      <p class="muted small">Layout example only. This is not a real event.</p>
     </div>
     <div class="event-example" inert>
       <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" decoding="async" style="object-position:55% 60%"></picture></div>
@@ -2222,7 +2242,7 @@ html:not(.js) .topbar { --edge: 1; }
           <div><dt>Access</dt><dd>Step-free access, seating, captions</dd></div>
           <div><dt>Policy</dt><dd>Refunds and cancellation</dd></div>
         </dl>
-        <div class="row"><span class="fake-btn">Register free</span><span class="fake-btn">Buy tickets</span></div>
+        <div class="stack" style="--s:.5rem"><p class="hint">Buttons a real event carries:</p><div class="statuses"><span class="tag">Register free</span><span class="tag">Buy tickets</span></div></div>
         <div class="stack" style="--s:.5rem"><p class="hint">Status shown on the page and in search results:</p><div class="statuses"><span class="tag tag-status tag-live">Upcoming</span><span class="tag">Sold out</span><span class="tag">Postponed</span><span class="tag">Cancelled</span></div></div>
       </div>
     </div>
@@ -2265,7 +2285,7 @@ html:not(.js) .topbar { --edge: 1; }
       <div class="book-main">
         <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a booking enquiry.</p></div>
+        <div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></div>
         <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
@@ -2397,7 +2417,7 @@ html:not(.js) .topbar { --edge: 1; }
       </aside>
       <div class="book-main">
         <h2 class="h2" id="partner-form-title" style="margin-bottom:28px">Partnership enquiry</h2>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The enquiry form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a partnership enquiry.</p></div>
+        <div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></div>
         <form class="form js-only" id="partner-form" data-form="partner" data-result="partner-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
@@ -2567,7 +2587,7 @@ html:not(.js) .topbar { --edge: 1; }
       </aside>
       <div class="book-main">
         <h2 class="h2" id="contact-form-title" style="margin-bottom:28px">Send a message</h2>
-        <div class="note nojs-only"><span class="tag">Preview</span><p>The message form needs a web browser. This file preview shows the page without it. Open the site in Chrome, Safari or another browser to send a message.</p></div>
+        <div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></div>
         <form class="form js-only" id="contact-form" data-form="contact" data-result="contact-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
           <div class="form-grid">
@@ -2701,10 +2721,12 @@ html:not(.js) .topbar { --edge: 1; }
 
 <dialog class="menu-dlg" id="menu" aria-label="Site menu">
   <div class="menu-scrim" data-close></div>
+  <a class="menu-away nojs-only" href="#closed" tabindex="-1" aria-hidden="true"></a>
   <div class="menu-panel" id="menu-panel">
     <div class="wrap menu-head">
       <a class="wordmark" href="#home" aria-label="Paul Mnisi, The Culture Connector: home"><svg class="pm-patch" viewBox="0 0 1484 629" aria-hidden="true" focusable="false"><use href="#ci-badge-s"/></svg></a>
-      <button class="menu-btn" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
+      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
+      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></a>
     </div>
     <div class="wrap menu-body">
       <nav class="menu-list" aria-label="All pages">
@@ -3832,6 +3854,8 @@ html:not(.js) .topbar { --edge: 1; }
   --------------------------------------------------------------------------- */
   // The hosted build names its form handler here; the single file has none beside it, so it never posts.
   const FORM_URL = "contact.php";
+  // The site's own address, held only by the single file: its forms cannot send, so they point to the ones that can.
+  const SITE = "";
   const ONLINE = FORM_URL !== '' && /^https?:$/.test(location.protocol);
   const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
 
@@ -3957,6 +3981,14 @@ html:not(.js) .topbar { --edge: 1; }
     contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
     list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
   };
+  // Shown in the single file, with a button to the same form on the website.
+  const AWAY = 'This copy of the site can’t send forms, so nothing was sent. ';
+  const AWAY_COPY = {
+    book: ['One more step to send this', AWAY + 'Send your enquiry with the booking form on paulmnisi.com. It goes straight to Paul’s bookings team.'],
+    partner: ['One more step to send this', AWAY + 'Send your enquiry with the partnership form on paulmnisi.com. It goes straight to Paul’s partnerships team.'],
+    contact: ['One more step to send this', AWAY + 'Send your message with the contact form on paulmnisi.com. It goes straight to Paul’s team.'],
+    list: ['One more step to join', AWAY + 'Join with the sign-up form on paulmnisi.com.'],
+  };
   // Shown once contact.php has emailed the form to Paul's team.
   const SENT_COPY = {
     book: ['Your enquiry has been sent', 'Paul’s bookings team will reply by email. An enquiry is not a confirmed booking.'],
@@ -3965,7 +3997,8 @@ html:not(.js) .topbar { --edge: 1; }
     list: ['You’re on the list', 'Your address has gone to Paul’s team, who will add you to the Culture List.'],
   };
   function showResult(form, result, sent) {
-    const [title, body] = (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
+    const away = !sent && SITE !== '';
+    const [title, body] = away ? AWAY_COPY[form.dataset.form] : (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
       if (c.classList.contains('hp') || c.type === 'checkbox' || !c.name) return;
@@ -3974,11 +4007,11 @@ html:not(.js) .topbar { --edge: 1; }
       if (v) rows.push([labelFor(c).replace(/\s*\(optional\)\s*$/i, ''), c.type === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : v]);
     });
     result.innerHTML = `
-      <span class="result-icon" aria-hidden="true">${ICON.check}</span>
+      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : ICON.check}</span>
       <h3 class="h3">${title}</h3>
       <p class="muted">${body}</p>
       ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-      <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
+      <div class="row">${away ? `<a class="btn btn-primary btn-sm" href="${SITE}/#${form.dataset.form === 'list' ? 'culture-list' : form.dataset.form}" target="_blank" rel="noopener">Open the form ${ICON.ne}</a>` : ''}<button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
     form.hidden = true;
     result.hidden = false;
     result.focus({ preventScroll: true });

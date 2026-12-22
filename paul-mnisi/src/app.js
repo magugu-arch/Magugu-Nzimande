@@ -1085,6 +1085,8 @@
   --------------------------------------------------------------------------- */
   // The hosted build names its form handler here; the single file has none beside it, so it never posts.
   const FORM_URL = /*{{FORM_URL}}*/ '';
+  // The site's own address, held only by the single file: its forms cannot send, so they point to the ones that can.
+  const SITE = /*{{SITE_URL}}*/ '';
   const ONLINE = FORM_URL !== '' && /^https?:$/.test(location.protocol);
   const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
 
@@ -1210,6 +1212,14 @@
     contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
     list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
   };
+  // Shown in the single file, with a button to the same form on the website.
+  const AWAY = 'This copy of the site can’t send forms, so nothing was sent. ';
+  const AWAY_COPY = {
+    book: ['One more step to send this', AWAY + 'Send your enquiry with the booking form on paulmnisi.com. It goes straight to Paul’s bookings team.'],
+    partner: ['One more step to send this', AWAY + 'Send your enquiry with the partnership form on paulmnisi.com. It goes straight to Paul’s partnerships team.'],
+    contact: ['One more step to send this', AWAY + 'Send your message with the contact form on paulmnisi.com. It goes straight to Paul’s team.'],
+    list: ['One more step to join', AWAY + 'Join with the sign-up form on paulmnisi.com.'],
+  };
   // Shown once contact.php has emailed the form to Paul's team.
   const SENT_COPY = {
     book: ['Your enquiry has been sent', 'Paul’s bookings team will reply by email. An enquiry is not a confirmed booking.'],
@@ -1218,7 +1228,8 @@
     list: ['You’re on the list', 'Your address has gone to Paul’s team, who will add you to the Culture List.'],
   };
   function showResult(form, result, sent) {
-    const [title, body] = (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
+    const away = !sent && SITE !== '';
+    const [title, body] = away ? AWAY_COPY[form.dataset.form] : (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
       if (c.classList.contains('hp') || c.type === 'checkbox' || !c.name) return;
@@ -1227,11 +1238,11 @@
       if (v) rows.push([labelFor(c).replace(/\s*\(optional\)\s*$/i, ''), c.type === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : v]);
     });
     result.innerHTML = `
-      <span class="result-icon" aria-hidden="true">${ICON.check}</span>
+      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : ICON.check}</span>
       <h3 class="h3">${title}</h3>
       <p class="muted">${body}</p>
       ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
-      <div class="row"><button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
+      <div class="row">${away ? `<a class="btn btn-primary btn-sm" href="${SITE}/#${form.dataset.form === 'list' ? 'culture-list' : form.dataset.form}" target="_blank" rel="noopener">Open the form ${ICON.ne}</a>` : ''}<button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
     form.hidden = true;
     result.hidden = false;
     result.focus({ preventScroll: true });

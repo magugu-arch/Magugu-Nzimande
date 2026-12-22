@@ -108,15 +108,18 @@ bar and one booking choice is a little wider than the screen.
 
 Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole.
 
-- **iPhone.** Tapping the file in WhatsApp, Mail or Files opens it in Quick Look,
-  which shows web pages without running scripts. The file is built for that: every
-  page appears in turn as one long page, every photograph is written into its own
-  image tag, **Menu** jumps to the index of pages at the foot, and every link inside
-  the page goes to its section. The gallery shows its photographs as a grid, and the
+- **iPhone.** Tapping the file in WhatsApp, Mail, Files or a chat app opens it in a viewer
+  that shows web pages without running scripts, and some of them refuse embedded font
+  files too. The file is built for that: every page appears in turn as one long page,
+  every photograph is written into its own image tag, **Menu** opens the same glass sheet
+  as on the site (it needs no script), and every link inside the page goes to its section.
+  The lettering is in the file twice: as fonts, and drawn as shapes for viewers that
+  refuse fonts (`src/svgfonts.py`). Links to other sites do not ask for a new tab until a
+  script runs, because some viewers ignore a link that asks. The gallery shows its photographs as a grid, and the
   three series stand in for the sample story cards. The things that need scripts
   (filters, lightbox, forms, copy buttons, the on-air light) are hidden in that view.
-  Where a form would be, a short note says it needs a web browser, so nobody fills in
-  a form that cannot send.
+  Where a form would be, a card has a button to the same form on paulmnisi.com. In a
+  browser the file shows its forms, with a line above each that leads to the one that sends.
 - **Android.** Opening the file in Chrome or another browser gives the full site. A
   plain HTML viewer shows the same long page as the iPhone.
 - **The full site** (one page at a time, the menu panel, forms) needs a browser that
@@ -129,7 +132,8 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
 - **Link previews** (the picture card under a link) appear in WhatsApp only for a web
   address: WhatsApp fetches the preview picture from that address and never reads one from
   a file. A file sent as a Document shows as a file card with its name and size. So the
-  preview needs the hosted page, with `paul-mnisi-share.jpg` (1200 by 630) beside it. The
+  preview needs a web address. The file names the website's own share picture in full
+  (`SITE_URL` in `src/build.py`), so the card works wherever the file is put online. The
   picture is deliberately not stored inside the file: it would sit ahead of the page and
   hold back the first screen by about two seconds on slow mobile data, for no gain. See
   *Share image and address* under Before launch.
@@ -420,8 +424,9 @@ It is used only over a photograph, because over a flat colour there is nothing t
 
 1. **Forms.** On Hostinger the booking, partner, contact and Culture List forms are sent
    by `contact.php`, which emails each one to the addresses in the server's settings file
-   (see [DEPLOY.md](DEPLOY.md)). Until that file is in place, and in the single file, they
-   say honestly that nothing was sent. A Culture List sign-up goes to the team, who add it
+   (see [DEPLOY.md](DEPLOY.md)). Until that file is in place they
+   say honestly that nothing was sent; in the single file each leads to the same form on
+   the website. A Culture List sign-up goes to the team, who add it
    to the mailing tool. Test each form with a password manager and the browser's autofill
    switched on: each has a hidden anti-spam field (`name="website"`), and a form does
    nothing if that field is filled.
@@ -430,9 +435,8 @@ It is used only over a photograph, because over a flat colour there is nothing t
    changes the page's robots tag, and `robots.txt` and `sitemap.xml` follow.
 3. **Share image and address.** On Hostinger, `index.php` fills in the full `https://`
    address of `paul-mnisi-share.jpg`, `og:url` and `<link rel="canonical">` from the
-   address the site is on, so `head.html` needs no edit. On another host without PHP,
-   make those edits in `head.html` with the confirmed domain: link previews do not load
-   an image from a relative address.
+   address the site is on, so `head.html` needs no edit. The single file carries
+   paulmnisi.com in the same places; change `SITE_URL` in `src/build.py` if the domain changes.
 4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
    need legal review.
 5. **Hosting.** For Hostinger, follow [DEPLOY.md](DEPLOY.md): the plan and server location,

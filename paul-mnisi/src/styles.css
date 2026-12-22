@@ -53,8 +53,8 @@
   /* PM Headline is Playfair Display, the headline face of the C.I. board, under the name its licence asks a trimmed
      copy to carry. Tall small letters make it easy to read; strong stems against fine hairlines make it elegant.
      Large headlines take the lighter weight, small titles the sturdier one, so both look the same strength. */
-  --font-display: "PM Headline", "Playfair Display", "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
-  --font-body: "Figtree", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "PM Headline", "PM Headline Drawn", "Playfair Display", "Bodoni 72", Didot, Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Figtree Drawn", "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-label: var(--font-body);
   --w-label: 600;
   --w-display: 520;
@@ -813,8 +813,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 
 .signup { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
 .signup > .stack:first-child { grid-column: 1 / span 6; --s: 1.2rem; }
-.signup > form, .signup > .result { grid-column: 8 / span 5; }
-@media (max-width: 899px) { .signup { row-gap: 32px; } .signup > .stack:first-child, .signup > form, .signup > .result { grid-column: 1 / -1; } }
+.signup > form, .signup > .result, .signup > .note { grid-column: 8 / span 5; }
+@media (max-width: 899px) { .signup { row-gap: 32px; } .signup > .stack:first-child, .signup > form, .signup > .result, .signup > .note { grid-column: 1 / -1; } }
 
 /* Page headers: each page opens on a colour of its own. */
 .page-head { padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + clamp(44px, 5.4vw, 92px)); padding-bottom: clamp(52px, 6.4vw, 104px); }
@@ -1036,6 +1036,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form-foot .hint { flex: 1 1 16rem; }
+.form-away { margin: 0; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.5; color: var(--text); }
 .result { display: flex; flex-direction: column; gap: 1.1rem; }
 .result-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ok) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 45%, transparent); color: var(--ok); }
 .result-icon svg { width: 22px; height: 22px; }
@@ -1066,7 +1067,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .event-example .body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 1rem; justify-content: center; min-width: 0; }
 .event-example .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .event-example .facts dd { margin-top: .25rem; color: var(--mute); }
-.fake-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.4em; border-radius: var(--pill-r); border: 1px solid var(--line-strong); color: var(--mute); font: var(--w-label) 1.125rem/1 var(--font-label); }
 @media (max-width: 799px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
 .statuses { display: flex; flex-wrap: wrap; gap: .5rem; }
 
@@ -1288,8 +1288,9 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 
 /* Without scripts. iPhone opens a file sent in WhatsApp or Mail in Quick Look, and Android
    often opens one in its HTML viewer; neither runs scripts. There every page stands one after
-   another as a single long page, each link jumps to its place in it, the Menu button jumps to the
-   index of pages in the footer, and controls that need script step aside. */
+   another as a single long page, each link jumps to its place in it, Menu opens the same glass sheet
+   (it is the page's :target, so a press on any link in it closes it again), and controls that need
+   script step aside. Some of those viewers refuse font files as well: see svgfonts.py. */
 .nojs-only { display: none !important; }
 html:not(.js) .nojs-only { display: block !important; }
 html:not(.js) .menu-btn.nojs-only { display: inline-flex !important; text-decoration: none; }
@@ -1299,6 +1300,18 @@ html:not(.js) .js-only { display: none !important; }
 html:not(.ready) .app-only { display: none !important; }
 html:not(.js) .page[hidden]:not(#page-story):not(#page-notfound) { display: block !important; }
 html:not(.js) .topbar { --edge: 1; }
+html:not(.js) .page + .page { border-top: 1px solid rgba(255, 246, 232, .24); } /* two pages of one colour can meet here; a fine line makes the join clean */
+html:not(.js) .topbar-inner { --body: rgba(28, 19, 13, .58); } /* nothing here can tell a pale section from a dark one, so the bar is deeper throughout */
+html:not(.js) .note.nojs-only { display: flex !important; flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: clamp(1.25rem, 5vw, 1.75rem); font-size: var(--fs-body); }
+html:not(.js) .note p { flex: none; }
+html:not(.js) .note .btn { max-width: 100%; }
+html:not(.js) dialog.menu-dlg:target { display: block; z-index: 90; }
+html:not(.js) .menu-scrim { opacity: 1; }
+html:not(.js) .menu-panel { transform: none; touch-action: auto; }
+html:not(.js) .menu-grip { display: none; }
+.menu-away { position: absolute; inset: 0; }
+/* The drawn fonts take no room and are never seen or read out. */
+.drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }
 .series-list { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .series-list li { display: flex; flex-direction: column; gap: .7rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
