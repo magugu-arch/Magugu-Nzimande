@@ -607,6 +607,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
   visibility: hidden;
   transition: transform .6s var(--ease-out), opacity .35s ease, visibility 0s linear .6s, background-color .4s ease;
 }
+/* It rests over the picture captions, so it is a little quieter than the bar when the page behind is dark. */
+.dock:not(.on-light) { --dim: .52; }
 .dock.is-shown { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
 .dock .btn { flex: 1 1 0; min-width: 0; min-height: 50px; justify-content: center; white-space: nowrap; padding: 0 .9em; gap: .5em; }
 /* Inside the dock, the outline button is a lens on the glass. */
