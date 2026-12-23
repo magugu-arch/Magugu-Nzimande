@@ -4,12 +4,14 @@
  * og:url, the share image for WhatsApp, Facebook, LinkedIn and X, and the structured data.
  * It works on any domain, the Hostinger temporary address included, without editing a file.
  * Edit the page in paul-mnisi/src and rebuild; never edit index.html on the server by hand.
+ * It also puts the web server's rules in place if .htaccess was left out of the upload.
  *
  * Until the settings say 'indexing' => true, the page keeps its "noindex" tag, so search
  * engines leave it out while it is a concept awaiting Paul's approval.
  */
 declare(strict_types=1);
 require __DIR__ . '/_site.php';
+pm_install_rules();
 
 $html = @file_get_contents(__DIR__ . '/index.html');
 if ($html === false) {

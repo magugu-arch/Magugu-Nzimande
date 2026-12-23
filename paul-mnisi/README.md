@@ -162,7 +162,8 @@ builds the page twice from the same templates: the single file for sharing, and 
 `hosted/` folder for the web address, where the photographs, icons and manifest are files
 beside the page, each named with a fingerprint of its contents (`?v=...`) so it can be
 cached for a year. The build also copies the server files from `src/server/` into
-`hosted/` and writes its `.htaccess`, with a Content-Security-Policy that names the page's
+`hosted/` and writes its `.htaccess` (and `htaccess.txt`, the same text under a name that is not hidden,
+from which `index.php` restores a missing or old `.htaccess`), with a Content-Security-Policy that names the page's
 scripts by their hashes, and `404.html`. Never edit either output by hand; both are rebuilt each time. The
 build stops if any template placeholder is left unfilled, if a photograph's file is not
 the size `IMAGES` declares for it, or if `app.js` names a photograph that is not in

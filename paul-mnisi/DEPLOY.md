@@ -15,6 +15,7 @@ the server.
 | `index.php` | Serves the page with its full address filled in: canonical link, link-preview image, structured data. Keeps the page out of search engines until launch. |
 | `contact.php` | Takes the four forms (Culture List, Book Paul, Partner, Contact) and emails each one to Paul's team over SMTP. Checks every field again, turns bots away, limits how many can come from one connection, and never emails anyone but the team. |
 | `.htaccess` | HTTPS and one address, security headers (a Content-Security-Policy that allows only the page's own scripts), caching, compression, `robots.txt`, `sitemap.xml`, the 404 page, and blocks for files nobody should fetch. |
+| `htaccess.txt` | The same rules under a name phones and computers do not hide. If `.htaccess` was left out of an upload, or is an old one, `index.php` writes it from this file the first time the page is opened. Nobody can fetch it. Leave it where it is. |
 | `404.php`, `404.html` | A mistyped address gets the site's own "page not found" page, with status 404. |
 | `robots.php`, `sitemap.php` | `robots.txt` and `sitemap.xml` for whatever address the site is on. Crawlers are kept out until launch. |
 | `_site.php` | Shared by the PHP files: reads the settings file. |
@@ -30,7 +31,7 @@ repository and never where the web server can serve it.
 | Server location | **United Kingdom** (or, if not offered, the Netherlands or France). Hostinger has no data centre in Africa; Europe is the closest well-connected choice for South Africa and is close for Europe and the US. The CDN then serves South Africa from Johannesburg, and Asia and Australia from their own points. The list on offer depends on the plan and is shown in hPanel when the site is set up. |
 | Build command | `python3 paul-mnisi/src/build.py`, run on your own computer (Python 3.9 or later, with Pillow: `pip install pillow`). Nothing is built on Hostinger. |
 | Start command | None. It is not a Node.js app; Hostinger's web server serves the files and runs the PHP. |
-| Publish directory | The **contents** of `paul-mnisi/hosted/` go into `public_html/`, the hidden `.htaccess` included. |
+| Publish directory | The **contents** of `paul-mnisi/hosted/` go into `public_html/`. If the hidden `.htaccess` gets left out, the site writes it itself from `htaccess.txt`. |
 | PHP version | 8.1 or later (8.3 tested). Hostinger's default is fine. |
 | Package manager | None on the server. |
 | Environment variables | Not needed. On Hostinger's web hosting, the PHP part reads its settings from `private/paul-mnisi.php` beside `public_html`. If a plan offers environment variables to PHP, `PM_SMTP_USER` and `PM_SMTP_PASS` are read instead of the file's values. |
@@ -65,11 +66,12 @@ repository and never where the web server can serve it.
    ```sh
    python3 paul-mnisi/src/build.py
    (cd paul-mnisi/hosted && zip -r ~/paul-mnisi-public_html.zip .)
-   unzip -l ~/paul-mnisi-public_html.zip | grep htaccess    # the hidden .htaccess must be in it
+   unzip -l ~/paul-mnisi-public_html.zip | grep htaccess    # lists .htaccess and htaccess.txt
    ```
 
    The zip is made outside the repository so it is never committed. On Windows, zip the folder's
-   contents with 7-Zip, or upload them in File Manager, and make sure `.htaccess` goes too.
+   contents with 7-Zip, or upload them in File Manager. A hidden `.htaccess` left behind does no harm:
+   the site writes it from `htaccess.txt`.
 6. **Write the settings.** In hPanel > Files > File Manager, open `domains/<domain>/` (the folder
    that holds `public_html`). Make a folder named `private` beside `public_html`, not inside it.
    Upload the prepared settings file `paul-mnisi.php` into it (sent privately on 10 December 2026,
@@ -86,7 +88,8 @@ repository and never where the web server can serve it.
 7. **Upload the site.** In File Manager, open `public_html`. Delete Hostinger's placeholder page
    (`default.php` or `index.html`) if there is one. Upload `paul-mnisi-public_html.zip` and use **Extract**,
    choosing `public_html` itself as the destination. If Extract makes a sub-folder, move its contents up
-   a level. `public_html` should hold `index.php`, `.htaccess` and `img/` directly.
+   a level. `public_html` should hold `index.php`, `htaccess.txt` and `img/` directly. Then open the
+   site once: that puts `.htaccess` in place if it is missing.
 8. **Check it** (see "Checks after each upload" below) on the temporary address or the domain.
 9. **At launch**, once Paul has approved the photographs and copy:
    - set `'indexing' => true` in `private/paul-mnisi.php`. The page then invites search engines in,
@@ -124,9 +127,9 @@ Then, in a browser on a phone and a computer:
 ## Updating the site
 
 **Option A, by hand (works now).** Change the files in `paul-mnisi/src/`, rebuild, and upload the
-new `hosted/` contents over the old ones (zip and Extract, overwriting). Upload `.htaccess` every time:
-it carries the security policy's fingerprints of the page's scripts, and an old one would block the new
-page's script. The settings file in `private/` is never part of an upload, so it is never overwritten.
+new `hosted/` contents over the old ones (zip and Extract, overwriting), then open the site once.
+`.htaccess` carries the security policy's fingerprints of the page's scripts, and an old one would block
+the new page's script: opening the site brings it up to date from `htaccess.txt`. The settings file in `private/` is never part of an upload, so it is never overwritten.
 If the CDN is on, clear its cache afterwards (hPanel > Performance > CDN > Purge cache), so visitors
 get the new page at once. Do the same after changing the settings file, the launch switch included.
 
@@ -150,6 +153,7 @@ backups (hPanel > Files > Backups) can also restore `public_html` as it was.
   headers), quotes the sender's name, and sends only to the addresses in the settings.
 - The Content-Security-Policy lets the page run only its own scripts (by hash), load only its own
   files, and send forms only to itself; the page cannot be framed by another site.
-- Directory listings are off, and `.htaccess`, `_site.php`, `404.html` and hidden files are not served.
+- Directory listings are off, and `.htaccess`, `htaccess.txt`, `_site.php`, `404.html` and hidden files are not served.
+- `index.php` may write one file in `public_html`: `.htaccess`, and only with the text of `htaccess.txt`.
 - Keep the Hostinger account itself safe: two-factor sign-in in hPanel, and the mailbox password
   used nowhere else.

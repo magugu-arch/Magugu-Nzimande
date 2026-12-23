@@ -67,6 +67,50 @@ function pm_base_url(): string
     return ($https ? 'https' : 'http') . '://' . $host;
 }
 
+/*
+ * Puts the web server's rules in place. Their file, .htaccess, starts with a dot, so phones and
+ * computers hide it and it is easily left behind in an upload. htaccess.txt carries the same text
+ * under a visible name: when .htaccess is missing, or holds an older version of these rules (whose
+ * script fingerprints would block a newer page), it is written from there. Rules in .htaccess that
+ * are not the site's own are kept. If the folder cannot be written to, the site works without them.
+ */
+function pm_install_rules(string $dir = __DIR__): void
+{
+    $begin = '# BEGIN Paul Mnisi website';
+    $end = '# END Paul Mnisi website';
+    $rules = trim((string) @file_get_contents($dir . '/htaccess.txt'));
+    if (strpos($rules, $begin) !== 0 || substr($rules, -strlen($end)) !== $end) {
+        return;                                                  // not there, or cut short in the upload
+    }
+    $file = $dir . '/.htaccess';
+    $now = '';
+    if (file_exists($file) || is_link($file)) {
+        $now = is_link($file) || !is_writable($file) ? false : @file_get_contents($file);
+        if ($now === false) {
+            return;
+        }
+    }
+    $from = strpos($now, $begin);
+    $to = $from === false ? false : strpos($now, $end, $from);
+    if ($from !== false && $to !== false) {
+        $new = substr($now, 0, $from) . $rules . substr($now, $to + strlen($end));
+    } elseif (preg_match('/^# Paul Mnisi website: rules for .*?^  AddOutputFilterByType DEFLATE [^\n]*\n<\/IfModule>/ms', $now, $old, PREG_OFFSET_CAPTURE)) {
+        // The rules as they were before they had BEGIN and END lines.
+        $new = substr($now, 0, $old[0][1]) . $rules . substr($now, $old[0][1] + strlen($old[0][0]));
+    } else {
+        $new = (trim($now) === '' ? '' : rtrim($now) . "\n\n") . $rules . "\n";
+    }
+    if ($new === $now) {
+        return;
+    }
+    // Written beside it first and then swapped in, so the server never reads half a file.
+    $tmp = $dir . '/.htaccess.' . bin2hex(random_bytes(6));
+    if (@file_put_contents($tmp, $new) === strlen($new) && @chmod($tmp, 0644) && @rename($tmp, $file)) {
+        return;
+    }
+    @unlink($tmp);
+}
+
 function pm_indexing(): bool
 {
     return pm_settings()['indexing'] === true;

@@ -8,10 +8,10 @@
                                  photographs beside it in img/, each loaded only when it is
                                  about to be seen, the share image, the home-screen icons
                                  and manifest.webmanifest, plus the server's part for
-                                 Hostinger (src/server/): .htaccess, index.php, 404.php,
-                                 404.html, contact.php, robots.php and sitemap.php. Upload
-                                 the folder's contents, the hidden .htaccess included, into
-                                 public_html as they are (see ../DEPLOY.md).
+                                 Hostinger (src/server/): .htaccess and its visible copy
+                                 htaccess.txt, index.php, 404.php, 404.html, contact.php,
+                                 robots.php and sitemap.php. Upload the folder's contents
+                                 into public_html as they are (see ../DEPLOY.md).
 
     python3 build.py
 
@@ -474,7 +474,12 @@ def write_server(page: str) -> None:
     rules = (SERVER / "htaccess").read_text(encoding="utf-8")
     if rules.count("{{CSP}}") != 1:
         raise SystemExit("src/server/htaccess must hold {{CSP}} exactly once")
-    (HOSTED / ".htaccess").write_text(rules.replace("{{CSP}}", csp(page, not_found)), encoding="utf-8")
+    if not rules.startswith("# BEGIN Paul Mnisi website\n") or not rules.endswith("# END Paul Mnisi website\n"):
+        raise SystemExit("src/server/htaccess must start and end with the BEGIN and END lines pm_install_rules() looks for")
+    # Twice: phones and computers hide a name that starts with a dot, so .htaccess gets left behind in
+    # uploads. index.php writes it again from htaccess.txt when it is missing or out of date.
+    for name in (".htaccess", "htaccess.txt"):
+        (HOSTED / name).write_text(rules.replace("{{CSP}}", csp(page, not_found)), encoding="utf-8")
 
 
 def main() -> None:
@@ -499,7 +504,7 @@ def main() -> None:
     photos = sum(f.stat().st_size for f in (HOSTED / "img").iterdir())
     print(f"Wrote hosted/index.html: {page.stat().st_size / 1e6:.2f} MB, and {len(IMAGES)} photographs and the scenes in hosted/img: {photos / 1e6:.2f} MB")
     write_server(html)
-    print("Wrote hosted/.htaccess, 404.html and the PHP files for Hostinger")
+    print("Wrote hosted/.htaccess, htaccess.txt, 404.html and the PHP files for Hostinger")
 
 
 if __name__ == "__main__":
