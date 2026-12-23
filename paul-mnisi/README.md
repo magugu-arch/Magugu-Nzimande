@@ -173,6 +173,10 @@ scripts off too. Keep them matched when adding a page or section. The `claude:se
 line straight after the title in `head.html` describes the page for the hosted preview;
 keep it there, and update it if the site's purpose or look changes.
 
+The cover photograph has a second copy for upright screens, `paul-mnisi-home-hero-tall.webp`, which goes
+on softly below Paul's hand so it can fade out under the signature. If the cover photograph is replaced,
+run `python3 upright.py` in `src/` before `build.py`.
+
 ## Identity
 
 The site follows Paul's corporate identity (C.I.) board of December 2026. It replaces the

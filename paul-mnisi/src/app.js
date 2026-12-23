@@ -602,6 +602,7 @@
   const heroImg = $('#hero-img');
   const dock = $('#dock');
   const wide = matchMedia('(min-width: 720px)');
+  const upright = matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)'); // the photograph stands above the words here: less drift, so the T-shirt stays off them
   const FORM_PAGES = new Set(['book', 'partner', 'contact']);
   let scrollQueued = false;
   let heroRevealing = false;
@@ -615,7 +616,7 @@
       const hero = current && $('.hero', current);
       if (hero && !RM && y < hero.offsetHeight * 1.3) {
         const img = $('.hero-media img', hero);
-        if (img && !(img === heroImg && heroRevealing)) img.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+        if (img && !(img === heroImg && heroRevealing)) img.style.transform = `translate3d(0, ${(y * (upright.matches ? 0.1 : 0.22)).toFixed(1)}px, 0)`;
         const copy = $('.hero-copy', hero);
         if (copy && wide.matches) {
           const h = hero.offsetHeight;

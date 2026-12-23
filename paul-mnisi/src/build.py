@@ -89,6 +89,9 @@ IMAGES = {
 }
 # These two ride inline in the hero's <picture>, so the JSON bundle skips them.
 INLINE = {"paul-mnisi-home-hero"}
+# The cover photograph again for upright screens, with a soft continuation below it to fade out over (made by upright.py).
+TALL = "paul-mnisi-home-hero-tall"
+UPRIGHT = "(max-width: 899px), (max-aspect-ratio: 1/1)"  # as in styles.css and body.html
 
 _SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>'
 _SQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{}</svg>'
@@ -338,6 +341,7 @@ def render(hosted: bool) -> str:
     body = re.sub(r"\{\{FORM_(NOTE|AWAY):([a-z]+)\}\}", lambda m: form_note(m.group(1), m.group(2), hosted), body)
     body = smart_quotes(body)
     body = re.sub(r"\{\{PIC:([^}]+)\}\}", lambda m: pic(m, hosted), body)
+    body = re.sub(r"\{\{TALL:([^}]+)\}\}", lambda m: image_uri(f"{m.group(1)}-tall", hosted), body)
     body = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: image_uri(m.group(1), hosted), body)
     body = re.sub(r"\{\{I:([a-z]+)\}\}", lambda m: ICONS[m.group(1)], body)
     body = re.sub(r"\{\{MARK:([^}]+)\}\}", brand_mark, body)
@@ -363,7 +367,10 @@ def render(hosted: bool) -> str:
     # The hosted page names the cover photograph at its very top, so it is on its way while the page
     # itself is still arriving: on slow mobile data the whole cover then shows at once, about 0.7 s
     # sooner than the photograph alone did. The single file carries the photograph, so has nothing to name.
-    hint = f'<link rel="preload" as="image" href="{image_uri("paul-mnisi-home-hero", True)}" fetchpriority="high">\n' if hosted else ""
+    hint = (
+        f'<link rel="preload" as="image" href="{image_uri("paul-mnisi-home-hero", True)}" media="(min-width: 900px) and (min-aspect-ratio: 1/1)" fetchpriority="high">\n'
+        f'<link rel="preload" as="image" href="{image_uri(TALL, True)}" media="{UPRIGHT}" fetchpriority="high">\n'
+    ) if hosted else ""
     head = (
         head.replace("{{HERO_HINT}}\n", hint)
         .replace("{{ICON32}}", icon_uri("icon-32.png", hosted))
@@ -478,7 +485,7 @@ def main() -> None:
     if HOSTED.exists():
         shutil.rmtree(HOSTED)
     (HOSTED / "img").mkdir(parents=True)
-    for key in IMAGES:
+    for key in [*IMAGES, TALL]:
         shutil.copyfile(ASSETS / f"{key}.webp", HOSTED / "img" / f"{key}.webp")
     for path in sorted(SCENES.glob("*.webp")):
         shutil.copyfile(path, HOSTED / "img" / path.name)
