@@ -723,6 +723,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
   .hero-home .lead { max-width: min(25em, 28.5vw); } /* ends before his arm */
 }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 30%; } }
+@media (min-width: 900px) and (min-aspect-ratio: 2/1) { .hero-home .hero-media img { object-position: 6% 8%; } } /* a very wide window: keep the top of the beret */
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   /* The photograph takes the top of the screen, cropped to Paul from the beret to the beads on his wrist, and fades in
      under the top bar. The words start below the T-shirt, so nothing sits on its print. */
@@ -858,14 +859,24 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 @media (max-width: 999px) { .onair-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
 
 /* The flagship series: a spread, half colour and half photograph, with the photograph running off the page. */
-.spread { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: clamp(560px, 56vw, 860px); }
-.spread-copy { order: -1; display: grid; align-content: center; padding-block: clamp(64px, 7vw, 120px); padding-right: clamp(28px, 5vw, 84px); padding-left: calc(max(0px, (100vw - var(--maxw) - 2 * var(--gutter) - var(--beads)) / 2) + var(--beads) + var(--gutter)); }
+/* The photograph takes everything the words leave, and is no taller than it must be: both people, whole. */
+.spread { --edge: calc(max(0px, (100vw - var(--maxw) - 2 * var(--gutter) - var(--beads)) / 2) + var(--beads) + var(--gutter)); display: grid; grid-template-columns: calc(var(--edge) + clamp(28rem, 30vw, 34rem)) minmax(0, 1fr); min-height: clamp(560px, 36vw, 860px); }
+.spread-copy { order: -1; display: grid; align-content: center; padding-block: 36px; padding-right: 1.75rem; padding-left: var(--edge); }
 .spread-copy .stack { --s: 1.25rem; }
 .spread-media { border-radius: 0; height: 100%; }
-@media (max-width: 899px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) calc(var(--beads) + var(--gutter)); } .spread-media { height: auto; aspect-ratio: 4 / 3.3; } }
+@media (max-width: 1399px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) var(--edge); } .spread-media { height: auto; aspect-ratio: 3 / 2; } .spread-media img { object-position: 70% 30% !important; } /* both of them, whole, clear of the beads */ }
+@media (min-width: 1400px) { .spread-media img { object-position: 60% 30% !important; } }
+@media (min-width: 900px) and (max-width: 1399px) {
+  .spread-media { aspect-ratio: 2 / 1; }
+  .spread-media img { object-position: 50% 45% !important; }
+  .spread-copy .stack { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .spread-copy .stack > * { grid-column: 2; }
+  .spread-copy .stack > :is(.eyebrow, .h2) { grid-column: 1; }
+  .spread-copy .stack > .lead { grid-row: 1 / span 2; margin-top: 0; }
+}
 
 /* One above the other: the photograph rises out of the dark the studio picture sinks into, and melts into the wine red. */
-@media (max-width: 899px) {
+@media (max-width: 1399px) {
   .spread-media { --melt: clamp(72px, 17vw, 140px); margin-top: -1px; background: none; -webkit-mask-image: linear-gradient(180deg, var(--fall)); mask-image: linear-gradient(180deg, var(--fall)); }
   .spread-media::after { content: ""; position: absolute; inset: -2px 0 0; pointer-events: none; background: linear-gradient(180deg, var(--shade)); }
 }
@@ -883,13 +894,13 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .pillar-copy .h3 { font-family: var(--font-display); font-weight: var(--w-title); font-size: clamp(1.95rem, 1.3rem + 2.1vw, 3.2rem); letter-spacing: -.016em; line-height: 1.08; }
 /* The least heights here keep the glass clear of Paul's chin where the tile is small and the words run to more
    lines. They are in rem, so they grow with the text. */
-.pillar.wide { aspect-ratio: 16 / 10.2; min-height: 23.5rem; }
+.pillar.wide { aspect-ratio: 16 / 10.2; min-height: 27rem; }
 .pillar.tall { grid-row: span 2; min-height: 560px; }
 @media (max-width: 899px) {
   .pillars { grid-template-columns: minmax(0, 1fr); }
   .pillar.tall { grid-row: auto; min-height: 29rem; aspect-ratio: 4 / 5; }
   /* Tall enough that the glass behind the words starts below Paul's chin. */
-  .pillar.wide { aspect-ratio: 4 / 4.3; min-height: 25rem; }
+  .pillar.wide { aspect-ratio: 4 / 4.3; min-height: 27rem; }
 }
 
 /* The programme: a running order. */
@@ -949,7 +960,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .latest > .card:first-child { grid-column: 1 / span 7; grid-row: span 2; }
 .latest > .card:first-child .h3 { font-size: clamp(2.1rem, 1.3rem + 2.6vw, 3.7rem); line-height: 1.08; letter-spacing: -.02em; }
 .latest > .card:not(:first-child) { grid-column: 8 / span 5; flex-direction: row; align-items: flex-start; gap: 1.25rem; }
-.latest > .card:not(:first-child) .media { flex: 0 0 42%; aspect-ratio: 4 / 5; }
+.latest > .card:not(:first-child) .media { flex: 0 0 46%; aspect-ratio: 1; } /* square, so two people side by side both fit */
 @media (max-width: 899px) { .latest { row-gap: 48px; } .latest > .card:first-child, .latest > .card:not(:first-child) { grid-column: 1 / -1; grid-row: auto; } }
 @media (max-width: 479px) {
   .latest > .card:not(:first-child) { flex-direction: column; }
@@ -993,9 +1004,19 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Split CTA tiles */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 /* Tall enough that the copy sits below Paul's collar, on the darker half of the frame. */
-.split .pillar { aspect-ratio: 4 / 3.9; }
-@media (min-width: 800px) and (max-width: 1399px) { .split .pillar { aspect-ratio: 4 / 4.9; min-height: 39rem; } }
+.split .pillar { aspect-ratio: 4 / 4.3; }
+@media (min-width: 800px) and (max-width: 1439px) { .split .pillar { aspect-ratio: 4 / 4.9; min-height: 39rem; } }
 @media (max-width: 799px) { .split { grid-template-columns: minmax(0, 1fr); } .split .pillar { aspect-ratio: 4 / 5; min-height: 35rem; } }
+/* Which part of the photograph shows, as these two tiles change shape: always whole people. */
+.split .on-talk img { object-position: 48% 25% !important; }
+.split .on-table img { object-position: 22% 20% !important; }
+@media (max-width: 1439px) { .split .on-talk img { object-position: 21% 25% !important; } }
+@media (min-width: 1050px) and (max-width: 1439px) { .split .on-table img { object-position: 11% 20% !important; } }
+@media (min-width: 460px) and (max-width: 539px) { .split .on-table img { object-position: 16% 20% !important; } }
+@media (min-width: 540px) and (max-width: 799px) { .split .on-table img { object-position: 11% 20% !important; } }
+@media (max-width: 379px) { .split .media img { object-position: 29% 20% !important; } }
+.pillar .on-voices img { object-position: 58% 25% !important; }
+@media (max-width: 1089px) { .pillar .on-voices img { object-position: 14% 25% !important; } }
 @media (max-width: 345px) { .pillar.wide { min-height: 29rem; } .pillar.tall { min-height: 32rem; } .split .pillar { min-height: 39rem; } }
 
 /* Panels and notes */
@@ -1131,7 +1152,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Into the ink its caption stands on. */
 section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -webkit-mask-image: linear-gradient(180deg, var(--fall)); mask-image: linear-gradient(180deg, var(--fall)); }
 /* On a phone: the lamp, the desk, the synthesiser, the headphones and the record, all in the frame. */
-@media (max-width: 719px) { .fullbleed.cine .media { aspect-ratio: 9 / 5; } }
+@media (max-width: 719px) { .fullbleed.cine .media { aspect-ratio: 19 / 10; } }
 /* Career: the archive photograph rides beside the timeline as it scrolls. */
 .career-figure { margin-top: 1.4rem; }
 @media (min-width: 900px) { .career-head { position: sticky; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 40px); align-self: start; } }
@@ -1267,16 +1288,16 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .principles svg { width: 1.25rem; height: 1.25rem; color: var(--label); margin-top: .2rem; }
 
 /* Events example */
-.event-example { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; }
+.event-example { position: relative; display: grid; grid-template-columns: minmax(0, 6.4fr) minmax(0, 7fr); overflow: hidden; }
 .event-example .media { border-radius: 0; height: 100%; min-height: 260px; }
 .event-example .body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 1rem; justify-content: center; min-width: 0; }
 .event-example .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .event-example .facts dd { margin-top: .25rem; color: var(--mute); }
-@media (max-width: 799px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
+@media (max-width: 1279px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
 .statuses { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Gallery */
-.g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 12vw, 170px); grid-auto-flow: dense; gap: 12px; }
+.g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 12vw, 228px); grid-auto-flow: dense; gap: 12px; }
 .g-item { position: relative; grid-column: span 2; grid-row: span 2; min-width: 0; }
 .g-item.portrait { grid-column: span 1; grid-row: span 2; }
 .g-item.vertical { grid-column: span 1; grid-row: span 3; }
@@ -1296,7 +1317,15 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .g-btn img { width: 100%; height: 100%; object-fit: cover; }
 .g-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(23, 21, 18, .9), rgba(23, 21, 18, .8) 40px, rgba(23, 21, 18, 0) max(48%, 120px)); }
 .g-cap { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; font: var(--w-label) 1.125rem/1.3 var(--font-label); text-shadow: 0 1px 10px rgba(23, 21, 18, .8); color: var(--head); pointer-events: none; text-align: left; }
-@media (max-width: 799px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 26vw; } .g-item { grid-column: span 2; grid-row: span 2; } }
+/* On a phone the rows are fine enough for every shape to keep nearly the shape of its photograph: 16 to 9 across the
+   page, 3 to 4 in pairs, and the long upright one as tall as two of a pair. */
+@media (max-width: 799px) {
+  .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc(8.3vw - 11.5px); }
+  .g-item { grid-column: span 2; grid-row: span 6; }
+  .g-item.portrait { grid-row: span 7; }
+  .g-item.vertical { grid-row: span 14; }
+  .g-item.tall { grid-row: span 13; }
+}
 
 /* Lightbox */
 dialog.lb, dialog.menu-dlg { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--head); overflow: hidden; }
@@ -1452,9 +1481,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 @media (max-width: 899px) { .policy { grid-template-columns: minmax(0, 1fr); } .policy > h2 { grid-row: auto; margin-bottom: .6rem; } .policy > :not(h2) { grid-column: 1; } }
 
 /* Parallax */
-.px picture { transform: scale(1.16); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
-.px[data-ps="1.24"] picture { transform: scale(1.24); }
-.px[data-ps="1.08"] picture { transform: scale(1.08); }
+.px picture { transform: scale(1.05); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
 .px-float { will-change: transform; }
 
 /* Photographs develop: the frame is already in place; the picture inside rises out of the
@@ -1699,7 +1726,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .btn:active, .card:active, .pillar:active, .option:active, .g-btn:active, .menu-btn:active, .icon-btn:active { transform: none; }
   /* The dock simply fades in and out; it does not rise or grow. */
   .dock { transform: none; transition: opacity .2s ease, visibility 0s linear .2s; }
-  .px picture, .px[data-ps] picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
+  .px picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
 }
 
 </style>
@@ -1856,7 +1883,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       </div>
       <div class="pillars">
         <a class="pillar tall rv" href="#stories-culture-files">
-          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp?v=eb8827b26f" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi behind a podcast microphone in a dark studio, in a navy newsboy cap and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:50% 22%"></picture></div>
+          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp?v=eb8827b26f" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi behind a podcast microphone in a dark studio, in a navy newsboy cap and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:50% 34%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Understand</p><h3 class="h3">The Culture Files</h3><p>Conversations that go past the headline to the context and the consequences.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:1" href="#stories-origins">
@@ -1864,7 +1891,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
           <div class="pillar-copy"><p class="eyebrow">Remember</p><h3 class="h3">The Origins</h3><p>Researched stories behind the moments that shaped the culture.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:2" href="#stories-next-voice">
-          <div class="media px"><picture><img src="img/the-next-voice-feature.webp?v=efc43a3107" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi in a green beanie and a grey hoodie, listening as a young musician talks across a round table in a rehearsal room." loading="lazy" decoding="async" style="object-position:14% 25%"></picture></div>
+          <div class="media px on-voices"><picture><img src="img/the-next-voice-feature.webp?v=efc43a3107" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi in a green beanie and a grey hoodie, listening as a young musician talks across a round table in a rehearsal room." loading="lazy" decoding="async" style="object-position:14% 25%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Advance</p><h3 class="h3">The Next Voice</h3><p>Emerging South African creatives, with proper credit for their work.</p></div>
         </a>
       </div>
@@ -1994,11 +2021,11 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       </div>
       <div class="split">
         <a class="pillar rv" href="#book">
-          <div class="media px"><picture><img src="img/paul-mnisi-live-moderation.webp?v=a83c7556c0" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi on stage in a tan flat cap, a cream jacket and maroon printed trousers, speaking into a microphone beside a panellist." loading="lazy" decoding="async" style="object-position:23% 25%"></picture></div>
+          <div class="media px on-talk"><picture><img src="img/paul-mnisi-live-moderation.webp?v=a83c7556c0" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi on stage in a tan flat cap, a cream jacket and maroon printed trousers, speaking into a microphone beside a panellist." loading="lazy" decoding="async" style="object-position:45% 25%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Book Paul</p><h3 class="h3">Host, moderator, speaker, DJ</h3><p>MC and hosting, panel moderation, talks, voice-over in English and isiZulu, and DJ sets.</p></div>
         </a>
         <a class="pillar rv" style="--i:1" href="#partner">
-          <div class="media px"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=f2a0cebc3b" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators." loading="lazy" decoding="async" style="object-position:34% 20%"></picture></div>
+          <div class="media px on-table"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=f2a0cebc3b" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators." loading="lazy" decoding="async" style="object-position:22% 20%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Partner with Paul</p><h3 class="h3">Stories made with brands and institutions</h3><p>Series sponsorship, branded storytelling and live recordings, always clearly disclosed.</p></div>
         </a>
       </div>
@@ -2042,7 +2069,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">The stories behind the <em>culture.</em></h1>
       <p class="lead">Conversations, cultural history and new voices, in three series.</p>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp?v=a11cff5eb3" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 60%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp?v=a11cff5eb3" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 82%"></picture></figure>
     </div>
   </header>
   <div class="f-cream"><div class="wrap band-tight">
@@ -2092,7 +2119,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 
   <section class="fullbleed cine" aria-label="The studio">
     <figure>
-      <div class="media px unveil" data-ps="1.08"><picture><img src="img/analogue-studio.webp?v=eb39831d96" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" decoding="async" style="object-position:93% 50%"></picture></div>
+      <div class="media px unveil"><picture><img src="img/analogue-studio.webp?v=eb39831d96" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" decoding="async" style="object-position:93% 50%"></picture></div>
       <figcaption class="wrap cap">The analogue room</figcaption>
     </figure>
   </section>
@@ -2157,7 +2184,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">Paul Mvulane Mnisi. <em class="line">Born in Katlehong. Raised on radio.</em></h1>
       <p class="lead">A broadcaster, MC, producer and DJ whose work has moved across radio, television, print, music and live events for three decades.</p>
     </div>
-    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-lead.webp?v=3927822f67" data-k="paul-mnisi-about-lead" width="1792" height="2240" alt="Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 30%"></picture></figure>
+    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-lead.webp?v=3927822f67" data-k="paul-mnisi-about-lead" width="1792" height="2240" alt="Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 4%"></picture></figure>
     </div>
   </header>
 
@@ -2187,7 +2214,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 
   <section class="fullbleed" aria-label="Radio and broadcasting">
     <figure>
-      <div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-studio-visit.webp?v=f12ea39b3a" data-k="paul-mnisi-studio-visit" width="2688" height="1520" alt="Paul Mnisi with his arms folded in front of a large analogue mixing desk, in a black bucket hat, amber glasses and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:28% 0%"></picture></div>
+      <div class="media px"><picture><img src="img/paul-mnisi-studio-visit.webp?v=f12ea39b3a" data-k="paul-mnisi-studio-visit" width="2688" height="1520" alt="Paul Mnisi with his arms folded in front of a large analogue mixing desk, in a black bucket hat, amber glasses and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:28% 0%"></picture></div>
       <figcaption class="wrap cap">Studio visit</figcaption>
     </figure>
   </section>
@@ -2318,7 +2345,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <p class="muted small">Layout example only. This is not a real event.</p>
     </div>
     <div class="event-example" inert>
-      <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" decoding="async" style="object-position:55% 60%"></picture></div>
+      <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" decoding="async" style="object-position:67% 60%"></picture></div>
       <div class="body">
         <div class="row"><span class="tag tag-sample">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
         <h3 class="h2">Event title</h3>
@@ -2478,7 +2505,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     </div>
     </div>
   </header>
-  <div class="fullbleed"><div class="media px" data-ps="1.24"><picture><img src="img/paul-mnisi-partner-table.webp?v=057da26c76" data-k="paul-mnisi-partner-table" width="2688" height="1520" alt="Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas." fetchpriority="high" loading="lazy" decoding="async" style="object-position:45% 12%"></picture></div></div>
+  <div class="fullbleed"><div class="media px"><picture><img src="img/paul-mnisi-partner-table.webp?v=057da26c76" data-k="paul-mnisi-partner-table" width="2688" height="1520" alt="Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas." fetchpriority="high" loading="lazy" decoding="async" style="object-position:85% 12%"></picture></div></div>
   <section class="band f-ochre" aria-labelledby="formats-title">
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow">Formats</p><h2 class="h2" id="formats-title">Ways to work together</h2></div><p class="muted small">Formats are proposals. Scope is agreed with each partner.</p></div>
@@ -2600,7 +2627,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">Words and pictures <em class="line">for the press.</em></h1>
       <p class="lead">Biographies, facts and portraits for articles, programmes and event materials.</p>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-green-door.webp?v=879b5993ba" data-k="paul-mnisi-green-door" width="1792" height="2240" alt="Paul Mnisi smiling in front of a weathered green door, a hand on the brim of his flat cap, in a navy blazer and a white T-shirt." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 14%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-green-door.webp?v=879b5993ba" data-k="paul-mnisi-green-door" width="1792" height="2240" alt="Paul Mnisi smiling in front of a weathered green door, a hand on the brim of his flat cap, in a navy blazer and a white T-shirt." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 7%"></picture></figure>
     </div>
   </header>
   <section class="band f-green" aria-labelledby="bios-title">
@@ -2638,7 +2665,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow">Pictures</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">Made with AI from photographs of Paul, and approved for this website.</p></div>
       <div class="cards">
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=9f82abccf3" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background." loading="lazy" decoding="async" style="object-position:87% 50%"></picture></div><figcaption class="small muted">The Culture Connector</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=9f82abccf3" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background." loading="lazy" decoding="async" style="object-position:82% 50%"></picture></div><figcaption class="small muted">The Culture Connector</figcaption></figure>
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp?v=0a74a0247d" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black bowler hat and a black shirt with knotted buttons, against a grey backdrop." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Press portrait</figcaption></figure>
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-on-the-decks.webp?v=0b08ae9ece" data-k="paul-mnisi-on-the-decks" width="1792" height="2240" alt="Paul Mnisi at a DJ mixer in a red beanie, headphones and a scarf in blocks of red, blue, green and gold." loading="lazy" decoding="async" style="object-position:50% 20%"></picture></div><figcaption class="small muted">On the decks</figcaption></figure>
       </div>
@@ -2649,7 +2676,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 <!-- ============================== CONTACT ============================== -->
 <div class="page" id="contact" data-route="contact" hidden>
   <section class="hero hero-sm" aria-labelledby="contact-title">
-    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp?v=838ed4dd1f" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" decoding="async" style="object-position:70% 30%"></picture></div>
+    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp?v=838ed4dd1f" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" decoding="async" style="object-position:74% 30%"></picture></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <div class="stack">
@@ -3009,9 +3036,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   };
   const STORIES = [
     { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-on-the-sofa', pos: '40% 40%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'origins-record-shop', pos: '60% 30%', format: 'Feature', tags: ['Music history', 'Archive'] },
-    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'next-voice-first-release', pos: '70% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
-    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'origins-record-shop', pos: '58% 30%', format: 'Feature', tags: ['Music history', 'Archive'] },
+    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'next-voice-first-release', pos: '83% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
+    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 10%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
     { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '40% 30%', format: 'Feature', tags: ['Radio', 'Archive'] },
     { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '35% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
@@ -3023,12 +3050,12 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     // portraits beside the tall promo; a pano; the tall still life beside two wides). Check every
     // filter after reordering. pos keeps Paul's hat in the frame where the tile crops the picture.
     { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: MADE, pos: '70% 35%' },
-    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: MADE, pos: '30% 20%' },
+    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: MADE, pos: '60% 20%' },
     { img: 'paul-mnisi-on-air', cat: 'broadcast', title: 'On air', credit: MADE, pos: '45% 40%' },
     { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', credit: MADE, pos: '50% 20%' },
     { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', credit: MADE, pos: '45% 10%' },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: MADE, pos: '30% 25%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: MADE, pos: '52% 25%' },
     { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: MADE, pos: '50% 25%' },
     { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: MADE, pos: '35% 25%' },
     { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: MADE, pos: '50% 25%' },
@@ -3036,24 +3063,24 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Red beanie', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: MADE, pos: '65% 25%' },
     { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: MADE, pos: '35% 15%' },
-    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: MADE },
+    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: MADE, pos: '72% 50%' },
     { img: 'paul-mnisi-live-set', cat: 'live', title: 'Garden set', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: MADE, pos: '50% 25%' },
     { img: 'paul-mnisi-green-door', cat: 'portraits', title: 'The green door', credit: MADE, pos: '45% 10%' },
     { img: 'culture-files-on-the-sofa', cat: 'conversations', title: 'Between takes', credit: MADE, pos: '40% 30%' },
     { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: MADE, pos: '40% 30%' },
-    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: MADE, pos: '40% 20%' },
+    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: MADE, pos: '80% 20%' },
     { img: 'paul-mnisi-studio-visit', cat: 'portraits', title: 'Studio visit', credit: MADE, pos: '35% 5%' },
     { img: 'listening-still-life', cat: 'studio', title: 'Field kit', credit: MADE, shape: 'tall' },
-    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: MADE, pos: '75% 25%' },
+    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: MADE, pos: '100% 25%' },
     { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: MADE },
     { img: 'paul-mnisi-partner-table', cat: 'live', title: 'Working session', credit: MADE, pos: '40% 12%' },
     { img: 'paul-mnisi-on-the-decks', cat: 'live', title: 'On the decks', credit: MADE, pos: '50% 12%' },
     { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: MADE, pos: '60% 20%' },
     { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', credit: MADE, pos: '70% 25%' },
     { img: 'stage-before-doors', cat: 'live', title: 'Before the doors', credit: MADE },
-    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE },
-    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE },
+    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE, pos: '92% 50%' },
+    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE, pos: '93% 50%' },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -3554,7 +3581,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
         const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
         if (el.classList.contains('px')) {
           const picEl = el.querySelector('picture');
-          const s = Number(el.dataset.ps || 1.16);
+          const s = 1.05; // as .px picture in the style sheet: any more, and the frame trims hats and hands
           const range = h * (s - 1) / 2 * 0.92;
           if (picEl) picEl.style.transform = `translate3d(0, ${(-p * range).toFixed(1)}px, 0) scale(${s})`;
         }

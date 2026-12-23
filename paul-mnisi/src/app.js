@@ -152,9 +152,9 @@
   };
   const STORIES = [
     { slug: 'culture-files-pilot-01', series: 'culture-files', short: 'Pilot 01', title: 'Pilot 01: Where the story really starts', excerpt: 'A long-form conversation with a guest whose work shaped a moment in South African culture, told from the first decision onwards.', img: 'culture-files-on-the-sofa', pos: '40% 40%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
-    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'origins-record-shop', pos: '60% 30%', format: 'Feature', tags: ['Music history', 'Archive'] },
-    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'next-voice-first-release', pos: '70% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
-    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 30%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
+    { slug: 'origins-sound-to-scene', series: 'origins', short: 'Sound to scene', title: 'How a sound becomes a scene', excerpt: 'A researched look at the people, places and broadcasts that turn a new sound into a movement.', img: 'origins-record-shop', pos: '58% 30%', format: 'Feature', tags: ['Music history', 'Archive'] },
+    { slug: 'next-voice-first-release', series: 'next-voice', short: 'First release', title: 'The work before the first release', excerpt: 'An emerging creative talks through the choices behind a first major release, and who helped along the way.', img: 'next-voice-first-release', pos: '83% 30%', format: 'Profile and video', tags: ['Emerging talent', 'Music'] },
+    { slug: 'culture-files-pilot-02', series: 'culture-files', short: 'Pilot 02', title: 'Pilot 02: The decision nobody saw', excerpt: 'The Untold Story segment in focus: the private decision behind a public moment.', img: 'culture-files-listening-closeup', pos: '50% 10%', format: 'Video and audio', tags: ['Conversation', 'Pilot'] },
     { slug: 'origins-before-the-playlist', series: 'origins', short: 'Before the playlist', title: 'Before the playlist', excerpt: 'How presenters once chose, broke and championed records on air, and what that meant for the artists.', img: 'paul-mnisi-radio-heritage', pos: '40% 30%', format: 'Feature', tags: ['Radio', 'Archive'] },
     { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '35% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
@@ -166,12 +166,12 @@
     // portraits beside the tall promo; a pano; the tall still life beside two wides). Check every
     // filter after reordering. pos keeps Paul's hat in the frame where the tile crops the picture.
     { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: MADE, pos: '70% 35%' },
-    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: MADE, pos: '30% 20%' },
+    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: MADE, pos: '60% 20%' },
     { img: 'paul-mnisi-on-air', cat: 'broadcast', title: 'On air', credit: MADE, pos: '45% 40%' },
     { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', credit: MADE, pos: '50% 20%' },
     { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', credit: MADE, pos: '45% 10%' },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: MADE, pos: '30% 25%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: MADE, pos: '52% 25%' },
     { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: MADE, pos: '50% 25%' },
     { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: MADE, pos: '35% 25%' },
     { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: MADE, pos: '50% 25%' },
@@ -179,24 +179,24 @@
     { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Red beanie', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: MADE, pos: '65% 25%' },
     { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: MADE, pos: '35% 15%' },
-    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: MADE },
+    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: MADE, pos: '72% 50%' },
     { img: 'paul-mnisi-live-set', cat: 'live', title: 'Garden set', credit: MADE, pos: '50% 15%' },
     { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: MADE, pos: '50% 25%' },
     { img: 'paul-mnisi-green-door', cat: 'portraits', title: 'The green door', credit: MADE, pos: '45% 10%' },
     { img: 'culture-files-on-the-sofa', cat: 'conversations', title: 'Between takes', credit: MADE, pos: '40% 30%' },
     { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: MADE, pos: '40% 30%' },
-    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: MADE, pos: '40% 20%' },
+    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: MADE, pos: '80% 20%' },
     { img: 'paul-mnisi-studio-visit', cat: 'portraits', title: 'Studio visit', credit: MADE, pos: '35% 5%' },
     { img: 'listening-still-life', cat: 'studio', title: 'Field kit', credit: MADE, shape: 'tall' },
-    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: MADE, pos: '75% 25%' },
+    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: MADE, pos: '100% 25%' },
     { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: MADE },
     { img: 'paul-mnisi-partner-table', cat: 'live', title: 'Working session', credit: MADE, pos: '40% 12%' },
     { img: 'paul-mnisi-on-the-decks', cat: 'live', title: 'On the decks', credit: MADE, pos: '50% 12%' },
     { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: MADE, pos: '60% 20%' },
     { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', credit: MADE, pos: '70% 25%' },
     { img: 'stage-before-doors', cat: 'live', title: 'Before the doors', credit: MADE },
-    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE },
-    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE },
+    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE, pos: '92% 50%' },
+    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE, pos: '93% 50%' },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -697,7 +697,7 @@
         const p = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
         if (el.classList.contains('px')) {
           const picEl = el.querySelector('picture');
-          const s = Number(el.dataset.ps || 1.16);
+          const s = 1.05; // as .px picture in the style sheet: any more, and the frame trims hats and hands
           const range = h * (s - 1) / 2 * 0.92;
           if (picEl) picEl.style.transform = `translate3d(0, ${(-p * range).toFixed(1)}px, 0) scale(${s})`;
         }

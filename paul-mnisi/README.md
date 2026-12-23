@@ -336,6 +336,10 @@ It is used only over a photograph, because over a flat colour there is nothing t
 - **Crops follow the faces.** Each placement's focal point (in `body.html`, and `pos` in
   `STORIES` and `GALLERY` in `app.js`) is set to where Paul is in that picture. The photo viewer
   opens from the same crop. Recheck them if a photograph is replaced with one framed differently.
+- Every other photograph's crop is the `x% y%` in its `{{PIC:…}}` token (`body.html`) or its `pos` (`app.js`). Where a
+  frame changes shape with the screen, the style sheet moves the crop too: `.spread-media`, `.split .on-talk` and
+  `.on-table`, `.pillar .on-voices`. The rule they keep: at every width from 320 to 2560 a head, hat and all, is whole
+  in its frame, clear of the glass panel under it, and a second person is either whole or not in the picture at all.
 - **Five studio still lifes** (no faces in frame) set the atmosphere where a page had
   no photograph of its own:
 
