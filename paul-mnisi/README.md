@@ -355,13 +355,12 @@ It is used only over a photograph, because over a flat colour there is nothing t
 
 ### Inputs needed from Paul or the team
 
-1. **Photography.** Every image, the link-preview image included, is a generated concept
-   image and is labelled as one in the gallery and in the captions on the About, Music and
-   Press pages. The one photograph from Paul's official profile was too small (508 × 326) to
-   use sharply and has been taken out; ask for the original high-resolution file if Paul
-   wants a real portrait on the Press page. Paul and the team should approve the likeness before anyone
-   outside the team sees the draft. Replace them with commissioned or approved photographs
-   (same file names in `src/assets/`, sizes in `build.py`), then rebuild.
+1. **Pictures: approved by the client on 23 December 2026.** Every image, the link-preview image
+   included, was made with AI. The captions are plain titles, and the Gallery and Press pages and the
+   gallery's full-size view say how the pictures were made; keep that wording, because the scenes and
+   guests are not real events. The one photograph from Paul's official profile was too small
+   (508 × 326) to use sharply; ask for the original high-resolution file if Paul wants a real portrait
+   on the Press page (same file names in `src/assets/`, sizes in `build.py`, then rebuild).
 2. **Social links.** Paul's handles have two underscores: Instagram `@mnisi__wemvula`
    (profile name "Paul Mnisi", broadcaster bio) and X `@Mnisi__weMvula` (bio "Broadcaster
    @Radio2000_ZA"; Radio 2000's own account tags it on The Drive Connection posts). Earlier

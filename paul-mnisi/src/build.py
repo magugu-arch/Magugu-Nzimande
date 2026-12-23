@@ -80,7 +80,7 @@ IMAGES = {
     "paul-mnisi-partnership-workshop": (2688, 1520, "Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators."),
     "paul-mnisi-partner-table": (2688, 1520, "Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas."),
     "stage-before-doors": (2688, 1520, "An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain."),
-    # Studio still lifes: concept imagery for atmosphere, with no faces in frame.
+    # Studio still lifes, for atmosphere, with no faces in frame.
     "studio-microphone": (2000, 848, "A quiet studio at dusk: a microphone with a pop filter, headphones hanging from the stand and a lamp lit on the desk by the window."),
     "listening-still-life": (1000, 1250, "Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table."),
     "reel-to-reel-archive": (1600, 900, "An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk."),
