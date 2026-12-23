@@ -127,6 +127,10 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
 - **Inside another app's frame.** Where a viewer does run scripts but the page has no address
   of its own (`about:srcdoc`, `blob:`), or turns down a change of address, the site keeps track
   of the page itself (see the router in `src/app.js`), so links, Back and Forward still work.
+- **Old mode.** Some viewers drop the file's first line (`<!doctype html>`). The browser then lays the page
+  out by its oldest rules, and Safari takes a height of 100% to mean the height of the screen, which blew
+  photographs up to several times their size. So a photograph in a `.media` frame is pinned to the frame's
+  edges, not sized as a share of it. Test a layout change with that line removed as well as with it.
 - **Android.** Opening the file in Chrome or another browser gives the full site. A
   plain HTML viewer shows the same long page as the iPhone.
 - **The full site** (one page at a time, the menu panel, forms) needs a browser that

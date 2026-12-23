@@ -484,7 +484,9 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .cinema::after, .doors-band::after, .spread-media::after {
   --shade: rgb(23 21 18) 0, rgb(23 21 18 / .96) calc(var(--melt) * .1), rgb(23 21 18 / .84) calc(var(--melt) * .25), rgb(23 21 18 / .64) calc(var(--melt) * .4), rgb(23 21 18 / .42) calc(var(--melt) * .55), rgb(23 21 18 / .21) calc(var(--melt) * .7), rgb(23 21 18 / .06) calc(var(--melt) * .85), rgb(23 21 18 / 0) var(--melt);
 }
-.media picture { display: block; width: 100%; height: 100%; }
+/* Pinned to its frame, not sized as a share of it. Some file viewers drop the page's first line, which puts the
+   browser in its old mode, and there Safari takes a height of 100% to be the height of the screen. */
+.media picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 .r-16x9 { aspect-ratio: 16 / 9; }
 .r-4x5 { aspect-ratio: 4 / 5; }
@@ -695,7 +697,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .spread-copy { order: -1; display: grid; align-content: center; padding-block: clamp(64px, 7vw, 120px); padding-right: clamp(28px, 5vw, 84px); padding-left: calc(max(0px, (100vw - var(--maxw) - 2 * var(--gutter) - var(--beads)) / 2) + var(--beads) + var(--gutter)); }
 .spread-copy .stack { --s: 1.25rem; }
 .spread-media { border-radius: 0; height: 100%; }
-@media (max-width: 899px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) calc(var(--beads) + var(--gutter)); } .spread-media { aspect-ratio: 4 / 3.3; } }
+@media (max-width: 899px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) calc(var(--beads) + var(--gutter)); } .spread-media { height: auto; aspect-ratio: 4 / 3.3; } }
 
 /* One above the other: the photograph rises out of the dark the studio picture sinks into, and melts into the wine red. */
 @media (max-width: 899px) {
@@ -923,7 +925,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .chapters li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
 .chapters .tc { font: 600 1.125rem/1.6 var(--font-label); letter-spacing: .04em; color: var(--label); }
 .chapters strong { display: block; font-weight: 700; }
-.chapters span.d { color: var(--mute); font-size: var(--fs-small); }
+.chapters span.d { display: block; color: var(--mute); font-size: var(--fs-small); }
 .credits { display: grid; gap: 1rem; }
 .taglist { display: flex; flex-wrap: wrap; gap: .5rem; }
 
@@ -963,7 +965,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .fullbleed.cine .media { aspect-ratio: 2.36; }
 /* Into the ink its caption stands on. */
 section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -webkit-mask-image: linear-gradient(180deg, var(--fall)); mask-image: linear-gradient(180deg, var(--fall)); }
-@media (max-width: 719px) { .fullbleed.cine .media { aspect-ratio: 16 / 11; } }
+/* On a phone: the lamp, the desk, the synthesiser, the headphones and the record, all in the frame. */
+@media (max-width: 719px) { .fullbleed.cine .media { aspect-ratio: 9 / 5; } }
 /* Career: the archive photograph rides beside the timeline as it scrolls. */
 .career-figure { margin-top: 1.4rem; }
 @media (min-width: 900px) { .career-head { position: sticky; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 40px); align-self: start; } }
@@ -1013,7 +1016,7 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 @media (max-width: 799px) { .liner { grid-template-columns: 1fr; } }
 
 /* Forms */
-.form { display: flex; flex-direction: column; gap: 1.5rem; }
+.form { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .form-grid .full { grid-column: 1 / -1; }
 @media (max-width: 619px) { .form-grid { grid-template-columns: 1fr; } }
@@ -1286,6 +1289,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 /* Parallax */
 .px picture { transform: scale(1.16); transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
 .px[data-ps="1.24"] picture { transform: scale(1.24); }
+.px[data-ps="1.08"] picture { transform: scale(1.08); }
 .px-float { will-change: transform; }
 
 /* Photographs develop: the frame is already in place; the picture inside rises out of the
@@ -1530,5 +1534,5 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .btn:active, .card:active, .pillar:active, .option:active, .g-btn:active, .menu-btn:active, .icon-btn:active { transform: none; }
   /* The dock simply fades in and out; it does not rise or grow. */
   .dock { transform: none; transition: opacity .2s ease, visibility 0s linear .2s; }
-  .px picture, .px[data-ps="1.24"] picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
+  .px picture, .px[data-ps] picture, .px-float, .hero-media img, .hero-copy { transform: none !important; opacity: 1 !important; will-change: auto; }
 }
