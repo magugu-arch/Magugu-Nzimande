@@ -196,7 +196,7 @@
     { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', credit: MADE, pos: '70% 25%' },
     { img: 'stage-before-doors', cat: 'live', title: 'Before the doors', credit: MADE },
     { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE, pos: '92% 50%' },
-    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE, pos: '93% 50%' },
+    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE, pos: '89% 50%' },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],

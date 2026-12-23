@@ -71,6 +71,7 @@
   --gutter: clamp(18px, 4.4vw, 64px);
   --maxw: clamp(1280px, 81.25vw, 1680px); /* on a big screen the page widens with it, so the words stay clear of the photographs behind them */
   --nav-h: calc(var(--bar-top) + var(--bar-h)); /* the space the floating bar takes */
+  --under-bar: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 14px); /* where a hat may start on a cover photograph */
   --band: clamp(84px, 11vw, 184px);
   --gap: clamp(16px, 2.4vw, 32px);
   --r-pic: clamp(16px, 1.6vw, 26px); /* photographs and panes: the soft corner of the C.I. badge */
@@ -544,9 +545,13 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .hero-name .pm-sign { display: block; width: 100%; height: auto; overflow: visible; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .hero-home { align-items: center; }
-  /* The picture starts a little below the top of the screen, faded in, so the beret clears the bar. */
-  .hero-home .hero-media { top: 30px; background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 72px); mask-image: linear-gradient(180deg, transparent 0, #000 72px); }
-  .hero-home .hero-media img { object-position: 6% 30%; }
+  /* The beret starts .055 of the way down the photograph. So the photograph starts wherever puts it just under the
+     bar, whatever the height of the window, and is never cropped at the top. What is above the beret is plain wall:
+     it fades in behind the bar. */
+  .hero-home { --pic: 100vh; }
+  @supports (height: 1svh) { .hero-home { --pic: 100svh; } }
+  .hero-home .hero-media { --in: calc(var(--pic) * .045); top: calc(var(--under-bar) - var(--pic) * .05); background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--in)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--in)); }
+  .hero-home .hero-media img { object-position: 6% 0%; }
   /* The light falls on the wall beside him and stops short of what he is wearing. */
   .hero-home .hero-shade { background:
     radial-gradient(46% 78% at 0% 100%, rgb(178 40 38 / .62) 0, rgb(178 40 38 / .4) 34%, rgb(178 40 38 / .12) 68%, rgb(178 40 38 / 0) 100%),
@@ -557,18 +562,23 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
   .hero-home .hero-brand { width: max-content; }
   .hero-home .lead { max-width: min(25em, 28.5vw); } /* ends before his arm */
 }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 30%; } }
-@media (min-width: 900px) and (min-aspect-ratio: 2/1) { .hero-home .hero-media img { object-position: 6% 8%; } } /* a very wide window: keep the top of the beret */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 0%; } }
+@media (min-width: 900px) and (min-aspect-ratio: 17/10) {
+  /* A window wider than the photograph: all of it, from the beret to the beads on his wrist, standing at the right. The
+     wall it leaves uncovered at the left is the same dark brown, and the edge between them is faded out. */
+  .hero-home .hero-media picture { position: absolute; inset: 0; }
+  .hero-home .hero-media img { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-width: none; aspect-ratio: 2688 / 1520; object-position: 0 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
+}
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   /* The photograph takes the top of the screen, cropped to Paul from the beret to the beads on his wrist, and fades in
      under the top bar. The words start below the T-shirt, so nothing sits on its print. */
-  .hero-home { --pic: max(53vh, 340px); }
-  @supports (height: 1svh) { .hero-home { --pic: max(53svh, 340px); } }
-  .hero-home .hero-media { --melt: calc(var(--pic) * .28); top: 34px; bottom: auto; height: calc(var(--pic) * 1.1); background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 48px, var(--fall)); mask-image: linear-gradient(180deg, transparent 0, #000 48px, var(--fall)); }
+  .hero-home { --pic: max(50vh, 340px); --from: calc(var(--under-bar) - var(--pic) * .055); }
+  @supports (height: 1svh) { .hero-home { --pic: max(50svh, 340px); } }
+  .hero-home .hero-media { --melt: calc(var(--pic) * .28); --in: calc(var(--pic) * .05); top: var(--from); bottom: auto; height: calc(var(--pic) * 1.1); background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); }
   /* This copy of the photograph goes on for .18 of its height below his hand (upright.py): something to fade out over. */
   .hero-home .hero-media img { height: calc(var(--pic) * 1.18); object-position: 74% 0%; }
   .hero-home .hero-shade { background: radial-gradient(120% 46% at 0% 100%, rgb(178 40 38 / .72) 0, rgb(178 40 38 / .42) 40%, rgb(178 40 38 / 0) 100%); }
-  .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(34px + var(--pic) * .955); padding-bottom: 44px; }
+  .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--from) + var(--pic) * .955); padding-bottom: 44px; }
   .hero-home .hero-copy .stack { --s: .95rem; }
   .hero-name { width: clamp(236px, 40vh, 420px); }
   .hero-home .scroll-cue { display: none; }
@@ -850,8 +860,9 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 @media (min-width: 460px) and (max-width: 539px) { .split .on-table img { object-position: 16% 20% !important; } }
 @media (min-width: 540px) and (max-width: 799px) { .split .on-table img { object-position: 11% 20% !important; } }
 @media (max-width: 379px) { .split .media img { object-position: 29% 20% !important; } }
-.pillar .on-voices img { object-position: 58% 25% !important; }
-@media (max-width: 1089px) { .pillar .on-voices img { object-position: 14% 25% !important; } }
+.pillar .on-voices img { object-position: 59% 45% !important; }
+@media (max-width: 1154px) { .pillar .on-voices img { object-position: 14% 25% !important; } }
+@media (min-width: 1000px) and (max-width: 1154px) { .pillar .on-voices img { object-position: 5% 25% !important; } }
 @media (max-width: 345px) { .pillar.wide { min-height: 29rem; } .pillar.tall { min-height: 32rem; } .split .pillar { min-height: 39rem; } }
 
 /* Panels and notes */
@@ -883,12 +894,14 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .with-figure.wide > figure { grid-column: 8 / span 5; }
 @media (min-width: 900px) { .with-figure > .stack { align-self: stretch; } .with-figure > .stack > .back-home { margin-bottom: auto; } }
 .hero-sm { min-height: clamp(560px, 78vh, 840px); }
+.hero-sm .hero-media { top: 16px; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 44px); mask-image: linear-gradient(180deg, transparent 0, #000 44px); }
 /* On a tablet or a small laptop the words keep to their own side of the photograph. */
 @media (min-width: 720px) and (max-width: 1279px) {
   .hero-sm .hero-copy .stack { max-width: min(44rem, 60vw); }
   .hero-sm .hero-shade { background: linear-gradient(180deg, rgba(23, 21, 18, .6) 0, rgba(23, 21, 18, 0) 190px), linear-gradient(90deg, rgba(23, 21, 18, .94) 0%, rgba(23, 21, 18, .86) 44%, rgba(23, 21, 18, .5) 64%, rgba(23, 21, 18, 0) 86%), linear-gradient(0deg, var(--ink) 0%, rgba(23, 21, 18, .55) 22%, rgba(23, 21, 18, 0) 46%); }
 }
 /* On a phone the words run across Paul's jacket and T-shirt, so the shade starts at the label above the title. */
+@media (max-width: 719px) { .hero-sm .hero-media { top: calc(var(--under-bar) - 48px); } } /* the cap stands clear of the bar */
 @media (max-width: 719px) { .hero-sm .hero-shade { background: linear-gradient(180deg, rgba(23, 21, 18, .6) 0, rgba(23, 21, 18, 0) 90px, rgba(23, 21, 18, 0) 150px, rgba(23, 21, 18, .66) 205px, rgba(23, 21, 18, .8) 300px, rgba(23, 21, 18, .92) 460px, var(--ink) 80%); } }
 @media (max-width: 899px) { .with-figure { row-gap: 40px; } .with-figure > .stack, .with-figure > .media, .with-figure > figure, .with-figure.wide > .stack, .with-figure.wide > figure { grid-column: 1 / -1; } .with-figure > .media.r-4x5, .with-figure > figure.r-4x5 { max-width: 440px; } }
 /* A still life reads as well in a landscape crop, and keeps the page's content near the top on a phone. */
@@ -1518,8 +1531,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
    That shade is a gradient, so it goes, and the signature would be left on the bare photograph in whatever colour the
    visitor's theme gives it. The photograph stops above the signature instead. */
 @media (forced-colors: active) and (min-width: 900px) {
-  .hero-home .hero-media { left: 54%; top: 0; -webkit-mask-image: none; mask-image: none; }
-  .hero-home .hero-media img { object-position: 66% 30%; }
+  .hero-home .hero-media { left: 54%; top: calc(var(--under-bar) - 5vh); -webkit-mask-image: none; mask-image: none; }
+  .hero-home .hero-media img { position: static; width: 100%; aspect-ratio: auto; object-position: 66% 0%; -webkit-mask-image: none; mask-image: none; }
   .hero-home .hero-copy .stack, .hero-home .hero-brand { max-width: calc(54vw - var(--beads) - var(--gutter) - 32px); }
 }
 /* The narrowest phones, and larger ones set to a zoomed display: no word is cut and no button runs to two lines.

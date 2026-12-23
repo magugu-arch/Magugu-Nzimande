@@ -340,6 +340,9 @@ It is used only over a photograph, because over a flat colour there is nothing t
   frame changes shape with the screen, the style sheet moves the crop too: `.spread-media`, `.split .on-talk` and
   `.on-table`, `.pillar .on-voices`. The rule they keep: at every width from 320 to 2560 a head, hat and all, is whole
   in its frame, clear of the glass panel under it, and a second person is either whole or not in the picture at all.
+- On the two cover photographs (Home and Contact) the hat must also stand clear of the menu bar. `--under-bar` in
+  `styles.css` says where a hat may start, and the photograph is placed from it. On a window wider than 17:10 the Home
+  cover shows the whole photograph at the right instead of cropping it.
 - **Five studio still lifes** (no faces in frame) set the atmosphere where a page had
   no photograph of its own:
 
