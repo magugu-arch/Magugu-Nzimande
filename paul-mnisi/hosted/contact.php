@@ -5,9 +5,11 @@
  *
  *   200 {"ok":true}                                sent (or a bot was quietly turned away)
  *   422 {"error":"invalid","field":..,"message":..} a field the browser should have caught
- *   429 {"error":"rate_limited"}                    too many from one address, or the day's cap reached
+ *   429 {"error":"rate_limited"}                    too many from one address in the last hour
+ *   429 {"error":"day_limit"}                       the day's cap reached
  *   503 {"error":"not_configured"}                  no settings file yet: the page says nothing was sent
- *   502 {"error":"send_failed"}                     the mail server refused or did not answer
+ *   502 {"error":"send_failed"}                     the mail server refused or could not be reached: nothing was sent
+ *   504 {"error":"no_answer"}                       it took the message and then said nothing: it may have been sent
  *   400, 403, 405, 413                              not a request from the site's own forms
  *
  * Nothing is stored apart from a count per hashed IP address for the rate limit, kept outside
@@ -30,6 +32,8 @@ function pm_reply(int $status, array $body): void
 
 /* ----- What each form may send ------------------------------------------------------------ */
 
+const PM_TURNED_DOWN = 1; // the code of an error where the mail server itself refused the message
+const PM_NO_ANSWER = 2;   // ... and where it was handed the whole message and never answered
 const PM_TYPES = ['Conference or summit', 'Corporate event', 'Government event', 'Festival or concert', 'Launch', 'Awards', 'Private event', 'Recording or broadcast', 'Online event', 'Other'];
 const PM_AUDIENCES = ['Under 100 people', '100 to 500 people', '500 to 2,000 people', 'More than 2,000 people', 'Not sure yet'];
 const PM_SERVICES = ['MC and hosting', 'Panel moderation', 'Speaking', 'Voice-over', 'DJ set or live performance', 'Live recording', 'Something else'];
@@ -58,7 +62,7 @@ const PM_FORMS = [
             'name' => ['Name', 'text', true, 200],
             'organisation' => ['Organisation', 'text', false, 200],
             'email' => ['Email address', 'email', true, 254],
-            'phone' => ['Phone', 'text', false, 40],
+            'phone' => ['Phone', 'text', false, 120],
             'notes' => ['Accessibility or logistics notes', 'long', false, 5000],
         ],
     ],
@@ -106,8 +110,8 @@ if ($origin !== '') {
     pm_reply(403, ['ok' => false, 'error' => 'origin']);
 }
 
-$formKey = (string) ($_POST['form'] ?? '');
-if (!isset(PM_FORMS[$formKey])) {
+$formKey = $_POST['form'] ?? '';
+if (!is_string($formKey) || !isset(PM_FORMS[$formKey])) {
     pm_reply(400, ['ok' => false, 'error' => 'form']);
 }
 $form = PM_FORMS[$formKey];
@@ -121,7 +125,8 @@ if (!$configured) {
 }
 
 // The hidden "website" box is left empty by people; bots fill it in. Thank them and send nothing.
-if (trim((string) ($_POST['website'] ?? '')) !== '') {
+$trap = $_POST['website'] ?? '';
+if (!is_string($trap) || trim($trap) !== '') {
     pm_reply(200, ['ok' => true]);
 }
 
@@ -173,8 +178,9 @@ if (($_POST['consent'] ?? '') === '') {
 
 $limit = pm_rate_check($settings);
 if ($limit !== '') {
-    header('Retry-After: ' . ($limit === 'day' ? '3600' : '900'));
-    pm_reply(429, ['ok' => false, 'error' => 'rate_limited']);
+    // The day's count starts again at midnight UTC, the hour's a little at a time.
+    header('Retry-After: ' . ($limit === 'day' ? (string) (86400 - time() % 86400) : '900'));
+    pm_reply(429, ['ok' => false, 'error' => $limit === 'day' ? 'day_limit' : 'rate_limited']);
 }
 
 /* ----- Write and send the email ----------------------------------------------------------- */
@@ -234,6 +240,15 @@ try {
     }
 } catch (Throwable $e) {
     error_log('Paul Mnisi website, ' . $formKey . ' form: ' . $e->getMessage());
+    // Perhaps it went out, so it counts, and the page says that it can't tell.
+    if ($e->getCode() === PM_NO_ANSWER) {
+        pm_reply(504, ['ok' => false, 'error' => 'no_answer']);
+    }
+    // Nothing went out, so it is not counted, and trying again as the page suggests is not refused. A message
+    // the mail server itself turned down still counts, or it could be sent at it over and over.
+    if ($e->getCode() !== PM_TURNED_DOWN) {
+        pm_rate_check($settings, true);
+    }
     pm_reply(502, ['ok' => false, 'error' => 'send_failed']);
 }
 pm_reply(200, ['ok' => true]);
@@ -316,8 +331,16 @@ function pm_header_block(array $headers, array $skip = []): string
     return $out;
 }
 
-/* Counts kept outside public_html, in the settings' data_dir. If they cannot be kept, sending goes on. */
-function pm_rate_check(array $settings): string
+/*
+ * Counts kept outside public_html, in the settings' data_dir. If they cannot be kept, sending goes on.
+ * With $giveBack the visitor's last count is taken back instead.
+ *
+ * Behind a content network such as Hostinger's, the calling address can be the network's own, shared by many
+ * visitors. So the few an hour are counted for that address together with the one it says it speaks for. That
+ * second address can be made up by whoever calls the server directly, so each calling address also has a
+ * ceiling of its own, five times as high.
+ */
+function pm_rate_check(array $settings, bool $giveBack = false): string
 {
     $dir = (string) $settings['data_dir'];
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
@@ -340,7 +363,8 @@ function pm_rate_check(array $settings): string
         $state['day'] = $today;
         $state['count'] = 0;
     }
-    $key = substr(hash('sha256', $state['salt'] . pm_client_ip()), 0, 24);
+    $ip = pm_client_ip();
+    $keys = [substr(hash('sha256', $state['salt'] . $ip . '|' . pm_forwarded_ip()), 0, 24) => 1, substr(hash('sha256', $state['salt'] . $ip), 0, 24) => 5];
     foreach ($state['ips'] as $k => $times) {
         $state['ips'][$k] = array_values(array_filter((array) $times, function ($t) use ($now) { return $t > $now - 3600; }));
         if (!$state['ips'][$k]) {
@@ -348,13 +372,27 @@ function pm_rate_check(array $settings): string
         }
     }
     $verdict = '';
-    if ($state['count'] >= (int) $settings['limits']['per_day']) {
+    if ($giveBack) {
+        $state['count'] = max(0, $state['count'] - 1);
+        foreach ($keys as $key => $times) {
+            if (!empty($state['ips'][$key])) {
+                array_pop($state['ips'][$key]);
+            }
+        }
+    } elseif ($state['count'] >= (int) $settings['limits']['per_day']) {
         $verdict = 'day';
-    } elseif (count($state['ips'][$key] ?? []) >= (int) $settings['limits']['per_ip_hour']) {
-        $verdict = 'hour';
     } else {
-        $state['count']++;
-        $state['ips'][$key][] = $now;
+        foreach ($keys as $key => $times) {
+            if (count($state['ips'][$key] ?? []) >= $times * (int) $settings['limits']['per_ip_hour']) {
+                $verdict = 'hour';
+            }
+        }
+        if ($verdict === '') {
+            $state['count']++;
+            foreach ($keys as $key => $times) {
+                $state['ips'][$key][] = $now;
+            }
+        }
     }
     ftruncate($fh, 0);
     rewind($fh);
@@ -385,7 +423,10 @@ function pm_smtp_send(array $settings, array $to, array $headers, string $body):
     $s = $settings['smtp'];
     $host = (string) $s['host'];
     $secure = (string) $s['secure'];
-    $timeout = max(3, (int) $s['timeout']);
+    // The page waits 15 seconds for an answer (SEND_WAIT in app.js). The whole conversation ends before that, so
+    // the page never says that nothing was sent while the message is still on its way.
+    $deadline = microtime(true) + 12;
+    $timeout = min(12, max(3, (int) $s['timeout']));
     $ssl = ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host];
     if (!empty($s['cafile'])) {
         $ssl['cafile'] = (string) $s['cafile'];
@@ -398,7 +439,12 @@ function pm_smtp_send(array $settings, array $to, array $headers, string $body):
     }
     stream_set_timeout($fp, $timeout);
     try {
-        $talk = function (?string $line, array $expect, string $step) use ($fp): string {
+        $talk = function (?string $line, array $expect, string $step) use ($fp, $timeout, $deadline): string {
+            $left = min($timeout, $deadline - microtime(true));
+            if ($left <= 0) {
+                throw new RuntimeException("SMTP $step: out of time");
+            }
+            stream_set_timeout($fp, (int) $left, (int) (($left - (int) $left) * 1000000));
             if ($line !== null) {
                 fwrite($fp, $line . "\r\n");
             }
@@ -411,7 +457,7 @@ function pm_smtp_send(array $settings, array $to, array $headers, string $body):
             }
             $code = (int) substr($reply, 0, 3);
             if (!in_array($code, $expect, true)) {
-                throw new RuntimeException("SMTP $step: " . ($reply === '' ? 'no answer' : trim($reply)));
+                throw new RuntimeException("SMTP $step: " . ($reply === '' ? 'no answer' : trim($reply)), $step !== 'message' ? 0 : ($reply !== '' ? PM_TURNED_DOWN : PM_NO_ANSWER));
             }
             return $reply;
         };

@@ -34,7 +34,17 @@ function pm_settings(): array
         'data_dir' => '',
     ];
     $file = getenv('PM_SETTINGS') ?: dirname(__DIR__) . '/private/paul-mnisi.php';
-    $loaded = is_file($file) ? include $file : [];
+    ob_start();                                                  // nothing typed above its first line reaches the page
+    try {
+        $loaded = is_file($file) ? include $file : [];
+    } catch (Throwable $e) {
+        // A slip in the file, such as a missing comma. The site carries on as if it were not there: the
+        // page still opens, hidden from search engines, and the forms say that nothing was sent. PHP's own
+        // words for it can quote the file, password and all, so the log gets only the line.
+        error_log('Paul Mnisi website: the settings file has a mistake on or just before line ' . $e->getLine() . ' and was not used');
+        $loaded = [];
+    }
+    ob_end_clean();
     $settings = array_replace($defaults, is_array($loaded) ? $loaded : []);
     $settings['smtp'] = array_replace($defaults['smtp'], (array) ($settings['smtp'] ?? []));
     $settings['limits'] = array_replace($defaults['limits'], (array) ($settings['limits'] ?? []));
@@ -74,20 +84,20 @@ function pm_base_url(): string
  * script fingerprints would block a newer page), it is written from there. Rules in .htaccess that
  * are not the site's own are kept. If the folder cannot be written to, the site works without them.
  */
-function pm_install_rules(string $dir = __DIR__): void
+function pm_install_rules(string $dir = __DIR__): bool
 {
     $begin = '# BEGIN Paul Mnisi website';
     $end = '# END Paul Mnisi website';
     $rules = trim((string) @file_get_contents($dir . '/htaccess.txt'));
     if (strpos($rules, $begin) !== 0 || substr($rules, -strlen($end)) !== $end) {
-        return;                                                  // not there, or cut short in the upload
+        return false;                                            // not there, or cut short in the upload
     }
     $file = $dir . '/.htaccess';
     $now = '';
     if (file_exists($file) || is_link($file)) {
         $now = is_link($file) || !is_writable($file) ? false : @file_get_contents($file);
         if ($now === false) {
-            return;
+            return false;
         }
     }
     $from = strpos($now, $begin);
@@ -101,14 +111,15 @@ function pm_install_rules(string $dir = __DIR__): void
         $new = (trim($now) === '' ? '' : rtrim($now) . "\n\n") . $rules . "\n";
     }
     if ($new === $now) {
-        return;
+        return false;
     }
     // Written beside it first and then swapped in, so the server never reads half a file.
     $tmp = $dir . '/.htaccess.' . bin2hex(random_bytes(6));
     if (@file_put_contents($tmp, $new) === strlen($new) && @chmod($tmp, 0644) && @rename($tmp, $file)) {
-        return;
+        return true;
     }
     @unlink($tmp);
+    return false;
 }
 
 function pm_indexing(): bool
@@ -121,10 +132,18 @@ function pm_client_ip(): string
 {
     $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
     if (in_array($remote, (array) pm_settings()['trusted_proxies'], true)) {
-        $forwarded = trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))[0]);
-        if (filter_var($forwarded, FILTER_VALIDATE_IP)) {
+        $forwarded = pm_forwarded_ip();
+        if ($forwarded !== '') {
             return $forwarded;
         }
     }
     return $remote;
+}
+
+/* The address the last proxy says it was called from, or ''. Earlier entries are whatever the visitor sent. */
+function pm_forwarded_ip(): string
+{
+    $entries = explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['HTTP_X_REAL_IP'] ?? ''));
+    $last = trim((string) end($entries));
+    return filter_var($last, FILTER_VALIDATE_IP) ? $last : '';
 }

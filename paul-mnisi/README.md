@@ -67,7 +67,8 @@ check:
 5. On Book, tapping a field does not zoom the page, and the keyboard does not hide the
    field being typed in.
 6. On Contact, the Instagram and X links open Paul's profiles (two underscores).
-7. Turn the phone sideways once: nothing runs off the screen.
+7. Turn the phone sideways once: nothing runs off the screen, the cover shows Paul from the beret to the
+   beads on his wrist with the words below him, and a Gallery photo fills the height.
 
 In a Windows high-contrast theme (or any setting that swaps in the visitor's own colours)
 the glass becomes plain solid surfaces with drawn edges, in those colours. The filter in
@@ -99,10 +100,11 @@ On a phone, a link reached with the keyboard is scrolled clear of the dock at th
 screen. The dock stands down on short screens (a phone held sideways, or a desktop browser
 zoomed to 400%), where it and the top bar took half the height, and on a screen that is
 narrow as well as short the menu lists its pages in one column. With the browser's text at
-twice its usual size, or a phone's page zoom at 200%, no words run off the side of the
-screen and nothing scrolls sideways; at normal sizes the layout is unchanged. Past that (text
-at two and a half times its size on a phone), the name in the top bar is cut short inside the
-bar and one booking choice is a little wider than the screen.
+two and a half times its usual size on a phone, or a phone's page zoom at 200%, no words run
+off the side of the screen and nothing scrolls sideways; at normal sizes the layout is
+unchanged. On a computer the page links in the top bar fold into **Menu** when large text
+leaves them no room. At three times the usual text size on a phone, some pages scroll
+sideways by a few pixels.
 
 ## Opening it on a phone or from WhatsApp
 
@@ -116,7 +118,9 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
   Gallery page opens to the whole screen. None of that needs a script or follows a link: many
   of these viewers do nothing when a link is pressed, or put the app's own page in place of
   the site, so each link has a label over it that ticks a hidden radio button, and the style
-  sheet shows the page that belongs to it (`src/views.py`).
+  sheet shows the page that belongs to it (`src/views.py`). With scripts off, once a tap has
+  opened a page on its own, change page by tapping: pressing Enter on a link changes the
+  address but not the page on show.
   The lettering is in the file twice: as fonts, and drawn as shapes for viewers that
   refuse fonts (`src/svgfonts.py`). Links to other sites do not ask for a new tab until a
   script runs, because some viewers ignore a link that asks. The gallery shows its photographs as a grid, and the
@@ -178,7 +182,7 @@ scripts off too. Keep them matched when adding a page or section. The `claude:se
 line straight after the title in `head.html` describes the page for the hosted preview;
 keep it there, and update it if the site's purpose or look changes.
 
-The cover photograph has a second copy for upright screens, `paul-mnisi-home-hero-tall.webp`, which goes
+The cover photograph has a second copy for upright screens and phones held sideways, `paul-mnisi-home-hero-tall.webp`, which goes
 on softly below Paul's hand so it can fade out under the signature. If the cover photograph is replaced,
 run `python3 upright.py` in `src/` before `build.py`.
 

@@ -11,7 +11,19 @@
  */
 declare(strict_types=1);
 require __DIR__ . '/_site.php';
-pm_install_rules();
+if (pm_install_rules()) {
+    // New rules have just been written, but this answer would still go out under the old ones, which block the new
+    // page's script. So the browser asks once more. The next request finds the rules in place, so it cannot go round.
+    header('Cache-Control: no-store');
+    header('Location: /' . ltrim((string) ($_SERVER['REQUEST_URI'] ?? '/'), '/\\'), true, 302);
+    exit;
+}
+
+// The page has one address. /index.php/anything would show it with every picture missing.
+if (stripos((string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH), '/index.php/') !== false) {
+    require __DIR__ . '/404.php';
+    exit;
+}
 
 $html = @file_get_contents(__DIR__ . '/index.html');
 if ($html === false) {

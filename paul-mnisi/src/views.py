@@ -67,7 +67,7 @@ def _end(page: str, icons: dict[str, str]) -> str:
     """The foot of a page that is open on its own: where to go next, since the site's footer is not on show."""
     following = NEXT[(NEXT.index(page) + 1) % len(NEXT)] if page in NEXT else "home"
     row = f'<a class="btn btn-quiet" href="#home">{icons["left"]}<span>Home</span></a>' if "home" not in (page, following) else ""
-    row += "" if page == "book" else f'<a class="btn btn-primary" href="#book">Book Paul {icons["ne"]}</a>'
+    row += "" if "book" in (page, following) else f'<a class="btn btn-primary" href="#book">Book Paul {icons["ne"]}</a>'
     legal = " ".join(f'<a class="textlink" href="#{k}">{t}</a>' for k, t in (("privacy", "Privacy"), ("cookies", "Cookies"), ("terms", "Terms"), ("accessibility", "Accessibility")))
     return (
         f'\n  <div class="view-end f-ink"><div class="wrap"><p class="eyebrow">Next</p>'

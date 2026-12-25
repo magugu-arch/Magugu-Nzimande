@@ -14,8 +14,8 @@
       <a href="#press" data-nav="press">Press</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book Paul {{I:ne}}</a>
-    <a class="menu-btn nojs-only" href="#menu">Menu <span class="plus" aria-hidden="true"></span></a>
-    <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
+    <a class="menu-btn nojs-only" href="#menu"><span class="word">Menu</span> <span class="plus" aria-hidden="true"></span></a>
+    <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="word">Menu</span> <span class="plus" aria-hidden="true"></span></button>
   </div>
   <!-- Empty unless something is asked for before the whole site has arrived; the script in the head writes here. -->
   <p class="wait-note" id="wait-note" role="status"></p>
@@ -28,7 +28,7 @@
   <section class="hero hero-home" aria-labelledby="home-title">
     <div class="wrap hero-copy">
       <div class="stack">
-        <a class="onair-chip seq" style="--d:0" href="#on-air" data-onair-chip><span class="tally" aria-hidden="true"></span><span data-onair-text>Radio 2000&nbsp;· weekdays 15:00 to 18:00</span></a>
+        <a class="onair-chip seq" style="--d:0" href="#on-air" data-onair-chip><span class="tally" aria-hidden="true"></span><span data-onair-text>Radio 2000<span class="hours">&nbsp;· weekdays 15:00 to 18:00</span></span></a>
         <div class="hero-brand">
           <h1 class="hero-name page-title" id="home-title" tabindex="-1"><span class="sr-only">Paul Mnisi</span>{{SIGNATURE:pm-sign reveal|reveal}}</h1>
         </div>
@@ -44,8 +44,8 @@
          name and the opening line arrive first, instead of waiting for the picture's data to finish arriving. -->
     <div class="hero-media" id="hero-media">
       <picture>
-        <source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcset="{{TALL:paul-mnisi-home-hero}}">
-        <img src="{{IMG:paul-mnisi-home-hero}}" width="2688" height="1520" alt="Paul Mnisi seated in a leather armchair in a warmly lit studio, in a bright green beret, a black neck cord, beaded bracelets and a white T-shirt printed with a blue line drawing of a face with red earrings." fetchpriority="high" decoding="async" id="hero-img">
+        <source media="(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)" srcset="{{TALL:paul-mnisi-home-hero}}">
+        <img src="{{IMG:paul-mnisi-home-hero}}" width="2688" height="1520" alt="Paul Mnisi seated in a leather armchair in a warmly lit studio, in a bright green beret, a black neck cord, beaded bracelets and a white T-shirt printed with a blue line drawing of a face with red earrings." fetchpriority="high" id="hero-img">
       </picture>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -106,14 +106,14 @@
           <h3 class="h3">The Drive Connection</h3>
           <p class="when">Monday to Friday&nbsp;· 15:00 to 18:00</p>
           <p>Weekday afternoon drive on Radio 2000, a national SABC station.</p>
-          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/the-drive-connection/" target="_blank" rel="noopener">Radio 2000 {{I:ne}}</a>
+          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/the-drive-connection/" target="_blank" rel="noopener">Radio 2000<span class="sr-only">, The Drive Connection</span>{{I:ne}}</a>
         </article>
         <article class="show rv" style="--i:1" data-show="space">
           <p class="status"><span class="tally" aria-hidden="true"></span><span>Podcast&nbsp;· past episodes</span></p>
           <h3 class="h3">Space and Time</h3>
           <p class="when">Radio 2000 podcast&nbsp;· any time</p>
           <p>Paul's former Saturday midday show. Past episodes are on Radio 2000's podcast page.</p>
-          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/space-and-time/" target="_blank" rel="noopener">Radio 2000 {{I:ne}}</a>
+          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/space-and-time/" target="_blank" rel="noopener">Radio 2000<span class="sr-only">, Space and Time</span>{{I:ne}}</a>
         </article>
         <article class="show rv" style="--i:2" data-show="sankofa">
           <p class="status"><span class="tally" aria-hidden="true"></span><span>Podcast&nbsp;· past episodes</span></p>
@@ -188,7 +188,7 @@
   </section>
 
   <section class="scene doors-band" aria-labelledby="doors-title">
-    <div class="scene-media"><img src="{{SCENE:bead-strands}}" width="2200" height="943" alt="" loading="lazy" decoding="async"></div>
+    <div class="scene-media"><img src="{{SCENE:bead-strands}}" width="2200" height="943" alt="" loading="lazy"></div>
     <div class="wrap band">
       <div class="sec-head">
         <div class="stack rv">
@@ -666,12 +666,12 @@
         <p class="muted small">An enquiry is not a confirmed booking. The team checks availability and replies with a quote or next step. A calendar invitation follows only once both sides have agreed.</p>
       </aside>
       <div class="book-main">
-        <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
+        <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         {{FORM_NOTE:book}}
         <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>{{FORM_AWAY:book}}
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
-          <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
+          <fieldset id="bk-service" data-v="group" data-required="Choose what you&rsquo;d like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
             <legend class="legend">What would you like to book Paul for?</legend>
             <p class="err" id="bk-service-err" hidden style="margin-bottom:.7rem"></p>
             <div class="options">
@@ -692,7 +692,7 @@
             </div>
             <div class="field">
               <label for="bk-city">City or venue</label>
-              <input class="input" id="bk-city" name="city" type="text" autocomplete="off" required data-v data-label="City or venue" data-required="Enter the city or venue." aria-describedby="bk-city-err">
+              <input class="input" id="bk-city" name="city" type="text" autocomplete="section-event address-level2" required data-v data-label="City or venue" data-required="Enter the city or venue." aria-describedby="bk-city-err">
               <p class="err" id="bk-city-err" hidden></p>
             </div>
             <div class="field">
@@ -713,13 +713,14 @@
             </div>
             <div class="field full">
               <label for="bk-brief">Paul's role and your brief</label>
-              <textarea class="input" id="bk-brief" name="brief" required data-v data-label="Brief" data-required="Tell us what you'd like Paul to do." aria-describedby="bk-brief-hint bk-brief-err"></textarea>
+              <textarea class="input" id="bk-brief" name="brief" required data-v data-label="Brief" data-required="Tell us what you&rsquo;d like Paul to do." aria-describedby="bk-brief-hint bk-brief-err"></textarea>
               <p class="hint" id="bk-brief-hint">The role, the programme, timings, language and anything Paul should know.</p>
               <p class="err" id="bk-brief-err" hidden></p>
             </div>
             <div class="field full">
               <label for="bk-budget">Budget indication <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-budget" name="budget" type="text" data-label="Budget" placeholder="A range, or open to discuss">
+              <input class="input" id="bk-budget" name="budget" type="text" data-v data-label="Budget" placeholder="A range, or open to discuss" aria-describedby="bk-budget-err">
+              <p class="err" id="bk-budget-err" hidden></p>
             </div>
             <div class="field">
               <label for="bk-name">Your name</label>
@@ -728,7 +729,8 @@
             </div>
             <div class="field">
               <label for="bk-org">Organisation <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-org" name="organisation" type="text" autocomplete="organization" data-label="Organisation">
+              <input class="input" id="bk-org" name="organisation" type="text" autocomplete="organization" data-v data-label="Organisation" aria-describedby="bk-org-err">
+              <p class="err" id="bk-org-err" hidden></p>
             </div>
             <div class="field">
               <label for="bk-email">Email address</label>
@@ -737,11 +739,13 @@
             </div>
             <div class="field">
               <label for="bk-phone">Phone <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-label="Phone">
+              <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-v data-label="Phone" aria-describedby="bk-phone-err">
+              <p class="err" id="bk-phone-err" hidden></p>
             </div>
             <div class="field full">
               <label for="bk-notes">Accessibility or logistics notes <span class="opt">(optional)</span></label>
-              <textarea class="input" id="bk-notes" name="notes" data-label="Notes" style="min-height:96px"></textarea>
+              <textarea class="input" id="bk-notes" name="notes" data-v data-label="Notes" style="min-height:96px" aria-describedby="bk-notes-err"></textarea>
+              <p class="err" id="bk-notes-err" hidden></p>
             </div>
           </div>
           <div class="field">
@@ -903,11 +907,11 @@
       <div class="stack"><p class="eyebrow">Biographies</p><h2 class="h2" id="bios-title"><span class="nobr">Copy-ready</span> bios</h2></div>
       <div class="stack" style="--s:1.5rem">
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short">{{I:copy}}<span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short">{{I:copy}}<span>Copy</span><span class="sr-only"> short bio</span></button></div>
           <p id="bio-short" class="muted">Paul Mnisi is a South African broadcaster, MC, composer and DJ. Born in Katlehong, he has been on air since 1995, was part of YFM's founding on-air team, and today presents The Drive Connection on Radio 2000. His 2022 podcast, House of Sankofa, is on YouTube.</p>
         </div>
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-long">{{I:copy}}<span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-long">{{I:copy}}<span>Copy</span><span class="sr-only"> long bio</span></button></div>
           <p id="bio-long" class="muted">Paul Mvulane Mnisi is a South African broadcaster whose work spans radio, music production, MC work, television, print and DJing. Born in Katlehong, he began presenting at 17 on Ecovision in 1995, reported and read news for Voice of Soweto, and in 1997 joined YFM's founding on-air team, where he created Rap Activity Jam and the Word of Mouth poetry feature. He presented on Channel O and hosted Jam Alley on SABC1, then edited Ymag, which won best youth magazine at the Sappi Pica Awards two years running. He received the Arts and Culture Trust Award in 2003. A composer, he has released two albums of his Azanian Pulse concept with musicians including Zim Ngqawana, Moses Khumalo, Madosini and Pops Mohamed, and has performed and presented in ten countries. His radio work since includes Powerburo on Power FM, the award-winning Home Run on Vision View Sports Radio and, on Radio 2000 since 2022, Classic Society, Space and Time, Indaba Yengoma and The Drive Connection. His podcast House of Sankofa, a 2022 season of conversations on music, spirituality and culture, is on YouTube.</p>
         </div>
       </div>
@@ -1069,7 +1073,7 @@
 
 <footer class="site-footer">
   <div class="foot-sky">
-    <div class="scene-media"><img src="{{SCENE:dusk}}" width="2400" height="1029" alt="" loading="lazy" decoding="async"></div>
+    <div class="scene-media"><img src="{{SCENE:dusk}}" width="2400" height="1029" alt="" loading="lazy"></div>
     <div class="wrap">
     <p class="signoff">The culture that shaped us. <em>The people making what comes next.</em></p>
     <div class="foot-actions">
@@ -1108,8 +1112,8 @@
   <div class="menu-panel" id="menu-panel">
     <div class="wrap menu-head">
       <a class="wordmark" href="#home" aria-label="Paul Mnisi, The Culture Connector: home">{{MARK:badge-s|pm-patch}}</a>
-      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
-      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></a>
+      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu"><span class="word">Close</span> <span class="plus" aria-hidden="true"></span></button>
+      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu"><span class="word">Close</span> <span class="plus" aria-hidden="true"></span></a>
     </div>
     <div class="wrap menu-body">
       <nav class="menu-list" aria-label="All pages">

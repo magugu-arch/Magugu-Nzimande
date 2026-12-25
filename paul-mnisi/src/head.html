@@ -115,15 +115,27 @@
     clearTimeout(pm.timer);
     clearInterval(pm.watch);
     pm.plain = true;
-    root.classList.remove('js', 'waiting');
+    root.classList.remove('js', 'waiting', 'deep');
     /* The list of images is the last thing in the file before the script. If the script never began and
        that list is not here either, part of the page is missing. */
     say(pm.begun || d.getElementById('img-data') ? '' : 'This page did not finish loading. Reload it to see the rest.');
   }
   root.classList.add('js');
+  /* A link straight to an inner page: Home, the first page in the file, is not shown on the way there. */
+  var to = location.hash.slice(1);
+  if (to && !/^(home|main|intro|on-air|culture-list)$/.test(to)) root.classList.add('deep');
+  /* On a phone the on-air light is in the cover only during the show, weekdays 15:00 to 18:00 in South Africa (two
+     hours ahead of UTC all year). It is there from the first moment, so the words under it do not move down later.
+     The same hours are in SHOWS in app.js, which takes over from here. */
+  var sa = new Date(Date.now() + 72e5), hour = sa.getUTCHours();
+  if (sa.getUTCDay() % 6 && hour > 14 && hour < 18) root.classList.add('on-air');
+  /* A photograph that did not arrive shows its description, laid out to be read (img.no-pic in styles.css). */
+  d.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.classList.add('no-pic'); }, true);
+  d.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.classList.remove('no-pic'); }, true);
   pm.timer = setTimeout(function () {
     if (pm.ready || pm.plain) return;
     root.classList.add('waiting');
+    root.classList.remove('deep');
     var h = location.hash.slice(1);
     if (h && h !== 'home' && !pm.ask && !shown(h)) say(WAIT + 'The page you asked for will open as soon as it is ready.');
   }, 1200);
@@ -162,4 +174,8 @@
 :root { --beads-wide: url("{{SCENE:beads-wide}}"); --beads-slim: url("{{SCENE:beads-slim}}"); --frost: url("{{SCENE:frost}}") 0 0 / 80px 80px; }
 {{CSS}}
 </style>
+<script>
+/* The lettering is in this file already. It is made ready now, so no headline is drawn in another face first. */
+if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600 1em "PM Headline"', '600 1em Figtree'].forEach(function (f) { document.fonts.load(f).catch(function () {}); });
+</script>
 </head>

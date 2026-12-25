@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" as="image" href="img/paul-mnisi-home-hero.webp?v=ae06ffcf47" media="(min-width: 900px) and (min-aspect-ratio: 1/1)" fetchpriority="high">
-<link rel="preload" as="image" href="img/paul-mnisi-home-hero-tall.webp?v=ea944d5cb1" media="(max-width: 899px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/paul-mnisi-home-hero.webp?v=ae06ffcf47" media="(min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/paul-mnisi-home-hero-tall.webp?v=ea944d5cb1" media="(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)" fetchpriority="high">
 <title>Paul Mnisi · The Culture Connector</title>
 <meta name="claude:search" content="The personal website of Paul Mnisi, a South African broadcaster, host and music maker, shown as a concept draft. Visitors read his story, see when he is on air, browse sample stories, his music, a photo gallery and a press kit, and fill in booking, partnership and contact enquiry forms. It is a dark editorial site on black cloth, with a band of kente beadwork down the left of every page, coloured liquid glass panels in orange, ochre, green and red, soft stage lighting, a handwritten signature and large serif headlines. It can also be described as an artist website, a portfolio site or a media kit.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -116,15 +116,27 @@
     clearTimeout(pm.timer);
     clearInterval(pm.watch);
     pm.plain = true;
-    root.classList.remove('js', 'waiting');
+    root.classList.remove('js', 'waiting', 'deep');
     /* The list of images is the last thing in the file before the script. If the script never began and
        that list is not here either, part of the page is missing. */
     say(pm.begun || d.getElementById('img-data') ? '' : 'This page did not finish loading. Reload it to see the rest.');
   }
   root.classList.add('js');
+  /* A link straight to an inner page: Home, the first page in the file, is not shown on the way there. */
+  var to = location.hash.slice(1);
+  if (to && !/^(home|main|intro|on-air|culture-list)$/.test(to)) root.classList.add('deep');
+  /* On a phone the on-air light is in the cover only during the show, weekdays 15:00 to 18:00 in South Africa (two
+     hours ahead of UTC all year). It is there from the first moment, so the words under it do not move down later.
+     The same hours are in SHOWS in app.js, which takes over from here. */
+  var sa = new Date(Date.now() + 72e5), hour = sa.getUTCHours();
+  if (sa.getUTCDay() % 6 && hour > 14 && hour < 18) root.classList.add('on-air');
+  /* A photograph that did not arrive shows its description, laid out to be read (img.no-pic in styles.css). */
+  d.addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.classList.add('no-pic'); }, true);
+  d.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.classList.remove('no-pic'); }, true);
   pm.timer = setTimeout(function () {
     if (pm.ready || pm.plain) return;
     root.classList.add('waiting');
+    root.classList.remove('deep');
     var h = location.hash.slice(1);
     if (h && h !== 'home' && !pm.ask && !shown(h)) say(WAIT + 'The page you asked for will open as soon as it is ready.');
   }, 1200);
@@ -317,7 +329,7 @@
 @media (min-width: 600px) { :root { --beads: 38px; } }
 @media (min-width: 900px) { :root { --beads: 72px; } }
 @media (min-width: 1200px) { :root { --beads: 96px; } }
-html { hanging-punctuation: first allow-end last; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html { hanging-punctuation: first allow-end last; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); background: var(--ink); }
 body {
   position: relative; min-height: 100vh;
   margin: 0; background: var(--ink); color: var(--text);
@@ -337,6 +349,8 @@ body::before {
   background: var(--beads-slim) 0 0 / 100% auto repeat-y; filter: drop-shadow(3px 1px 5px rgba(12, 8, 4, .42));
 }
 @media (min-width: 900px) { body::before { background-image: var(--beads-wide); } }
+/* While the menu or a photograph is open (holdPage in app.js). The gutter keeps the scroll bar's place. */
+html.held { overflow: hidden; scrollbar-gutter: stable; }
 img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: inherit; }
@@ -347,6 +361,7 @@ button { font: inherit; color: inherit; }
 strong, b { font-weight: 700; color: var(--head); }
 ::selection { background: var(--ochre); color: var(--charcoal); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.by-hand :is(.menu-list a, .menu-btn, .icon-btn, .g-btn):focus-visible { outline: none; } /* see app.js */
 
 /* The column of the page. It stands clear of the beads; whatever fills a section runs on underneath them. */
 .wrap {
@@ -470,6 +485,9 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
     rgb(26 19 14 / var(--veil));
   -webkit-backdrop-filter: blur(28px) saturate(150%) contrast(.8) brightness(.5); backdrop-filter: blur(var(--frosting)) saturate(var(--rich)) contrast(var(--soft)) brightness(var(--dim));
 }
+/* A pixel past the pane, where its card cuts it off: a card whose size is not a whole number of pixels otherwise shows a
+   hairline of sharp photograph along the edge. */
+.pillar-copy::before, .player-note::before { inset: 0 -1px -1px; }
 .lensed::before { -webkit-backdrop-filter: none; backdrop-filter: none; } /* LENS in app.js frosts and bends in one go */
 /* The rim: white where the light falls on it, a breath of the pane's own colour where it leaves. */
 .show, .door, .player-note { --glass-rim: linear-gradient(140deg, rgba(255, 252, 246, .9), rgba(255, 248, 236, .3) 24%, rgba(255, 248, 236, .14) 52%, rgb(var(--tint) / .5) 80%, rgba(255, 240, 222, .7)); }
@@ -492,7 +510,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .btn { max-width: 100%; }
 @media (max-width: 559px) { .btn { white-space: normal; line-height: 1.25; padding-block: .7em; text-align: center; } }
 .link-arrow {
-  display: inline-flex; align-items: center; gap: .55em; min-height: 44px;
+  display: inline-flex; align-items: center; gap: .55em; min-height: 44px; padding-block: 11px;
   font: var(--w-label) 1.125rem/1.2 var(--font-label); letter-spacing: 0;
   text-decoration: none; color: var(--head);
   background: linear-gradient(var(--line-link), var(--line-link)) 0 calc(100% - 6px) / 100% 1px no-repeat;
@@ -528,7 +546,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 @keyframes tally { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
 
 /* Top bar */
-.skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(-160%); background: var(--head); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
+.skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(calc(-160% - env(safe-area-inset-top, 0px))); background: var(--head); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
 /* Plain :focus, because a browser that has never heard of :focus-visible would otherwise never show the link. */
 .skip:focus { transform: none; }
 /* The bar floats: a capsule of frosted glass that reaches out over the beadwork, so the beads light its left-hand
@@ -573,7 +591,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 /* On a wide screen it sits under the Menu button, at the bar's right-hand end, clear of the words on the left. */
 @media (min-width: 900px) { .wait-note { margin-right: max(0px, calc((100% - var(--bar-max)) / 2)); margin-left: auto; } }
 /* The bar carries the beaded name patch at its left, as the board's own website header does. */
-.wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 0; color: var(--head); border-radius: 12px; }
+.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 44px; text-decoration: none; min-width: 0; color: var(--head); border-radius: 12px; }
 .pm-patch { display: block; width: 112px; height: auto; flex: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
 .nav-links { display: flex; align-items: center; gap: .15rem; margin-left: auto; }
 .nav-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem; text-decoration: none; font: var(--w-label) 1.0625rem/1 var(--font-label); letter-spacing: 0; color: var(--text); transition: color .2s ease; }
@@ -592,7 +610,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .topbar .btn { min-height: calc(var(--bar-h) - 14px); }
 .nav-links a[aria-current="page"]::after { bottom: 10px; }
 .on-light .nav-links a[aria-current="page"]::after { background: var(--orange); }
-@media (max-width: 1099px) { .nav-links, .topbar .btn { display: none; } .menu-btn { margin-left: auto; } }
+/* The second measure is in em, so with larger text the links fold into the menu before they run out of room. */
+@media (max-width: 1099px), (max-width: 57em) { .nav-links, .topbar .btn { display: none; } .menu-btn { margin-left: auto; } }
 /* Just wide enough for the links: the bar tightens rather than letting them touch the name. */
 @media (min-width: 1100px) and (max-width: 1199px) {
   .topbar-inner { gap: .8rem; }
@@ -630,6 +649,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 /* Inside the dock, the outline button is a lens on the glass. */
 .dock .btn-line { background: var(--lens); box-shadow: none; }
 @media (max-width: 359px) { .dock .btn svg { display: none; } }
+/* No room for two: the booking button stays. The Culture List is at the foot of every page too. */
+@media (max-width: 279px), (max-width: 17.4375em) { .dock .btn-line { display: none; } }
 /* The dock is for a phone held upright. On a short screen (a phone on its side, or a desktop zoomed far in)
    it and the bar would cover half of what is on show, so it stands down; Book Paul is in the menu. */
 @media (max-width: 899px) and (min-height: 481px) {
@@ -654,6 +675,9 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
    browser in its old mode, and there Safari takes a height of 100% to be the height of the screen. */
 .media picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
+/* A photograph that did not arrive: its description, light on the dark frame and clear of the edges. */
+img { color: #F1E8DA; }
+.media img.no-pic, .hero-media img.no-pic { box-sizing: border-box; padding: 9% 8%; font: 560 1.0625rem/1.45 var(--font-label); }
 .r-16x9 { aspect-ratio: 16 / 9; }
 .r-4x5 { aspect-ratio: 4 / 5; }
 figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); color: var(--mute); }
@@ -699,7 +723,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 }
 
 /* Home: the whole photograph, edge to edge, in the C.I.'s oxblood and orange light, with the signature over its
-   quiet side. On a phone, or a tablet held upright, the portrait takes the top of the screen instead. */
+   quiet side. On a phone, a tablet held upright or any low, wide screen (a big phone held sideways), the portrait takes the top of
+   the screen instead: beside it the words would run over the T-shirt. */
 .hero-home { background: #1B0F0C; }
 .hero-home .hero-copy .stack { --s: 1.35rem; max-width: 35rem; }
 /* The line under the signature, as on the board: here in the C.I.'s own italic. */
@@ -708,7 +733,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .hero-brand { width: 100%; display: flex; color: var(--head); }
 .hero-name { margin: 0; line-height: 0; width: clamp(280px, min(62vh, 37vw), 700px); max-width: 100%; }
 .hero-name .pm-sign { display: block; width: 100%; height: auto; overflow: visible; }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+/* Counted in em, so that with the visitor's text set very large the words go under the photograph instead of pushing it away. */
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
   .hero-home { align-items: center; }
   /* The beret starts .055 of the way down the photograph. So the photograph starts wherever puts it just under the
      bar, whatever the height of the window, and is never cropped at the top. What is above the beret is plain wall:
@@ -727,30 +753,70 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
   .hero-home .hero-brand { width: max-content; }
   .hero-home .lead { max-width: min(25em, 28.5vw); } /* ends before his arm */
 }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 0%; } }
-@media (min-width: 900px) and (min-aspect-ratio: 17/10) {
+/* A window with little height, such as a small laptop's: the words draw closer, so both buttons show without a scroll. */
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 719px) {
+  .hero-home .hero-copy { padding-top: calc(var(--nav-h) + 22px); padding-bottom: 20px; }
+  .hero-home .hero-copy .stack { --s: clamp(.55rem, 2.1vh, 1.35rem); }
+  .hero-home .hero-actions { padding-top: .2rem; }
+  .hero-name { width: clamp(210px, min(52vh, 37vw), 700px); }
+  .hero-home .eyebrow { font-size: clamp(1.35rem, 4.2vh, 2.15rem); }
+  .hero-home .lead { font-size: clamp(1.0625rem, 2.95vh, 1.4rem); }
+}
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 589px), (min-width: 56.25em) and (max-width: 1023px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 659px) { .hero-home .onair-chip { display: none; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 2/1) and (min-height: 412px) and (max-height: 719px) { .hero-home .hero-actions { width: max-content; flex-wrap: nowrap; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 0%; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (max-aspect-ratio: 23/20) { .hero-home .hero-media img { object-position: 38% 0%; } } /* almost square: all of the beret */
+@media (min-width: 56.25em) and (min-aspect-ratio: 17/10) and (min-height: 412px) {
   /* A window wider than the photograph: all of it, from the beret to the beads on his wrist, standing at the right. The
      wall it leaves uncovered at the left is the same dark brown, and the edge between them is faded out. */
   .hero-home .hero-media picture { position: absolute; inset: 0; }
   .hero-home .hero-media img { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-width: none; aspect-ratio: 2688 / 1520; object-position: 0 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
 }
-@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+@media (max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px) {
   /* The photograph takes the top of the screen, cropped to Paul from the beret to the beads on his wrist, and fades in
      under the top bar. The words start below the T-shirt, so nothing sits on its print. */
   .hero-home { --pic: max(50vh, 340px); --from: calc(var(--under-bar) - var(--pic) * .055); }
   @supports (height: 1svh) { .hero-home { --pic: max(50svh, 340px); } }
   .hero-home .hero-media { --melt: calc(var(--pic) * .28); --in: calc(var(--pic) * .05); top: var(--from); bottom: auto; height: calc(var(--pic) * 1.1); background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); }
   /* This copy of the photograph goes on for .18 of its height below his hand (upright.py): something to fade out over. */
-  .hero-home .hero-media img { height: calc(var(--pic) * 1.18); object-position: 74% 0%; }
+  /* It is never wider than its own shape allows (1.18 x 2150 / 1435): on a phone held sideways it would lose its foot,
+     and the beads with it. There it stands at the right and melts into the wall at its left. */
+  .hero-home .hero-media img { --wide: calc(var(--pic) * 1.768); --left: linear-gradient(90deg, transparent 0, #000 clamp(0px, calc(100vw - var(--wide)), 24%)); height: calc(var(--pic) * 1.18); width: min(100%, var(--wide)); margin-left: auto; object-position: 74% 0%; -webkit-mask-image: var(--left); mask-image: var(--left); }
   .hero-home .hero-shade { background: radial-gradient(120% 46% at 0% 100%, rgb(178 40 38 / .72) 0, rgb(178 40 38 / .42) 40%, rgb(178 40 38 / 0) 100%); }
   .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--from) + var(--pic) * .955); padding-bottom: 44px; }
   .hero-home .hero-copy .stack { --s: .95rem; }
   .hero-name { width: clamp(236px, 40vh, 420px); }
   .hero-home .scroll-cue { display: none; }
 }
+/* An upright window from a wide phone to a tablet: the photograph gives way just enough for both buttons to show, side
+   by side. The rem figure is the height the words need. */
+@media (min-width: 480px) and (max-aspect-ratio: 1/1) {
+  .hero-home { --words: 31rem; }
+  @supports (height: 1svh) { .hero-home { --pic: max(340px, min(50svh, calc((100svh - var(--under-bar) - var(--words)) / .9))); } }
+}
+@media (min-width: 480px) and (max-width: 719px) and (max-aspect-ratio: 1/1) {
+  .hero-home { --words: 26.5rem; }
+  .on-air .hero-home { --words: 30.2rem; } /* the 'Live now' chip shows as well */
+  .hero-home .hero-actions { flex-direction: row; flex-wrap: wrap; }
+  .hero-home .hero-actions .btn { width: auto; }
+}
+/* On a narrower wide window the buttons stop short of the beads on his wrist. */
+@media (min-width: 56.25em) and (max-width: 1279px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px), (min-width: 1280px) and (max-width: 1339px) and (min-height: 412px) and (max-height: 799px) {
+  .hero-home .hero-actions { gap: 10px; }
+  .hero-home .hero-actions .btn { padding-inline: 1.05em; gap: .45em; }
+}
+@media (min-width: 56.25em) and (max-width: 1099px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
+  .hero-home .hero-actions .btn { padding-inline: .95em; }
+  .hero-home .hero-actions .btn svg { display: none; }
+}
+@media (min-width: 56.25em) and (max-width: 949px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
+  .hero-home .hero-actions { gap: 8px; }
+  .hero-home .hero-actions .btn { padding-inline: .75em; }
+}
 @media (max-width: 719px) {
   /* On a phone the chip earns its place in the cover only while Paul is on air. */
-  .hero-home .onair-chip:not(.is-live) { display: none; }
+  html:not(.on-air) .hero-home .onair-chip:not(.is-live) { display: none; }
+  .on-air .hero-home .onair-chip .hours { display: none; } /* one line from the start, as it is once lit */
 }
 
 /* Load sequence: the signature is written, then the rest settles in. */
@@ -819,9 +885,9 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .stats .num { font: var(--w-display) clamp(3.2rem, 1.9rem + 3.3vw, 5.1rem)/.95 var(--font-display); letter-spacing: -.024em; color: #B93B0A; white-space: nowrap; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .08em; }
 .stats .num small { font: italic var(--w-title) clamp(1.15rem, .7rem + .9vw, 1.6rem)/1 var(--font-display); letter-spacing: -.01em; }
 .stats p:not(.num) { font-size: var(--fs-small); line-height: 1.45; color: var(--text); max-width: 15em; }
-@media (max-width: 1099px) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stats > div { grid-column: span 2; } .stats > div:nth-child(n + 4) { grid-column: span 3; } }
+@media (max-width: 68.6875em) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stats > div { grid-column: span 2; } .stats > div:nth-child(n + 4) { grid-column: span 3; } }
 @media (max-width: 899px) { .intro > .lead, .intro > .lead + .stack { grid-column: 1 / -1; } }
-@media (max-width: 619px) { .stats { grid-template-columns: 1fr 1fr; } .stats > div, .stats > div:nth-child(n + 4) { grid-column: span 1; } .stats > div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 38.6875em) { .stats { grid-template-columns: 1fr 1fr; } .stats > div, .stats > div:nth-child(n + 4) { grid-column: span 1; } .stats > div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 359px) { .stats .num { column-gap: .05em; } .stats .num small { font-size: 1.05rem; } }
 
 /* On air: the studio fills the section, and the week's shows stand in front of it on three panes of coloured glass. */
@@ -874,7 +940,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .spread-copy { order: -1; display: grid; align-content: center; padding-block: 36px; padding-right: 1.75rem; padding-left: var(--edge); }
 .spread-copy .stack { --s: 1.25rem; }
 .spread-media { border-radius: 0; height: 100%; }
-@media (max-width: 1399px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) var(--edge); } .spread-media { height: auto; aspect-ratio: 3 / 2; } .spread-media img { object-position: 70% 30% !important; } /* both of them, whole, clear of the beads */ }
+@media (max-width: 1399px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) max(var(--gutter), env(safe-area-inset-right, 0px)) clamp(60px, 12vw, 96px) calc(var(--edge) + env(safe-area-inset-left, 0px)); } .spread-media { height: auto; aspect-ratio: 3 / 2; } .spread-media img { object-position: 70% 30% !important; } /* both of them, whole, clear of the beads */ }
 @media (min-width: 1400px) { .spread-media img { object-position: 60% 30% !important; } }
 @media (min-width: 900px) and (max-width: 1399px) {
   .spread-media { aspect-ratio: 2 / 1; }
@@ -961,6 +1027,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Exactly three cards: two columns would leave a hole beside the third, so they stand three across, or, where that is
    too narrow for a story's title, the third lies on its side across the row. */
 @media (min-width: 760px) and (max-width: 999px) { .cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Where the "Sample" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
+@media (min-width: 760px) and (max-width: 911px) { .cards:has(> :nth-child(3):last-child) .card-meta > span:first-child { flex-basis: 100%; } }
 @media (min-width: 620px) and (max-width: 759px) {
   .cards:has(> figure:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards > .card:nth-child(3):last-child { grid-column: 1 / -1; flex-direction: row; gap: var(--gap); }
@@ -1084,6 +1152,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .chip:hover { color: var(--head); }
 .chip[aria-current="true"], .chip[aria-pressed="true"] { color: var(--btn-ink); }
 .chip:focus-visible { outline-offset: -2px; }
+.chip[aria-current="true"]:focus-visible, .chip[aria-pressed="true"]:focus-visible { outline-color: var(--btn-ink); outline-offset: -5px; }
 .pill {
   position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: var(--w, 0px); transform: translate3d(var(--x, 0px), 0, 0); pointer-events: none;
   border-radius: var(--pill-r); background: linear-gradient(180deg, rgba(255, 250, 240, .17), rgba(255, 250, 240, 0) 50%), var(--btn);
@@ -1091,10 +1160,11 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 }
 
 /* Story detail */
-.crumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 22px .5rem; font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: .5rem; color: var(--label); }
 .crumbs a { color: var(--text); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
+.crumbs a { padding-block: 11px; } /* tall enough for a finger; the space between two rows keeps them from overlapping */
 /* The way back home at the top of every inner page, set in the breadcrumb's type: a chevron and "Home", like the
    back button at the top left of a phone screen. The tap area is 44px tall; the negative margins keep the line
    where the type sits, so the label and heading below stay where they were. */
@@ -1204,7 +1274,7 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .award .h3 { font-family: var(--font-display); font-weight: var(--w-title); font-size: var(--fs-t); line-height: 1.2; letter-spacing: -.006em; }
 .award p { color: var(--mute); }
 @media (max-width: 1199px) { .awards { row-gap: 44px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 559px) { .awards { grid-template-columns: 1fr; } }
+@media (max-width: 34.9375em) { .awards { grid-template-columns: 1fr; } }
 
 /* Liner notes (music page) */
 .liner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
@@ -1218,7 +1288,8 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .form { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .form-grid .full { grid-column: 1 / -1; }
-@media (max-width: 619px) { .form-grid { grid-template-columns: 1fr; } }
+/* One column on a phone, and again where the side column leaves the form too narrow for two: a chosen answer was cut off. */
+@media (max-width: 40em), (min-width: 900px) and (max-width: 70em) { .form-grid { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
 .field > label, .legend { font-weight: 680; font-size: 1.125rem; letter-spacing: 0; color: var(--head); }
 .opt { font-weight: 500; color: var(--mute); }
@@ -1236,10 +1307,20 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .input[aria-invalid="true"] { border-color: var(--danger); }
 textarea.input { min-height: 140px; resize: vertical; }
 select.input { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: var(--caret); background-repeat: no-repeat; background-position: right 1.1rem center; }
-input[type="date"].input { color-scheme: var(--scheme); }
+/* Each field follows the colour it stands on. Without this, Chrome paints a field it fills in from the visitor's saved
+   details with its colours for dark pages: white words on grey, on a cream form. */
+.input { color-scheme: var(--scheme); }
+/* Safari writes today's date, in pale grey, in a date box nobody has filled in, so it reads as filled. There the
+   empty box asks for a date instead. (Only Safari's engine knows this image function; the others show dd/mm/yyyy.) */
+@supports (background: -webkit-named-image(i)) {
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::before { content: "Choose a date"; position: absolute; }
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::-webkit-datetime-edit,
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::-webkit-date-and-time-value { opacity: 0; }
+}
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .legend { padding: 0; margin-bottom: .7rem; }
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+/* Two to a row, or one where the visitor's text is too large for two. */
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12.5rem, 34%)), 1fr)); gap: .6rem; }
 @media (max-width: 619px) { .options { grid-template-columns: minmax(0, 1fr); } }
 /* An odd choice left over at the end (the catch-all) takes the whole row, so the grid never ends on an empty cell. */
 .options > .option:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1259,6 +1340,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 :is(.option, .check) input:checked { background: var(--pick); border-color: var(--pick); }
 :is(.option, .check) input:checked::before { transform: scale(1); }
 .check input[aria-invalid="true"] { border-color: var(--danger); }
+.option > span { min-width: 0; overflow-wrap: anywhere; }
 .option strong { display: block; font-weight: 680; }
 .option span.d { display: block; font-size: 1rem; color: var(--mute); line-height: 1.45; margin-top: .2rem; }
 .check { display: flex; gap: .85rem; align-items: flex-start; font-size: 1.02rem; line-height: 1.5; color: var(--text); cursor: pointer; }
@@ -1366,7 +1448,10 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .lb-caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; display: flex; flex-direction: column; gap: .3rem; }
 .lb-title { font: var(--w-title) 1.65rem/1.2 var(--font-display); letter-spacing: -.006em; }
 .lb-credit { font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
-@media (max-width: 699px) { .lb-nav { display: none; } }
+/* On a phone they stand on either side of the caption, in reach of a thumb. */
+@media (max-width: 699px) { .lb-nav { z-index: 3; top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; } .lb-caption { padding-inline: calc(76px + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-height: 94px; justify-content: center; } }
+/* A phone held sideways: the caption on one line, so the photograph gets the height (layoutLightbox in app.js). */
+@media (max-height: 519px) and (orientation: landscape) { .lb-nav { top: 50%; bottom: auto; margin-top: -25px; } .lb-caption { min-height: 0; flex-direction: row; align-items: baseline; justify-content: center; gap: .9rem; padding-top: 8px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } }
 
 /* Menu: a thick glass sheet that grows down out of the bar, follows the finger, and can be
    thrown back up. It is the bar, extended: same edges, same corners, and the Close button
@@ -1435,6 +1520,8 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 @media screen and (max-width: 899px) and (min-height: 481px) { .js:not(.no-dock) .site-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 .foot-sky { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: start; min-height: clamp(600px, 58vw, 940px); background: #14100F; }
 .foot-sky .scene-media { z-index: -1; }
+/* Over the sunset the ring is cream with a dark line on either side, so it shows on any part of the picture. */
+.foot-sky .btn:focus-visible { outline: 2px solid #FFF9F0; outline-offset: 3px; box-shadow: 0 0 0 3px #171512, 0 0 0 8px #171512; }
 /* On a phone the buttons stand in the brightest part of the sunset. */
 @media (max-width: 1279px) { .foot-sky .btn-quiet { background: var(--frost), var(--glass-sheen), rgba(46, 17, 10, .4); -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(.6); backdrop-filter: blur(12px) saturate(180%) brightness(.6); } }
 .foot-sky .scene-media > img { object-position: 78% 100%; }
@@ -1459,9 +1546,31 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
   .nobr { white-space: normal; }
   .rundown li { grid-template-columns: minmax(0, 1fr); }
   .rundown li > *, .rundown li p, .rundown .seg { grid-column: 1; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div, .stats > div:nth-child(n + 4) { grid-column: 1; }
+  .award .yr { white-space: normal; }
 }
 /* Eleven column gaps alone are wider than the column below about 216px, though every item spans the full width there. */
-@media (max-width: 259px) {
+@media (max-width: 259px) { :root { --beads: 14px; --gutter: 14px; } }
+@media (max-width: 259px), (max-width: 14em) {
+  :root { --fs-h1: 1.95rem; --fs-h2: 1.8rem; --fs-h2s: 1.75rem; }
+  .topbar-inner, .menu-head { gap: .4rem; }
+  .btn { padding-inline: .6em; font-size: 1rem; }
+  .show, .door { padding: 16px; }
+  .show .status > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .option { padding-inline: .9rem; gap: .7rem; }
+  .socials { grid-template-columns: minmax(0, 1fr); }
+  .socials a { overflow-wrap: anywhere; }
+  /* The menu button is its plus sign here; its name is still read out. */
+  .menu-btn .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .topbar .menu-btn, .menu-head .menu-btn { min-width: 46px; padding: 0; justify-content: center; }
+  .pm-patch { width: min(96px, 44vw); }
+  .hero-sm .h1 { font-size: var(--fs-h1); }
+  .site-footer .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid > * { grid-column: 1 !important; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div, .stats > div:nth-child(n + 4) { grid-column: 1; }
+  .award .yr { white-space: normal; }
   .sec-head, .intro, .latest, .music, .about-pair, .signup, .with-figure, .story-body, .two-col, .book { column-gap: 0; }
 }
 .foot-grid { display: grid; grid-template-columns: 2.1fr repeat(4, minmax(0, 1fr)); gap: var(--gap); }
@@ -1475,13 +1584,13 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 /* Each link keeps the dot that follows it, so a line never starts with a dot. On a phone the
    year stands on its own line, the four links on the next, each tall enough to tap. */
 .foot-legal .keep { white-space: nowrap; }
-@media (max-width: 899px) { .foot-legal a { display: inline-block; padding-block: .5em; } }
+@media (max-width: 899px) { .foot-legal a { display: inline-block; padding-block: .6em; } }
 @media (max-width: 559px) { .foot-legal .foot-copy { display: block; } .foot-legal .sep { display: none; } }
 /* The primary badge, with its beads. */
 .foot-brand { display: block; width: clamp(150px, 13vw, 184px); margin-bottom: .6rem; text-decoration: none; }
 .foot-brand .pm-badge { display: block; width: 100%; height: auto; }
 .foot-brand:focus-visible { outline-offset: 10px; }
-@media (max-width: 899px) { .foot-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 56.1875em) { .foot-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; } .foot-grid > :first-child { grid-column: 1 / -1; } }
 
 /* Policies */
 .policies > .wrap { padding-top: 0; }
@@ -1518,6 +1627,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
    for it and simply show; the script in the head starts that clock. When it does arrive, whatever has been
    on screen stays as it is (seen), and whatever is further down goes back to waiting for its entrance,
    without a fade on the way out (snap). */
+.js.deep :is(#home, .site-footer) { display: none; } /* until app.js opens the page the address asks for (head.html) */
 .js.waiting .rv, .js.waiting .unveil img, .js.waiting .board li, .js.waiting :is(.show, .door).rv > *, .js.waiting :is(.show, .door).rv::before, .js.waiting :is(.show, .door).rv::after { opacity: 1; transform: none; }
 .js .board.seen li { opacity: 1; transform: none; animation: none; }
 .js.snap .rv, .js.snap .unveil img { transition: none; }
@@ -1565,22 +1675,24 @@ html:not(.js) .tap-b { display: none; }
 :where(html:not(.js)) :where(a[href^="#"]) { position: relative; isolation: isolate; }
 :where(html:not(.js)) :where(a.textlink[href^="#"]) { display: inline-block; }
 html:not(.js) .v-m:checked ~ .menu-dlg { display: block; z-index: 90; }
-html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); background: var(--ink); }
 html:not(.js) .v-on:checked ~ .site-footer { display: none; }
 html:not(.js) .v-on:checked ~ main .view-end { display: block; padding-block: clamp(40px, 9vw, 72px) calc(clamp(40px, 9vw, 72px) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .view-end .eyebrow { margin: 0; }
-.view-next { display: inline-flex; align-items: center; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
+.view-next { display: inline-flex; align-items: center; min-height: 46px; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
 .view-next svg { width: .6em; height: .6em; }
 .view-end .foot-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.8rem 0 0; }
 .tap-zoom { cursor: zoom-in; }
 html:not(.js) .zoom:checked + .g-fig { position: fixed; z-index: 95; inset: 0; border-radius: 0; background: #0B0806; }
-html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; }
+html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; object-position: 50% 50% !important; } /* over the place set for its small crop */
 html:not(.js) .zoom:checked + .g-fig .tap-zoom { cursor: zoom-out; }
 html:not(.js) .zoom:checked + .g-fig .tap-zoom::after {
   content: "\00d7"; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
   font: 500 1.9rem/1 var(--font-body); color: var(--head); background: rgba(255, 246, 232, .14); box-shadow: inset 0 0 0 1px rgba(255, 246, 232, .34);
 }
 html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
+/* The page holds still behind an open menu or photograph, as it does with scripts on (.held). */
+html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gutter: stable; }
 /* The drawn fonts take no room and are never seen or read out. */
 .drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }
@@ -1603,16 +1715,39 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .foot-sky > .wrap { padding-bottom: 40px; }
   .show, .door, .pillar-copy, .player-note { background: var(--solid) !important; border: 0; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .pm-patch { filter: none; }
+  /* Nothing is cut between two sheets that can stand whole on the next. */
+  h1, h2, h3, .btn, .row, .signoff, .link-arrow, .media, .show, .door, .card, .pillar, .panel, .board li, .rundown li, .timeline li, .award, .stats > div, .live-card,
+  .field, .option, .socials a, .chapters li, .credits > div, .facts > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
+  h1, h2, h3, .eyebrow, .sec-head { break-after: avoid; }
+  .board li { padding-block: .55rem; } /* with its heading, the board fills one sheet */
+  .player-note { padding: 14px 18px; }
+  .two-col:has(> .timeline) { display: flex; flex-direction: column; } /* in a grid, Firefox cuts the list's lines in half */
+  /* With scripts off a page opened by a tap scrolls inside its own frame, and only the first sheet of it would print. */
+  html:not(.js) .v-on:checked ~ main > .page { position: static !important; overflow: visible !important; }
+  .doors, .onair-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .door, .show { padding: 18px; }
+  .pillar { aspect-ratio: 16 / 11 !important; min-height: 0 !important; }
+  /* The gallery prints four columns wide, so its 32 photographs take six sheets and none is cut in two. Filters do nothing on paper. */
+  .chips { display: none; }
+  .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 13.4vw; gap: 10px; }
+  .g-item { grid-column: span 2; grid-row: span 2; break-inside: avoid; }
+  .g-item.portrait { grid-column: span 1; grid-row: span 2; }
+  .g-item.vertical { grid-column: span 1; grid-row: span 4; }
+  .g-item.tall { grid-column: span 2; grid-row: span 4; }
+  .g-cap { font-size: .95rem; }
+  .spread { display: block; }
+  .spread-media { margin: 0; height: auto; aspect-ratio: 3 / 2; -webkit-mask-image: none !important; mask-image: none !important; }
+  .spread-media::after { display: none !important; }
   .hero-home::after { display: none !important; }
   .hero-home { --pic: 42vh !important; min-height: 99vh !important; align-items: start; break-after: page; } /* the whole cover, buttons and all, on the first sheet */
   .hero-home .hero-copy { padding-bottom: 24px !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal :is(.ln, .sheet, .ray) { stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; animation: none !important; }
-  .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .btn, .btn-line, .btn-quiet, .btn-primary, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
   .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
   .board, .panel, .event-example, .live-card { box-shadow: none !important; }
-  .btn-primary, .pill { background: var(--btn) !important; }
-  .btn-line, .btn-quiet, .onair-chip, .chips { background: var(--bg) !important; border: 1px solid var(--head) !important; }
+  .btn-primary { background: var(--btn) !important; }
+  .btn-line, .btn-quiet, .onair-chip { background: var(--bg) !important; border: 1px solid var(--head) !important; }
   .btn::before, .btn::after, .show::before, .show::after, .door::before, .door::after, .pillar-copy::before, .pillar-copy::after, .player-note::before, .player-note::after { display: none !important; }
   .js :is(.show, .door).rv > * { opacity: 1 !important; animation: none !important; }
   .input, .option { background: var(--bg) !important; }
@@ -1670,6 +1805,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .show::before, .door::before, .pillar-copy::before, .player-note::before { display: none; }
   .scene-media, .cinema::after, .doors-band::after { display: none; }
   .option input, .check input { appearance: auto; -webkit-appearance: auto; }
+  select.input { appearance: auto; -webkit-appearance: auto; background-image: none; padding-right: 1.1rem; }
   :is(.option, .check) input::before { content: none; }
   .topbar-inner::before { display: none; }
   .topbar-inner, .dock, .menu-panel, .chips { border: 1px solid CanvasText; }
@@ -1743,6 +1879,10 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 }
 
 </style>
+<script>
+/* The lettering is in this file already. It is made ready now, so no headline is drawn in another face first. */
+if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600 1em "PM Headline"', '600 1em Figtree'].forEach(function (f) { document.fonts.load(f).catch(function () {}); });
+</script>
 </head>
 <body>
 <a class="skip" href="#main" data-skip>Skip to content</a>
@@ -1759,8 +1899,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <a href="#press" data-nav="press">Press</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#book" data-nav="book">Book Paul <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
-    <a class="menu-btn nojs-only" href="#menu">Menu <span class="plus" aria-hidden="true"></span></a>
-    <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu <span class="plus" aria-hidden="true"></span></button>
+    <a class="menu-btn nojs-only" href="#menu"><span class="word">Menu</span> <span class="plus" aria-hidden="true"></span></a>
+    <button class="menu-btn js-only" type="button" id="menu-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><span class="word">Menu</span> <span class="plus" aria-hidden="true"></span></button>
   </div>
   <!-- Empty unless something is asked for before the whole site has arrived; the script in the head writes here. -->
   <p class="wait-note" id="wait-note" role="status"></p>
@@ -1773,7 +1913,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   <section class="hero hero-home" aria-labelledby="home-title">
     <div class="wrap hero-copy">
       <div class="stack">
-        <a class="onair-chip seq" style="--d:0" href="#on-air" data-onair-chip><span class="tally" aria-hidden="true"></span><span data-onair-text>Radio 2000&nbsp;· weekdays 15:00 to 18:00</span></a>
+        <a class="onair-chip seq" style="--d:0" href="#on-air" data-onair-chip><span class="tally" aria-hidden="true"></span><span data-onair-text>Radio 2000<span class="hours">&nbsp;· weekdays 15:00 to 18:00</span></span></a>
         <div class="hero-brand">
           <h1 class="hero-name page-title" id="home-title" tabindex="-1"><span class="sr-only">Paul Mnisi</span><svg class="pm-sign reveal" viewBox="0 0 1044 492" aria-hidden="true" focusable="false"><defs><mask id="sgm" maskUnits="userSpaceOnUse" x="0" y="0" width="1044" height="492"><g transform="scale(0.7436)" fill="none" stroke="#fff" stroke-width="50" stroke-linejoin="round"><path class="ln" pathLength="1" style="--t:0.000;--u:0.087" d="M288 128C262 190 180 330 125 440C92 505 68 560 62 625"/><path class="ln" pathLength="1" style="--t:0.087;--u:0.141" d="M8 290C30 235 90 190 180 148C270 108 370 95 420 115C480 140 450 215 380 265C300 325 200 355 105 388"/><path class="ln" pathLength="1" style="--t:0.228;--u:0.098" d="M398 330C350 315 300 360 272 412C255 455 300 455 345 395C372 360 380 335 392 322C370 380 360 415 385 418C410 415 430 385 470 300"/><path class="ln" pathLength="1" style="--t:0.326;--u:0.076" d="M470 300C445 350 430 390 450 405C480 395 510 345 542 298C525 340 505 380 530 390C550 385 575 365 595 345"/><path class="ln" pathLength="1" style="--t:0.402;--u:0.087" d="M595 345C660 270 720 195 706 150C680 145 625 240 600 310C570 385 575 435 620 430C650 420 665 400 678 380"/><path class="ln" pathLength="1" style="--t:0.489;--u:0.054" d="M843 100C790 190 725 360 704 470"/><path class="ln" pathLength="1" style="--t:0.543;--u:0.087" d="M843 100C850 150 815 290 824 352C850 340 890 240 950 175C985 140 1010 115 1036 88"/><path class="ln" pathLength="1" style="--t:0.630;--u:0.054" d="M1036 88C1005 160 905 330 922 465"/><path class="ln" pathLength="1" style="--t:0.685;--u:0.087" d="M1012 280C1000 310 985 360 972 408C1000 350 1040 290 1075 296C1090 310 1050 370 1080 368C1110 355 1130 330 1152 275"/><path class="ln" pathLength="1" style="--t:0.772;--u:0.043" d="M1152 275C1130 325 1118 365 1140 366C1165 360 1190 335 1215 312"/><path class="ln" pathLength="1" style="--t:0.815;--u:0.098" d="M1270 285C1275 255 1230 245 1212 290C1205 330 1250 330 1243 360C1235 410 1190 435 1182 410C1180 385 1220 350 1300 305"/><path class="ln" pathLength="1" style="--t:0.913;--u:0.054" d="M1326 270C1300 330 1295 365 1318 365C1345 360 1370 330 1402 298"/><path class="ln" pathLength="1" style="--t:0.967;--u:0.016" d="M1172 220L1166 268"/><path class="ln" pathLength="1" style="--t:0.984;--u:0.016" d="M1350 205L1340 256"/></g><path class="sheet" fill="#fff" d="M0 0H1044V492H0Z"/></mask><mask id="sgu" maskUnits="userSpaceOnUse" x="0" y="0" width="1044" height="492"><path class="ln ul" pathLength="1" fill="none" stroke="#fff" stroke-width="60" d="M108 480C260 420 480 385 700 370C850 360 930 365 1000 390"/><path class="sheet" fill="#fff" d="M0 0H1044V492H0Z"/></mask></defs><g class="nm" fill="currentColor"><g mask="url(#sgm)"><use href="#sg-name"/></g></g><g class="ac" fill="#E75B22"><g mask="url(#sgu)"><use href="#sg-line"/></g><path class="ray" style="--i:0" d="M840.9 103.2C838.5 102.5 837.2 99.8 837.8 96.6C838.3 93 846.8 71.8 854.7 53.9C855.6 52 856.9 48.9 857.7 47.1C861.8 37.5 873.7 13.4 875.8 10.7C881 3.8 889.7 2 894.5 6.7C898.1 10.4 897.4 14.5 891.7 24.1C890.4 26.3 888.3 30.1 887 32.5C885.7 34.9 883.3 39.2 881.6 42C876.3 50.8 873.1 56.7 870.5 61.9C867.3 68.1 865.6 71.2 862.4 76.6C861 79 858.3 83.6 856.5 87C849.8 99.4 848.7 101 845.8 102.6C844.3 103.4 842.2 103.7 840.9 103.2Z"/><path class="ray" style="--i:1" d="M871.3 127.3C865.8 125.9 867.7 119.4 877 108.5C884.2 100.1 888.1 95.4 891 91.8C895 86.8 900.4 80.5 905.2 75.2C907.3 73 911.1 68.9 913.5 66.1C917.8 61.3 925.2 53.4 932.6 45.7C934.5 43.7 938.3 39.9 940.9 37.1C956.7 20.6 962 17.9 968.8 22.9C976.3 28.4 974 35.8 961 47.1C959.3 48.6 955.1 52.5 951.8 55.8C948.4 59 944.3 62.9 942.7 64.3C939.4 67.2 931.7 74.7 923.1 83C920 86.1 915.8 90.1 913.9 91.9C912 93.6 907.7 97.7 904.4 101C899 106.3 894.1 110.9 884.3 120.1C878 126 874.4 128 871.3 127.3Z"/><path class="ray" style="--i:2" d="M901.9 146.6C900.4 146 899.2 144.3 899.2 142.8C899.2 139.4 902 136.8 912.6 130.5C915.2 128.9 919.6 126.3 922.2 124.6C924.9 122.9 929 120.5 931.4 119.2C933.7 118 937.1 116.1 938.9 115C942.1 113.1 946.2 110.8 954.8 106.2C983.5 90.6 987.7 89 992.8 91.4C999.9 94.8 1000.7 102.2 994.5 108C991.4 111 989.9 111.8 982.8 114.5C980.9 115.2 977 116.8 974 118.2C971 119.6 967.2 121.3 965.4 122C962 123.4 952.1 127.5 944.8 130.7C942.3 131.7 938.1 133.5 935.2 134.8C932.4 136 927.3 138.2 923.9 139.6C906.5 147.1 904.4 147.8 901.9 146.6Z"/></g></svg></h1>
         </div>
@@ -1789,8 +1929,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
          name and the opening line arrive first, instead of waiting for the picture's data to finish arriving. -->
     <div class="hero-media" id="hero-media">
       <picture>
-        <source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcset="img/paul-mnisi-home-hero-tall.webp?v=ea944d5cb1">
-        <img src="img/paul-mnisi-home-hero.webp?v=ae06ffcf47" width="2688" height="1520" alt="Paul Mnisi seated in a leather armchair in a warmly lit studio, in a bright green beret, a black neck cord, beaded bracelets and a white T-shirt printed with a blue line drawing of a face with red earrings." fetchpriority="high" decoding="async" id="hero-img">
+        <source media="(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)" srcset="img/paul-mnisi-home-hero-tall.webp?v=ea944d5cb1">
+        <img src="img/paul-mnisi-home-hero.webp?v=ae06ffcf47" width="2688" height="1520" alt="Paul Mnisi seated in a leather armchair in a warmly lit studio, in a bright green beret, a black neck cord, beaded bracelets and a white T-shirt printed with a blue line drawing of a face with red earrings." fetchpriority="high" id="hero-img">
       </picture>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -1838,7 +1978,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   </section>
 
   <section class="scene cinema" id="on-air" aria-labelledby="onair-title">
-    <div class="scene-media media px unveil"><picture><img src="img/studio-microphone.webp?v=f68291ad2a" data-k="studio-microphone" width="2000" height="848" alt="" loading="lazy" decoding="async" style="object-position:72% 50%"></picture></div>
+    <div class="scene-media media px unveil"><picture><img src="img/studio-microphone.webp?v=f68291ad2a" data-k="studio-microphone" width="2000" height="848" alt="" loading="lazy" style="object-position:72% 50%"></picture></div>
     <div class="wrap">
       <div class="stack cinema-copy rv">
         <p class="eyebrow">On air</p>
@@ -1851,14 +1991,14 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
           <h3 class="h3">The Drive Connection</h3>
           <p class="when">Monday to Friday&nbsp;· 15:00 to 18:00</p>
           <p>Weekday afternoon drive on Radio 2000, a national SABC station.</p>
-          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/the-drive-connection/" target="_blank" rel="noopener">Radio 2000 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/the-drive-connection/" target="_blank" rel="noopener">Radio 2000<span class="sr-only">, The Drive Connection</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </article>
         <article class="show rv" style="--i:1" data-show="space">
           <p class="status"><span class="tally" aria-hidden="true"></span><span>Podcast&nbsp;· past episodes</span></p>
           <h3 class="h3">Space and Time</h3>
           <p class="when">Radio 2000 podcast&nbsp;· any time</p>
           <p>Paul’s former Saturday midday show. Past episodes are on Radio 2000’s podcast page.</p>
-          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/space-and-time/" target="_blank" rel="noopener">Radio 2000 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          <a class="link-arrow" href="https://www.radio2000.co.za/radio2000/podcasts/space-and-time/" target="_blank" rel="noopener">Radio 2000<span class="sr-only">, Space and Time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
         </article>
         <article class="show rv" style="--i:2" data-show="sankofa">
           <p class="status"><span class="tally" aria-hidden="true"></span><span>Podcast&nbsp;· past episodes</span></p>
@@ -1872,7 +2012,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   </section>
 
   <section class="spread f-wine" aria-labelledby="feat-title">
-    <div class="spread-media media px unveil"><picture><img src="img/culture-files-interview-master.webp?v=da28213414" data-k="culture-files-interview-master" width="2688" height="1520" alt="Paul Mnisi in a black bowler hat and cobalt blue trousers, laughing with a guest across a low table in a studio lined with records." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div>
+    <div class="spread-media media px unveil"><picture><img src="img/culture-files-interview-master.webp?v=da28213414" data-k="culture-files-interview-master" width="2688" height="1520" alt="Paul Mnisi in a black bowler hat and cobalt blue trousers, laughing with a guest across a low table in a studio lined with records." loading="lazy" style="object-position:50% 30%"></picture></div>
     <div class="spread-copy">
       <div class="stack rv" style="--i:1">
         <p class="eyebrow">Flagship series</p>
@@ -1896,15 +2036,15 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       </div>
       <div class="pillars">
         <a class="pillar tall rv" href="#stories-culture-files">
-          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp?v=eb8827b26f" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi behind a podcast microphone in a dark studio, in a navy newsboy cap and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:50% 34%"></picture></div>
+          <div class="media px"><picture><img src="img/culture-files-vertical-promo.webp?v=eb8827b26f" data-k="culture-files-vertical-promo" width="1520" height="2688" alt="Paul Mnisi behind a podcast microphone in a dark studio, in a navy newsboy cap and a blue patterned jumper." loading="lazy" style="object-position:50% 34%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Understand</p><h3 class="h3">The Culture Files</h3><p>Conversations that go past the headline to the context and the consequences.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:1" href="#stories-origins">
-          <div class="media px"><picture><img src="img/the-origins-archive.webp?v=b3e203818f" data-k="the-origins-archive" width="2688" height="1520" alt="Paul Mnisi in round blue glasses, a black beret and a white linen shirt, studying a vinyl record at a desk with cassettes and old sleeves." loading="lazy" decoding="async" style="object-position:62% 20%"></picture></div>
+          <div class="media px"><picture><img src="img/the-origins-archive.webp?v=b3e203818f" data-k="the-origins-archive" width="2688" height="1520" alt="Paul Mnisi in round blue glasses, a black beret and a white linen shirt, studying a vinyl record at a desk with cassettes and old sleeves." loading="lazy" style="object-position:62% 20%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Remember</p><h3 class="h3">The Origins</h3><p>Researched stories behind the moments that shaped the culture.</p></div>
         </a>
         <a class="pillar wide rv" style="--i:2" href="#stories-next-voice">
-          <div class="media px on-voices"><picture><img src="img/the-next-voice-feature.webp?v=efc43a3107" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi in a green beanie and a grey hoodie, listening as a young musician talks across a round table in a rehearsal room." loading="lazy" decoding="async" style="object-position:14% 25%"></picture></div>
+          <div class="media px on-voices"><picture><img src="img/the-next-voice-feature.webp?v=efc43a3107" data-k="the-next-voice-feature" width="2688" height="1520" alt="Paul Mnisi in a green beanie and a grey hoodie, listening as a young musician talks across a round table in a rehearsal room." loading="lazy" style="object-position:14% 25%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Advance</p><h3 class="h3">The Next Voice</h3><p>Emerging South African creatives, with proper credit for their work.</p></div>
         </a>
       </div>
@@ -1933,7 +2073,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   </section>
 
   <section class="scene doors-band" aria-labelledby="doors-title">
-    <div class="scene-media"><img src="img/bead-strands.webp?v=4c4612f73a" width="2200" height="943" alt="" loading="lazy" decoding="async"></div>
+    <div class="scene-media"><img src="img/bead-strands.webp?v=4c4612f73a" width="2200" height="943" alt="" loading="lazy"></div>
     <div class="wrap band">
       <div class="sec-head">
         <div class="stack rv">
@@ -1984,7 +2124,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
         <p class="pull">We don’t play music. <span>We pray music.</span></p>
       </div>
       <figure class="music-figure rv">
-        <div class="media r-4x5 px unveil"><picture><img src="img/tonearm-closeup.webp?v=f57d67e55e" data-k="tonearm-closeup" width="1500" height="1000" alt="A hand lowering the tonearm of a turntable onto a spinning record." loading="lazy" decoding="async" style="object-position:68% 50%"></picture></div>
+        <div class="media r-4x5 px unveil"><picture><img src="img/tonearm-closeup.webp?v=f57d67e55e" data-k="tonearm-closeup" width="1500" height="1000" alt="A hand lowering the tonearm of a turntable onto a spinning record." loading="lazy" style="object-position:68% 50%"></picture></div>
       </figure>
       <div class="stack rv" style="--i:1">
         <h2 class="h2" id="music-teaser-title">Mnisi We Mvula</h2>
@@ -1997,8 +2137,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   <section class="band f-green" aria-labelledby="about-teaser-title">
     <div class="wrap about-pair">
       <div class="figs rv">
-        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp?v=e295810d5c" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi smiling in a red knitted beanie and a black tunic with bright embroidery, against a terracotta backdrop." loading="lazy" decoding="async" style="object-position:50% 20%"></picture></div>
-        <div class="media px px-float r-16x9"><picture><img src="img/paul-mnisi-on-air.webp?v=0ac5b22160" data-k="paul-mnisi-on-air" width="2688" height="1520" alt="Paul Mnisi laughing at a studio microphone, a hand on his headphones, in a patchwork bucket hat and a grey sweatshirt." loading="lazy" decoding="async" style="object-position:45% 40%"></picture></div>
+        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-about-portrait.webp?v=e295810d5c" data-k="paul-mnisi-about-portrait" width="1792" height="2240" alt="Portrait of Paul Mnisi smiling in a red knitted beanie and a black tunic with bright embroidery, against a terracotta backdrop." loading="lazy" style="object-position:50% 20%"></picture></div>
+        <div class="media px px-float r-16x9"><picture><img src="img/paul-mnisi-on-air.webp?v=0ac5b22160" data-k="paul-mnisi-on-air" width="2688" height="1520" alt="Paul Mnisi laughing at a studio microphone, a hand on his headphones, in a patchwork bucket hat and a grey sweatshirt." loading="lazy" style="object-position:45% 40%"></picture></div>
       </div>
       <div class="stack rv" style="--i:1">
         <p class="eyebrow">About Paul</p>
@@ -2034,11 +2174,11 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       </div>
       <div class="split">
         <a class="pillar rv" href="#book">
-          <div class="media px on-talk"><picture><img src="img/paul-mnisi-live-moderation.webp?v=a83c7556c0" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi on stage in a tan flat cap, a cream jacket and maroon printed trousers, speaking into a microphone beside a panellist." loading="lazy" decoding="async" style="object-position:45% 25%"></picture></div>
+          <div class="media px on-talk"><picture><img src="img/paul-mnisi-live-moderation.webp?v=a83c7556c0" data-k="paul-mnisi-live-moderation" width="2688" height="1520" alt="Paul Mnisi on stage in a tan flat cap, a cream jacket and maroon printed trousers, speaking into a microphone beside a panellist." loading="lazy" style="object-position:45% 25%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Book Paul</p><h3 class="h3">Host, moderator, speaker, DJ</h3><p>MC and hosting, panel moderation, talks, voice-over in English and isiZulu, and DJ sets.</p></div>
         </a>
         <a class="pillar rv" style="--i:1" href="#partner">
-          <div class="media px on-table"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=f2a0cebc3b" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators." loading="lazy" decoding="async" style="object-position:22% 20%"></picture></div>
+          <div class="media px on-table"><picture><img src="img/paul-mnisi-partnership-workshop.webp?v=f2a0cebc3b" data-k="paul-mnisi-partnership-workshop" width="2688" height="1520" alt="Paul Mnisi in an olive flat cap and a white henley, going through printed photographs and fabric swatches with three collaborators." loading="lazy" style="object-position:22% 20%"></picture></div>
           <div class="pillar-copy"><p class="eyebrow">Partner with Paul</p><h3 class="h3">Stories made with brands and institutions</h3><p>Series sponsorship, branded storytelling and live recordings, always clearly disclosed.</p></div>
         </a>
       </div>
@@ -2082,7 +2222,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">The stories behind the <em>culture.</em></h1>
       <p class="lead">Conversations, cultural history and new voices, in three series.</p>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp?v=a11cff5eb3" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 82%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/listening-still-life.webp?v=a11cff5eb3" data-k="listening-still-life" width="1000" height="1250" alt="Studio headphones, a portable field recorder and a vinyl record half out of its sleeve on a dark stone table." fetchpriority="high" loading="lazy" style="object-position:50% 82%"></picture></figure>
     </div>
   </header>
   <div class="f-cream"><div class="wrap band-tight">
@@ -2132,7 +2272,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 
   <section class="fullbleed cine" aria-label="The studio">
     <figure>
-      <div class="media px unveil"><picture><img src="img/analogue-studio.webp?v=eb39831d96" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" decoding="async" style="object-position:91% 50%"></picture></div>
+      <div class="media px unveil"><picture><img src="img/analogue-studio.webp?v=eb39831d96" data-k="analogue-studio" width="2000" height="848" alt="An analogue studio in low light: a mixing desk, a patched modular synthesiser, headphones and a turntable." loading="lazy" style="object-position:91% 50%"></picture></div>
       <figcaption class="wrap cap">The analogue room</figcaption>
     </figure>
   </section>
@@ -2180,7 +2320,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <div class="stack rv" style="--s:1.4rem; --i:1">
         <p class="lead">Paul’s digital-meets-live sets put the decks and live musicianship in the same room, a format he has taken to Oppikoppi and to Macufe in Bloemfontein. He has also played the Miss World Coronation Ball in Sandton.</p>
         <p class="muted">Abroad, he has played and presented on stages in ten countries, from the Red Bull Music Academy in São Paulo and Seattle to the Africa Festival in Würzburg and the Cannes Film Festival.</p>
-        <figure class="stack" style="--s:.6rem; max-width:560px"><div class="media px r-16x9"><picture><img src="img/paul-mnisi-live-set.webp?v=3845d8cd4f" data-k="paul-mnisi-live-set" width="2688" height="1520" alt="Paul Mnisi playing records at a garden party under a flowering jacaranda, in a grey bucket hat, sunglasses and a woven striped shirt." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Garden set</figcaption></figure>
+        <figure class="stack" style="--s:.6rem; max-width:560px"><div class="media px r-16x9"><picture><img src="img/paul-mnisi-live-set.webp?v=3845d8cd4f" data-k="paul-mnisi-live-set" width="2688" height="1520" alt="Paul Mnisi playing records at a garden party under a flowering jacaranda, in a grey bucket hat, sunglasses and a woven striped shirt." loading="lazy" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Garden set</figcaption></figure>
         <div class="row"><a class="btn btn-primary" href="#book-dj">Book a DJ set <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></div>
       </div>
     </div>
@@ -2197,7 +2337,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">Paul Mvulane Mnisi. <em class="line">Born in Katlehong. Raised on radio.</em></h1>
       <p class="lead">A broadcaster, MC, producer and DJ whose work has moved across radio, television, print, music and live events for three decades.</p>
     </div>
-    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-lead.webp?v=3927822f67" data-k="paul-mnisi-about-lead" width="1792" height="2240" alt="Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 4%"></picture></figure>
+    <figure class="media px r-4x5"><picture><img src="img/paul-mnisi-about-lead.webp?v=3927822f67" data-k="paul-mnisi-about-lead" width="1792" height="2240" alt="Portrait of Paul Mnisi in round blue glasses, a black beret and a dark embroidered velvet tunic, against a warm plaster wall." fetchpriority="high" loading="lazy" style="object-position:50% 4%"></picture></figure>
     </div>
   </header>
 
@@ -2227,7 +2367,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 
   <section class="fullbleed" aria-label="Radio and broadcasting">
     <figure>
-      <div class="media px"><picture><img src="img/paul-mnisi-studio-visit.webp?v=f12ea39b3a" data-k="paul-mnisi-studio-visit" width="2688" height="1520" alt="Paul Mnisi with his arms folded in front of a large analogue mixing desk, in a black bucket hat, amber glasses and a blue patterned jumper." loading="lazy" decoding="async" style="object-position:28% 0%"></picture></div>
+      <div class="media px"><picture><img src="img/paul-mnisi-studio-visit.webp?v=f12ea39b3a" data-k="paul-mnisi-studio-visit" width="2688" height="1520" alt="Paul Mnisi with his arms folded in front of a large analogue mixing desk, in a black bucket hat, amber glasses and a blue patterned jumper." loading="lazy" style="object-position:28% 0%"></picture></div>
       <figcaption class="wrap cap">Studio visit</figcaption>
     </figure>
   </section>
@@ -2239,7 +2379,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
         <h2 class="h2" id="career-title">Thirty years, <em>in order</em></h2>
         <p class="muted small">From Paul’s official profile.</p>
         <figure class="career-figure">
-          <div class="media r-16x9 unveil"><picture><img src="img/reel-to-reel-archive.webp?v=592b77236e" data-k="reel-to-reel-archive" width="1600" height="900" alt="An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk." loading="lazy" decoding="async" style="object-position:50% 50%"></picture></div>
+          <div class="media r-16x9 unveil"><picture><img src="img/reel-to-reel-archive.webp?v=592b77236e" data-k="reel-to-reel-archive" width="1600" height="900" alt="An old reel-to-reel tape recorder beside tins of tape, a handwritten notebook and worn headphones on a wooden desk." loading="lazy" style="object-position:50% 50%"></picture></div>
           <figcaption class="cap">Reels and notebooks</figcaption>
         </figure>
       </div>
@@ -2335,7 +2475,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">Live <em>conversations.</em></h1>
       <p class="lead">Talks, appearances, live recordings and DJ sets with Paul. Every confirmed event gets a permanent page.</p>
     </div>
-    <figure class="media px r-16x9"><picture><img src="img/paul-mnisi-on-stage.webp?v=b4fa67d8c2" data-k="paul-mnisi-on-stage" width="2688" height="1520" alt="Paul Mnisi on a festival stage in blue light, a microphone in one hand and the other arm outstretched, in a black tunic with red and gold embroidery." fetchpriority="high" loading="lazy" decoding="async" style="object-position:45% 20%"></picture></figure>
+    <figure class="media px r-16x9"><picture><img src="img/paul-mnisi-on-stage.webp?v=b4fa67d8c2" data-k="paul-mnisi-on-stage" width="2688" height="1520" alt="Paul Mnisi on a festival stage in blue light, a microphone in one hand and the other arm outstretched, in a black tunic with red and gold embroidery." fetchpriority="high" loading="lazy" style="object-position:45% 20%"></picture></figure>
     </div>
   </header>
   <section class="band-tight f-cream" aria-labelledby="upcoming-title">
@@ -2358,7 +2498,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <p class="muted small">Layout example only. This is not a real event.</p>
     </div>
     <div class="event-example" inert>
-      <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" decoding="async" style="object-position:67% 60%"></picture></div>
+      <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" style="object-position:67% 60%"></picture></div>
       <div class="body">
         <div class="row"><span class="tag tag-sample">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
         <h3 class="h2">Event title</h3>
@@ -2407,16 +2547,16 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     <div class="wrap">
     <div class="book">
       <aside class="book-aside" aria-label="Before you enquire">
-        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp?v=f3bc2b5cee" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi speaking into a handheld microphone at an evening event, in a black beret, a black suit jacket and an open-collared white shirt." loading="lazy" decoding="async" style="object-position:50% 20%"></picture></div>
+        <div class="media px r-4x5"><picture><img src="img/paul-mnisi-booking-portrait.webp?v=f3bc2b5cee" data-k="paul-mnisi-booking-portrait" width="1792" height="2240" alt="Paul Mnisi speaking into a handheld microphone at an evening event, in a black beret, a black suit jacket and an open-collared white shirt." loading="lazy" style="object-position:50% 20%"></picture></div>
         <p class="muted small">An enquiry is not a confirmed booking. The team checks availability and replies with a quote or next step. A calendar invitation follows only once both sides have agreed.</p>
       </aside>
       <div class="book-main">
-        <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <span class="anchor" id="book-dj"></span><span class="anchor" id="book-voice"></span>
+        <h2 class="h2" id="booking-form-title" style="margin-bottom:28px">Booking enquiry</h2>
         <div class="note nojs-only"><p>This form needs JavaScript. Turn it on in your browser’s settings, then reload the page.</p></div>
         <form class="form js-only" id="book-form" data-form="book" data-result="book-result" novalidate>
           <div class="error-summary" tabindex="-1" hidden><h3>Check these before sending</h3><ul></ul></div>
-          <fieldset id="bk-service" data-v="group" data-required="Choose what you'd like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
+          <fieldset id="bk-service" data-v="group" data-required="Choose what you&rsquo;d like to book Paul for." data-label="Service" aria-describedby="bk-service-err">
             <legend class="legend">What would you like to book Paul for?</legend>
             <p class="err" id="bk-service-err" hidden style="margin-bottom:.7rem"></p>
             <div class="options">
@@ -2437,7 +2577,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
             </div>
             <div class="field">
               <label for="bk-city">City or venue</label>
-              <input class="input" id="bk-city" name="city" type="text" autocomplete="off" required data-v data-label="City or venue" data-required="Enter the city or venue." aria-describedby="bk-city-err">
+              <input class="input" id="bk-city" name="city" type="text" autocomplete="section-event address-level2" required data-v data-label="City or venue" data-required="Enter the city or venue." aria-describedby="bk-city-err">
               <p class="err" id="bk-city-err" hidden></p>
             </div>
             <div class="field">
@@ -2458,13 +2598,14 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
             </div>
             <div class="field full">
               <label for="bk-brief">Paul’s role and your brief</label>
-              <textarea class="input" id="bk-brief" name="brief" required data-v data-label="Brief" data-required="Tell us what you'd like Paul to do." aria-describedby="bk-brief-hint bk-brief-err"></textarea>
+              <textarea class="input" id="bk-brief" name="brief" required data-v data-label="Brief" data-required="Tell us what you&rsquo;d like Paul to do." aria-describedby="bk-brief-hint bk-brief-err"></textarea>
               <p class="hint" id="bk-brief-hint">The role, the programme, timings, language and anything Paul should know.</p>
               <p class="err" id="bk-brief-err" hidden></p>
             </div>
             <div class="field full">
               <label for="bk-budget">Budget indication <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-budget" name="budget" type="text" data-label="Budget" placeholder="A range, or open to discuss">
+              <input class="input" id="bk-budget" name="budget" type="text" data-v data-label="Budget" placeholder="A range, or open to discuss" aria-describedby="bk-budget-err">
+              <p class="err" id="bk-budget-err" hidden></p>
             </div>
             <div class="field">
               <label for="bk-name">Your name</label>
@@ -2473,7 +2614,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
             </div>
             <div class="field">
               <label for="bk-org">Organisation <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-org" name="organisation" type="text" autocomplete="organization" data-label="Organisation">
+              <input class="input" id="bk-org" name="organisation" type="text" autocomplete="organization" data-v data-label="Organisation" aria-describedby="bk-org-err">
+              <p class="err" id="bk-org-err" hidden></p>
             </div>
             <div class="field">
               <label for="bk-email">Email address</label>
@@ -2482,11 +2624,13 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
             </div>
             <div class="field">
               <label for="bk-phone">Phone <span class="opt">(optional)</span></label>
-              <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-label="Phone">
+              <input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-v data-label="Phone" aria-describedby="bk-phone-err">
+              <p class="err" id="bk-phone-err" hidden></p>
             </div>
             <div class="field full">
               <label for="bk-notes">Accessibility or logistics notes <span class="opt">(optional)</span></label>
-              <textarea class="input" id="bk-notes" name="notes" data-label="Notes" style="min-height:96px"></textarea>
+              <textarea class="input" id="bk-notes" name="notes" data-v data-label="Notes" style="min-height:96px" aria-describedby="bk-notes-err"></textarea>
+              <p class="err" id="bk-notes-err" hidden></p>
             </div>
           </div>
           <div class="field">
@@ -2518,7 +2662,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     </div>
     </div>
   </header>
-  <div class="fullbleed"><div class="media px"><picture><img src="img/paul-mnisi-partner-table.webp?v=057da26c76" data-k="paul-mnisi-partner-table" width="2688" height="1520" alt="Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas." fetchpriority="high" loading="lazy" decoding="async" style="object-position:85% 12%"></picture></div></div>
+  <div class="fullbleed"><div class="media px"><picture><img src="img/paul-mnisi-partner-table.webp?v=057da26c76" data-k="paul-mnisi-partner-table" width="2688" height="1520" alt="Paul Mnisi in a crocheted skullcap, a pale grey hoodie and maroon printed trousers, talking two collaborators through a wall of ideas." fetchpriority="high" loading="lazy" style="object-position:85% 12%"></picture></div></div>
   <section class="band f-ochre" aria-labelledby="formats-title">
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow">Formats</p><h2 class="h2" id="formats-title">Ways to work together</h2></div><p class="muted small">Formats are proposals. Scope is agreed with each partner.</p></div>
@@ -2616,13 +2760,13 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     </div>
     <ul class="g-grid" id="gallery-grid" style="margin-top:28px"></ul>
     <ul class="g-grid g-static nojs-only" style="margin-top:28px">
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/culture-files-on-the-sofa.webp?v=16cd181e16" data-k="culture-files-on-the-sofa" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, laughing with an older woman in an indigo headwrap on a teal sofa, a piano behind them." loading="lazy" decoding="async" style="object-position:40% 30%"></picture><figcaption class="g-cap">Between takes</figcaption></figure></li>
-      <li class="g-item portrait"><figure class="g-fig"><picture><img src="img/culture-files-listening-closeup.webp?v=64a19220c2" data-k="culture-files-listening-closeup" width="1792" height="2240" alt="Paul Mnisi listening closely, his cheek resting on his hand, in a cream bucket hat and a grey sweatshirt." loading="lazy" decoding="async" style="object-position:50% 25%"></picture><figcaption class="g-cap">Listening</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/culture-files-on-the-sofa.webp?v=16cd181e16" data-k="culture-files-on-the-sofa" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, laughing with an older woman in an indigo headwrap on a teal sofa, a piano behind them." loading="lazy" style="object-position:40% 30%"></picture><figcaption class="g-cap">Between takes</figcaption></figure></li>
+      <li class="g-item portrait"><figure class="g-fig"><picture><img src="img/culture-files-listening-closeup.webp?v=64a19220c2" data-k="culture-files-listening-closeup" width="1792" height="2240" alt="Paul Mnisi listening closely, his cheek resting on his hand, in a cream bucket hat and a grey sweatshirt." loading="lazy" style="object-position:50% 25%"></picture><figcaption class="g-cap">Listening</figcaption></figure></li>
       <li class="g-item g-brand portrait" aria-hidden="true"><svg class="pm-mark" viewBox="0 0 927 738" aria-hidden="true" focusable="false"><use href="#ci-mono"/></svg></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/origins-record-shop.webp?v=8f9431af84" data-k="origins-record-shop" width="2688" height="1520" alt="Paul Mnisi in a green beret and a plain white T-shirt, a leather satchel across his chest, going through a crate of records in a record shop." loading="lazy" decoding="async" style="object-position:60% 20%"></picture><figcaption class="g-cap">In the crates</figcaption></figure></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/next-voice-first-release.webp?v=d1eea3633e" data-k="next-voice-first-release" width="2688" height="1520" alt="Paul Mnisi in a red beanie and a white henley, leaning in beside a young producer at a keyboard in a small studio." loading="lazy" decoding="async" style="object-position:70% 25%"></picture><figcaption class="g-cap">First release</figcaption></figure></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-radio-heritage.webp?v=a34b6602fe" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi in a newsboy cap, headphones and a woven striped shirt, speaking into a broadcast microphone above a lit mixing console." loading="lazy" decoding="async" style="object-position:40% 30%"></picture><figcaption class="g-cap">At the radio desk</figcaption></figure></li>
-      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-behind-the-scenes.webp?v=7a79f54987" data-k="paul-mnisi-behind-the-scenes" width="2688" height="1520" alt="Paul Mnisi talking with a director on a film set, in a crocheted skullcap, a black quilted jacket and black-and-white printed trousers." loading="lazy" decoding="async" style="object-position:35% 15%"></picture><figcaption class="g-cap">On set</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/origins-record-shop.webp?v=8f9431af84" data-k="origins-record-shop" width="2688" height="1520" alt="Paul Mnisi in a green beret and a plain white T-shirt, a leather satchel across his chest, going through a crate of records in a record shop." loading="lazy" style="object-position:60% 20%"></picture><figcaption class="g-cap">In the crates</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/next-voice-first-release.webp?v=d1eea3633e" data-k="next-voice-first-release" width="2688" height="1520" alt="Paul Mnisi in a red beanie and a white henley, leaning in beside a young producer at a keyboard in a small studio." loading="lazy" style="object-position:70% 25%"></picture><figcaption class="g-cap">First release</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-radio-heritage.webp?v=a34b6602fe" data-k="paul-mnisi-radio-heritage" width="2688" height="1520" alt="Paul Mnisi in a newsboy cap, headphones and a woven striped shirt, speaking into a broadcast microphone above a lit mixing console." loading="lazy" style="object-position:40% 30%"></picture><figcaption class="g-cap">At the radio desk</figcaption></figure></li>
+      <li class="g-item wide"><figure class="g-fig"><picture><img src="img/paul-mnisi-behind-the-scenes.webp?v=7a79f54987" data-k="paul-mnisi-behind-the-scenes" width="2688" height="1520" alt="Paul Mnisi talking with a director on a film set, in a crocheted skullcap, a black quilted jacket and black-and-white printed trousers." loading="lazy" style="object-position:35% 15%"></picture><figcaption class="g-cap">On set</figcaption></figure></li>
     </ul>
     <p class="muted small nojs-only" style="margin-top:20px">Every other picture appears on the other pages.</p>
     <template id="g-brand-tpl"><svg class="pm-mark" viewBox="0 0 927 738" aria-hidden="true" focusable="false"><use href="#ci-mono"/></svg></template>
@@ -2640,7 +2784,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <h1 class="h1 page-title" tabindex="-1">Words and pictures <em class="line">for the press.</em></h1>
       <p class="lead">Biographies, facts and portraits for articles, programmes and event materials.</p>
     </div>
-    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-green-door.webp?v=879b5993ba" data-k="paul-mnisi-green-door" width="1792" height="2240" alt="Paul Mnisi smiling in front of a weathered green door, a hand on the brim of his flat cap, in a navy blazer and a white T-shirt." fetchpriority="high" loading="lazy" decoding="async" style="object-position:50% 7%"></picture></figure>
+    <figure class="media px r-4x5 phone-wide unveil"><picture><img src="img/paul-mnisi-green-door.webp?v=879b5993ba" data-k="paul-mnisi-green-door" width="1792" height="2240" alt="Paul Mnisi smiling in front of a weathered green door, a hand on the brim of his flat cap, in a navy blazer and a white T-shirt." fetchpriority="high" loading="lazy" style="object-position:50% 7%"></picture></figure>
     </div>
   </header>
   <section class="band f-green" aria-labelledby="bios-title">
@@ -2648,11 +2792,11 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <div class="stack"><p class="eyebrow">Biographies</p><h2 class="h2" id="bios-title"><span class="nobr">Copy-ready</span> bios</h2></div>
       <div class="stack" style="--s:1.5rem">
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Short bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-short"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span><span class="sr-only"> short bio</span></button></div>
           <p id="bio-short" class="muted">Paul Mnisi is a South African broadcaster, MC, composer and DJ. Born in Katlehong, he has been on air since 1995, was part of YFM’s founding on-air team, and today presents The Drive Connection on Radio 2000. His 2022 podcast, House of Sankofa, is on YouTube.</p>
         </div>
         <div class="panel stack" style="--s:1rem">
-          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-long"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button></div>
+          <div class="row" style="justify-content:space-between"><h3 class="h3">Long bio</h3><button class="btn btn-quiet btn-sm js-only" type="button" data-copy="bio-long"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span><span class="sr-only"> long bio</span></button></div>
           <p id="bio-long" class="muted">Paul Mvulane Mnisi is a South African broadcaster whose work spans radio, music production, MC work, television, print and DJing. Born in Katlehong, he began presenting at 17 on Ecovision in 1995, reported and read news for Voice of Soweto, and in 1997 joined YFM’s founding on-air team, where he created Rap Activity Jam and the Word of Mouth poetry feature. He presented on Channel O and hosted Jam Alley on SABC1, then edited Ymag, which won best youth magazine at the Sappi Pica Awards two years running. He received the Arts and Culture Trust Award in 2003. A composer, he has released two albums of his Azanian Pulse concept with musicians including Zim Ngqawana, Moses Khumalo, Madosini and Pops Mohamed, and has performed and presented in ten countries. His radio work since includes Powerburo on Power FM, the award-winning Home Run on Vision View Sports Radio and, on Radio 2000 since 2022, Classic Society, Space and Time, Indaba Yengoma and The Drive Connection. His podcast House of Sankofa, a 2022 season of conversations on music, spirituality and culture, is on YouTube.</p>
         </div>
       </div>
@@ -2678,9 +2822,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     <div class="wrap">
       <div class="sec-head"><div class="stack"><p class="eyebrow">Pictures</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">Made with AI from photographs of Paul, and approved for this website.</p></div>
       <div class="cards">
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=9f82abccf3" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background." loading="lazy" decoding="async" style="object-position:82% 50%"></picture></div><figcaption class="small muted">The Culture Connector</figcaption></figure>
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp?v=0a74a0247d" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black bowler hat and a black shirt with knotted buttons, against a grey backdrop." loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Press portrait</figcaption></figure>
-        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-on-the-decks.webp?v=0b08ae9ece" data-k="paul-mnisi-on-the-decks" width="1792" height="2240" alt="Paul Mnisi at a DJ mixer in a red beanie, headphones and a scarf in blocks of red, blue, green and gold." loading="lazy" decoding="async" style="object-position:50% 20%"></picture></div><figcaption class="small muted">On the decks</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=9f82abccf3" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background." loading="lazy" style="object-position:82% 50%"></picture></div><figcaption class="small muted">The Culture Connector</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp?v=0a74a0247d" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black bowler hat and a black shirt with knotted buttons, against a grey backdrop." loading="lazy" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Press portrait</figcaption></figure>
+        <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-on-the-decks.webp?v=0b08ae9ece" data-k="paul-mnisi-on-the-decks" width="1792" height="2240" alt="Paul Mnisi at a DJ mixer in a red beanie, headphones and a scarf in blocks of red, blue, green and gold." loading="lazy" style="object-position:50% 20%"></picture></div><figcaption class="small muted">On the decks</figcaption></figure>
       </div>
     </div>
   </section>
@@ -2689,7 +2833,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 <!-- ============================== CONTACT ============================== -->
 <div class="page" id="contact" data-route="contact" hidden>
   <section class="hero hero-sm" aria-labelledby="contact-title">
-    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp?v=838ed4dd1f" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" decoding="async" style="object-position:74% 0%"></picture></div>
+    <div class="hero-media"><picture><img src="img/paul-mnisi-contact-background.webp?v=838ed4dd1f" data-k="paul-mnisi-contact-background" width="2688" height="1520" alt="" fetchpriority="high" loading="lazy" style="object-position:74% 0%"></picture></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <div class="stack">
@@ -2814,7 +2958,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
 
 <footer class="site-footer">
   <div class="foot-sky">
-    <div class="scene-media"><img src="img/dusk.webp?v=4bebd11bbc" width="2400" height="1029" alt="" loading="lazy" decoding="async"></div>
+    <div class="scene-media"><img src="img/dusk.webp?v=4bebd11bbc" width="2400" height="1029" alt="" loading="lazy"></div>
     <div class="wrap">
     <p class="signoff">The culture that shaped us. <em>The people making what comes next.</em></p>
     <div class="foot-actions">
@@ -2853,8 +2997,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   <div class="menu-panel" id="menu-panel">
     <div class="wrap menu-head">
       <a class="wordmark" href="#home" aria-label="Paul Mnisi, The Culture Connector: home"><svg class="pm-patch" viewBox="0 0 1484 629" aria-hidden="true" focusable="false"><use href="#ci-badge-s"/></svg></a>
-      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></button>
-      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu">Close <span class="plus" aria-hidden="true"></span></a>
+      <button class="menu-btn js-only" type="button" data-close aria-label="Close menu"><span class="word">Close</span> <span class="plus" aria-hidden="true"></span></button>
+      <a class="menu-btn nojs-only" href="#closed" aria-label="Close menu"><span class="word">Close</span> <span class="plus" aria-hidden="true"></span></a>
     </div>
     <div class="wrap menu-body">
       <nav class="menu-list" aria-label="All pages">
@@ -3115,7 +3259,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     // A photograph fetched from its own address (the hosted page) waits until it is near the screen;
     // one carried inside the file is already here, and is left as it was.
     const lazy = /^data:/.test(SRC[name]) ? '' : ' loading="lazy"';
-    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}"${lazy} decoding="async"${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
+    // No decoding="async", here or in build.py: in a frame that drifts (.px), Chrome then left some photographs blank.
+    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}"${lazy}${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
   }
 
   function storyCard(s) {
@@ -3135,11 +3280,14 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     const pill = $('.pill', group);
     const px = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--x', v + 'px') });
     const pw = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--w', v + 'px') });
-    let placed = false;
-    return {
+    let placed = false, on = null, at = '';
+    const where = (el) => `${el.offsetLeft} ${el.offsetWidth}`;
+    const api = {
       moveTo(el, instant) {
         if (!el || !group.offsetParent) return;
         const x = el.offsetLeft, w = el.offsetWidth;
+        on = el;
+        at = where(el);
         if (instant || RM || !placed) { px.set(x); pw.set(w); placed = true; }
         else { px.to(x, { damping: 1, response: 0.35 }); pw.to(w, { damping: 1, response: 0.35 }); }
         const gr = group.getBoundingClientRect(), er = el.getBoundingClientRect();
@@ -3147,6 +3295,19 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       },
       reset() { placed = false; },
     };
+    // The labels change width when their font arrives, or when the visitor enlarges the text. The pill follows.
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => { if (on && group.offsetParent && where(on) !== at) api.moveTo(on, true); });
+      $$('.chip', group).forEach((c) => ro.observe(c));
+    }
+    // Tab brings a filter fully into its row. A press does not: the row would move from under the finger.
+    group.addEventListener('focusin', (e) => {
+      const el = e.target.closest('.chip');
+      if (!el || root.classList.contains('by-hand')) return;
+      const gr = group.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if (er.left < gr.left || er.right > gr.right) group.scrollTo({ left: er.left < gr.left ? el.offsetLeft - 16 : el.offsetLeft + el.offsetWidth + 16 - group.clientWidth, behavior: RM ? 'auto' : 'smooth' });
+    });
+    return api;
   }
 
   /* ---------------------------------------------------------------------------
@@ -3154,6 +3315,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   --------------------------------------------------------------------------- */
   $('#latest-grid').innerHTML = [STORIES[0], STORIES[1], STORIES[2]].map((s) => storyCard(s)).join('');
 
+  // These three ids are the filters' addresses too. With scripts the list is not shown, and the browser, looking for
+  // the place an address names, would take the keyboard there and then on to the foot of the page.
+  $$('.series-list [id]').forEach((li) => li.removeAttribute('id'));
   const storiesPill = makePill($('#stories-chips'));
   function renderStories(filter) {
     const list = filter === 'all' ? STORIES : STORIES.filter((s) => s.series === filter);
@@ -3279,7 +3443,12 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     for (let k = 0; k < 8; k++) {
       const day = (now.d + k) % 7;
       if (s.days.includes(day) && (k > 0 || now.min < s.start)) {
-        return { live: false, wait: k * 1440 + s.start - now.min, label: k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : DAYS[day] };
+        // Today and Tomorrow only where they are true on the visitor's own calendar too: 02:30 on Wednesday in
+        // Johannesburg is still Tuesday evening in Detroit. Anywhere else the day has its name.
+        const wait = k * 1440 + s.start - now.min;
+        const midnight = (t) => new Date(t.getFullYear(), t.getMonth(), t.getDate());
+        const own = Math.round((midnight(new Date(Date.now() + wait * 60000)) - midnight(new Date())) / 864e5) === k;
+        return { live: false, wait, label: own && k === 0 ? 'Today' : own && k === 1 ? 'Tomorrow' : DAYS[day] };
       }
     }
     return { live: false, wait: Infinity, label: '' };
@@ -3297,6 +3466,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       if (st.live) live = s;
       else if (!next || st.wait < next.st.wait) next = { s, st };
     });
+    root.classList.toggle('on-air', !!live); // head.html set this for the first moments
     $$('[data-onair-chip]').forEach((chip) => {
       chip.classList.toggle('is-live', !!live);
       $('[data-onair-text]', chip).textContent = live ? 'Live now on Radio 2000' : `On air next · ${next.st.label} ${hhmm(next.s.start)}`;
@@ -3349,14 +3519,15 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   function resolve() {
     let h = here().slice(1);
     try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
-    if (!h || h === 'home') return { page: 'home' };
+    if (!h || h === 'home' || h === 'main') return { page: 'home' }; // #main: the skip link, pressed before this script arrived
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     // The 'All stories' chip points at #stories-all, not #stories: #stories is the id of the page itself, so
     // the browser jumped to the top of the page for that one chip while the others left the visitor in place.
     if (h === 'stories' || h === 'stories-all') return { page: 'stories', filter: 'all' };
-    if (h.startsWith('stories-') && SERIES[h.slice(8)]) return { page: 'stories', filter: h.slice(8) };
-    if (STORY[h]) return { page: 'story', slug: h };
-    if (ALIAS[h]) return { ...ALIAS[h] };
-    if (pages[h] && h !== 'story' && h !== 'notfound') return { page: h };
+    if (h.startsWith('stories-') && has(SERIES, h.slice(8))) return { page: 'stories', filter: h.slice(8) };
+    if (has(STORY, h)) return { page: 'story', slug: h };
+    if (has(ALIAS, h)) return { ...ALIAS[h] };
+    if (has(pages, h) && h !== 'story' && h !== 'notfound') return { page: h };
     return { page: 'notfound' };
   }
   function setMeta(sel, attr, val) { const el = $(sel); if (el) el.setAttribute(attr, val); }
@@ -3403,13 +3574,19 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     // The logo reveal plays once: after the first visit to Home it stays drawn.
     if (current === pages.home && el !== pages.home) root.classList.add('settled');
     if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
-    // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it.
+    // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it. Until now
+    // the class 'deep' did that (head.html).
     if (!current) Object.values(pages).forEach((p) => { if (p !== el) p.hidden = true; });
+    root.classList.remove('deep');
     if (r.page === 'story') renderStory(STORY[r.slug]);
     el.hidden = false;
     if (r.page === 'stories') { if (current !== el) storiesPill.reset(); renderStories(r.filter); }
     if (r.page === 'gallery' && current !== el) { galleryPill.reset(); renderGallery(); }
-    if (r.preset) {
+    // A link to a form opens the form, not the answer to the one before (unless that came while the visitor was on
+    // another page, and is still to be read). What could not be sent is still in the form.
+    if (!back && !firstRender && FORM_PAGES.has(r.page)) $$('form[data-form]', el).forEach((f) => { if (f.hidden) { if (f.dataset.unread) f.dataset.unread = ''; else if (f.dataset.sent) clearForm(f); else reopen(f); } });
+    // On Back or Forward the visitor may have chosen something else since, and that choice stands.
+    if (r.preset && !(back && $('#book-form input[name="service"]:checked'))) {
       const radio = $(`#book-form input[name="service"][value="${r.preset}"]`);
       if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
     }
@@ -3429,6 +3606,8 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       requestAnimationFrame(() => target.scrollIntoView({ behavior: RM || changed ? 'auto' : 'smooth', block: 'start' }));
     } else if (changed && !firstRender) {
       window.scrollTo(0, 0);
+      // Once more on the next frame: a glide that was still running on the last page would carry on over this one.
+      requestAnimationFrame(() => { if (current === el) window.scrollTo(0, 0); });
     } else if (again) {
       window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
     }
@@ -3465,6 +3644,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     moved(back);
   });
   window.addEventListener('popstate', (e) => {
+    if (lbStep || (lbHeld && lb.open)) setTimeout(() => { history.scrollRestoration = 'auto'; }, 300);
+    if (lbStep) { lbStep = false; return; } // the lightbox taking back its own step
+    if (lbHeld && lb.open) { lbHeld = false; closeLightbox(0); return; } // Back with a photograph open closes it
     if (place === null) return;
     place = (e.state && e.state.pm) || first;
     moved(true);
@@ -3499,7 +3681,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   const heroImg = $('#hero-img');
   const dock = $('#dock');
   const wide = matchMedia('(min-width: 720px)');
-  const upright = matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)'); // the photograph stands above the words here: less drift, so the T-shirt stays off them
+  const upright = matchMedia('(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)'); // the photograph stands above the words here: less drift, so the T-shirt stays off them
   const FORM_PAGES = new Set(['book', 'partner', 'contact']);
   let scrollQueued = false;
   let heroRevealing = false;
@@ -3516,15 +3698,19 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
         if (img && !(img === heroImg && heroRevealing)) img.style.transform = `translate3d(0, ${(y * (upright.matches ? 0.1 : 0.22)).toFixed(1)}px, 0)`;
         const copy = $('.hero-copy', hero);
         if (copy && wide.matches) {
-          const h = hero.offsetHeight;
+          // The words fade as the last of them nears the bar, not before: on a phone held sideways they begin low
+          // in a cover taller than the screen.
+          const left = copy.lastElementChild.getBoundingClientRect().bottom - topbar.offsetHeight;
           copy.style.transform = `translate3d(0, ${(-y * 0.1).toFixed(1)}px, 0)`;
-          copy.style.opacity = clamp(1 - (y - h * 0.3) / (h * 0.45), 0, 1).toFixed(3);
+          copy.style.opacity = clamp(left / (innerHeight * 0.3), 0, 1).toFixed(3);
         } else if (copy) { copy.style.transform = ''; copy.style.opacity = ''; }
       }
       if (dock && current) {
         const route = current.dataset.route;
         const limit = route === 'home' && hero ? hero.offsetHeight * 0.7 : 320;
-        const show = !FORM_PAGES.has(route) && y > limit;
+        // Nor over the sign-up form, whose button it would cover.
+        const signUp = route === 'home' && $('#list-form').getClientRects()[0];
+        const show = !FORM_PAGES.has(route) && y > limit && !(signUp && signUp.top < innerHeight && signUp.bottom > 0);
         dock.classList.toggle('is-shown', show);
         dock.inert = !show;
       }
@@ -3553,7 +3739,11 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
         if (l.io) l.io.disconnect();
         l.on.clear();
         const y = Math.round(clamp(middle(l), 1, innerHeight - 2));
-        l.io = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? l.on.add(e.target) : l.on.delete(e.target))); set(l); }, { rootMargin: `${-y}px 0px ${-(innerHeight - y - 1)}px 0px` });
+        // Measured against this page. With no root named, a browser measures against the window of the app that
+        // shows the page in a frame, and the line is lost.
+        const seen = (list) => { list.forEach((e) => (e.isIntersecting ? l.on.add(e.target) : l.on.delete(e.target))); set(l); };
+        const line = { rootMargin: `${-y}px 0px ${-(innerHeight - y - 1)}px 0px` };
+        try { l.io = new IntersectionObserver(seen, { root: document, ...line }); } catch (_) { l.io = new IntersectionObserver(seen, line); }
         $$(FIELDS, $('#main')).concat($$('.site-footer, .foot-sky')).forEach((el) => l.io.observe(el));
       });
     }
@@ -3653,11 +3843,34 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       menuScrim.style.opacity = clamp(1 + v / panelH, 0, 1).toFixed(3);
     },
   });
+  // The page stays where it is while the menu or a photograph is open over it, whatever the wheel or the keys do.
+  function holdPage() { root.classList.toggle('held', menuDlg.open || $('#lightbox').open); }
+  menuDlg.addEventListener('close', holdPage);
+  // Turning the phone lays the page out again behind an open menu, and the visitor would close it somewhere else, often
+  // in the footer. So what was in the middle of the window is kept there.
+  let spot = null, spotW = 0;
+  function markSpot() {
+    spotW = innerWidth;
+    spot = null;
+    if (scrollY < 40) return; // at the top, the top is the place
+    for (const [x, y] of [[.5, .5], [.5, .4], [.5, .6], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) {
+      const el = document.elementsFromPoint(innerWidth * x, innerHeight * y).find((n) => n.closest('main, .site-footer'));
+      if (el && el.offsetHeight && el.offsetHeight < innerHeight * .6) { spot = el; return; }
+    }
+  }
+  function keepInView(el) {
+    if (innerWidth === spotW) return; // only the height changed: a phone's toolbar or keyboard
+    spotW = innerWidth;
+    if (el && el.isConnected) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  window.addEventListener('resize', () => { if (menuDlg.open) keepInView(spot); });
   function openMenu() {
     if (menuDlg.open) return;
     // A browser with no <dialog> (iOS before 15.4) goes to the page list in the footer instead.
     if (!menuDlg.showModal) { $('.foot-grid').scrollIntoView({ block: 'start' }); return; }
+    markSpot();
     menuDlg.showModal();
+    holdPage();
     menuBtn.setAttribute('aria-expanded', 'true');
     panelH = panel.offsetHeight + panel.offsetTop + 24; // the sheet floats below the safe area; clear it and its shadow
     menuBody.scrollTop = 0;
@@ -3689,6 +3902,10 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     panelY.to(-panelH, { velocity: Math.min(0, v), damping: 1, response: 0.32, onRest: done });
   }
   menuBtn.addEventListener('click', openMenu);
+  // Safari draws the keyboard's focus ring round whatever a script gives the focus to, even after a tap. While the
+  // visitor is using a finger or a mouse, the menu and the photographs go without it (.by-hand in styles.css).
+  document.addEventListener('pointerdown', () => root.classList.add('by-hand'), true);
+  document.addEventListener('keydown', () => root.classList.remove('by-hand'), true);
   menuDlg.addEventListener('cancel', (e) => { e.preventDefault(); closeMenu(0); });
   menuDlg.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeMenu(0); });
 
@@ -3757,6 +3974,12 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   const GAP = 32;
   const REST = { dx: 0, dy: 0, s: 1, ix: 0, iy: 0, px: 0.5, py: 0.5, r: 0, o: 1 };
   let items = [], idx = 0, slides = [], step = 0, closing = false;
+  // An open photograph is a step of its own for the Back button (lbHeld). Closed any other way, it takes that
+  // step back itself (lbStep), so Back never has to be pressed twice.
+  let lbHeld = false, lbStep = false;
+  // Not in a frame an app has written this page into (it carries that app's own address): there Chrome answers a step
+  // back by loading the app's page in place of the site.
+  const written = (() => { try { return !boot.inside && window !== window.parent && window.parent.location.href.split('#')[0] === location.href.split('#')[0]; } catch (_) { return false; } })();
 
   const lbX = new Spring(0, { precision: 0.5, onUpdate: (v) => { lbTrack.style.transform = `translate3d(${v.toFixed(2)}px, 0, 0)`; } });
   const lbY = new Spring(0, {
@@ -3806,7 +4029,10 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   }
   function layoutLightbox() {
     const vw = lb.clientWidth, vh = lb.clientHeight;
-    const top = 76, bottom = 108, side = vw < 700 ? 0 : 88;
+    // A phone held sideways has no height to spare: the counter and Close stand beside the photograph there, and
+    // the caption takes one line (styles.css).
+    const low = vh < 520 && vw > vh;
+    const top = low ? 12 : 76, bottom = low ? 56 : Math.max(vw < 700 ? 142 : 108, $('.lb-caption', lb).offsetHeight + 8), side = low ? 104 : vw < 700 ? 0 : 88;
     step = vw + GAP;
     slides.forEach((sl, i) => {
       sl.style.transform = `translate3d(${i * step}px, 0, 0)`;
@@ -3853,9 +4079,22 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     items = list;
     idx = i;
     closing = false;
-    lbTrack.innerHTML = items.map((it) => `<div class="lb-slide"><img alt="${esc(IMG[it.img].alt)}" width="${IMG[it.img].w}" height="${IMG[it.img].h}" decoding="async" draggable="false"></div>`).join('');
+    g = null;
+    lbTrack.innerHTML = items.map((it) => `<div class="lb-slide"><img alt="${esc(IMG[it.img].alt)}" width="${IMG[it.img].w}" height="${IMG[it.img].h}" draggable="false"></div>`).join('');
     slides = Array.from(lbTrack.children);
+    spotW = innerWidth;
     lb.showModal();
+    holdPage();
+    // Taking the step back must not move the page: the phone may have been turned since, and the old place is then
+    // somewhere else on the page.
+    if (!written) {
+      try {
+        history.scrollRestoration = 'manual';
+        history.pushState({ pm: here(), lb: 1 }, '');
+        lbHeld = true;
+      } catch (_) { /* no Back button here */ }
+      history.scrollRestoration = 'auto';
+    }
     layoutLightbox();
     loadNear(idx);
     updateCaption();
@@ -3879,6 +4118,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   function closeLightbox(vy = 0) {
     if (closing || !lb.open) return;
     closing = true;
+    if (lbHeld) { lbHeld = false; lbStep = true; history.back(); }
     lbX.set(-idx * step);
     setChrome(false);
     const img = curImg();
@@ -3907,6 +4147,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   // lightbox goes at once, so the page behind it and the picture in front of it never disagree.
   function dropLightbox() {
     if (!lb.open) return;
+    lbHeld = false;
     lbP.stop(); lbX.stop(); lbY.stop();
     closing = false;
     lb.close(); // its close listener puts the thumbnail back
@@ -3941,10 +4182,18 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); }
   });
   lb.addEventListener('close', () => {
-    if (closing) return;
+    holdPage();
     setThumbHidden(idx, false);
+    if (!closing) return;
+    // Escape twice: the browser closed the viewer itself while the photograph was still on its way back, and found
+    // nothing to give the focus to.
+    lbP.stop();
+    closing = false;
+    lbScrim.style.opacity = 0;
+    if (items[idx].thumb) items[idx].thumb.focus({ preventScroll: true });
   });
   window.addEventListener('resize', () => {
+    if (lb.open) keepInView(items[idx].thumb);
     if (lb.open && !closing) { layoutLightbox(); const img = curImg(); if (img) applyGeo(img, REST); lbY.set(0); }
     // Only the pill moves. Rebuilding the cards here replaced them every time a phone's toolbar
     // collapsed or the phone was turned, dropping the keyboard focus and each picture's drift.
@@ -3953,8 +4202,24 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   });
 
   const lbTrk = new Tracker();
+  const fingers = new Set();
+  const lift = (e) => fingers.delete(e.pointerId);
+  window.addEventListener('pointerup', lift, true);
+  window.addEventListener('pointercancel', lift, true);
   let g = null;
   lbStage.addEventListener('pointerdown', (e) => {
+    if (e.isPrimary) fingers.clear();
+    fingers.add(e.pointerId);
+    if (fingers.size > 1) {
+      // A second finger: neither a swipe nor a flick. The photograph goes back to its place and waits for both to lift.
+      if (g && !closing) {
+        g = null;
+        setChrome(true);
+        goTo(idx);
+        if (lbY.value) lbY.to(0, { damping: 1, response: 0.35 });
+      }
+      return;
+    }
     if (e.button !== 0 || closing || lbP.active) return;
     const caught = lbX.active || lbY.active;
     g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, sx: lbX.stop(), sy: lbY.stop(), axis: null, caught };
@@ -4001,6 +4266,11 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     } else if (caught) {
       goTo(Math.round(-lbX.value / step));
       if (lbY.value) lbY.to(0, { damping: 1, response: 0.35 });
+    } else if (e.type === 'pointerup' && e.pointerType === 'mouse') {
+      // A mouse has no use for a bare photograph, and nothing would tell it how to get the buttons back. A click
+      // beside the photograph closes it.
+      const r = curImg().getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLightbox(0);
     } else if (e.type === 'pointerup') {
       lb.classList.toggle('ui-hidden');
     }
@@ -4021,14 +4291,19 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   const ONLINE = FORM_URL !== '' && /^https?:$/.test(location.protocol);
   const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
 
-  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all.
+  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all. `source` is true where
+  // the host sent contact.php back as text instead of running it.
   function post(form) {
     const data = new FormData(form);
     data.set('form', form.dataset.form);
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl && setTimeout(() => ctrl.abort(), SEND_WAIT);
     return fetch(FORM_URL, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-      .then((res) => res.json().then((body) => ({ status: res.status, body }), () => ({ status: res.status, body: null })))
+      .then((res) => res.text().then((text) => {
+        let body = null;
+        try { body = JSON.parse(text); } catch (_) { /* cut short, or not from contact.php */ }
+        return { status: res.status, body, source: /^\s*<\?php/.test(text) };
+      }, () => ({ status: res.status, body: null })))
       .catch(() => ({ status: 0, body: null }))
       .finally(() => clearTimeout(timer));
   }
@@ -4041,7 +4316,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     if (c.dataset.v === 'group') return $$('input', c).some((i) => i.checked) ? '' : c.dataset.required;
     if (c.type === 'checkbox') return c.checked ? '' : c.dataset.required;
     const v = c.value.trim();
-    if (!v) return c.dataset.required || (c.type === 'email' ? 'Enter your email address.' : 'This field is required.');
+    if (!v) return !c.required ? '' : c.dataset.required || (c.type === 'email' ? 'Enter your email address.' : 'This field is required.');
+    const max = c.type === 'tel' ? 120 : c.type === 'email' ? 254 : c.tagName === 'TEXTAREA' ? 5000 : 200; // as in contact.php
+    if ([...v].length > max) return `Shorten this to ${max} characters or fewer.`;
     if (c.type === 'email' && !EMAIL.test(v)) return 'Enter an email address in the format name@example.com.';
     if (c.type === 'date' && c.min && v < c.min) return 'Choose a date from today onwards.';
     return '';
@@ -4076,7 +4353,10 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       summaryHead.textContent = heading;
       $('ul', summary).innerHTML = problems.map(([c, m]) => (c ? `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>` : `<li>${esc(m)}</li>`)).join('');
       summary.hidden = false;
-      summary.focus();
+      // The whole list in view, clear of the bar. Left to itself, Firefox can leave its first lines behind the bar.
+      summary.focus({ preventScroll: true });
+      const r = summary.getBoundingClientRect();
+      if (r.top < $('.topbar-inner').getBoundingClientRect().bottom + 12 || r.bottom > innerHeight - 12) summary.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
     function busy(on) {
       sending = on;
@@ -4107,7 +4387,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
     // Start again hands back a fresh form: no errors until the next attempt to send.
     form.addEventListener('reset', () => { attempted = false; summary.hidden = true; summaryHead.textContent = checkThese; });
 
-    form.addEventListener('submit', (e) => {
+    const send = (e) => {
       e.preventDefault();
       if (sending) return;
       attempted = true;
@@ -4116,24 +4396,42 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       controls.forEach((c) => showError(c, messageFor(c)));
       if (errs.length) { listProblems(errs); return; }
       summary.hidden = true;
-      if (hp && hp.value) return; // Likely a bot: accept quietly, do nothing.
+      // The hidden box, filled in: a bot, or a password manager that puts something in every box. A person is told, and
+      // the next press sends. Bots that post straight to contact.php are caught there.
+      if (hp && hp.value) {
+        hp.value = '';
+        listProblems([[null, 'Your browser or password manager filled in a hidden box that keeps spam out, so nothing was sent. The box is empty again: press the button once more.']], 'This hasn’t been sent');
+        return;
+      }
       if (!ONLINE) { showResult(form, result, false); return; }
       busy(true);
-      post(form).then(({ status, body }) => {
+      const offline = navigator.onLine === false;
+      post(form).then(({ status, body, source }) => {
         busy(false);
         if (status === 200 && body && body.ok) { showResult(form, result, true); return; }
         // A field the server would not take (the page checks the same things, so this is rare).
         if (status === 422 && body && body.field) {
           const c = controls.find((x) => x.name === body.field || (x.dataset.v === 'group' && $(`input[name="${body.field}"]`, x)));
-          if (c) { showError(c, body.message); listProblems([[c, body.message]]); return; }
+          if (c) showError(c, body.message);
+          listProblems([[c || null, body.message || 'One of the answers can’t be sent as it is. Check them and try again.']]);
+          return;
         }
         // No form handler here: a host without PHP, or the settings file not in place yet. Nothing was sent.
-        if ((status === 503 && body && body.error === 'not_configured') || (!body && [200, 404, 405, 501].includes(status))) { showResult(form, result, false); return; }
+        if ((status === 503 && body && body.error === 'not_configured') || (!body && (source || [404, 405, 501].includes(status)))) { showResult(form, result, false); return; }
         const notSent = 'This hasn’t been sent';
-        if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
-        else listProblems([[null, status ? 'Something went wrong on our side, so nothing was sent. Please try again in a minute.' : 'The connection dropped or took too long, so nothing was sent. Check that you are online and try again.']], notSent);
+        if (status === 429 && body && body.error === 'day_limit') listProblems([[null, 'The website has reached its limit of messages for today, so nothing was sent. Please try again tomorrow.']], notSent);
+        else if (status === 413) listProblems([[null, 'This is too long to send, so nothing was sent. Shorten your message and try again.']], notSent);
+        else if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
+        else if (offline && !status) listProblems([[null, 'You’re offline, so nothing was sent. Check your connection and try again.']], notSent);
+        // No answer, or one cut short: the form may have reached the team before the connection went.
+        else if (!status || [200, 504, 524].includes(status)) listProblems([[null, 'The connection dropped or took too long, so we can’t tell whether this reached the team. Check that you’re online and send it again. It’s fine if they get it twice.']], 'This may not have been sent');
+        else listProblems([[null, 'Something went wrong on our side, so nothing was sent. Please try again in a minute.']], notSent);
       });
-    });
+    };
+    form.addEventListener('submit', send);
+    // Some apps show the page in a frame that may not send forms. There a press on the button never becomes a
+    // 'submit', so the press itself does the work. It cancels the browser's own submit: nothing runs twice.
+    submit.addEventListener('click', send);
   });
 
   // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
@@ -4160,6 +4458,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   };
   function showResult(form, result, sent) {
     const away = !sent && SITE !== '';
+    form.dataset.sent = sent ? 'yes' : '';
     const [title, body] = away ? AWAY_COPY[form.dataset.form] : (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
@@ -4176,18 +4475,26 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
       <div class="row">${away ? `<a class="btn btn-primary btn-sm" href="${SITE}/#${form.dataset.form === 'list' ? 'culture-list' : form.dataset.form}" target="_blank" rel="noopener">Open the form ${ICON.ne}</a>` : ''}<button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
     form.hidden = true;
     result.hidden = false;
+    form.dataset.unread = result.getClientRects().length ? '' : 'yes';
     result.focus({ preventScroll: true });
-    result.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
+    // A panel taller than the screen is shown from its top, where the message is, not from its foot.
+    result.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: result.offsetHeight > innerHeight - 220 ? 'start' : 'nearest' });
     if (!RM) result.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
     $('[data-reset]', result).addEventListener('click', () => {
-      form.reset();
-      $$('[aria-invalid]', form).forEach((c) => c.removeAttribute('aria-invalid'));
-      $$('.err', form).forEach((er) => { er.hidden = true; });
-      result.hidden = true;
-      form.hidden = false;
+      clearForm(form);
       const first = $('input:not(.hp), select, textarea', form);
       if (first) first.focus();
     });
+  }
+  function clearForm(form) {
+    form.reset();
+    $$('[aria-invalid]', form).forEach((c) => c.removeAttribute('aria-invalid'));
+    $$('.err', form).forEach((er) => { er.hidden = true; });
+    reopen(form);
+  }
+  function reopen(form) {
+    document.getElementById(form.dataset.result).hidden = true;
+    form.hidden = false;
   }
 
   /* Buttons and glass catch the light where the pointer is, or where a finger lands. Only two
@@ -4360,6 +4667,9 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   if (!late) revealHero();
   boot.ready = true;
   root.classList.add('ready');
+  // Reloaded with a photograph open: it is closed now, so its step for the Back button goes too.
+  const spare = () => { if (history.state && history.state.lb && !lb.open) { lbStep = true; history.back(); } };
+  if (document.readyState === 'complete') spare(); else window.addEventListener('load', () => setTimeout(spare, 0), { once: true });
   const waitNote = $('#wait-note');
   if (waitNote) waitNote.textContent = '';
   if (boot.ask === 'menu') openMenu();

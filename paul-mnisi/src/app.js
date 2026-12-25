@@ -218,7 +218,8 @@
     // A photograph fetched from its own address (the hosted page) waits until it is near the screen;
     // one carried inside the file is already here, and is left as it was.
     const lazy = /^data:/.test(SRC[name]) ? '' : ' loading="lazy"';
-    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}"${lazy} decoding="async"${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
+    // No decoding="async", here or in build.py: in a frame that drifts (.px), Chrome then left some photographs blank.
+    return `<picture><img src="${SRC[name]}" width="${m.w}" height="${m.h}" alt="${o.deco ? '' : esc(m.alt)}"${lazy}${o.pos ? ` style="object-position:${o.pos}"` : ''}></picture>`;
   }
 
   function storyCard(s) {
@@ -238,11 +239,14 @@
     const pill = $('.pill', group);
     const px = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--x', v + 'px') });
     const pw = new Spring(0, { precision: 0.3, onUpdate: (v) => pill.style.setProperty('--w', v + 'px') });
-    let placed = false;
-    return {
+    let placed = false, on = null, at = '';
+    const where = (el) => `${el.offsetLeft} ${el.offsetWidth}`;
+    const api = {
       moveTo(el, instant) {
         if (!el || !group.offsetParent) return;
         const x = el.offsetLeft, w = el.offsetWidth;
+        on = el;
+        at = where(el);
         if (instant || RM || !placed) { px.set(x); pw.set(w); placed = true; }
         else { px.to(x, { damping: 1, response: 0.35 }); pw.to(w, { damping: 1, response: 0.35 }); }
         const gr = group.getBoundingClientRect(), er = el.getBoundingClientRect();
@@ -250,6 +254,19 @@
       },
       reset() { placed = false; },
     };
+    // The labels change width when their font arrives, or when the visitor enlarges the text. The pill follows.
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => { if (on && group.offsetParent && where(on) !== at) api.moveTo(on, true); });
+      $$('.chip', group).forEach((c) => ro.observe(c));
+    }
+    // Tab brings a filter fully into its row. A press does not: the row would move from under the finger.
+    group.addEventListener('focusin', (e) => {
+      const el = e.target.closest('.chip');
+      if (!el || root.classList.contains('by-hand')) return;
+      const gr = group.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if (er.left < gr.left || er.right > gr.right) group.scrollTo({ left: er.left < gr.left ? el.offsetLeft - 16 : el.offsetLeft + el.offsetWidth + 16 - group.clientWidth, behavior: RM ? 'auto' : 'smooth' });
+    });
+    return api;
   }
 
   /* ---------------------------------------------------------------------------
@@ -257,6 +274,9 @@
   --------------------------------------------------------------------------- */
   $('#latest-grid').innerHTML = [STORIES[0], STORIES[1], STORIES[2]].map((s) => storyCard(s)).join('');
 
+  // These three ids are the filters' addresses too. With scripts the list is not shown, and the browser, looking for
+  // the place an address names, would take the keyboard there and then on to the foot of the page.
+  $$('.series-list [id]').forEach((li) => li.removeAttribute('id'));
   const storiesPill = makePill($('#stories-chips'));
   function renderStories(filter) {
     const list = filter === 'all' ? STORIES : STORIES.filter((s) => s.series === filter);
@@ -382,7 +402,12 @@
     for (let k = 0; k < 8; k++) {
       const day = (now.d + k) % 7;
       if (s.days.includes(day) && (k > 0 || now.min < s.start)) {
-        return { live: false, wait: k * 1440 + s.start - now.min, label: k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : DAYS[day] };
+        // Today and Tomorrow only where they are true on the visitor's own calendar too: 02:30 on Wednesday in
+        // Johannesburg is still Tuesday evening in Detroit. Anywhere else the day has its name.
+        const wait = k * 1440 + s.start - now.min;
+        const midnight = (t) => new Date(t.getFullYear(), t.getMonth(), t.getDate());
+        const own = Math.round((midnight(new Date(Date.now() + wait * 60000)) - midnight(new Date())) / 864e5) === k;
+        return { live: false, wait, label: own && k === 0 ? 'Today' : own && k === 1 ? 'Tomorrow' : DAYS[day] };
       }
     }
     return { live: false, wait: Infinity, label: '' };
@@ -400,6 +425,7 @@
       if (st.live) live = s;
       else if (!next || st.wait < next.st.wait) next = { s, st };
     });
+    root.classList.toggle('on-air', !!live); // head.html set this for the first moments
     $$('[data-onair-chip]').forEach((chip) => {
       chip.classList.toggle('is-live', !!live);
       $('[data-onair-text]', chip).textContent = live ? 'Live now on Radio 2000' : `On air next · ${next.st.label} ${hhmm(next.s.start)}`;
@@ -452,14 +478,15 @@
   function resolve() {
     let h = here().slice(1);
     try { h = decodeURIComponent(h); } catch (_) { /* keep raw */ }
-    if (!h || h === 'home') return { page: 'home' };
+    if (!h || h === 'home' || h === 'main') return { page: 'home' }; // #main: the skip link, pressed before this script arrived
+    const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
     // The 'All stories' chip points at #stories-all, not #stories: #stories is the id of the page itself, so
     // the browser jumped to the top of the page for that one chip while the others left the visitor in place.
     if (h === 'stories' || h === 'stories-all') return { page: 'stories', filter: 'all' };
-    if (h.startsWith('stories-') && SERIES[h.slice(8)]) return { page: 'stories', filter: h.slice(8) };
-    if (STORY[h]) return { page: 'story', slug: h };
-    if (ALIAS[h]) return { ...ALIAS[h] };
-    if (pages[h] && h !== 'story' && h !== 'notfound') return { page: h };
+    if (h.startsWith('stories-') && has(SERIES, h.slice(8))) return { page: 'stories', filter: h.slice(8) };
+    if (has(STORY, h)) return { page: 'story', slug: h };
+    if (has(ALIAS, h)) return { ...ALIAS[h] };
+    if (has(pages, h) && h !== 'story' && h !== 'notfound') return { page: h };
     return { page: 'notfound' };
   }
   function setMeta(sel, attr, val) { const el = $(sel); if (el) el.setAttribute(attr, val); }
@@ -506,13 +533,19 @@
     // The logo reveal plays once: after the first visit to Home it stays drawn.
     if (current === pages.home && el !== pages.home) root.classList.add('settled');
     if (current && current !== el) { current.hidden = true; current.style.opacity = ''; current.style.transform = ''; }
-    // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it.
+    // Opened straight on an inner page (a shared link): Home is visible in the markup, so hide it. Until now
+    // the class 'deep' did that (head.html).
     if (!current) Object.values(pages).forEach((p) => { if (p !== el) p.hidden = true; });
+    root.classList.remove('deep');
     if (r.page === 'story') renderStory(STORY[r.slug]);
     el.hidden = false;
     if (r.page === 'stories') { if (current !== el) storiesPill.reset(); renderStories(r.filter); }
     if (r.page === 'gallery' && current !== el) { galleryPill.reset(); renderGallery(); }
-    if (r.preset) {
+    // A link to a form opens the form, not the answer to the one before (unless that came while the visitor was on
+    // another page, and is still to be read). What could not be sent is still in the form.
+    if (!back && !firstRender && FORM_PAGES.has(r.page)) $$('form[data-form]', el).forEach((f) => { if (f.hidden) { if (f.dataset.unread) f.dataset.unread = ''; else if (f.dataset.sent) clearForm(f); else reopen(f); } });
+    // On Back or Forward the visitor may have chosen something else since, and that choice stands.
+    if (r.preset && !(back && $('#book-form input[name="service"]:checked'))) {
       const radio = $(`#book-form input[name="service"][value="${r.preset}"]`);
       if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
     }
@@ -532,6 +565,8 @@
       requestAnimationFrame(() => target.scrollIntoView({ behavior: RM || changed ? 'auto' : 'smooth', block: 'start' }));
     } else if (changed && !firstRender) {
       window.scrollTo(0, 0);
+      // Once more on the next frame: a glide that was still running on the last page would carry on over this one.
+      requestAnimationFrame(() => { if (current === el) window.scrollTo(0, 0); });
     } else if (again) {
       window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
     }
@@ -568,6 +603,9 @@
     moved(back);
   });
   window.addEventListener('popstate', (e) => {
+    if (lbStep || (lbHeld && lb.open)) setTimeout(() => { history.scrollRestoration = 'auto'; }, 300);
+    if (lbStep) { lbStep = false; return; } // the lightbox taking back its own step
+    if (lbHeld && lb.open) { lbHeld = false; closeLightbox(0); return; } // Back with a photograph open closes it
     if (place === null) return;
     place = (e.state && e.state.pm) || first;
     moved(true);
@@ -602,7 +640,7 @@
   const heroImg = $('#hero-img');
   const dock = $('#dock');
   const wide = matchMedia('(min-width: 720px)');
-  const upright = matchMedia('(max-width: 899px), (max-aspect-ratio: 1/1)'); // the photograph stands above the words here: less drift, so the T-shirt stays off them
+  const upright = matchMedia('(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)'); // the photograph stands above the words here: less drift, so the T-shirt stays off them
   const FORM_PAGES = new Set(['book', 'partner', 'contact']);
   let scrollQueued = false;
   let heroRevealing = false;
@@ -619,15 +657,19 @@
         if (img && !(img === heroImg && heroRevealing)) img.style.transform = `translate3d(0, ${(y * (upright.matches ? 0.1 : 0.22)).toFixed(1)}px, 0)`;
         const copy = $('.hero-copy', hero);
         if (copy && wide.matches) {
-          const h = hero.offsetHeight;
+          // The words fade as the last of them nears the bar, not before: on a phone held sideways they begin low
+          // in a cover taller than the screen.
+          const left = copy.lastElementChild.getBoundingClientRect().bottom - topbar.offsetHeight;
           copy.style.transform = `translate3d(0, ${(-y * 0.1).toFixed(1)}px, 0)`;
-          copy.style.opacity = clamp(1 - (y - h * 0.3) / (h * 0.45), 0, 1).toFixed(3);
+          copy.style.opacity = clamp(left / (innerHeight * 0.3), 0, 1).toFixed(3);
         } else if (copy) { copy.style.transform = ''; copy.style.opacity = ''; }
       }
       if (dock && current) {
         const route = current.dataset.route;
         const limit = route === 'home' && hero ? hero.offsetHeight * 0.7 : 320;
-        const show = !FORM_PAGES.has(route) && y > limit;
+        // Nor over the sign-up form, whose button it would cover.
+        const signUp = route === 'home' && $('#list-form').getClientRects()[0];
+        const show = !FORM_PAGES.has(route) && y > limit && !(signUp && signUp.top < innerHeight && signUp.bottom > 0);
         dock.classList.toggle('is-shown', show);
         dock.inert = !show;
       }
@@ -656,7 +698,11 @@
         if (l.io) l.io.disconnect();
         l.on.clear();
         const y = Math.round(clamp(middle(l), 1, innerHeight - 2));
-        l.io = new IntersectionObserver((list) => { list.forEach((e) => (e.isIntersecting ? l.on.add(e.target) : l.on.delete(e.target))); set(l); }, { rootMargin: `${-y}px 0px ${-(innerHeight - y - 1)}px 0px` });
+        // Measured against this page. With no root named, a browser measures against the window of the app that
+        // shows the page in a frame, and the line is lost.
+        const seen = (list) => { list.forEach((e) => (e.isIntersecting ? l.on.add(e.target) : l.on.delete(e.target))); set(l); };
+        const line = { rootMargin: `${-y}px 0px ${-(innerHeight - y - 1)}px 0px` };
+        try { l.io = new IntersectionObserver(seen, { root: document, ...line }); } catch (_) { l.io = new IntersectionObserver(seen, line); }
         $$(FIELDS, $('#main')).concat($$('.site-footer, .foot-sky')).forEach((el) => l.io.observe(el));
       });
     }
@@ -756,11 +802,34 @@
       menuScrim.style.opacity = clamp(1 + v / panelH, 0, 1).toFixed(3);
     },
   });
+  // The page stays where it is while the menu or a photograph is open over it, whatever the wheel or the keys do.
+  function holdPage() { root.classList.toggle('held', menuDlg.open || $('#lightbox').open); }
+  menuDlg.addEventListener('close', holdPage);
+  // Turning the phone lays the page out again behind an open menu, and the visitor would close it somewhere else, often
+  // in the footer. So what was in the middle of the window is kept there.
+  let spot = null, spotW = 0;
+  function markSpot() {
+    spotW = innerWidth;
+    spot = null;
+    if (scrollY < 40) return; // at the top, the top is the place
+    for (const [x, y] of [[.5, .5], [.5, .4], [.5, .6], [.3, .5], [.7, .5], [.5, .3], [.5, .7]]) {
+      const el = document.elementsFromPoint(innerWidth * x, innerHeight * y).find((n) => n.closest('main, .site-footer'));
+      if (el && el.offsetHeight && el.offsetHeight < innerHeight * .6) { spot = el; return; }
+    }
+  }
+  function keepInView(el) {
+    if (innerWidth === spotW) return; // only the height changed: a phone's toolbar or keyboard
+    spotW = innerWidth;
+    if (el && el.isConnected) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+  window.addEventListener('resize', () => { if (menuDlg.open) keepInView(spot); });
   function openMenu() {
     if (menuDlg.open) return;
     // A browser with no <dialog> (iOS before 15.4) goes to the page list in the footer instead.
     if (!menuDlg.showModal) { $('.foot-grid').scrollIntoView({ block: 'start' }); return; }
+    markSpot();
     menuDlg.showModal();
+    holdPage();
     menuBtn.setAttribute('aria-expanded', 'true');
     panelH = panel.offsetHeight + panel.offsetTop + 24; // the sheet floats below the safe area; clear it and its shadow
     menuBody.scrollTop = 0;
@@ -792,6 +861,10 @@
     panelY.to(-panelH, { velocity: Math.min(0, v), damping: 1, response: 0.32, onRest: done });
   }
   menuBtn.addEventListener('click', openMenu);
+  // Safari draws the keyboard's focus ring round whatever a script gives the focus to, even after a tap. While the
+  // visitor is using a finger or a mouse, the menu and the photographs go without it (.by-hand in styles.css).
+  document.addEventListener('pointerdown', () => root.classList.add('by-hand'), true);
+  document.addEventListener('keydown', () => root.classList.remove('by-hand'), true);
   menuDlg.addEventListener('cancel', (e) => { e.preventDefault(); closeMenu(0); });
   menuDlg.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeMenu(0); });
 
@@ -860,6 +933,12 @@
   const GAP = 32;
   const REST = { dx: 0, dy: 0, s: 1, ix: 0, iy: 0, px: 0.5, py: 0.5, r: 0, o: 1 };
   let items = [], idx = 0, slides = [], step = 0, closing = false;
+  // An open photograph is a step of its own for the Back button (lbHeld). Closed any other way, it takes that
+  // step back itself (lbStep), so Back never has to be pressed twice.
+  let lbHeld = false, lbStep = false;
+  // Not in a frame an app has written this page into (it carries that app's own address): there Chrome answers a step
+  // back by loading the app's page in place of the site.
+  const written = (() => { try { return !boot.inside && window !== window.parent && window.parent.location.href.split('#')[0] === location.href.split('#')[0]; } catch (_) { return false; } })();
 
   const lbX = new Spring(0, { precision: 0.5, onUpdate: (v) => { lbTrack.style.transform = `translate3d(${v.toFixed(2)}px, 0, 0)`; } });
   const lbY = new Spring(0, {
@@ -909,7 +988,10 @@
   }
   function layoutLightbox() {
     const vw = lb.clientWidth, vh = lb.clientHeight;
-    const top = 76, bottom = 108, side = vw < 700 ? 0 : 88;
+    // A phone held sideways has no height to spare: the counter and Close stand beside the photograph there, and
+    // the caption takes one line (styles.css).
+    const low = vh < 520 && vw > vh;
+    const top = low ? 12 : 76, bottom = low ? 56 : Math.max(vw < 700 ? 142 : 108, $('.lb-caption', lb).offsetHeight + 8), side = low ? 104 : vw < 700 ? 0 : 88;
     step = vw + GAP;
     slides.forEach((sl, i) => {
       sl.style.transform = `translate3d(${i * step}px, 0, 0)`;
@@ -956,9 +1038,22 @@
     items = list;
     idx = i;
     closing = false;
-    lbTrack.innerHTML = items.map((it) => `<div class="lb-slide"><img alt="${esc(IMG[it.img].alt)}" width="${IMG[it.img].w}" height="${IMG[it.img].h}" decoding="async" draggable="false"></div>`).join('');
+    g = null;
+    lbTrack.innerHTML = items.map((it) => `<div class="lb-slide"><img alt="${esc(IMG[it.img].alt)}" width="${IMG[it.img].w}" height="${IMG[it.img].h}" draggable="false"></div>`).join('');
     slides = Array.from(lbTrack.children);
+    spotW = innerWidth;
     lb.showModal();
+    holdPage();
+    // Taking the step back must not move the page: the phone may have been turned since, and the old place is then
+    // somewhere else on the page.
+    if (!written) {
+      try {
+        history.scrollRestoration = 'manual';
+        history.pushState({ pm: here(), lb: 1 }, '');
+        lbHeld = true;
+      } catch (_) { /* no Back button here */ }
+      history.scrollRestoration = 'auto';
+    }
     layoutLightbox();
     loadNear(idx);
     updateCaption();
@@ -982,6 +1077,7 @@
   function closeLightbox(vy = 0) {
     if (closing || !lb.open) return;
     closing = true;
+    if (lbHeld) { lbHeld = false; lbStep = true; history.back(); }
     lbX.set(-idx * step);
     setChrome(false);
     const img = curImg();
@@ -1010,6 +1106,7 @@
   // lightbox goes at once, so the page behind it and the picture in front of it never disagree.
   function dropLightbox() {
     if (!lb.open) return;
+    lbHeld = false;
     lbP.stop(); lbX.stop(); lbY.stop();
     closing = false;
     lb.close(); // its close listener puts the thumbnail back
@@ -1044,10 +1141,18 @@
     else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx + 1); }
   });
   lb.addEventListener('close', () => {
-    if (closing) return;
+    holdPage();
     setThumbHidden(idx, false);
+    if (!closing) return;
+    // Escape twice: the browser closed the viewer itself while the photograph was still on its way back, and found
+    // nothing to give the focus to.
+    lbP.stop();
+    closing = false;
+    lbScrim.style.opacity = 0;
+    if (items[idx].thumb) items[idx].thumb.focus({ preventScroll: true });
   });
   window.addEventListener('resize', () => {
+    if (lb.open) keepInView(items[idx].thumb);
     if (lb.open && !closing) { layoutLightbox(); const img = curImg(); if (img) applyGeo(img, REST); lbY.set(0); }
     // Only the pill moves. Rebuilding the cards here replaced them every time a phone's toolbar
     // collapsed or the phone was turned, dropping the keyboard focus and each picture's drift.
@@ -1056,8 +1161,24 @@
   });
 
   const lbTrk = new Tracker();
+  const fingers = new Set();
+  const lift = (e) => fingers.delete(e.pointerId);
+  window.addEventListener('pointerup', lift, true);
+  window.addEventListener('pointercancel', lift, true);
   let g = null;
   lbStage.addEventListener('pointerdown', (e) => {
+    if (e.isPrimary) fingers.clear();
+    fingers.add(e.pointerId);
+    if (fingers.size > 1) {
+      // A second finger: neither a swipe nor a flick. The photograph goes back to its place and waits for both to lift.
+      if (g && !closing) {
+        g = null;
+        setChrome(true);
+        goTo(idx);
+        if (lbY.value) lbY.to(0, { damping: 1, response: 0.35 });
+      }
+      return;
+    }
     if (e.button !== 0 || closing || lbP.active) return;
     const caught = lbX.active || lbY.active;
     g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, sx: lbX.stop(), sy: lbY.stop(), axis: null, caught };
@@ -1104,6 +1225,11 @@
     } else if (caught) {
       goTo(Math.round(-lbX.value / step));
       if (lbY.value) lbY.to(0, { damping: 1, response: 0.35 });
+    } else if (e.type === 'pointerup' && e.pointerType === 'mouse') {
+      // A mouse has no use for a bare photograph, and nothing would tell it how to get the buttons back. A click
+      // beside the photograph closes it.
+      const r = curImg().getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeLightbox(0);
     } else if (e.type === 'pointerup') {
       lb.classList.toggle('ui-hidden');
     }
@@ -1124,14 +1250,19 @@
   const ONLINE = FORM_URL !== '' && /^https?:$/.test(location.protocol);
   const SEND_WAIT = 15000; // after this long with no answer the visitor is told, and can try again
 
-  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all.
+  // Resolves with the server's answer: { status, body }; status 0 when no answer came at all. `source` is true where
+  // the host sent contact.php back as text instead of running it.
   function post(form) {
     const data = new FormData(form);
     data.set('form', form.dataset.form);
     const ctrl = window.AbortController ? new AbortController() : null;
     const timer = ctrl && setTimeout(() => ctrl.abort(), SEND_WAIT);
     return fetch(FORM_URL, { method: 'POST', body: data, credentials: 'same-origin', headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-      .then((res) => res.json().then((body) => ({ status: res.status, body }), () => ({ status: res.status, body: null })))
+      .then((res) => res.text().then((text) => {
+        let body = null;
+        try { body = JSON.parse(text); } catch (_) { /* cut short, or not from contact.php */ }
+        return { status: res.status, body, source: /^\s*<\?php/.test(text) };
+      }, () => ({ status: res.status, body: null })))
       .catch(() => ({ status: 0, body: null }))
       .finally(() => clearTimeout(timer));
   }
@@ -1144,7 +1275,9 @@
     if (c.dataset.v === 'group') return $$('input', c).some((i) => i.checked) ? '' : c.dataset.required;
     if (c.type === 'checkbox') return c.checked ? '' : c.dataset.required;
     const v = c.value.trim();
-    if (!v) return c.dataset.required || (c.type === 'email' ? 'Enter your email address.' : 'This field is required.');
+    if (!v) return !c.required ? '' : c.dataset.required || (c.type === 'email' ? 'Enter your email address.' : 'This field is required.');
+    const max = c.type === 'tel' ? 120 : c.type === 'email' ? 254 : c.tagName === 'TEXTAREA' ? 5000 : 200; // as in contact.php
+    if ([...v].length > max) return `Shorten this to ${max} characters or fewer.`;
     if (c.type === 'email' && !EMAIL.test(v)) return 'Enter an email address in the format name@example.com.';
     if (c.type === 'date' && c.min && v < c.min) return 'Choose a date from today onwards.';
     return '';
@@ -1179,7 +1312,10 @@
       summaryHead.textContent = heading;
       $('ul', summary).innerHTML = problems.map(([c, m]) => (c ? `<li><button type="button" data-target="${c.id}">${esc(m)}</button></li>` : `<li>${esc(m)}</li>`)).join('');
       summary.hidden = false;
-      summary.focus();
+      // The whole list in view, clear of the bar. Left to itself, Firefox can leave its first lines behind the bar.
+      summary.focus({ preventScroll: true });
+      const r = summary.getBoundingClientRect();
+      if (r.top < $('.topbar-inner').getBoundingClientRect().bottom + 12 || r.bottom > innerHeight - 12) summary.scrollIntoView({ behavior: 'auto', block: 'start' });
     }
     function busy(on) {
       sending = on;
@@ -1210,7 +1346,7 @@
     // Start again hands back a fresh form: no errors until the next attempt to send.
     form.addEventListener('reset', () => { attempted = false; summary.hidden = true; summaryHead.textContent = checkThese; });
 
-    form.addEventListener('submit', (e) => {
+    const send = (e) => {
       e.preventDefault();
       if (sending) return;
       attempted = true;
@@ -1219,24 +1355,42 @@
       controls.forEach((c) => showError(c, messageFor(c)));
       if (errs.length) { listProblems(errs); return; }
       summary.hidden = true;
-      if (hp && hp.value) return; // Likely a bot: accept quietly, do nothing.
+      // The hidden box, filled in: a bot, or a password manager that puts something in every box. A person is told, and
+      // the next press sends. Bots that post straight to contact.php are caught there.
+      if (hp && hp.value) {
+        hp.value = '';
+        listProblems([[null, 'Your browser or password manager filled in a hidden box that keeps spam out, so nothing was sent. The box is empty again: press the button once more.']], 'This hasn’t been sent');
+        return;
+      }
       if (!ONLINE) { showResult(form, result, false); return; }
       busy(true);
-      post(form).then(({ status, body }) => {
+      const offline = navigator.onLine === false;
+      post(form).then(({ status, body, source }) => {
         busy(false);
         if (status === 200 && body && body.ok) { showResult(form, result, true); return; }
         // A field the server would not take (the page checks the same things, so this is rare).
         if (status === 422 && body && body.field) {
           const c = controls.find((x) => x.name === body.field || (x.dataset.v === 'group' && $(`input[name="${body.field}"]`, x)));
-          if (c) { showError(c, body.message); listProblems([[c, body.message]]); return; }
+          if (c) showError(c, body.message);
+          listProblems([[c || null, body.message || 'One of the answers can’t be sent as it is. Check them and try again.']]);
+          return;
         }
         // No form handler here: a host without PHP, or the settings file not in place yet. Nothing was sent.
-        if ((status === 503 && body && body.error === 'not_configured') || (!body && [200, 404, 405, 501].includes(status))) { showResult(form, result, false); return; }
+        if ((status === 503 && body && body.error === 'not_configured') || (!body && (source || [404, 405, 501].includes(status)))) { showResult(form, result, false); return; }
         const notSent = 'This hasn’t been sent';
-        if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
-        else listProblems([[null, status ? 'Something went wrong on our side, so nothing was sent. Please try again in a minute.' : 'The connection dropped or took too long, so nothing was sent. Check that you are online and try again.']], notSent);
+        if (status === 429 && body && body.error === 'day_limit') listProblems([[null, 'The website has reached its limit of messages for today, so nothing was sent. Please try again tomorrow.']], notSent);
+        else if (status === 413) listProblems([[null, 'This is too long to send, so nothing was sent. Shorten your message and try again.']], notSent);
+        else if (status === 429) listProblems([[null, 'A lot has been sent from your connection in the last hour. Please try again a little later.']], notSent);
+        else if (offline && !status) listProblems([[null, 'You’re offline, so nothing was sent. Check your connection and try again.']], notSent);
+        // No answer, or one cut short: the form may have reached the team before the connection went.
+        else if (!status || [200, 504, 524].includes(status)) listProblems([[null, 'The connection dropped or took too long, so we can’t tell whether this reached the team. Check that you’re online and send it again. It’s fine if they get it twice.']], 'This may not have been sent');
+        else listProblems([[null, 'Something went wrong on our side, so nothing was sent. Please try again in a minute.']], notSent);
       });
-    });
+    };
+    form.addEventListener('submit', send);
+    // Some apps show the page in a frame that may not send forms. There a press on the button never becomes a
+    // 'submit', so the press itself does the work. It cancels the browser's own submit: nothing runs twice.
+    submit.addEventListener('click', send);
   });
 
   // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
@@ -1263,6 +1417,7 @@
   };
   function showResult(form, result, sent) {
     const away = !sent && SITE !== '';
+    form.dataset.sent = sent ? 'yes' : '';
     const [title, body] = away ? AWAY_COPY[form.dataset.form] : (sent ? SENT_COPY : RESULT_COPY)[form.dataset.form];
     const rows = [];
     $$('input, select, textarea', form).forEach((c) => {
@@ -1279,18 +1434,26 @@
       <div class="row">${away ? `<a class="btn btn-primary btn-sm" href="${SITE}/#${form.dataset.form === 'list' ? 'culture-list' : form.dataset.form}" target="_blank" rel="noopener">Open the form ${ICON.ne}</a>` : ''}<button class="btn btn-quiet btn-sm" type="button" data-reset>Start again</button>${form.dataset.form === 'list' ? '' : `<a class="btn btn-quiet btn-sm" href="#home">${ICON.left}<span>Back to home</span></a>`}</div>`;
     form.hidden = true;
     result.hidden = false;
+    form.dataset.unread = result.getClientRects().length ? '' : 'yes';
     result.focus({ preventScroll: true });
-    result.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' });
+    // A panel taller than the screen is shown from its top, where the message is, not from its foot.
+    result.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: result.offsetHeight > innerHeight - 220 ? 'start' : 'nearest' });
     if (!RM) result.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
     $('[data-reset]', result).addEventListener('click', () => {
-      form.reset();
-      $$('[aria-invalid]', form).forEach((c) => c.removeAttribute('aria-invalid'));
-      $$('.err', form).forEach((er) => { er.hidden = true; });
-      result.hidden = true;
-      form.hidden = false;
+      clearForm(form);
       const first = $('input:not(.hp), select, textarea', form);
       if (first) first.focus();
     });
+  }
+  function clearForm(form) {
+    form.reset();
+    $$('[aria-invalid]', form).forEach((c) => c.removeAttribute('aria-invalid'));
+    $$('.err', form).forEach((er) => { er.hidden = true; });
+    reopen(form);
+  }
+  function reopen(form) {
+    document.getElementById(form.dataset.result).hidden = true;
+    form.hidden = false;
   }
 
   /* Buttons and glass catch the light where the pointer is, or where a finger lands. Only two
@@ -1463,6 +1626,9 @@
   if (!late) revealHero();
   boot.ready = true;
   root.classList.add('ready');
+  // Reloaded with a photograph open: it is closed now, so its step for the Back button goes too.
+  const spare = () => { if (history.state && history.state.lb && !lb.open) { lbStep = true; history.back(); } };
+  if (document.readyState === 'complete') spare(); else window.addEventListener('load', () => setTimeout(spare, 0), { once: true });
   const waitNote = $('#wait-note');
   if (waitNote) waitNote.textContent = '';
   if (boot.ask === 'menu') openMenu();

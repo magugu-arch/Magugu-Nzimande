@@ -152,7 +152,7 @@
 @media (min-width: 600px) { :root { --beads: 38px; } }
 @media (min-width: 900px) { :root { --beads: 72px; } }
 @media (min-width: 1200px) { :root { --beads: 96px; } }
-html { hanging-punctuation: first allow-end last; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html { hanging-punctuation: first allow-end last; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); background: var(--ink); }
 body {
   position: relative; min-height: 100vh;
   margin: 0; background: var(--ink); color: var(--text);
@@ -172,6 +172,8 @@ body::before {
   background: var(--beads-slim) 0 0 / 100% auto repeat-y; filter: drop-shadow(3px 1px 5px rgba(12, 8, 4, .42));
 }
 @media (min-width: 900px) { body::before { background-image: var(--beads-wide); } }
+/* While the menu or a photograph is open (holdPage in app.js). The gutter keeps the scroll bar's place. */
+html.held { overflow: hidden; scrollbar-gutter: stable; }
 img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: inherit; }
@@ -182,6 +184,7 @@ button { font: inherit; color: inherit; }
 strong, b { font-weight: 700; color: var(--head); }
 ::selection { background: var(--ochre); color: var(--charcoal); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.by-hand :is(.menu-list a, .menu-btn, .icon-btn, .g-btn):focus-visible { outline: none; } /* see app.js */
 
 /* The column of the page. It stands clear of the beads; whatever fills a section runs on underneath them. */
 .wrap {
@@ -305,6 +308,9 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
     rgb(26 19 14 / var(--veil));
   -webkit-backdrop-filter: blur(28px) saturate(150%) contrast(.8) brightness(.5); backdrop-filter: blur(var(--frosting)) saturate(var(--rich)) contrast(var(--soft)) brightness(var(--dim));
 }
+/* A pixel past the pane, where its card cuts it off: a card whose size is not a whole number of pixels otherwise shows a
+   hairline of sharp photograph along the edge. */
+.pillar-copy::before, .player-note::before { inset: 0 -1px -1px; }
 .lensed::before { -webkit-backdrop-filter: none; backdrop-filter: none; } /* LENS in app.js frosts and bends in one go */
 /* The rim: white where the light falls on it, a breath of the pane's own colour where it leaves. */
 .show, .door, .player-note { --glass-rim: linear-gradient(140deg, rgba(255, 252, 246, .9), rgba(255, 248, 236, .3) 24%, rgba(255, 248, 236, .14) 52%, rgb(var(--tint) / .5) 80%, rgba(255, 240, 222, .7)); }
@@ -327,7 +333,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .btn { max-width: 100%; }
 @media (max-width: 559px) { .btn { white-space: normal; line-height: 1.25; padding-block: .7em; text-align: center; } }
 .link-arrow {
-  display: inline-flex; align-items: center; gap: .55em; min-height: 44px;
+  display: inline-flex; align-items: center; gap: .55em; min-height: 44px; padding-block: 11px;
   font: var(--w-label) 1.125rem/1.2 var(--font-label); letter-spacing: 0;
   text-decoration: none; color: var(--head);
   background: linear-gradient(var(--line-link), var(--line-link)) 0 calc(100% - 6px) / 100% 1px no-repeat;
@@ -363,7 +369,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 @keyframes tally { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
 
 /* Top bar */
-.skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(-160%); background: var(--head); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
+.skip { position: fixed; z-index: 100; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px)); transform: translateY(calc(-160% - env(safe-area-inset-top, 0px))); background: var(--head); color: var(--ink); padding: .8em 1.1em; font-weight: 600; text-decoration: none; }
 /* Plain :focus, because a browser that has never heard of :focus-visible would otherwise never show the link. */
 .skip:focus { transform: none; }
 /* The bar floats: a capsule of frosted glass that reaches out over the beadwork, so the beads light its left-hand
@@ -408,7 +414,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 /* On a wide screen it sits under the Menu button, at the bar's right-hand end, clear of the words on the left. */
 @media (min-width: 900px) { .wait-note { margin-right: max(0px, calc((100% - var(--bar-max)) / 2)); margin-left: auto; } }
 /* The bar carries the beaded name patch at its left, as the board's own website header does. */
-.wordmark { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; min-width: 0; color: var(--head); border-radius: 12px; }
+.wordmark { display: inline-flex; align-items: center; flex: none; min-height: 44px; text-decoration: none; min-width: 0; color: var(--head); border-radius: 12px; }
 .pm-patch { display: block; width: 112px; height: auto; flex: none; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
 .nav-links { display: flex; align-items: center; gap: .15rem; margin-left: auto; }
 .nav-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .95rem; text-decoration: none; font: var(--w-label) 1.0625rem/1 var(--font-label); letter-spacing: 0; color: var(--text); transition: color .2s ease; }
@@ -427,7 +433,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .topbar .btn { min-height: calc(var(--bar-h) - 14px); }
 .nav-links a[aria-current="page"]::after { bottom: 10px; }
 .on-light .nav-links a[aria-current="page"]::after { background: var(--orange); }
-@media (max-width: 1099px) { .nav-links, .topbar .btn { display: none; } .menu-btn { margin-left: auto; } }
+/* The second measure is in em, so with larger text the links fold into the menu before they run out of room. */
+@media (max-width: 1099px), (max-width: 57em) { .nav-links, .topbar .btn { display: none; } .menu-btn { margin-left: auto; } }
 /* Just wide enough for the links: the bar tightens rather than letting them touch the name. */
 @media (min-width: 1100px) and (max-width: 1199px) {
   .topbar-inner { gap: .8rem; }
@@ -465,6 +472,8 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 /* Inside the dock, the outline button is a lens on the glass. */
 .dock .btn-line { background: var(--lens); box-shadow: none; }
 @media (max-width: 359px) { .dock .btn svg { display: none; } }
+/* No room for two: the booking button stays. The Culture List is at the foot of every page too. */
+@media (max-width: 279px), (max-width: 17.4375em) { .dock .btn-line { display: none; } }
 /* The dock is for a phone held upright. On a short screen (a phone on its side, or a desktop zoomed far in)
    it and the bar would cover half of what is on show, so it stands down; Book Paul is in the menu. */
 @media (max-width: 899px) and (min-height: 481px) {
@@ -489,6 +498,9 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
    browser in its old mode, and there Safari takes a height of 100% to be the height of the screen. */
 .media picture { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
+/* A photograph that did not arrive: its description, light on the dark frame and clear of the edges. */
+img { color: #F1E8DA; }
+.media img.no-pic, .hero-media img.no-pic { box-sizing: border-box; padding: 9% 8%; font: 560 1.0625rem/1.45 var(--font-label); }
 .r-16x9 { aspect-ratio: 16 / 9; }
 .r-4x5 { aspect-ratio: 4 / 5; }
 figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); color: var(--mute); }
@@ -534,7 +546,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 }
 
 /* Home: the whole photograph, edge to edge, in the C.I.'s oxblood and orange light, with the signature over its
-   quiet side. On a phone, or a tablet held upright, the portrait takes the top of the screen instead. */
+   quiet side. On a phone, a tablet held upright or any low, wide screen (a big phone held sideways), the portrait takes the top of
+   the screen instead: beside it the words would run over the T-shirt. */
 .hero-home { background: #1B0F0C; }
 .hero-home .hero-copy .stack { --s: 1.35rem; max-width: 35rem; }
 /* The line under the signature, as on the board: here in the C.I.'s own italic. */
@@ -543,7 +556,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .hero-brand { width: 100%; display: flex; color: var(--head); }
 .hero-name { margin: 0; line-height: 0; width: clamp(280px, min(62vh, 37vw), 700px); max-width: 100%; }
 .hero-name .pm-sign { display: block; width: 100%; height: auto; overflow: visible; }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+/* Counted in em, so that with the visitor's text set very large the words go under the photograph instead of pushing it away. */
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
   .hero-home { align-items: center; }
   /* The beret starts .055 of the way down the photograph. So the photograph starts wherever puts it just under the
      bar, whatever the height of the window, and is never cropped at the top. What is above the beret is plain wall:
@@ -562,30 +576,70 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
   .hero-home .hero-brand { width: max-content; }
   .hero-home .lead { max-width: min(25em, 28.5vw); } /* ends before his arm */
 }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 0%; } }
-@media (min-width: 900px) and (min-aspect-ratio: 17/10) {
+/* A window with little height, such as a small laptop's: the words draw closer, so both buttons show without a scroll. */
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 719px) {
+  .hero-home .hero-copy { padding-top: calc(var(--nav-h) + 22px); padding-bottom: 20px; }
+  .hero-home .hero-copy .stack { --s: clamp(.55rem, 2.1vh, 1.35rem); }
+  .hero-home .hero-actions { padding-top: .2rem; }
+  .hero-name { width: clamp(210px, min(52vh, 37vw), 700px); }
+  .hero-home .eyebrow { font-size: clamp(1.35rem, 4.2vh, 2.15rem); }
+  .hero-home .lead { font-size: clamp(1.0625rem, 2.95vh, 1.4rem); }
+}
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 589px), (min-width: 56.25em) and (max-width: 1023px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) and (max-height: 659px) { .hero-home .onair-chip { display: none; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 2/1) and (min-height: 412px) and (max-height: 719px) { .hero-home .hero-actions { width: max-content; flex-wrap: nowrap; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (max-aspect-ratio: 3/2) { .hero-home .hero-media img { object-position: 30% 0%; } }
+@media (min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (max-aspect-ratio: 23/20) { .hero-home .hero-media img { object-position: 38% 0%; } } /* almost square: all of the beret */
+@media (min-width: 56.25em) and (min-aspect-ratio: 17/10) and (min-height: 412px) {
   /* A window wider than the photograph: all of it, from the beret to the beads on his wrist, standing at the right. The
      wall it leaves uncovered at the left is the same dark brown, and the edge between them is faded out. */
   .hero-home .hero-media picture { position: absolute; inset: 0; }
   .hero-home .hero-media img { position: absolute; right: 0; top: 0; width: auto; height: 100%; max-width: none; aspect-ratio: 2688 / 1520; object-position: 0 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
 }
-@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+@media (max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px) {
   /* The photograph takes the top of the screen, cropped to Paul from the beret to the beads on his wrist, and fades in
      under the top bar. The words start below the T-shirt, so nothing sits on its print. */
   .hero-home { --pic: max(50vh, 340px); --from: calc(var(--under-bar) - var(--pic) * .055); }
   @supports (height: 1svh) { .hero-home { --pic: max(50svh, 340px); } }
   .hero-home .hero-media { --melt: calc(var(--pic) * .28); --in: calc(var(--pic) * .05); top: var(--from); bottom: auto; height: calc(var(--pic) * 1.1); background: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); mask-image: linear-gradient(180deg, transparent 0, #000 var(--in), var(--fall)); }
   /* This copy of the photograph goes on for .18 of its height below his hand (upright.py): something to fade out over. */
-  .hero-home .hero-media img { height: calc(var(--pic) * 1.18); object-position: 74% 0%; }
+  /* It is never wider than its own shape allows (1.18 x 2150 / 1435): on a phone held sideways it would lose its foot,
+     and the beads with it. There it stands at the right and melts into the wall at its left. */
+  .hero-home .hero-media img { --wide: calc(var(--pic) * 1.768); --left: linear-gradient(90deg, transparent 0, #000 clamp(0px, calc(100vw - var(--wide)), 24%)); height: calc(var(--pic) * 1.18); width: min(100%, var(--wide)); margin-left: auto; object-position: 74% 0%; -webkit-mask-image: var(--left); mask-image: var(--left); }
   .hero-home .hero-shade { background: radial-gradient(120% 46% at 0% 100%, rgb(178 40 38 / .72) 0, rgb(178 40 38 / .42) 40%, rgb(178 40 38 / 0) 100%); }
   .hero-home .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); padding-top: calc(var(--from) + var(--pic) * .955); padding-bottom: 44px; }
   .hero-home .hero-copy .stack { --s: .95rem; }
   .hero-name { width: clamp(236px, 40vh, 420px); }
   .hero-home .scroll-cue { display: none; }
 }
+/* An upright window from a wide phone to a tablet: the photograph gives way just enough for both buttons to show, side
+   by side. The rem figure is the height the words need. */
+@media (min-width: 480px) and (max-aspect-ratio: 1/1) {
+  .hero-home { --words: 31rem; }
+  @supports (height: 1svh) { .hero-home { --pic: max(340px, min(50svh, calc((100svh - var(--under-bar) - var(--words)) / .9))); } }
+}
+@media (min-width: 480px) and (max-width: 719px) and (max-aspect-ratio: 1/1) {
+  .hero-home { --words: 26.5rem; }
+  .on-air .hero-home { --words: 30.2rem; } /* the 'Live now' chip shows as well */
+  .hero-home .hero-actions { flex-direction: row; flex-wrap: wrap; }
+  .hero-home .hero-actions .btn { width: auto; }
+}
+/* On a narrower wide window the buttons stop short of the beads on his wrist. */
+@media (min-width: 56.25em) and (max-width: 1279px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px), (min-width: 1280px) and (max-width: 1339px) and (min-height: 412px) and (max-height: 799px) {
+  .hero-home .hero-actions { gap: 10px; }
+  .hero-home .hero-actions .btn { padding-inline: 1.05em; gap: .45em; }
+}
+@media (min-width: 56.25em) and (max-width: 1099px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
+  .hero-home .hero-actions .btn { padding-inline: .95em; }
+  .hero-home .hero-actions .btn svg { display: none; }
+}
+@media (min-width: 56.25em) and (max-width: 949px) and (min-aspect-ratio: 100001/100000) and (min-height: 412px) {
+  .hero-home .hero-actions { gap: 8px; }
+  .hero-home .hero-actions .btn { padding-inline: .75em; }
+}
 @media (max-width: 719px) {
   /* On a phone the chip earns its place in the cover only while Paul is on air. */
-  .hero-home .onair-chip:not(.is-live) { display: none; }
+  html:not(.on-air) .hero-home .onair-chip:not(.is-live) { display: none; }
+  .on-air .hero-home .onair-chip .hours { display: none; } /* one line from the start, as it is once lit */
 }
 
 /* Load sequence: the signature is written, then the rest settles in. */
@@ -654,9 +708,9 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .stats .num { font: var(--w-display) clamp(3.2rem, 1.9rem + 3.3vw, 5.1rem)/.95 var(--font-display); letter-spacing: -.024em; color: #B93B0A; white-space: nowrap; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .08em; }
 .stats .num small { font: italic var(--w-title) clamp(1.15rem, .7rem + .9vw, 1.6rem)/1 var(--font-display); letter-spacing: -.01em; }
 .stats p:not(.num) { font-size: var(--fs-small); line-height: 1.45; color: var(--text); max-width: 15em; }
-@media (max-width: 1099px) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stats > div { grid-column: span 2; } .stats > div:nth-child(n + 4) { grid-column: span 3; } }
+@media (max-width: 68.6875em) { .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .stats > div { grid-column: span 2; } .stats > div:nth-child(n + 4) { grid-column: span 3; } }
 @media (max-width: 899px) { .intro > .lead, .intro > .lead + .stack { grid-column: 1 / -1; } }
-@media (max-width: 619px) { .stats { grid-template-columns: 1fr 1fr; } .stats > div, .stats > div:nth-child(n + 4) { grid-column: span 1; } .stats > div:last-child { grid-column: 1 / -1; } }
+@media (max-width: 38.6875em) { .stats { grid-template-columns: 1fr 1fr; } .stats > div, .stats > div:nth-child(n + 4) { grid-column: span 1; } .stats > div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 359px) { .stats .num { column-gap: .05em; } .stats .num small { font-size: 1.05rem; } }
 
 /* On air: the studio fills the section, and the week's shows stand in front of it on three panes of coloured glass. */
@@ -709,7 +763,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .spread-copy { order: -1; display: grid; align-content: center; padding-block: 36px; padding-right: 1.75rem; padding-left: var(--edge); }
 .spread-copy .stack { --s: 1.25rem; }
 .spread-media { border-radius: 0; height: 100%; }
-@media (max-width: 1399px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) var(--gutter) clamp(60px, 12vw, 96px) var(--edge); } .spread-media { height: auto; aspect-ratio: 3 / 2; } .spread-media img { object-position: 70% 30% !important; } /* both of them, whole, clear of the beads */ }
+@media (max-width: 1399px) { .spread { grid-template-columns: minmax(0, 1fr); min-height: 0; } .spread-copy { order: 0; padding: clamp(44px, 9vw, 72px) max(var(--gutter), env(safe-area-inset-right, 0px)) clamp(60px, 12vw, 96px) calc(var(--edge) + env(safe-area-inset-left, 0px)); } .spread-media { height: auto; aspect-ratio: 3 / 2; } .spread-media img { object-position: 70% 30% !important; } /* both of them, whole, clear of the beads */ }
 @media (min-width: 1400px) { .spread-media img { object-position: 60% 30% !important; } }
 @media (min-width: 900px) and (max-width: 1399px) {
   .spread-media { aspect-ratio: 2 / 1; }
@@ -796,6 +850,8 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Exactly three cards: two columns would leave a hole beside the third, so they stand three across, or, where that is
    too narrow for a story's title, the third lies on its side across the row. */
 @media (min-width: 760px) and (max-width: 999px) { .cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Where the "Sample" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
+@media (min-width: 760px) and (max-width: 911px) { .cards:has(> :nth-child(3):last-child) .card-meta > span:first-child { flex-basis: 100%; } }
 @media (min-width: 620px) and (max-width: 759px) {
   .cards:has(> figure:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards > .card:nth-child(3):last-child { grid-column: 1 / -1; flex-direction: row; gap: var(--gap); }
@@ -919,6 +975,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .chip:hover { color: var(--head); }
 .chip[aria-current="true"], .chip[aria-pressed="true"] { color: var(--btn-ink); }
 .chip:focus-visible { outline-offset: -2px; }
+.chip[aria-current="true"]:focus-visible, .chip[aria-pressed="true"]:focus-visible { outline-color: var(--btn-ink); outline-offset: -5px; }
 .pill {
   position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: var(--w, 0px); transform: translate3d(var(--x, 0px), 0, 0); pointer-events: none;
   border-radius: var(--pill-r); background: linear-gradient(180deg, rgba(255, 250, 240, .17), rgba(255, 250, 240, 0) 50%), var(--btn);
@@ -926,10 +983,11 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 }
 
 /* Story detail */
-.crumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 22px .5rem; font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: .5rem; color: var(--label); }
 .crumbs a { color: var(--text); text-decoration: none; }
 .crumbs a:hover { color: var(--accent); }
+.crumbs a { padding-block: 11px; } /* tall enough for a finger; the space between two rows keeps them from overlapping */
 /* The way back home at the top of every inner page, set in the breadcrumb's type: a chevron and "Home", like the
    back button at the top left of a phone screen. The tap area is 44px tall; the negative margins keep the line
    where the type sits, so the label and heading below stay where they were. */
@@ -1039,7 +1097,7 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .award .h3 { font-family: var(--font-display); font-weight: var(--w-title); font-size: var(--fs-t); line-height: 1.2; letter-spacing: -.006em; }
 .award p { color: var(--mute); }
 @media (max-width: 1199px) { .awards { row-gap: 44px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 559px) { .awards { grid-template-columns: 1fr; } }
+@media (max-width: 34.9375em) { .awards { grid-template-columns: 1fr; } }
 
 /* Liner notes (music page) */
 .liner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
@@ -1053,7 +1111,8 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .form { display: flex; flex-direction: column; gap: 1.5rem; margin: 0; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .form-grid .full { grid-column: 1 / -1; }
-@media (max-width: 619px) { .form-grid { grid-template-columns: 1fr; } }
+/* One column on a phone, and again where the side column leaves the form too narrow for two: a chosen answer was cut off. */
+@media (max-width: 40em), (min-width: 900px) and (max-width: 70em) { .form-grid { grid-template-columns: 1fr; } }
 .field { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
 .field > label, .legend { font-weight: 680; font-size: 1.125rem; letter-spacing: 0; color: var(--head); }
 .opt { font-weight: 500; color: var(--mute); }
@@ -1071,10 +1130,20 @@ section.fullbleed .media { --melt: clamp(72px, 9vw, 150px); background: none; -w
 .input[aria-invalid="true"] { border-color: var(--danger); }
 textarea.input { min-height: 140px; resize: vertical; }
 select.input { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: var(--caret); background-repeat: no-repeat; background-position: right 1.1rem center; }
-input[type="date"].input { color-scheme: var(--scheme); }
+/* Each field follows the colour it stands on. Without this, Chrome paints a field it fills in from the visitor's saved
+   details with its colours for dark pages: white words on grey, on a cream form. */
+.input { color-scheme: var(--scheme); }
+/* Safari writes today's date, in pale grey, in a date box nobody has filled in, so it reads as filled. There the
+   empty box asks for a date instead. (Only Safari's engine knows this image function; the others show dd/mm/yyyy.) */
+@supports (background: -webkit-named-image(i)) {
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::before { content: "Choose a date"; position: absolute; }
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::-webkit-datetime-edit,
+  input[type="date"].input:invalid:not(:out-of-range):not(:focus)::-webkit-date-and-time-value { opacity: 0; }
+}
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .legend { padding: 0; margin-bottom: .7rem; }
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+/* Two to a row, or one where the visitor's text is too large for two. */
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12.5rem, 34%)), 1fr)); gap: .6rem; }
 @media (max-width: 619px) { .options { grid-template-columns: minmax(0, 1fr); } }
 /* An odd choice left over at the end (the catch-all) takes the whole row, so the grid never ends on an empty cell. */
 .options > .option:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1094,6 +1163,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 :is(.option, .check) input:checked { background: var(--pick); border-color: var(--pick); }
 :is(.option, .check) input:checked::before { transform: scale(1); }
 .check input[aria-invalid="true"] { border-color: var(--danger); }
+.option > span { min-width: 0; overflow-wrap: anywhere; }
 .option strong { display: block; font-weight: 680; }
 .option span.d { display: block; font-size: 1rem; color: var(--mute); line-height: 1.45; margin-top: .2rem; }
 .check { display: flex; gap: .85rem; align-items: flex-start; font-size: 1.02rem; line-height: 1.5; color: var(--text); cursor: pointer; }
@@ -1201,7 +1271,10 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .lb-caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; display: flex; flex-direction: column; gap: .3rem; }
 .lb-title { font: var(--w-title) 1.65rem/1.2 var(--font-display); letter-spacing: -.006em; }
 .lb-credit { font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
-@media (max-width: 699px) { .lb-nav { display: none; } }
+/* On a phone they stand on either side of the caption, in reach of a thumb. */
+@media (max-width: 699px) { .lb-nav { z-index: 3; top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; } .lb-caption { padding-inline: calc(76px + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-height: 94px; justify-content: center; } }
+/* A phone held sideways: the caption on one line, so the photograph gets the height (layoutLightbox in app.js). */
+@media (max-height: 519px) and (orientation: landscape) { .lb-nav { top: 50%; bottom: auto; margin-top: -25px; } .lb-caption { min-height: 0; flex-direction: row; align-items: baseline; justify-content: center; gap: .9rem; padding-top: 8px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); } }
 
 /* Menu: a thick glass sheet that grows down out of the bar, follows the finger, and can be
    thrown back up. It is the bar, extended: same edges, same corners, and the Close button
@@ -1270,6 +1343,8 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 @media screen and (max-width: 899px) and (min-height: 481px) { .js:not(.no-dock) .site-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
 .foot-sky { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: start; min-height: clamp(600px, 58vw, 940px); background: #14100F; }
 .foot-sky .scene-media { z-index: -1; }
+/* Over the sunset the ring is cream with a dark line on either side, so it shows on any part of the picture. */
+.foot-sky .btn:focus-visible { outline: 2px solid #FFF9F0; outline-offset: 3px; box-shadow: 0 0 0 3px #171512, 0 0 0 8px #171512; }
 /* On a phone the buttons stand in the brightest part of the sunset. */
 @media (max-width: 1279px) { .foot-sky .btn-quiet { background: var(--frost), var(--glass-sheen), rgba(46, 17, 10, .4); -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(.6); backdrop-filter: blur(12px) saturate(180%) brightness(.6); } }
 .foot-sky .scene-media > img { object-position: 78% 100%; }
@@ -1294,9 +1369,31 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
   .nobr { white-space: normal; }
   .rundown li { grid-template-columns: minmax(0, 1fr); }
   .rundown li > *, .rundown li p, .rundown .seg { grid-column: 1; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div, .stats > div:nth-child(n + 4) { grid-column: 1; }
+  .award .yr { white-space: normal; }
 }
 /* Eleven column gaps alone are wider than the column below about 216px, though every item spans the full width there. */
-@media (max-width: 259px) {
+@media (max-width: 259px) { :root { --beads: 14px; --gutter: 14px; } }
+@media (max-width: 259px), (max-width: 14em) {
+  :root { --fs-h1: 1.95rem; --fs-h2: 1.8rem; --fs-h2s: 1.75rem; }
+  .topbar-inner, .menu-head { gap: .4rem; }
+  .btn { padding-inline: .6em; font-size: 1rem; }
+  .show, .door { padding: 16px; }
+  .show .status > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .option { padding-inline: .9rem; gap: .7rem; }
+  .socials { grid-template-columns: minmax(0, 1fr); }
+  .socials a { overflow-wrap: anywhere; }
+  /* The menu button is its plus sign here; its name is still read out. */
+  .menu-btn .word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .topbar .menu-btn, .menu-head .menu-btn { min-width: 46px; padding: 0; justify-content: center; }
+  .pm-patch { width: min(96px, 44vw); }
+  .hero-sm .h1 { font-size: var(--fs-h1); }
+  .site-footer .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .foot-grid > * { grid-column: 1 !important; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats > div, .stats > div:nth-child(n + 4) { grid-column: 1; }
+  .award .yr { white-space: normal; }
   .sec-head, .intro, .latest, .music, .about-pair, .signup, .with-figure, .story-body, .two-col, .book { column-gap: 0; }
 }
 .foot-grid { display: grid; grid-template-columns: 2.1fr repeat(4, minmax(0, 1fr)); gap: var(--gap); }
@@ -1310,13 +1407,13 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 /* Each link keeps the dot that follows it, so a line never starts with a dot. On a phone the
    year stands on its own line, the four links on the next, each tall enough to tap. */
 .foot-legal .keep { white-space: nowrap; }
-@media (max-width: 899px) { .foot-legal a { display: inline-block; padding-block: .5em; } }
+@media (max-width: 899px) { .foot-legal a { display: inline-block; padding-block: .6em; } }
 @media (max-width: 559px) { .foot-legal .foot-copy { display: block; } .foot-legal .sep { display: none; } }
 /* The primary badge, with its beads. */
 .foot-brand { display: block; width: clamp(150px, 13vw, 184px); margin-bottom: .6rem; text-decoration: none; }
 .foot-brand .pm-badge { display: block; width: 100%; height: auto; }
 .foot-brand:focus-visible { outline-offset: 10px; }
-@media (max-width: 899px) { .foot-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 56.1875em) { .foot-grid { grid-template-columns: 1fr 1fr; row-gap: 40px; } .foot-grid > :first-child { grid-column: 1 / -1; } }
 
 /* Policies */
 .policies > .wrap { padding-top: 0; }
@@ -1353,6 +1450,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
    for it and simply show; the script in the head starts that clock. When it does arrive, whatever has been
    on screen stays as it is (seen), and whatever is further down goes back to waiting for its entrance,
    without a fade on the way out (snap). */
+.js.deep :is(#home, .site-footer) { display: none; } /* until app.js opens the page the address asks for (head.html) */
 .js.waiting .rv, .js.waiting .unveil img, .js.waiting .board li, .js.waiting :is(.show, .door).rv > *, .js.waiting :is(.show, .door).rv::before, .js.waiting :is(.show, .door).rv::after { opacity: 1; transform: none; }
 .js .board.seen li { opacity: 1; transform: none; animation: none; }
 .js.snap .rv, .js.snap .unveil img { transition: none; }
@@ -1400,22 +1498,24 @@ html:not(.js) .tap-b { display: none; }
 :where(html:not(.js)) :where(a[href^="#"]) { position: relative; isolation: isolate; }
 :where(html:not(.js)) :where(a.textlink[href^="#"]) { display: inline-block; }
 html:not(.js) .v-m:checked ~ .menu-dlg { display: block; z-index: 90; }
-html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(var(--nav-h) + 24px); background: var(--ink); }
+html:not(.js) .v-on:checked ~ main > .page { display: none !important; position: fixed; inset: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--nav-h) + 24px); background: var(--ink); }
 html:not(.js) .v-on:checked ~ .site-footer { display: none; }
 html:not(.js) .v-on:checked ~ main .view-end { display: block; padding-block: clamp(40px, 9vw, 72px) calc(clamp(40px, 9vw, 72px) + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .view-end .eyebrow { margin: 0; }
-.view-next { display: inline-flex; align-items: center; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
+.view-next { display: inline-flex; align-items: center; min-height: 46px; gap: .35em; margin: .3rem 0 1.6rem; font: var(--w-display) clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem)/1.14 var(--font-display); letter-spacing: -.018em; color: var(--head); text-decoration: none; }
 .view-next svg { width: .6em; height: .6em; }
 .view-end .foot-legal { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.8rem 0 0; }
 .tap-zoom { cursor: zoom-in; }
 html:not(.js) .zoom:checked + .g-fig { position: fixed; z-index: 95; inset: 0; border-radius: 0; background: #0B0806; }
-html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; }
+html:not(.js) .zoom:checked + .g-fig img { object-fit: contain; object-position: 50% 50% !important; } /* over the place set for its small crop */
 html:not(.js) .zoom:checked + .g-fig .tap-zoom { cursor: zoom-out; }
 html:not(.js) .zoom:checked + .g-fig .tap-zoom::after {
   content: "\00d7"; position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: 16px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
   font: 500 1.9rem/1 var(--font-body); color: var(--head); background: rgba(255, 246, 232, .14); box-shadow: inset 0 0 0 1px rgba(255, 246, 232, .34);
 }
 html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
+/* The page holds still behind an open menu or photograph, as it does with scripts on (.held). */
+html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gutter: stable; }
 /* The drawn fonts take no room and are never seen or read out. */
 .drawn-fonts { position: absolute; width: 0; height: 0; overflow: hidden; }
 .anchor { display: block; height: 0; }
@@ -1438,16 +1538,39 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .foot-sky > .wrap { padding-bottom: 40px; }
   .show, .door, .pillar-copy, .player-note { background: var(--solid) !important; border: 0; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .pm-patch { filter: none; }
+  /* Nothing is cut between two sheets that can stand whole on the next. */
+  h1, h2, h3, .btn, .row, .signoff, .link-arrow, .media, .show, .door, .card, .pillar, .panel, .board li, .rundown li, .timeline li, .award, .stats > div, .live-card,
+  .field, .option, .socials a, .chapters li, .credits > div, .facts > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
+  h1, h2, h3, .eyebrow, .sec-head { break-after: avoid; }
+  .board li { padding-block: .55rem; } /* with its heading, the board fills one sheet */
+  .player-note { padding: 14px 18px; }
+  .two-col:has(> .timeline) { display: flex; flex-direction: column; } /* in a grid, Firefox cuts the list's lines in half */
+  /* With scripts off a page opened by a tap scrolls inside its own frame, and only the first sheet of it would print. */
+  html:not(.js) .v-on:checked ~ main > .page { position: static !important; overflow: visible !important; }
+  .doors, .onair-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .door, .show { padding: 18px; }
+  .pillar { aspect-ratio: 16 / 11 !important; min-height: 0 !important; }
+  /* The gallery prints four columns wide, so its 32 photographs take six sheets and none is cut in two. Filters do nothing on paper. */
+  .chips { display: none; }
+  .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 13.4vw; gap: 10px; }
+  .g-item { grid-column: span 2; grid-row: span 2; break-inside: avoid; }
+  .g-item.portrait { grid-column: span 1; grid-row: span 2; }
+  .g-item.vertical { grid-column: span 1; grid-row: span 4; }
+  .g-item.tall { grid-column: span 2; grid-row: span 4; }
+  .g-cap { font-size: .95rem; }
+  .spread { display: block; }
+  .spread-media { margin: 0; height: auto; aspect-ratio: 3 / 2; -webkit-mask-image: none !important; mask-image: none !important; }
+  .spread-media::after { display: none !important; }
   .hero-home::after { display: none !important; }
   .hero-home { --pic: 42vh !important; min-height: 99vh !important; align-items: start; break-after: page; } /* the whole cover, buttons and all, on the first sheet */
   .hero-home .hero-copy { padding-bottom: 24px !important; }
   .js .rv, .js .board li, .js .hero .seq, .js .unveil img { opacity: 1 !important; transform: none !important; clip-path: none !important; animation: none !important; }
   .js .reveal :is(.ln, .sheet, .ray) { stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; animation: none !important; }
-  .btn, .btn-line, .btn-quiet, .btn-primary, .chips, .pill, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .btn, .btn-line, .btn-quiet, .btn-primary, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
   .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
   .board, .panel, .event-example, .live-card { box-shadow: none !important; }
-  .btn-primary, .pill { background: var(--btn) !important; }
-  .btn-line, .btn-quiet, .onair-chip, .chips { background: var(--bg) !important; border: 1px solid var(--head) !important; }
+  .btn-primary { background: var(--btn) !important; }
+  .btn-line, .btn-quiet, .onair-chip { background: var(--bg) !important; border: 1px solid var(--head) !important; }
   .btn::before, .btn::after, .show::before, .show::after, .door::before, .door::after, .pillar-copy::before, .pillar-copy::after, .player-note::before, .player-note::after { display: none !important; }
   .js :is(.show, .door).rv > * { opacity: 1 !important; animation: none !important; }
   .input, .option { background: var(--bg) !important; }
@@ -1505,6 +1628,7 @@ html:not(.js) .page:has(.zoom:checked) { z-index: 60; }
   .show::before, .door::before, .pillar-copy::before, .player-note::before { display: none; }
   .scene-media, .cinema::after, .doors-band::after { display: none; }
   .option input, .check input { appearance: auto; -webkit-appearance: auto; }
+  select.input { appearance: auto; -webkit-appearance: auto; background-image: none; padding-right: 1.1rem; }
   :is(.option, .check) input::before { content: none; }
   .topbar-inner::before { display: none; }
   .topbar-inner, .dock, .menu-panel, .chips { border: 1px solid CanvasText; }

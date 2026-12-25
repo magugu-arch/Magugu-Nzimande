@@ -91,7 +91,7 @@ IMAGES = {
 INLINE = {"paul-mnisi-home-hero"}
 # The cover photograph again for upright screens, with a soft continuation below it to fade out over (made by upright.py).
 TALL = "paul-mnisi-home-hero-tall"
-UPRIGHT = "(max-width: 899px), (max-aspect-ratio: 1/1)"  # as in styles.css and body.html
+UPRIGHT = "(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)"  # as in styles.css and body.html
 
 _SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>'
 _SQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{}</svg>'
@@ -270,7 +270,6 @@ def pic(match: re.Match, hosted: bool = False) -> str:
         attrs.append('fetchpriority="high"')
     if hosted:
         attrs.append('loading="lazy"')
-    attrs.append('decoding="async"')
     if pos:
         attrs.append(f'style="object-position:{pos}"')
     return f"<picture><img {' '.join(attrs)}></picture>"
@@ -368,7 +367,7 @@ def render(hosted: bool) -> str:
     # itself is still arriving: on slow mobile data the whole cover then shows at once, about 0.7 s
     # sooner than the photograph alone did. The single file carries the photograph, so has nothing to name.
     hint = (
-        f'<link rel="preload" as="image" href="{image_uri("paul-mnisi-home-hero", True)}" media="(min-width: 900px) and (min-aspect-ratio: 1/1)" fetchpriority="high">\n'
+        f'<link rel="preload" as="image" href="{image_uri("paul-mnisi-home-hero", True)}" media="(min-width: 56.25em) and (min-aspect-ratio: 100001/100000) and (min-height: 412px)" fetchpriority="high">\n'
         f'<link rel="preload" as="image" href="{image_uri(TALL, True)}" media="{UPRIGHT}" fetchpriority="high">\n'
     ) if hosted else ""
     head = (

@@ -46,7 +46,8 @@ repository and never where the web server can serve it.
   database, background job or WebSocket.
 - **Hostinger limits mail sent by PHP's `mail()`** to 10 a minute and 100 a day, so the forms send
   through the mailbox over SMTP instead. Each mailbox has its own daily limit too. The site caps
-  itself at 80 forms a day and 5 an hour from one connection; change both in the settings.
+  itself at 80 forms a day and 5 an hour from one connection; change both in the settings. A send that
+  fails because the mail server is down is not counted.
 - **The Culture List is not a mailing list yet.** A sign-up is emailed to the team, who add the
   address to whatever mailing service Paul chooses (Mailchimp, Brevo and others ask the person to
   confirm). A service of his own can replace this later without changing the page.
@@ -119,8 +120,12 @@ Then, in a browser on a phone and a computer:
 2. `https://<domain>/anything` shows the site's own "page not found" page.
 3. Send each of the four forms once, with your own email address. Each arrives in the chosen inbox,
    and Reply answers the person who filled it in. If a form says it "isn't connected to an inbox
-   yet", the settings file is missing or misnamed; if it says something went wrong, the mailbox
+   yet", the settings file is missing, misnamed or has a typing mistake in it (a missing comma, say; the
+   error log gives the line, and the rest of the site carries on); if it says something went wrong, the mailbox
    address or password is wrong: hPanel's error log (Advanced > Error logs) names the step that failed.
+   If it says the website has reached its limit for today, the day's cap was used up; it starts again at
+   02:00 South African time. If a form's place says "This form needs JavaScript" in a browser that runs
+   scripts, `.htaccess` belongs to another build: see *Rolling back*.
 4. Share the address in WhatsApp: the preview shows Paul's photograph and the title.
 5. The browser's console shows no errors (the Content-Security-Policy reports any it blocks there).
 
@@ -143,6 +148,13 @@ is to be agreed before it is made. A Git deploy never touches `private/`, so the
 
 Re-upload the previous build: every commit of `paul-mnisi/hosted/` is a complete site. Hostinger's
 backups (hPanel > Files > Backups) can also restore `public_html` as it was.
+
+Builds from 23 December 2026 on put their own `.htaccess` in place. An older one does not. Upload it as
+its zip and use Extract in File Manager, so its hidden `.htaccess` comes too; do not unzip it on your
+own device first. If its forms say "This form needs JavaScript", the newer build's `.htaccess` is still
+there and blocks the older page's script. Delete `.htaccess` in `public_html` (after the upload, not
+before, or the newer site writes it back), then open the site again. Uploading the newest build
+again also puts everything right.
 
 ## Security notes
 
