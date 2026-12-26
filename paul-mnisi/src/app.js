@@ -141,7 +141,7 @@
      Content. Local fixtures shaped like the CMS records they will become.
   --------------------------------------------------------------------------- */
   const SERIES = {
-    'culture-files': { name: 'The Culture Files', principle: 'Understand', blurb: 'Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.' },
+    'culture-files': { name: 'The Culture Files', principle: 'Understand', blurb: 'Long-form conversations that reveal the people, decisions and ideas behind culture. Planned: one guest a month, 25 to 40 minutes.' },
     origins: { name: 'The Origins', principle: 'Remember', blurb: 'Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.' },
     'next-voice': { name: 'The Next Voice', principle: 'Advance', blurb: 'Emerging South African creatives, presented as collaborators, with proper credits and links to their work.' },
   };
@@ -171,7 +171,7 @@
     { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', pos: '50% 20%' },
     { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', pos: '50% 15%' },
     { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', pos: '45% 10%' },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', pos: '52% 25%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'In the rehearsal room', pos: '52% 25%' },
     { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', pos: '50% 25%' },
     { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', pos: '35% 25%' },
     { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', pos: '50% 25%' },
@@ -492,7 +492,7 @@
   function setMeta(sel, attr, val) { const el = $(sel); if (el) el.setAttribute(attr, val); }
   function applyMeta(r) {
     let [title, desc] = META[r.page] || META.home;
-    if (r.page === 'story') { const s = STORY[r.slug]; title = `${s.title} · ${SERIES[s.series].name} · Paul Mnisi`; desc = s.excerpt; }
+    if (r.page === 'story') { const s = STORY[r.slug]; title = `Coming soon: ${s.title} · ${SERIES[s.series].name} · Paul Mnisi`; desc = `Coming soon. ${s.excerpt}`; }
     document.title = title;
     setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:title"]', 'content', title);

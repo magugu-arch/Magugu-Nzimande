@@ -383,7 +383,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .h1, .h2 { font-family: var(--font-display); font-weight: var(--w-display); color: var(--head); font-feature-settings: "kern", "liga", "lnum"; }
 .h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -.022em; }
 .h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.018em; }
-:is(.two-col, .book-main, .signup, .spread, .about-pair, .music, .event-example, .policy) .h2 { font-size: var(--fs-h2s); line-height: 1.14; letter-spacing: -.015em; }
+:is(.two-col, .book-main, .signup, .spread, .about-pair, .music, .policy) .h2 { font-size: var(--fs-h2s); line-height: 1.14; letter-spacing: -.015em; }
 .h3 { font-family: var(--font-body); font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -.004em; font-weight: 700; color: var(--head); }
 /* The coloured words of a headline. Upright italics are kept for the page's own title and the closing line. */
 .h1 em, .h2 em { font-weight: inherit; color: var(--em); }
@@ -507,7 +507,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .split .pillar:last-child .pillar-copy { --dim: .46; }
 .player-note .tag { background: rgba(23, 21, 18, .28); }
 /* A card on a colour field: solid, in the field's own colour, a step lighter. Nothing lies behind it, so it is not glass. */
-.panel, .event-example { position: relative; border-radius: var(--r-pane); color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--card-line), var(--card-shadow); }
+.panel { position: relative; border-radius: var(--r-pane); color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--card-line), var(--card-shadow); }
 .btn { max-width: 100%; }
 @media (max-width: 559px) { .btn { white-space: normal; line-height: 1.25; padding-block: .7em; text-align: center; } }
 .link-arrow {
@@ -1107,6 +1107,10 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .empty-icon svg { width: 22px; height: 22px; }
 /* On a phone the icon sits above the words, so the button beneath them has the card's full width and stays on one line. */
 @media (max-width: 559px) { .empty { grid-template-columns: minmax(0, 1fr); } }
+/* Events: the card and the empty stage stand side by side, equally tall; with enlarged text they stack. */
+.upcoming > .panel { align-content: center; }
+@media (min-width: 900px) and (min-width: 56.25em) { .upcoming > .panel { grid-template-columns: minmax(0, 1fr); } .upcoming > .media { height: 100%; } }
+@media (max-width: 56.1875em) { .two-col.upcoming > :is(:first-child, :last-child) { grid-column: 1 / -1; } }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line-strong); border-radius: var(--field-r); background: var(--quiet); color: var(--text); font-size: var(--fs-small); }
 .note p { flex: 1 1 18rem; min-width: 0; }
 
@@ -1176,7 +1180,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .back-home:active svg { transform: translateX(-3px); transition-duration: .1s; }
 .hero .back-home { text-shadow: 0 1px 22px rgba(23, 21, 18, .85); }
 .meta-row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line-strong); }
-.meta-row dt, .credits dt, .facts dt { font: var(--w-label) 1.125rem/1.3 var(--font-label); color: var(--label); }
+.meta-row dt, .credits dt { font: var(--w-label) 1.125rem/1.3 var(--font-label); color: var(--label); }
 .meta-row dd, .credits dd { margin-top: .3rem; color: var(--text); }
 .player { position: relative; overflow: hidden; border-radius: var(--r-pic); }
 .player-field { padding-bottom: clamp(44px, 6vw, 96px); }
@@ -1382,15 +1386,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .principles { display: grid; gap: 1rem; }
 .principles li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; color: var(--text); }
 .principles svg { width: 1.25rem; height: 1.25rem; color: var(--label); margin-top: .2rem; }
-
-/* Events example */
-.event-example { position: relative; display: grid; grid-template-columns: minmax(0, 6.4fr) minmax(0, 7fr); overflow: hidden; }
-.event-example .media { border-radius: 0; height: 100%; min-height: 260px; }
-.event-example .body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 1rem; justify-content: center; min-width: 0; }
-.event-example .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.event-example .facts dd { margin-top: .25rem; color: var(--mute); }
-@media (max-width: 1279px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
-.statuses { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Gallery */
 .g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 12vw, 228px); grid-auto-flow: dense; gap: 12px; }
@@ -1719,7 +1714,7 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
   .pm-patch { filter: none; }
   /* Nothing is cut between two sheets that can stand whole on the next. */
   h1, h2, h3, .btn, .row, .signoff, .link-arrow, .media, .show, .door, .card, .pillar, .panel, .board li, .rundown li, .timeline li, .award, .stats > div, .live-card,
-  .field, .option, .socials a, .chapters li, .credits > div, .facts > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
+  .field, .option, .socials a, .chapters li, .credits > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
   h1, h2, h3, .eyebrow, .sec-head { break-after: avoid; }
   .board li { padding-block: .55rem; } /* with its heading, the board fills one sheet */
   .player-note { padding: 14px 18px; }
@@ -1747,7 +1742,7 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
   .js .reveal :is(.ln, .sheet, .ray) { stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; animation: none !important; }
   .btn, .btn-line, .btn-quiet, .btn-primary, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
   .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
-  .board, .panel, .event-example, .live-card { box-shadow: none !important; }
+  .board, .panel, .live-card { box-shadow: none !important; }
   .btn-primary { background: var(--btn) !important; }
   .btn-line, .btn-quiet, .onair-chip { background: var(--bg) !important; border: 1px solid var(--head) !important; }
   .btn::before, .btn::after, .show::before, .show::after, .door::before, .door::after, .pillar-copy::before, .pillar-copy::after, .player-note::before, .player-note::after { display: none !important; }
@@ -1802,8 +1797,8 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
    gradients and shadows, which is how the glass here draws its surfaces and its edges. Each control gets a plain
    surface and a drawn edge in those colours, and anything that was shown by a fill alone is shown another way. */
 @media (forced-colors: active) {
-  .topbar-inner, .dock, .menu-panel, .icon-btn, .onair-chip, .btn-line, .btn-quiet, .btn-primary, .show, .door, .panel, .pillar-copy, .event-example, .player-note { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: Canvas; }
-  .show, .door, .panel, .pillar-copy, .event-example, .player-note { border: 1px solid CanvasText; }
+  .topbar-inner, .dock, .menu-panel, .icon-btn, .onair-chip, .btn-line, .btn-quiet, .btn-primary, .show, .door, .panel, .pillar-copy, .player-note { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: Canvas; }
+  .show, .door, .panel, .pillar-copy, .player-note { border: 1px solid CanvasText; }
   .show::before, .door::before, .pillar-copy::before, .player-note::before { display: none; }
   .scene-media, .cinema::after, .doors-band::after { display: none; }
   .option input, .check input { appearance: auto; -webkit-appearance: auto; }
@@ -1843,8 +1838,6 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
 @media (min-width: 20em) and (max-width: 359px) {
   .hero-sm .h1 { font-size: 2.35rem; }
   .signoff { font-size: 2.3rem; }
-  .event-example .facts { gap: 1rem .8rem; }
-  .event-example .facts dd { font-size: 1rem; }
   .btn { padding-inline: .95em; gap: .5em; }
   .foot-grid { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; }
   .foot-grid a { font-size: .97rem; white-space: nowrap; }
@@ -2020,7 +2013,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
         <p class="eyebrow">Flagship series</p>
         <h2 class="h2" id="feat-title">The Culture <em>Files</em></h2>
         <p class="lead">One guest. One long conversation. Past the headline to the context and the consequences.</p>
-        <p class="muted">A monthly conversation of 25 to 40 minutes with someone who shaped South African culture, or is shaping it now. Every episode should leave you knowing something you didn’t.</p>
+        <p class="muted">Planned as a monthly conversation of 25 to 40 minutes with someone who shaped South African culture, or is shaping it now. Every episode should leave you knowing something you didn’t.</p>
         <div class="row"><span class="tag tag-status tag-live">Pilot in development</span><span class="tag tag-verify">Working title</span></div>
         <div class="row"><a class="link-arrow" href="#stories-culture-files">The Culture Files <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
@@ -2060,16 +2053,16 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
           <p class="eyebrow"><span>The programme <span class="cue">· working titles</span></span></p>
           <h2 class="h2" id="rundown-title">The running <em>order</em></h2>
         </div>
-        <p class="muted rv" style="--i:1">Six regular formats across radio, YouTube and social, so there is always a way in, whether you have a minute or an hour.</p>
+        <p class="muted rv" style="--i:1">Six formats planned for radio, YouTube and social, so there will be a way in, whether you have a minute or an hour.</p>
       </div>
-      <div class="rundown-head-row" aria-hidden="true"><span>Cue</span><span>Format</span><span>What it is</span><span>When</span></div>
+      <div class="rundown-head-row" aria-hidden="true"><span>Cue</span><span>Format</span><span>What it is</span><span>Status</span></div>
       <ol class="rundown">
-        <li class="rv"><span class="cue">01</span><h3>The Culture Files</h3><p>One guest, one long conversation, 25 to 40 minutes.</p><span class="seg">Monthly</span></li>
-        <li class="rv"><span class="cue">02</span><h3>Origins in 60</h3><p>The story behind one cultural moment, told in about a minute.</p><span class="seg">Weekly</span></li>
-        <li class="rv"><span class="cue">03</span><h3>The Next Voice</h3><p>An emerging creative introduced properly, with credit and links to their work.</p><span class="seg">Twice a month</span></li>
-        <li class="rv"><span class="cue">04</span><h3>Drive Time Cuts</h3><p>The moments worth keeping from The Drive Connection.</p><span class="seg">Weekly</span></li>
-        <li class="rv"><span class="cue">05</span><h3>Throwback Frequency</h3><p>A record, a photograph or a broadcast from the archive, and why it still matters.</p><span class="seg">Thursdays</span></li>
-        <li class="rv"><span class="cue">06</span><h3>Sankofa Notes</h3><p>Paul on what he has learned, from the House of Sankofa conversations.</p><span class="seg">Twice a month</span></li>
+        <li class="rv"><span class="cue">01</span><h3>The Culture Files</h3><p>One guest, one long conversation, 25 to 40 minutes.</p><span class="seg">Planned</span></li>
+        <li class="rv"><span class="cue">02</span><h3>Origins in 60</h3><p>The story behind one cultural moment, told in about a minute.</p><span class="seg">Planned</span></li>
+        <li class="rv"><span class="cue">03</span><h3>The Next Voice</h3><p>An emerging creative introduced properly, with credit and links to their work.</p><span class="seg">Planned</span></li>
+        <li class="rv"><span class="cue">04</span><h3>Drive Time Cuts</h3><p>The moments worth keeping from The Drive Connection.</p><span class="seg">Planned</span></li>
+        <li class="rv"><span class="cue">05</span><h3>Throwback Frequency</h3><p>A record, a photograph or a broadcast from the archive, and why it still matters.</p><span class="seg">Planned</span></li>
+        <li class="rv"><span class="cue">06</span><h3>Sankofa Notes</h3><p>Paul on what he has learned, from the House of Sankofa conversations.</p><span class="seg">Planned</span></li>
       </ol>
     </div>
   </section>
@@ -2241,11 +2234,11 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     <div class="cards js-only" id="stories-grid" style="margin-top:clamp(36px,4vw,60px)"></div>
     <!-- Without scripts (a phone's file preview), the three series stand in for the story cards. -->
     <ol class="series-list nojs-only">
-      <li id="stories-culture-files"><p class="eyebrow">Understand</p><h2 class="serif-title">The Culture Files</h2><p>Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.</p></li>
+      <li id="stories-culture-files"><p class="eyebrow">Understand</p><h2 class="serif-title">The Culture Files</h2><p>Long-form conversations that reveal the people, decisions and ideas behind culture. Planned: one guest a month, 25 to 40 minutes.</p></li>
       <li id="stories-origins"><p class="eyebrow">Remember</p><h2 class="serif-title">The Origins</h2><p>Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.</p></li>
       <li id="stories-next-voice"><p class="eyebrow">Advance</p><h2 class="serif-title">The Next Voice</h2><p>Emerging South African creatives, presented as collaborators, with proper credits and links to their work.</p></li>
     </ol>
-    <p class="muted small nojs-only">Episode pages are added as each series is recorded.</p>
+    <p class="muted small nojs-only">Nothing has been recorded yet. Episode pages will be added as each series is recorded.</p>
   </div></div>
 </div>
 
@@ -2483,6 +2476,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
   <section class="band-tight f-cream" aria-labelledby="upcoming-title">
     <div class="wrap">
     <h2 class="eyebrow" id="upcoming-title" style="margin-bottom:20px">Upcoming</h2>
+    <div class="two-col upcoming">
     <div class="panel empty">
       <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
       <div class="stack" style="--s:.9rem">
@@ -2491,30 +2485,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
         <div class="row"><a class="btn btn-quiet btn-sm" href="#culture-list">Join the Culture List <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 8.5V17H8.5"/></svg></a><a class="link-arrow" href="#book">Book Paul for your event <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
     </div>
-    </div>
-  </section>
-  <section class="band f-ink" aria-labelledby="example-title">
-    <div class="wrap">
-    <div class="sec-head">
-      <div class="stack"><p class="eyebrow">Event page template</p><h2 class="h2" id="example-title">What every event page shows</h2></div>
-      <p class="muted small">Layout example only. This is not a real event.</p>
-    </div>
-    <div class="event-example" inert>
-      <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" style="object-position:67% 60%"></picture></div>
-      <div class="body">
-        <div class="row"><span class="tag">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
-        <h3 class="h2">Event title</h3>
-        <dl class="facts">
-          <div><dt>Date</dt><dd>Day, date and month</dd></div>
-          <div><dt>Time</dt><dd>Start to end, SAST</dd></div>
-          <div><dt>Venue</dt><dd>Venue name, city, map link</dd></div>
-          <div><dt>Entry</dt><dd>Free RSVP or ticket price in rand</dd></div>
-          <div><dt>Access</dt><dd>Step-free access, seating, captions</dd></div>
-          <div><dt>Policy</dt><dd>Refunds and cancellation</dd></div>
-        </dl>
-        <div class="stack" style="--s:.5rem"><p class="hint">Buttons a real event carries:</p><div class="statuses"><span class="tag">Register free</span><span class="tag">Buy tickets</span></div></div>
-        <div class="stack" style="--s:.5rem"><p class="hint">Status shown on the page and in search results:</p><div class="statuses"><span class="tag tag-status tag-live">Upcoming</span><span class="tag">Sold out</span><span class="tag">Postponed</span><span class="tag">Cancelled</span></div></div>
-      </div>
+    <div class="media px r-16x9"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" style="object-position:67% 60%"></picture></div>
     </div>
     </div>
   </section>
@@ -3183,7 +3154,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
      Content. Local fixtures shaped like the CMS records they will become.
   --------------------------------------------------------------------------- */
   const SERIES = {
-    'culture-files': { name: 'The Culture Files', principle: 'Understand', blurb: 'Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.' },
+    'culture-files': { name: 'The Culture Files', principle: 'Understand', blurb: 'Long-form conversations that reveal the people, decisions and ideas behind culture. Planned: one guest a month, 25 to 40 minutes.' },
     origins: { name: 'The Origins', principle: 'Remember', blurb: 'Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.' },
     'next-voice': { name: 'The Next Voice', principle: 'Advance', blurb: 'Emerging South African creatives, presented as collaborators, with proper credits and links to their work.' },
   };
@@ -3213,7 +3184,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', pos: '50% 20%' },
     { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', pos: '50% 15%' },
     { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', pos: '45% 10%' },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', pos: '52% 25%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'In the rehearsal room', pos: '52% 25%' },
     { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', pos: '50% 25%' },
     { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', pos: '35% 25%' },
     { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', pos: '50% 25%' },
@@ -3534,7 +3505,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
   function setMeta(sel, attr, val) { const el = $(sel); if (el) el.setAttribute(attr, val); }
   function applyMeta(r) {
     let [title, desc] = META[r.page] || META.home;
-    if (r.page === 'story') { const s = STORY[r.slug]; title = `${s.title} · ${SERIES[s.series].name} · Paul Mnisi`; desc = s.excerpt; }
+    if (r.page === 'story') { const s = STORY[r.slug]; title = `Coming soon: ${s.title} · ${SERIES[s.series].name} · Paul Mnisi`; desc = `Coming soon. ${s.excerpt}`; }
     document.title = title;
     setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:title"]', 'content', title);

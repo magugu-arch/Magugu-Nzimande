@@ -22,8 +22,8 @@ Paul is not to be called that any more.
 
 | Page | What it does |
 | --- | --- |
-| **Home** | A cover: Paul's signature writes itself beside his portrait, with an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
-| **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
+| **Home** | A cover: Paul's signature writes itself beside his portrait, with an on-air light, the running order of six planned formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
+| **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) is live, in South African time, whatever the visitor's time zone. *Space and Time* is shown as past episodes. |
 | **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. The six stories are examples marked "Coming soon", to be replaced as the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
 | **About** | Paul's story from his first broadcast in 1995 to now, a departures board of international stages, awards, and the people he has shared a stage with. |
@@ -439,7 +439,8 @@ It is used only over a photograph, because over a flat colour there is nothing t
    given as the profile spells it, "Powerburo"; confirm the name. Check they all match
    what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
-   formats. The six story titles and summaries are invented examples, shown as "Coming soon":
+   formats. The six formats on Home are marked "Planned" (the owner's choice, 26 December 2026): give a
+   format its days again only once it runs. The six story titles and summaries are invented examples, shown as "Coming soon":
    replace them with the real episodes, in `STORIES` in `src/app.js`.
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap

@@ -205,7 +205,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .h1, .h2 { font-family: var(--font-display); font-weight: var(--w-display); color: var(--head); font-feature-settings: "kern", "liga", "lnum"; }
 .h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -.022em; }
 .h2 { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.018em; }
-:is(.two-col, .book-main, .signup, .spread, .about-pair, .music, .event-example, .policy) .h2 { font-size: var(--fs-h2s); line-height: 1.14; letter-spacing: -.015em; }
+:is(.two-col, .book-main, .signup, .spread, .about-pair, .music, .policy) .h2 { font-size: var(--fs-h2s); line-height: 1.14; letter-spacing: -.015em; }
 .h3 { font-family: var(--font-body); font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -.004em; font-weight: 700; color: var(--head); }
 /* The coloured words of a headline. Upright italics are kept for the page's own title and the closing line. */
 .h1 em, .h2 em { font-weight: inherit; color: var(--em); }
@@ -329,7 +329,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
 .split .pillar:last-child .pillar-copy { --dim: .46; }
 .player-note .tag { background: rgba(23, 21, 18, .28); }
 /* A card on a colour field: solid, in the field's own colour, a step lighter. Nothing lies behind it, so it is not glass. */
-.panel, .event-example { position: relative; border-radius: var(--r-pane); color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--card-line), var(--card-shadow); }
+.panel { position: relative; border-radius: var(--r-pane); color: var(--text); background: var(--card); box-shadow: inset 0 0 0 1px var(--card-line), var(--card-shadow); }
 .btn { max-width: 100%; }
 @media (max-width: 559px) { .btn { white-space: normal; line-height: 1.25; padding-block: .7em; text-align: center; } }
 .link-arrow {
@@ -929,6 +929,10 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .empty-icon svg { width: 22px; height: 22px; }
 /* On a phone the icon sits above the words, so the button beneath them has the card's full width and stays on one line. */
 @media (max-width: 559px) { .empty { grid-template-columns: minmax(0, 1fr); } }
+/* Events: the card and the empty stage stand side by side, equally tall; with enlarged text they stack. */
+.upcoming > .panel { align-content: center; }
+@media (min-width: 900px) and (min-width: 56.25em) { .upcoming > .panel { grid-template-columns: minmax(0, 1fr); } .upcoming > .media { height: 100%; } }
+@media (max-width: 56.1875em) { .two-col.upcoming > :is(:first-child, :last-child) { grid-column: 1 / -1; } }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line-strong); border-radius: var(--field-r); background: var(--quiet); color: var(--text); font-size: var(--fs-small); }
 .note p { flex: 1 1 18rem; min-width: 0; }
 
@@ -998,7 +1002,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 .back-home:active svg { transform: translateX(-3px); transition-duration: .1s; }
 .hero .back-home { text-shadow: 0 1px 22px rgba(23, 21, 18, .85); }
 .meta-row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line-strong); }
-.meta-row dt, .credits dt, .facts dt { font: var(--w-label) 1.125rem/1.3 var(--font-label); color: var(--label); }
+.meta-row dt, .credits dt { font: var(--w-label) 1.125rem/1.3 var(--font-label); color: var(--label); }
 .meta-row dd, .credits dd { margin-top: .3rem; color: var(--text); }
 .player { position: relative; overflow: hidden; border-radius: var(--r-pic); }
 .player-field { padding-bottom: clamp(44px, 6vw, 96px); }
@@ -1204,15 +1208,6 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .principles { display: grid; gap: 1rem; }
 .principles li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; color: var(--text); }
 .principles svg { width: 1.25rem; height: 1.25rem; color: var(--label); margin-top: .2rem; }
-
-/* Events example */
-.event-example { position: relative; display: grid; grid-template-columns: minmax(0, 6.4fr) minmax(0, 7fr); overflow: hidden; }
-.event-example .media { border-radius: 0; height: 100%; min-height: 260px; }
-.event-example .body { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; gap: 1rem; justify-content: center; min-width: 0; }
-.event-example .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.event-example .facts dd { margin-top: .25rem; color: var(--mute); }
-@media (max-width: 1279px) { .event-example { grid-template-columns: 1fr; } .event-example .media { aspect-ratio: 16 / 9; min-height: 0; } }
-.statuses { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Gallery */
 .g-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(120px, 12vw, 228px); grid-auto-flow: dense; gap: 12px; }
@@ -1541,7 +1536,7 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
   .pm-patch { filter: none; }
   /* Nothing is cut between two sheets that can stand whole on the next. */
   h1, h2, h3, .btn, .row, .signoff, .link-arrow, .media, .show, .door, .card, .pillar, .panel, .board li, .rundown li, .timeline li, .award, .stats > div, .live-card,
-  .field, .option, .socials a, .chapters li, .credits > div, .facts > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
+  .field, .option, .socials a, .chapters li, .credits > div, .services > div, .services-band, .board, .sec-head, .player, .note { break-inside: avoid; }
   h1, h2, h3, .eyebrow, .sec-head { break-after: avoid; }
   .board li { padding-block: .55rem; } /* with its heading, the board fills one sheet */
   .player-note { padding: 14px 18px; }
@@ -1569,7 +1564,7 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
   .js .reveal :is(.ln, .sheet, .ray) { stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; animation: none !important; }
   .btn, .btn-line, .btn-quiet, .btn-primary, .onair-chip, .icon-btn, .input, .option, .result-icon { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
   .about-pair .figs .media:last-child, .timeline li.now::before { box-shadow: none !important; }
-  .board, .panel, .event-example, .live-card { box-shadow: none !important; }
+  .board, .panel, .live-card { box-shadow: none !important; }
   .btn-primary { background: var(--btn) !important; }
   .btn-line, .btn-quiet, .onair-chip { background: var(--bg) !important; border: 1px solid var(--head) !important; }
   .btn::before, .btn::after, .show::before, .show::after, .door::before, .door::after, .pillar-copy::before, .pillar-copy::after, .player-note::before, .player-note::after { display: none !important; }
@@ -1624,8 +1619,8 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
    gradients and shadows, which is how the glass here draws its surfaces and its edges. Each control gets a plain
    surface and a drawn edge in those colours, and anything that was shown by a fill alone is shown another way. */
 @media (forced-colors: active) {
-  .topbar-inner, .dock, .menu-panel, .icon-btn, .onair-chip, .btn-line, .btn-quiet, .btn-primary, .show, .door, .panel, .pillar-copy, .event-example, .player-note { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: Canvas; }
-  .show, .door, .panel, .pillar-copy, .event-example, .player-note { border: 1px solid CanvasText; }
+  .topbar-inner, .dock, .menu-panel, .icon-btn, .onair-chip, .btn-line, .btn-quiet, .btn-primary, .show, .door, .panel, .pillar-copy, .player-note { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: Canvas; }
+  .show, .door, .panel, .pillar-copy, .player-note { border: 1px solid CanvasText; }
   .show::before, .door::before, .pillar-copy::before, .player-note::before { display: none; }
   .scene-media, .cinema::after, .doors-band::after { display: none; }
   .option input, .check input { appearance: auto; -webkit-appearance: auto; }
@@ -1665,8 +1660,6 @@ html:not(.js):has(.v-m:checked, .zoom:checked) { overflow: hidden; scrollbar-gut
 @media (min-width: 20em) and (max-width: 359px) {
   .hero-sm .h1 { font-size: 2.35rem; }
   .signoff { font-size: 2.3rem; }
-  .event-example .facts { gap: 1rem .8rem; }
-  .event-example .facts dd { font-size: 1rem; }
   .btn { padding-inline: .95em; gap: .5em; }
   .foot-grid { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; }
   .foot-grid a { font-size: .97rem; white-space: nowrap; }
