@@ -375,10 +375,10 @@ It is used only over a photograph, because over a flat colour there is nothing t
 
 ### Inputs needed from Paul or the team
 
-1. **Pictures: approved by the client on 23 December 2026.** Every image, the link-preview image
-   included, was made with AI. The captions are plain titles, and the Gallery and Press pages and the
-   gallery's full-size view say how the pictures were made; keep that wording, because the scenes and
-   guests are not real events. The one photograph from Paul's official profile was too small
+1. **Pictures: approved by the client on 23 December 2026.** The captions are plain titles. The
+   site does not say how the pictures were made (the owner's choice, 26 December 2026), but the Gallery
+   still says that the scenes and guests are staged, not real events: keep that line, and never caption
+   one as a real event or a real guest. The one photograph from Paul's official profile was too small
    (508 × 326) to use sharply; ask for the original high-resolution file if Paul wants a real portrait
    on the Press page (same file names in `src/assets/`, sizes in `build.py`, then rebuild).
 2. **Social links.** Paul's handles have two underscores: Instagram `@mnisi__wemvula`

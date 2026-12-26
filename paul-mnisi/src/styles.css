@@ -1271,6 +1271,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .lb-caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; display: flex; flex-direction: column; gap: .3rem; }
 .lb-title { font: var(--w-title) 1.65rem/1.2 var(--font-display); letter-spacing: -.006em; }
 .lb-credit { font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
+.lb-credit:empty { display: none; }
 /* On a phone they stand on either side of the caption, in reach of a thumb. */
 @media (max-width: 699px) { .lb-nav { z-index: 3; top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; } .lb-caption { padding-inline: calc(76px + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-height: 94px; justify-content: center; } }
 /* A phone held sideways: the caption on one line, so the photograph gets the height (layoutLightbox in app.js). */

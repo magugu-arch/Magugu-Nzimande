@@ -1449,6 +1449,7 @@ dialog.lb:not([open]), dialog.menu-dlg:not([open]) { display: none; }
 .lb-caption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); text-align: center; display: flex; flex-direction: column; gap: .3rem; }
 .lb-title { font: var(--w-title) 1.65rem/1.2 var(--font-display); letter-spacing: -.006em; }
 .lb-credit { font: var(--w-label) 1.125rem/1.4 var(--font-label); color: var(--mute); }
+.lb-credit:empty { display: none; }
 /* On a phone they stand on either side of the caption, in reach of a thumb. */
 @media (max-width: 699px) { .lb-nav { z-index: 3; top: auto; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); margin: 0; } .lb-caption { padding-inline: calc(76px + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-height: 94px; justify-content: center; } }
 /* A phone held sideways: the caption on one line, so the photograph gets the height (layoutLightbox in app.js). */
@@ -2234,7 +2235,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <a class="chip" href="#stories-origins" data-filter="origins">The Origins</a>
       <a class="chip" href="#stories-next-voice" data-filter="next-voice">The Next Voice</a>
     </nav>
-    <div class="note js-only" style="margin-top:24px"><span class="tag">Coming soon</span><p>Ideas for the first episodes. None has been recorded yet, so titles and details may change. The pictures are made with AI and show no real guests.</p></div>
+    <div class="note js-only" style="margin-top:24px"><span class="tag">Coming soon</span><p>Ideas for the first episodes. None has been recorded yet, so titles and details may change. The pictures show no real guests.</p></div>
     <h2 class="sr-only js-only" id="stories-all-title">All stories</h2>
     <div id="series-intro" class="sec-head" style="margin:clamp(40px,5vw,72px) 0 0" hidden></div>
     <div class="cards js-only" id="stories-grid" style="margin-top:clamp(36px,4vw,60px)"></div>
@@ -2771,7 +2772,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     </ul>
     <p class="muted small nojs-only" style="margin-top:20px">Every other picture appears on the other pages.</p>
     <template id="g-brand-tpl"><svg class="pm-mark" viewBox="0 0 927 738" aria-hidden="true" focusable="false"><use href="#ci-mono"/></svg></template>
-    <p class="muted small" style="margin-top:24px">The pictures of Paul were made with AI from photographs of him, and approved for this website. The scenes and guests are staged, not real events.</p>
+    <p class="muted small" style="margin-top:24px">The scenes and guests are staged, not real events.</p>
   </div>
 </div>
 
@@ -2821,7 +2822,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
   </section>
   <section class="band f-ink" aria-labelledby="photos-title">
     <div class="wrap">
-      <div class="sec-head"><div class="stack"><p class="eyebrow">Pictures</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">Made with AI from photographs of Paul, and approved for this website.</p></div>
+      <div class="sec-head"><div class="stack"><p class="eyebrow">Pictures</p><h2 class="h2" id="photos-title">Portraits</h2></div><p class="muted small">Approved for this website.</p></div>
       <div class="cards">
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-culture-connector.webp?v=9f82abccf3" data-k="paul-mnisi-culture-connector" width="2688" height="1520" alt="Paul Mnisi in a green beret and a woven kente shirt, one hand raised to his beret, looking into the camera against a black background." loading="lazy" style="object-position:82% 50%"></picture></div><figcaption class="small muted">The Culture Connector</figcaption></figure>
         <figure class="stack" style="--s:.6rem"><div class="media px r-4x5"><picture><img src="img/paul-mnisi-press-portrait.webp?v=0a74a0247d" data-k="paul-mnisi-press-portrait" width="1792" height="2240" alt="Head-and-shoulders portrait of Paul Mnisi in a black bowler hat and a black shirt with knotted buttons, against a grey backdrop." loading="lazy" style="object-position:50% 30%"></picture></div><figcaption class="small muted">Press portrait</figcaption></figure>
@@ -3200,44 +3201,44 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     { slug: 'next-voice-behind-the-camera', series: 'next-voice', short: 'Behind the camera', title: 'Behind the camera', excerpt: 'A young director on building a crew, a visual style and a first screen credit.', img: 'paul-mnisi-behind-the-scenes', pos: '35% 30%', format: 'Profile', tags: ['Film', 'Emerging talent'] },
   ];
   const STORY = Object.fromEntries(STORIES.map((s) => [s.slug, s]));
-  const MADE = 'Picture made with AI';
   const GALLERY = [
     // Every photograph on the site, once each. The order is the layout: each run of frames closes
     // into full rows of the four-column grid (two wides; a wide and two portraits; two wides and two
     // portraits beside the tall promo; a pano; the tall still life beside two wides). Check every
     // filter after reordering. pos keeps Paul's hat in the frame where the tile crops the picture.
-    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', credit: MADE, pos: '70% 35%' },
-    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', credit: MADE, pos: '60% 20%' },
-    { img: 'paul-mnisi-on-air', cat: 'broadcast', title: 'On air', credit: MADE, pos: '45% 40%' },
-    { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', credit: MADE, pos: '50% 20%' },
-    { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', credit: MADE, pos: '50% 15%' },
-    { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', credit: MADE, pos: '45% 10%' },
-    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', credit: MADE, pos: '52% 25%' },
-    { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', credit: MADE, pos: '50% 25%' },
-    { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', credit: MADE, pos: '35% 25%' },
-    { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', credit: MADE, pos: '50% 25%' },
-    { img: 'origins-record-shop', cat: 'broadcast', title: 'In the crates', credit: MADE, pos: '60% 20%' },
-    { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Red beanie', credit: MADE, pos: '50% 15%' },
-    { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', credit: MADE, pos: '65% 25%' },
-    { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', credit: MADE, pos: '35% 15%' },
-    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', credit: MADE, pos: '72% 50%' },
-    { img: 'paul-mnisi-live-set', cat: 'live', title: 'Garden set', credit: MADE, pos: '50% 15%' },
-    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', credit: MADE, pos: '50% 25%' },
-    { img: 'paul-mnisi-green-door', cat: 'portraits', title: 'The green door', credit: MADE, pos: '45% 10%' },
-    { img: 'culture-files-on-the-sofa', cat: 'conversations', title: 'Between takes', credit: MADE, pos: '40% 30%' },
-    { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', credit: MADE, pos: '40% 30%' },
-    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', credit: MADE, pos: '80% 20%' },
-    { img: 'paul-mnisi-studio-visit', cat: 'portraits', title: 'Studio visit', credit: MADE, pos: '35% 5%' },
-    { img: 'listening-still-life', cat: 'studio', title: 'Field kit', credit: MADE, shape: 'tall' },
-    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', credit: MADE, pos: '100% 25%' },
-    { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record', credit: MADE },
-    { img: 'paul-mnisi-partner-table', cat: 'live', title: 'Working session', credit: MADE, pos: '40% 12%' },
-    { img: 'paul-mnisi-on-the-decks', cat: 'live', title: 'On the decks', credit: MADE, pos: '50% 12%' },
-    { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', credit: MADE, pos: '60% 20%' },
-    { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', credit: MADE, pos: '70% 25%' },
-    { img: 'stage-before-doors', cat: 'live', title: 'Before the doors', credit: MADE },
-    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', credit: MADE, pos: '92% 50%' },
-    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', credit: MADE, pos: '89% 50%' },
+    // A picture can carry credit: 'Name of the photographer', shown under its title in the full-size view.
+    { img: 'paul-mnisi-culture-connector', cat: 'portraits', title: 'The Culture Connector', pos: '70% 35%' },
+    { img: 'culture-files-interview-master', cat: 'conversations', title: 'The Culture Files set', pos: '60% 20%' },
+    { img: 'paul-mnisi-on-air', cat: 'broadcast', title: 'On air', pos: '45% 40%' },
+    { img: 'paul-mnisi-about-lead', cat: 'portraits', title: 'Blue frames', pos: '50% 20%' },
+    { img: 'paul-mnisi-booking-portrait', cat: 'live', title: 'On the mic', pos: '50% 15%' },
+    { img: 'paul-mnisi-on-stage', cat: 'live', title: 'Festival stage', pos: '45% 10%' },
+    { img: 'the-next-voice-feature', cat: 'conversations', title: 'A Next Voice session', pos: '52% 25%' },
+    { img: 'culture-files-vertical-promo', cat: 'conversations', title: 'Episode promo frame', pos: '50% 25%' },
+    { img: 'paul-mnisi-live-moderation', cat: 'live', title: 'Live conversation', pos: '35% 25%' },
+    { img: 'culture-files-listening-closeup', cat: 'conversations', title: 'Listening', pos: '50% 25%' },
+    { img: 'origins-record-shop', cat: 'broadcast', title: 'In the crates', pos: '60% 20%' },
+    { img: 'paul-mnisi-about-portrait', cat: 'portraits', title: 'Red beanie', pos: '50% 15%' },
+    { img: 'paul-mnisi-home-hero', cat: 'portraits', title: 'Studio portrait', pos: '65% 25%' },
+    { img: 'paul-mnisi-behind-the-scenes', cat: 'live', title: 'On set', pos: '35% 15%' },
+    { img: 'studio-microphone', cat: 'studio', title: 'Before the red light', pos: '72% 50%' },
+    { img: 'paul-mnisi-live-set', cat: 'live', title: 'Garden set', pos: '50% 15%' },
+    { img: 'paul-mnisi-press-portrait', cat: 'portraits', title: 'Press portrait', pos: '50% 25%' },
+    { img: 'paul-mnisi-green-door', cat: 'portraits', title: 'The green door', pos: '45% 10%' },
+    { img: 'culture-files-on-the-sofa', cat: 'conversations', title: 'Between takes', pos: '40% 30%' },
+    { img: 'paul-mnisi-radio-heritage', cat: 'broadcast', title: 'At the radio desk', pos: '40% 30%' },
+    { img: 'paul-mnisi-partnership-workshop', cat: 'live', title: 'Creative workshop', pos: '80% 20%' },
+    { img: 'paul-mnisi-studio-visit', cat: 'portraits', title: 'Studio visit', pos: '35% 5%' },
+    { img: 'listening-still-life', cat: 'studio', title: 'Field kit', shape: 'tall' },
+    { img: 'paul-mnisi-contact-background', cat: 'portraits', title: 'Low light', pos: '100% 25%' },
+    { img: 'tonearm-closeup', cat: 'studio', title: 'Needle to the record' },
+    { img: 'paul-mnisi-partner-table', cat: 'live', title: 'Working session', pos: '40% 12%' },
+    { img: 'paul-mnisi-on-the-decks', cat: 'live', title: 'On the decks', pos: '50% 12%' },
+    { img: 'the-origins-archive', cat: 'broadcast', title: 'From the archive', pos: '60% 20%' },
+    { img: 'next-voice-first-release', cat: 'conversations', title: 'First release', pos: '70% 25%' },
+    { img: 'stage-before-doors', cat: 'live', title: 'Before the doors' },
+    { img: 'reel-to-reel-archive', cat: 'studio', title: 'Reels and notebooks', pos: '92% 50%' },
+    { img: 'analogue-studio', cat: 'studio', title: 'The analogue room', pos: '89% 50%' },
   ];
   const META = {
     home: ['Paul Mnisi · The Culture Connector', 'Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.'],
@@ -3348,7 +3349,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <header class="page-head f-wine" style="padding-bottom:clamp(28px,4vw,56px)">
         <div class="wrap"><div class="stack" style="max-width:60rem">
           <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
-          <div class="note"><span class="tag">Coming soon</span><p>This story has not been recorded yet, so the title and details may change. The picture is made with AI and shows no real guest.</p></div>
+          <div class="note"><span class="tag">Coming soon</span><p>This story has not been recorded yet, so the title and details may change. The picture shows no real guest.</p></div>
           <p class="eyebrow"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
           <p class="lead">${esc(s.excerpt)}</p>
