@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" as="image" href="img/paul-mnisi-home-hero-tall.webp?v=ea944d5cb1" media="(max-width: 56.1875em), (max-aspect-ratio: 1/1), (max-height: 411px)" fetchpriority="high">
 <title>Paul Mnisi · The Culture Connector</title>
-<meta name="claude:search" content="The personal website of Paul Mnisi, a South African broadcaster, host and music maker, shown as a concept draft. Visitors read his story, see when he is on air, browse sample stories, his music, a photo gallery and a press kit, and fill in booking, partnership and contact enquiry forms. It is a dark editorial site on black cloth, with a band of kente beadwork down the left of every page, coloured liquid glass panels in orange, ochre, green and red, soft stage lighting, a handwritten signature and large serif headlines. It can also be described as an artist website, a portfolio site or a media kit.">
+<meta name="claude:search" content="The personal website of Paul Mnisi, a South African broadcaster, host and music maker. Visitors read his story, see when he is on air, see the three story series he is developing, his music, a photo gallery and a press kit, and fill in booking, partnership and contact enquiry forms. It is a dark editorial site on black cloth, with a band of kente beadwork down the left of every page, coloured liquid glass panels in orange, ochre, green and red, soft stage lighting, a handwritten signature and large serif headlines. It can also be described as an artist website, a portfolio site or a media kit.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Paul Mnisi: South African broadcaster, host and music maker. On air since 1995, connecting the culture that shaped South Africa with the people making what comes next.">
-<!-- Closed to search engines for now. Change to "index, follow" at launch. -->
+<!-- Closed to search engines in this file. On paulmnisi.com, index.php changes it to "index, follow". -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="Paul Mnisi">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1028,7 +1028,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Exactly three cards: two columns would leave a hole beside the third, so they stand three across, or, where that is
    too narrow for a story's title, the third lies on its side across the row. */
 @media (min-width: 760px) and (max-width: 999px) { .cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Where the "Sample" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
+/* Where the "Soon" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
 @media (min-width: 760px) and (max-width: 911px) { .cards:has(> :nth-child(3):last-child) .card-meta > span:first-child { flex-basis: 100%; } }
 @media (min-width: 620px) and (max-width: 759px) {
   .cards:has(> figure:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2110,7 +2110,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
           <h2 class="h2" id="latest-title">From the archive in progress</h2>
         </div>
         <div class="stack rv" style="--s:.8rem; --i:1">
-          <p class="muted small">These cards show the layout with sample content. Titles and summaries are placeholders until the first episodes are recorded.</p>
+          <p class="muted small">Ideas for the first episodes. None has been recorded yet, so titles and details may change.</p>
           <a class="link-arrow" href="#stories">All stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
@@ -2234,11 +2234,11 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <a class="chip" href="#stories-origins" data-filter="origins">The Origins</a>
       <a class="chip" href="#stories-next-voice" data-filter="next-voice">The Next Voice</a>
     </nav>
-    <div class="note js-only" style="margin-top:24px"><span class="tag tag-sample">Sample</span><p>Every story below is sample content showing the layout. Nothing here describes a real episode, guest or date.</p></div>
+    <div class="note js-only" style="margin-top:24px"><span class="tag">Coming soon</span><p>Ideas for the first episodes. None has been recorded yet, so titles and details may change. The pictures are made with AI and show no real guests.</p></div>
     <h2 class="sr-only js-only" id="stories-all-title">All stories</h2>
     <div id="series-intro" class="sec-head" style="margin:clamp(40px,5vw,72px) 0 0" hidden></div>
     <div class="cards js-only" id="stories-grid" style="margin-top:clamp(36px,4vw,60px)"></div>
-    <!-- Without scripts (a phone's file preview), the three series stand in for the sample cards. -->
+    <!-- Without scripts (a phone's file preview), the three series stand in for the story cards. -->
     <ol class="series-list nojs-only">
       <li id="stories-culture-files"><p class="eyebrow">Understand</p><h2 class="serif-title">The Culture Files</h2><p>Long-form conversations that reveal the people, decisions and ideas behind culture. One guest a month, 25 to 40 minutes.</p></li>
       <li id="stories-origins"><p class="eyebrow">Remember</p><h2 class="serif-title">The Origins</h2><p>Researched cultural-history stories and archive-led features, with sources and permissions noted on every page.</p></li>
@@ -2501,7 +2501,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     <div class="event-example" inert>
       <div class="media px"><picture><img src="img/stage-before-doors.webp?v=1d7eab7147" data-k="stage-before-doors" width="2688" height="1520" alt="An empty theatre stage before the doors open: a microphone stand and a leather armchair in front of a red curtain." loading="lazy" style="object-position:67% 60%"></picture></div>
       <div class="body">
-        <div class="row"><span class="tag tag-sample">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
+        <div class="row"><span class="tag">Layout example</span><span class="tag tag-status tag-live">Upcoming</span></div>
         <h3 class="h2">Event title</h3>
         <dl class="facts">
           <div><dt>Date</dt><dd>Day, date and month</dd></div>
@@ -2856,7 +2856,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
           <a href="https://www.youtube.com/playlist?list=PLEx_zhfCFhtMrpo7QG2ulR-pw5eFX3AWF" target="_blank" rel="noopener">House of Sankofa <span>YouTube</span></a>
           <a href="https://www.radio2000.co.za/radio2000/podcasts/the-drive-connection/" target="_blank" rel="noopener">The Drive Connection <span>Radio 2000</span></a>
         </div>
-        <p class="muted small">General questions, corrections and introductions go through the form. Response times are confirmed before launch.</p>
+        <p class="muted small">General questions, corrections and introductions go through the form.</p>
       </aside>
       <div class="book-main">
         <h2 class="h2" id="contact-form-title" style="margin-bottom:28px">Send a message</h2>
@@ -2906,7 +2906,6 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <a class="back-home" href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg><span>Home</span></a>
       <p class="eyebrow">Policies</p>
       <h1 class="h1 page-title" tabindex="-1">Privacy, cookies, terms and accessibility</h1>
-      <div class="row"><span class="tag tag-verify">Draft&nbsp;· legal review required</span></div>
     </div>
     </div>
   </header>
@@ -2915,23 +2914,23 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <section class="policy" id="privacy" aria-labelledby="pol-privacy">
         <h2 class="h2" id="pol-privacy">Privacy notice</h2>
         <h3>What we collect</h3>
-        <p>The details you give us in the booking, partnership, contact and Culture List forms: your name, email address, phone number if you add it, organisation, and the event or project details you share.</p>
+        <p>The details you give us in the booking, partnership, contact and Culture List forms: your name, email address, phone number if you add it, organisation, and the event or project details you share. When you send a form, the website also keeps a scrambled code made from your internet address, to stop abuse of the forms.</p>
         <h3>Why we collect it</h3>
         <p>To reply to your enquiry, plan bookings and partnerships, and send the Culture List if you asked for it.</p>
         <h3>How long we keep it</h3>
-        <p>Only as long as we need it for that purpose. Retention periods are confirmed before launch.</p>
+        <p>Only as long as we need it for that purpose. The website keeps no copy of your message: it goes to the team by email.</p>
         <h3>Who can see it</h3>
-        <p>The team members who handle your enquiry, and the service providers who host the website or send email for us. Each provider is named here before launch.</p>
+        <p>The team members who handle your enquiry, and the service providers who host the website or handle email for us. Hostinger hosts the website and sends the email from its forms.</p>
         <h3>Your rights</h3>
-        <p>Under South Africa’s Protection of Personal Information Act (POPIA), you can ask to see, correct or delete your information, and object to its use. The Information Officer’s contact details are added before launch.</p>
+        <p>Under South Africa’s Protection of Personal Information Act (POPIA), you can ask to see, correct or delete your information, and object to its use. To do any of these, write to us through the <a class="textlink" href="#contact">contact page</a>.</p>
       </section>
       <section class="policy" id="cookies" aria-labelledby="pol-cookies">
         <h2 class="h2" id="pol-cookies">Cookies</h2>
-        <p>This preview sets no cookies and loads no analytics. If analytics are added, they load only after you agree, and you can change your choice at any time.</p>
+        <p>This website sets no cookies and loads no analytics. If analytics are added, they load only after you agree, and you can change your choice at any time.</p>
       </section>
       <section class="policy" id="terms" aria-labelledby="pol-terms">
         <h2 class="h2" id="pol-terms">Terms of use</h2>
-        <p>Terms for using the site, booking enquiries and any ticket sales are published here after legal review. An enquiry is never a confirmed booking.</p>
+        <p>An enquiry is never a confirmed booking. The team checks availability and replies with a quote or next step. Nothing is sold on this website.</p>
       </section>
       <section class="policy" id="accessibility" aria-labelledby="pol-a11y">
         <h2 class="h2" id="pol-a11y">Accessibility</h2>
@@ -3269,7 +3268,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     return `<article class="card">
       <div class="media px r-16x9">${pic(s.img, { pos: s.pos })}</div>
       <div class="card-body">
-        <p class="card-meta"><span>${se.name}</span><span class="tag tag-sample">Sample</span></p>
+        <p class="card-meta"><span>${se.name}</span><span class="tag">Soon</span></p>
         <h3 class="h3"><a href="#${s.slug}">${esc(s.title)}</a></h3>
         <p class="card-excerpt">${esc(s.excerpt)}</p>
       </div>
@@ -3349,7 +3348,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       <header class="page-head f-wine" style="padding-bottom:clamp(28px,4vw,56px)">
         <div class="wrap"><div class="stack" style="max-width:60rem">
           <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
-          <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
+          <div class="note"><span class="tag">Coming soon</span><p>This story has not been recorded yet, so the title and details may change. The picture is made with AI and shows no real guest.</p></div>
           <p class="eyebrow"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
           <p class="lead">${esc(s.excerpt)}</p>
@@ -3366,7 +3365,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
           <h2 class="h3">In this episode</h2>
           <ol class="chapters">${CHAPTERS[s.series].map(([t, d]) => `<li><span class="tc">--:--</span><span><strong>${esc(t)}</strong><span class="d">${esc(d)}</span></span></li>`).join('')}</ol>
           <h2 class="h3">Transcript</h2>
-          <p class="muted">A reviewed transcript appears here. Machine transcripts are checked by the team before they are published.</p>
+          <p class="muted">The transcript will be here once the episode is out. Machine transcripts are checked by the team before they are published.</p>
         </div>
         <aside class="story-aside" aria-label="Episode details">
           <h2 class="eyebrow">Credits</h2>
@@ -4435,12 +4434,13 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
     submit.addEventListener('click', send);
   });
 
-  // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
+  // Shown where nothing could be sent: the server has no settings file for the forms, or it could not be read.
+  const OFF = 'The website can’t send forms at the moment, so nothing was sent. Please try again later.';
   const RESULT_COPY = {
-    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team. An enquiry is not a confirmed booking.'],
-    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team.'],
-    contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
-    list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
+    book: ['This hasn’t been sent', OFF],
+    partner: ['This hasn’t been sent', OFF],
+    contact: ['This hasn’t been sent', OFF],
+    list: ['You haven’t joined yet', 'The website can’t send forms at the moment, so your address wasn’t saved. Please try again later.'],
   };
   // Shown in the single file, with a button to the same form on the website.
   const AWAY = 'This copy of the site can’t send forms, so nothing was sent. ';
@@ -4469,7 +4469,7 @@ if (document.fonts && document.fonts.load) ['600 1em "PM Headline"', 'italic 600
       if (v) rows.push([labelFor(c).replace(/\s*\(optional\)\s*$/i, ''), c.type === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : v]);
     });
     result.innerHTML = `
-      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : ICON.check}</span>
+      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : sent ? ICON.check : ICON.close}</span>
       <h3 class="h3">${title}</h3>
       <p class="muted">${body}</p>
       ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}

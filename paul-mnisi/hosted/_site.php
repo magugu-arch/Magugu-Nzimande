@@ -5,8 +5,7 @@
  * The settings live outside public_html, in ../private/paul-mnisi.php, so the web server never
  * serves them and they are never part of the repository. Copy
  * paul-mnisi/server-settings.example.php there and fill it in (see paul-mnisi/DEPLOY.md).
- * Without that file the site still works: it stays hidden from search engines and the
- * forms say that nothing was sent.
+ * Without that file the site still works: the forms say that nothing was sent.
  */
 declare(strict_types=1);
 
@@ -23,7 +22,7 @@ function pm_settings(): array
     }
     $defaults = [
         'site_url' => '',
-        'indexing' => false,
+        'hide_from_search' => false,
         'mail_to' => [],
         'mail_from' => '',
         'mail_from_name' => 'Paul Mnisi website',
@@ -39,7 +38,7 @@ function pm_settings(): array
         $loaded = is_file($file) ? include $file : [];
     } catch (Throwable $e) {
         // A slip in the file, such as a missing comma. The site carries on as if it were not there: the
-        // page still opens, hidden from search engines, and the forms say that nothing was sent. PHP's own
+        // page still opens, and the forms say that nothing was sent. PHP's own
         // words for it can quote the file, password and all, so the log gets only the line.
         error_log('Paul Mnisi website: the settings file has a mistake on or just before line ' . $e->getLine() . ' and was not used');
         $loaded = [];
@@ -68,6 +67,9 @@ function pm_base_url(): string
     $set = rtrim(strtolower(trim((string) pm_settings()['site_url'])), '/');
     if (preg_match('#^https?://[a-z0-9.-]+(:\d{1,5})?$#', $set)) {
         return $set;
+    }
+    if (pm_on_domain()) {
+        return 'https://' . PM_DOMAIN;
     }
     $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
     if (!preg_match('/^[a-z0-9.-]+(:\d{1,5})?$/', $host)) {
@@ -122,9 +124,22 @@ function pm_install_rules(string $dir = __DIR__): bool
     return false;
 }
 
+/*
+ * Whether search engines may list the page. The site was opened to them in December 2026, on its own domain
+ * only: on any other address, such as Hostinger's temporary one, it stays out, so no second copy is listed.
+ * 'hide_from_search' => true in the settings closes it again. The older 'indexing' setting is no longer read.
+ */
+const PM_DOMAIN = 'paulmnisi.com';
+
+function pm_on_domain(): bool
+{
+    $host = (string) preg_replace('/:\d+$/', '', strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')));
+    return in_array($host, [PM_DOMAIN, 'www.' . PM_DOMAIN], true);
+}
+
 function pm_indexing(): bool
 {
-    return pm_settings()['indexing'] === true;
+    return pm_on_domain() && pm_settings()['hide_from_search'] !== true;
 }
 
 /* The visitor's address. Forwarded headers count only from a proxy named in the settings. */

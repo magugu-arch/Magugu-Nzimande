@@ -1,7 +1,7 @@
 # Putting Paul Mnisi's website on Hostinger
 
-**Do not publish before Paul has approved the concept photographs and copy.** Until then the site
-can go on Hostinger's temporary address with search engines kept out (the default, see step 6).
+The site is live on paulmnisi.com and open to search engines there. On any other address, such as
+Hostinger's temporary one, it keeps them out by itself.
 
 ## What the site is
 
@@ -17,7 +17,7 @@ the server.
 | `.htaccess` | HTTPS and one address, security headers (a Content-Security-Policy that allows only the page's own scripts), caching, compression, `robots.txt`, `sitemap.xml`, the 404 page, and blocks for files nobody should fetch. |
 | `htaccess.txt` | The same rules under a name phones and computers do not hide. If `.htaccess` was left out of an upload, or is an old one, `index.php` writes it from this file the first time the page is opened. Nobody can fetch it. Leave it where it is. |
 | `404.php`, `404.html` | A mistyped address gets the site's own "page not found" page, with status 404. |
-| `robots.php`, `sitemap.php` | `robots.txt` and `sitemap.xml` for whatever address the site is on. Crawlers are kept out until launch. |
+| `robots.php`, `sitemap.php` | `robots.txt` and `sitemap.xml` for whatever address the site is on. Crawlers are let in on paulmnisi.com only (`PM_DOMAIN` in `_site.php`). |
 | `_site.php` | Shared by the PHP files: reads the settings file. |
 
 The settings, with the mailbox password, live in **one file outside `public_html`**, never in the
@@ -82,24 +82,23 @@ repository and never where the web server can serve it.
    - `site_url`: `https://<domain>` (or leave it empty while on the temporary address);
    - `mail_to`: who gets each form (in the prepared file, bookings and, for now, every other form go to
      Paul's booking address);
-   - `mail_from` and `smtp.user`: the website mailbox; `smtp.pass`: its password;
-   - leave `indexing` at `false` until Paul has approved the site.
+   - `mail_from` and `smtp.user`: the website mailbox; `smtp.pass`: its password.
 
-   Without this file the site still works: the forms say nothing was sent, and it stays out of search.
+   Without this file the site still works: the forms say nothing was sent. An `indexing` line in an older
+   settings file is no longer read and can stay.
 7. **Upload the site.** In File Manager, open `public_html`. Delete Hostinger's placeholder page
    (`default.php` or `index.html`) if there is one. Upload `paul-mnisi-public_html.zip` and use **Extract**,
    choosing `public_html` itself as the destination. If Extract makes a sub-folder, move its contents up
    a level. `public_html` should hold `index.php`, `htaccess.txt` and `img/` directly. Then open the
    site once: that puts `.htaccess` in place if it is missing.
 8. **Check it** (see "Checks after each upload" below) on the temporary address or the domain.
-9. **At launch**, once Paul has approved the photographs and copy:
-   - set `'indexing' => true` in `private/paul-mnisi.php`. The page then invites search engines in,
-     `robots.txt` opens and `sitemap.xml` appears;
-   - in `src/body.html`, update the privacy notice: name Hostinger as the host and email provider,
-     say that each IP address is kept, hashed, for an hour to stop abuse of the forms, and add the
-     retention periods and Information Officer it already says will be added. Then rebuild and upload;
-   - clear the CDN's cache, so the change shows at once;
-   - submit `https://<domain>/sitemap.xml` in Google Search Console.
+9. **Google.** On paulmnisi.com the page invites search engines in, `robots.txt` lets them in and
+   `sitemap.xml` lists the page. After the upload that opens it, open the site once, clear the CDN's cache and
+   see "Allow: /" at `https://paulmnisi.com/robots.txt`. Only then, to be listed sooner, add the domain in
+   Google Search Console, submit `https://paulmnisi.com/sitemap.xml`, and use *URL inspection > Request
+   indexing* on the home page.
+   To close the site to search again, set `'hide_from_search' => true` in `private/paul-mnisi.php`.
+   After either change clear the CDN's cache, so it shows at once.
 
 ## Checks after each upload
 
@@ -109,7 +108,7 @@ From any computer (replace the domain):
 curl -sI https://<domain>/ | grep -iE "^HTTP|content-security|strict-transport|x-robots"
 curl -sI http://<domain>/ | grep -iE "^HTTP|^location"          # 301 to https://
 curl -sI https://www.<domain>/ | grep -iE "^HTTP|^location"     # 301 to the bare domain
-curl -s  https://<domain>/robots.txt                             # Disallow until launch
+curl -s  https://<domain>/robots.txt                             # Allow, and the sitemap's address
 curl -s -o /dev/null -w "%{http_code}\n" https://<domain>/no-such-page    # 404
 curl -s -o /dev/null -w "%{http_code}\n" https://<domain>/_site.php       # 403
 ```
@@ -119,8 +118,8 @@ Then, in a browser on a phone and a computer:
 1. Every menu item opens its page, and a refresh leaves you on the same page.
 2. `https://<domain>/anything` shows the site's own "page not found" page.
 3. Send each of the four forms once, with your own email address. Each arrives in the chosen inbox,
-   and Reply answers the person who filled it in. If a form says it "isn't connected to an inbox
-   yet", the settings file is missing, misnamed or has a typing mistake in it (a missing comma, say; the
+   and Reply answers the person who filled it in. If a form says the website "can't send
+   forms at the moment", the settings file is missing, misnamed or has a typing mistake in it (a missing comma, say; the
    error log gives the line, and the rest of the site carries on); if it says something went wrong, the mailbox
    address or password is wrong: hPanel's error log (Advanced > Error logs) names the step that failed.
    If it says the website has reached its limit for today, the day's cap was used up; it starts again at
@@ -136,7 +135,7 @@ new `hosted/` contents over the old ones (zip and Extract, overwriting), then op
 `.htaccess` carries the security policy's fingerprints of the page's scripts, and an old one would block
 the new page's script: opening the site brings it up to date from `htaccess.txt`. The settings file in `private/` is never part of an upload, so it is never overwritten.
 If the CDN is on, clear its cache afterwards (hPanel > Performance > CDN > Purge cache), so visitors
-get the new page at once. Do the same after changing the settings file, the launch switch included.
+get the new page at once. Do the same after changing the settings file.
 
 **Option B, from GitHub (optional).** hPanel > Advanced > Git can deploy a branch into
 `public_html` and redeploy on every push. Because this repository holds other projects, it needs a

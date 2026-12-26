@@ -1,4 +1,4 @@
-# Paul Mnisi — website (concept draft)
+# Paul Mnisi — website
 
 The personal website for **Paul Mnisi**, South African broadcaster, host, producer
 and DJ, presenter of *The Drive Connection* on Radio 2000. Positioned as **The
@@ -24,12 +24,12 @@ Paul is not to be called that any more.
 | --- | --- |
 | **Home** | A cover: Paul's signature writes itself beside his portrait, with an on-air light, the running order of six regular formats, three ways into the work, the latest stories, the Mnisi We Mvula music, events and the Culture List sign-up. |
 | **On air** | Where to hear Paul this week. The light comes on while *The Drive Connection* (weekdays 15:00–18:00) or *Space and Time* (Saturdays 12:00–15:00) is live, in South African time, whatever the visitor's time zone. |
-| **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. Story content is sample copy until the first episodes are recorded. |
+| **Stories** | The Culture Files, The Origins and The Next Voice, with filters, and a full story page. The six stories are examples marked "Coming soon", to be replaced as the first episodes are recorded. |
 | **Music** | Mnisi We Mvula: the Azanian Pulse albums, the remixes, the musicians he has played with and the stages, with a link to book a DJ set. |
 | **About** | Paul's story from his first broadcast in 1995 to now, a departures board of international stages, awards, and the people he has shared a stage with. |
 | **Book Paul** | Services and an enquiry form that offers each of them, plus *Something else*. `#book-dj` and `#book-voice` open the form with the service already chosen. |
 | **Partner** | The six formats for brands and institutions, and a partnership enquiry form. |
-| **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and draft privacy, cookie, terms and accessibility notes. |
+| **Gallery, Press kit, Contact, Events, Policies** | Lightbox gallery, short and long bios with copy buttons, a fact file, socials, contact form, and privacy, cookie, terms and accessibility notes. |
 
 **The way home.** Besides the logo in the bar, every page other than Home opens with a **‹ Home**
 link above its title (story pages start their trail with *Home*), ends with a **Back to home**
@@ -124,7 +124,7 @@ Send the file as a **Document** in WhatsApp, not as a photo, so it arrives whole
   The lettering is in the file twice: as fonts, and drawn as shapes for viewers that
   refuse fonts (`src/svgfonts.py`). Links to other sites do not ask for a new tab until a
   script runs, because some viewers ignore a link that asks. The gallery shows its photographs as a grid, and the
-  three series stand in for the sample story cards. The things that need scripts
+  three series stand in for the story cards. The things that need scripts
   (filters, lightbox, forms, copy buttons, the on-air light) are hidden in that view.
   Where a form would be, a card has a button to the same form on paulmnisi.com. In a
   browser the file shows its forms, with a line above each that leads to the one that sends.
@@ -439,7 +439,8 @@ It is used only over a photograph, because over a flat colour there is nothing t
    given as the profile spells it, "Powerburo"; confirm the name. Check they all match
    what Paul wants.
 6. **Approval.** Paul to sign off the copy, the timeline, the services and the
-   formats. Story pages hold sample content until the first episodes exist.
+   formats. The six story titles and summaries are invented examples, shown as "Coming soon":
+   replace them with the real episodes, in `STORIES` in `src/app.js`.
 7. **Identity check.** Ask whoever designed the C.I. board for the original logo files. The marks
    here are redrawn from the picture of the board, so compare them with the originals, or swap
    those in through `src/brand.py`. Ask them to approve the changes listed under *Identity*: the
@@ -456,15 +457,15 @@ It is used only over a photograph, because over a flat colour there is nothing t
    to the mailing tool. Test each form with a password manager and the browser's autofill
    switched on: each has a hidden anti-spam field (`name="website"`), and a form does
    nothing if that field is filled.
-2. **Search engines.** The page is kept out of search engines while it is a draft. On
-   Hostinger, `'indexing' => true` in the settings file opens it at launch: `index.php`
-   changes the page's robots tag, and `robots.txt` and `sitemap.xml` follow.
+2. **Search engines.** Open since December 2026, on paulmnisi.com only: there `index.php`
+   changes the page's robots tag, and `robots.txt` and `sitemap.xml` follow. The single file and
+   any other address stay out. `'hide_from_search' => true` in the settings file closes the site again.
 3. **Share image and address.** On Hostinger, `index.php` fills in the full `https://`
    address of `paul-mnisi-share.jpg`, `og:url` and `<link rel="canonical">` from the
    address the site is on, so `head.html` needs no edit. The single file carries
    paulmnisi.com in the same places; change `SITE_URL` in `src/build.py` if the domain changes.
-4. **Policies.** The privacy, cookie, terms and accessibility notes are drafts and
-   need legal review.
+4. **Policies.** The privacy, cookie, terms and accessibility notes describe what the site does, but no
+   lawyer has read them. They still lack an Information Officer's name and set retention periods.
 5. **Hosting.** For Hostinger, follow [DEPLOY.md](DEPLOY.md): the plan and server location,
    the settings file, SSL, the CDN, uploading the contents of `hosted/` (its `.htaccess`,
    PHP files and `img/` included), and the checks after each upload. That

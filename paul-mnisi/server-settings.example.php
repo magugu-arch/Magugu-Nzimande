@@ -8,17 +8,16 @@
  * and it never goes into the Git repository. Fill in the values below in hPanel's File Manager.
  * See paul-mnisi/DEPLOY.md, step 6.
  *
- * Without this file the site still works: it stays hidden from search engines, and the forms
- * tell visitors that nothing was sent.
+ * Without this file the site still works: the forms tell visitors that nothing was sent.
  */
 return [
     // The site's address, with https:// and no slash at the end. Leave empty to use whatever address
     // the visitor typed (handy on the temporary *.hostingersite.com address before the domain is live).
     'site_url' => 'https://example.com',
 
-    // false while the site is a concept: search engines and crawlers are asked to stay away.
-    // Set to true once Paul has approved the photographs and copy, to launch the site to search.
-    'indexing' => false,
+    // Search engines may list the site on paulmnisi.com, and nowhere else. Set this to true to ask them,
+    // and every other crawler, to stay away again.
+    'hide_from_search' => false,
 
     // Who receives each form. One list for every form:
     //     'mail_to' => ['bookings@example.com'],

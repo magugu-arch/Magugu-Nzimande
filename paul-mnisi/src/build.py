@@ -413,7 +413,7 @@ INDEX_PHP_NEEDS = (
     '"image": "paul-mnisi-share.jpg',
     '"contentUrl": "paul-mnisi-share.jpg',
     '<meta name="robots" content="noindex, nofollow">',
-    'Change to "index, follow" at launch.',
+    'index.php changes it to "index, follow".',
 )
 
 

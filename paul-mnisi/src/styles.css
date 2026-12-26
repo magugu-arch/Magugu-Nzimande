@@ -850,7 +850,7 @@ figcaption.cap { margin-top: .9rem; font: 560 1.125rem/1.5 var(--font-label); co
 /* Exactly three cards: two columns would leave a hole beside the third, so they stand three across, or, where that is
    too narrow for a story's title, the third lies on its side across the row. */
 @media (min-width: 760px) and (max-width: 999px) { .cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Where the "Sample" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
+/* Where the "Soon" badge does not fit beside every series name, it goes under all three, so the headlines start level. */
 @media (min-width: 760px) and (max-width: 911px) { .cards:has(> :nth-child(3):last-child) .card-meta > span:first-child { flex-basis: 100%; } }
 @media (min-width: 620px) and (max-width: 759px) {
   .cards:has(> figure:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }

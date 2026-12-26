@@ -227,7 +227,7 @@
     return `<article class="card">
       <div class="media px r-16x9">${pic(s.img, { pos: s.pos })}</div>
       <div class="card-body">
-        <p class="card-meta"><span>${se.name}</span><span class="tag tag-sample">Sample</span></p>
+        <p class="card-meta"><span>${se.name}</span><span class="tag">Soon</span></p>
         <h3 class="h3"><a href="#${s.slug}">${esc(s.title)}</a></h3>
         <p class="card-excerpt">${esc(s.excerpt)}</p>
       </div>
@@ -307,7 +307,7 @@
       <header class="page-head f-wine" style="padding-bottom:clamp(28px,4vw,56px)">
         <div class="wrap"><div class="stack" style="max-width:60rem">
           <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#home">Home</a></li><li><a href="#stories">Stories</a></li><li><a href="#stories-${s.series}">${se.name}</a></li><li aria-current="page">${esc(s.short)}</li></ol></nav>
-          <div class="note"><span class="tag tag-sample">Sample</span><p>This page shows the episode layout. The title, summary, media and credits are placeholders until the episode is recorded and approved.</p></div>
+          <div class="note"><span class="tag">Coming soon</span><p>This story has not been recorded yet, so the title and details may change. The picture is made with AI and shows no real guest.</p></div>
           <p class="eyebrow"><span>${se.name} <span class="cue">· ${se.principle}</span></span></p>
           <h1 class="h1 page-title" tabindex="-1">${esc(s.title)}</h1>
           <p class="lead">${esc(s.excerpt)}</p>
@@ -324,7 +324,7 @@
           <h2 class="h3">In this episode</h2>
           <ol class="chapters">${CHAPTERS[s.series].map(([t, d]) => `<li><span class="tc">--:--</span><span><strong>${esc(t)}</strong><span class="d">${esc(d)}</span></span></li>`).join('')}</ol>
           <h2 class="h3">Transcript</h2>
-          <p class="muted">A reviewed transcript appears here. Machine transcripts are checked by the team before they are published.</p>
+          <p class="muted">The transcript will be here once the episode is out. Machine transcripts are checked by the team before they are published.</p>
         </div>
         <aside class="story-aside" aria-label="Episode details">
           <h2 class="eyebrow">Credits</h2>
@@ -1393,12 +1393,13 @@
     submit.addEventListener('click', send);
   });
 
-  // Shown where nothing could be sent: the file opened on its own, or a host not set up for the forms yet.
+  // Shown where nothing could be sent: the server has no settings file for the forms, or it could not be read.
+  const OFF = 'The website can’t send forms at the moment, so nothing was sent. Please try again later.';
   const RESULT_COPY = {
-    book: ['Your enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends the enquiry to Paul’s bookings team. An enquiry is not a confirmed booking.'],
-    partner: ['Your partnership enquiry is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step sends it to Paul’s partnerships team.'],
-    contact: ['Your message is ready', 'This concept preview isn’t connected to an inbox yet, so nothing was sent. At launch, this step delivers your message to Paul’s team.'],
-    list: ['Your sign-up is ready', 'This concept preview isn’t connected to a mailing list yet, so your address wasn’t saved. At launch, you’ll get an email asking you to confirm your sign-up.'],
+    book: ['This hasn’t been sent', OFF],
+    partner: ['This hasn’t been sent', OFF],
+    contact: ['This hasn’t been sent', OFF],
+    list: ['You haven’t joined yet', 'The website can’t send forms at the moment, so your address wasn’t saved. Please try again later.'],
   };
   // Shown in the single file, with a button to the same form on the website.
   const AWAY = 'This copy of the site can’t send forms, so nothing was sent. ';
@@ -1427,7 +1428,7 @@
       if (v) rows.push([labelFor(c).replace(/\s*\(optional\)\s*$/i, ''), c.type === 'date' ? new Date(v + 'T12:00:00').toLocaleDateString('en-ZA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : v]);
     });
     result.innerHTML = `
-      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : ICON.check}</span>
+      <span class="result-icon" aria-hidden="true">${away ? ICON.ne : sent ? ICON.check : ICON.close}</span>
       <h3 class="h3">${title}</h3>
       <p class="muted">${body}</p>
       ${rows.length ? `<dl class="summary-list">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
