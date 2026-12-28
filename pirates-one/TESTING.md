@@ -1,0 +1,141 @@
+# Test record
+
+Run on 2026-12-28 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
+
+**107 of 107 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+
+The 30 checks in the Big screen area cover Fan Moments on the big screen: Home opens on the proposal (Spoko asks Sindi) with the way in on the first screen, the key-moment pictures run edge to edge, a proposal is signed “From …” on the board, the message sits on the stadium board at every width, the preview follows typing, betting words are refused, a child's moment needs a guardian's consent, only a moderator can approve, and a moment that runs sends the clip and a notice back to the supporter.
+
+Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
+
+| Area | Check | Result | Detail |
+|---|---|---|---|
+| Navigation | all 21 routes render at 320px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 390px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 768px with no sideways scroll | Pass |  |
+| Navigation | all 21 routes render at 1280px with no sideways scroll | Pass |  |
+| Navigation | five primary tabs | Pass | Home / Match Centre / Matchday / Passport / More |
+| Navigation | back button returns from Fan Zone to More | Pass |  |
+| Navigation | Match tab is marked current on Match Centre | Pass |  |
+| Brand | supplied crest is shown in the header | Pass |  |
+| Content | every visible photo has a loaded image | Pass |  |
+| Content | no page errors on start | Pass |  |
+| Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
+| Home | kick-off countdown ticks | Pass | 04:19:15:07 → 04:19:15:06 |
+| Motion | opening moment plays and gets out of the way | Pass |  |
+| Motion | card and rail photos get a parallax layer | Pass | 25 layers on Home |
+| Motion | photos drift inside their frames as cards scroll | Pass | -0.70% → 0.85% |
+| Motion | hero photo sinks and hero text fades as you scroll | Pass | opacity 0 |
+| Motion | story photos slide sideways as the rail scrolls | Pass | 0.81% → 4.76% |
+| Motion | blocks reveal as they scroll into view | Pass | 11 revealed |
+| Motion | Reduce Motion: no opening animation, no parallax, no hero movement | Pass | {"splash":false,"py":0,"hero":""} |
+| Ticketing | handoff sheet opens and says no entry code is shown | Pass |  |
+| Ticketing | no QR code or barcode anywhere in the app | Pass |  |
+| Interaction | bottom sheet closes on a downward flick | Pass |  |
+| Interaction | Escape closes the sheet | Pass |  |
+| Ticketing | handoff is a demo and never counted as a purchase | Pass | Demo: this would open the official seller. Nothing was bought. |
+| Match Centre | sample replay advances the score and clock | Pass | 1–0 |
+| Match Centre | replay is labelled as not a live score | Pass |  |
+| Match Centre | delayed feed keeps the last confirmed score and says so | Pass | 1–0 → 1–0 |
+| Match Centre | unpublished line-ups show an empty state, not a guessed team | Pass |  |
+| Match Centre | leaving the live screen pauses the replay | Pass |  |
+| Match Centre | women’s team filter shows women’s fixtures | Pass |  |
+| Matchday | planner saves locally | Pass |  |
+| Matchday | shared plan excludes ticket, seat, location and budget | Pass | Matchday plan: Pirates v Harbour Town FC, Sat, 02 Jan (sample fixture). Crew of 3. Getting |
+| Matchday | venue map is labelled illustrative | Pass |  |
+| Matchday | venue facts show “Not confirmed” instead of invented details | Pass | 16 unconfirmed facts |
+| Consent | all marketing consent is off by default | Pass |  |
+| Consent | WhatsApp marketing is disabled until the club has an approved account | Pass |  |
+| Consent | a guest turning on marketing is asked to create an account first (switch stays off) | Pass |  |
+| Consent | opt-in and withdrawal are both recorded with wording version and source | Pass |  |
+| Consent | withdrawal takes effect immediately | Pass |  |
+| Passport | attendance award is idempotent (same key never pays twice) | Pass | 6 → 6 transactions |
+| Passport | reversal is a new entry and the original stays (append-only) | Pass |  |
+| Passport | every transaction carries source, rule version, idempotency key and time | Pass |  |
+| Passport | unverified membership is not shown as active | Pass |  |
+| Big screen | every sample moment sits on the stadium board and fits it at 320px | Pass | 8 moments |
+| Big screen | every sample moment sits on the stadium board and fits it at 390px | Pass | 8 moments |
+| Big screen | every sample moment sits on the stadium board and fits it at 1280px | Pass | 8 moments |
+| Big screen | Home opens on the question: Spoko asks Sindi, pictured edge to edge, with the way in on... | Pass | picture 390×460px, heading ends at 422px and the button at 583px of 844px |
+| Big screen | the board comes next on Home, with the question and who is asking | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
+| Big screen | the key moments follow on Home as large pictures, the proposal first | Pass | 245px wide tiles |
+| Big screen | the Fan Moments screen opens on the stadium board with the proposal showing | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
+| Big screen | the question leads the Fan Moments screen, and Spoko and Sindi are named | Pass | vs-proposal vs-birthday vs-milestone vs-branch |
+| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×293, moments 390×487, 390×488, 390×488, 390×292 |
+| Big screen | the board moves to the next moment by itself | Pass | HAPPY BIRTHDAY SIPHO MABOPE amaBhakaniya wishes you a blessed day. |
+| Big screen | a moment you pick stays on the board | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
+| Big screen | the name is the biggest line, the question reads “Will you marry me?” and it is signed ... | Pass | 43px name, 19px question, 12.5px signature |
+| Big screen | booking asks for an account first | Pass |  |
+| Big screen | the preview board follows what you type | Pass | SINDI WILL YOU MARRY ME? FROM SIPHO |
+| Big screen | a proposal is signed: your account name first, then the name you type | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
+| Big screen | cannot book without a photo and consent | Pass |  |
+| Big screen | betting words are refused | Pass |  |
+| Big screen | a booking waits for club approval and nothing runs before it | Pass |  |
+| Big screen | a child’s moment needs a guardian’s consent and goes to a consent check | Pass |  |
+| Big screen | non-moderators cannot approve a moment (buttons disabled) | Pass |  |
+| Big screen | a child’s moment cannot be approved before guardian consent is confirmed | Pass |  |
+| Big screen | an approved moment is scheduled, with the reason in the audit trail | Pass |  |
+| Big screen | a declined moment leaves the queue with a recorded reason | Pass |  |
+| Big screen | when a moment runs the supporter is told (bell and notice) | Pass |  |
+| Big screen | the console counts big-screen bookings | Pass | 0 Marketing opt-ins 0 Big-screen bookings 2 Big-screen clips shared 0 |
+| Big screen | after it runs the booking shows the clip is ready | Pass |  |
+| Big screen | the clip plays the moment on the board and can be shared | Pass |  |
+| Big screen | the clip notice is in Notifications | Pass |  |
+| Big screen | bookings are kept on the device after a reload | Pass |  |
+| Big screen | Reduce Motion: the board does not change by itself | Pass |  |
+| Fan Moments | cannot submit without rights and consent confirmations | Pass |  |
+| Fan Moments | new submission is private and pending review, not in the public gallery | Pass |  |
+| Fan Moments | photos showing a minor go to the safeguarding check | Pass |  |
+| Console | non-moderators cannot approve (buttons disabled) | Pass |  |
+| Console | a minor’s photo cannot be approved before guardian permission | Pass |  |
+| Console | approved moment appears in the public gallery | Pass |  |
+| Console | moderation decision is in the audit trail with a reason | Pass |  |
+| Console | the author cannot approve their own notice | Pass |  |
+| Console | a second person’s approval publishes the notice to supporters | Pass |  |
+| Console | partner role sees only aggregates, with small groups hidden | Pass |  |
+| Fan Zone | no betting language beyond the “no betting” rule | Pass |  |
+| Fan Zone | quiz marks the correct answer | Pass |  |
+| Help | money and safety questions route to a person | Pass |  |
+| Help | unknown questions get “I don’t know”, not a guess | Pass |  |
+| Accessibility | reduced motion turns off hero parallax | Pass |  |
+| Accessibility | every visible button and link has a name | Pass |  |
+| Accessibility | no text smaller than 11.5px on Home | Pass |  |
+| Offline | offline banner explains cached information is not live | Pass |  |
+| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 35450 characters |
+| File | one self-contained file under 6 MB | Pass | 5.45 MB |
+| File | no external scripts, styles, fonts or images (works offline) | Pass |  |
+| File | metadata for all 71 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 71/71 complete |
+| File | brand files are embedded with notes | Pass |  |
+| File | all 71 photos are embedded as data | Pass | 71 embedded |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 35450 characters |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): it opens on the Sindi pict... | Pass | 390×460px picture, then v-moments |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 73 images show and not... | Pass | 73 images |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): the big screen shows one m... | Pass | 1 showing |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 35450 characters |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): it opens on the Sindi picture, and... | Pass | 412×486px picture, then v-moments |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): all 73 images show and nothing scr... | Pass | 73 images |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
+| Phones | Android Chrome (opened from WhatsApp): interactive app, all routes, photo metadata sheet | Pass |  |
+| Phones | iPhone Safari (hosted link): interactive app, all routes, photo metadata sheet | Pass |  |
+
+Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone and WhatsApp document previews are tested with JavaScript off, which is how Apple's Quick Look shows HTML.
+
+## Hosted site build
+
+The hosted build (`site/`):
+
+- passes the same 107 checks, run on 2026-12-28 (its photos are files in `img/` rather than embedded)
+
+Last checked on 2026-11-30, served over http://localhost on a Pixel 7 profile, and not run again since (the manifest and service worker have not changed):
+
+- serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
+- registers its service worker, which controls the page after the first reload
+- downloads the single app file from About (`Pirates_One.html`, now 5.7 MB)
+- reloads with the network switched off: the app opens, the offline banner shows, and the photos load from the cache
+- has no page errors
+
+## Not tested here
+
+- Real devices (iPhone Safari, Android Chrome), VoiceOver and TalkBack
+- Safari (WebKit) and Firefox engines
+- Load, peak traffic and security scans: these belong to the production build, which has a backend

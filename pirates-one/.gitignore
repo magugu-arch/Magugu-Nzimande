@@ -1,0 +1,5 @@
+# Club-supplied artwork (crest, kit photo): club property, kept out of this public repository.
+brand/
+# Build output embeds the brand files.
+dist/
+tests/e2e-results.json
