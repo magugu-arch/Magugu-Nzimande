@@ -6,7 +6,7 @@
 const Motion = (() => {
   // Photos that drift inside their frames, and blocks that reveal as they arrive
   const PLX = '.card.flush > .ph, .tile > .ph, .story > .ph, .match > .ph, .moment > .ph, .fmx-ph > .ph';
-  const REVEAL = '.section-head, .page-head, .quick, .match, .card, .tiles > *, .list, .rail, .notice, .steps > .step, .moments > *, .kpis, .filters, .assets > *, .scorebar, .fmx, .fmh-head, .fmh-stage, .fmh-foot, .fm-story, .fm-story-body, .brandline';
+  const REVEAL = '.section-head, .page-head, .quick, .match, .card, .tiles > *, .list, .rail, .notice, .steps > .step, .moments > *, .kpis, .filters, .assets > *, .scorebar, .fmx, .fmh-head, .fmh-stage, .fmh-foot, .fm-story, .fm-story-body, .fmb-head, .fmb-step, .fmb-foot, .brandline';
   let view = null, plx = [], rails = [], sheens = [], heroPh = null, heroCopy = null, heroCue = null, heroH = 1, raf = 0;
   const lean = { x: 0, y: 0 };
   let zoom = 1;

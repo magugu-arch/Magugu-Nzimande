@@ -3,9 +3,10 @@
 Usage:
     python3 -I add_photos.py <masters_dir>
 
-<masters_dir> holds the PNG masters listed in fan_moments_library.json (same
-model and settings as the first sixty: GPT Image 2.5, 1K, high quality), named
-with the library's convention OP1_FANMOMENTS_<NNN>_<SHORT-NAME>_<RATIO>_v01.png.
+<masters_dir> holds the PNG masters listed in fan_moments_library.json (061 to
+071 with the model and settings of the first sixty: GPT Image 2.5, 1K, high
+quality; 072 to 074 with GPT Image 2.6), named with the library's convention
+OP1_FANMOMENTS_<NNN>_<SHORT-NAME>_<RATIO>_v01.png.
 
 Writes ../photos/NNN.webp with the same encoding as prepare_photos.py and adds
 or replaces the matching entries in ../photos/photos.json. Run it after

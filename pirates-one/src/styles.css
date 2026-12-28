@@ -793,6 +793,32 @@ html:not(.js) .splash { display: none; }
 .fm-story-body { margin-top: 10px; }
 .fm-story-body .h1 { font-size: clamp(32px, 8.8vw, 42px); }
 
+/* The birthday story: three pictures of the same supporter, edge to edge, each with its step under it */
+.fmb { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 30px; }
+.fmb-ph { position: relative; }
+.fmb-img { aspect-ratio: 3 / 2; --pos: center; background-position: var(--pos); }
+/* The board fills the width; the phone and the face behind it fill the frame, so the message reads */
+.fmb-073 { aspect-ratio: 10 / 9; --pos: 51% center; }
+.fmb-074 { aspect-ratio: 4 / 5; --pos: 84% center; }
+.fmb-n { position: absolute; z-index: 2; left: var(--pad); bottom: -18px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--red); color: #fff; font-size: 24px; line-height: 1; border: 3px solid var(--black); }
+.fmb-body { padding: 28px var(--pad) 0; }
+.fmb-t { margin: 0; font: 700 clamp(27px, 7.4vw, 34px)/1.02 var(--font-display); letter-spacing: -.005em; text-wrap: balance; }
+.fmb-head .h1 { font-size: clamp(32px, 8.8vw, 42px); }
+.fmb-foot { margin-top: 24px; }
+.fmb-head .hero-new { display: inline-block; margin-left: 6px; vertical-align: 1px; }
+.field .opt { color: var(--text-3); font-weight: 500; }
+
+/* The birthday ticket: the message on a booking, and the sheet it opens */
+.gift { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: var(--r-m); border: 1px solid rgba(255, 107, 122, .38); background: rgba(181, 31, 50, .12); }
+.gift > .i { flex: none; margin-top: 2px; color: var(--red-soft); }
+.gift-h { margin: 6px 0 0; font: 700 26px/1.05 var(--font-display); color: var(--text); }
+.gift-ok { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font: 600 15px/1.4 var(--font-ui); color: var(--text); }
+.gift-ok .i { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--ok); }
+.gift-card { padding: 26px 20px 24px; border-radius: var(--r-l); text-align: center; background: var(--fill); border: 1px solid var(--line); }
+.gift-card > .i { width: 44px; height: 44px; color: var(--red-soft); }
+.gift-big { margin: 12px 0 0; font: 700 clamp(34px, 9.6vw, 44px)/.98 var(--font-display); letter-spacing: -.005em; text-transform: uppercase; }
+
 /* Tall picture tiles for a moment (Home rail and the "more moments" rail) */
 .rail.w70 { --w: 70%; }
 .story.fmt { border-radius: var(--r-l); }

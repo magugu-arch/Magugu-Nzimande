@@ -6,7 +6,7 @@ photography prompt library.
 
 > Concept prototype. **Not an official Orlando Pirates product** and not
 > connected to any club system. Fixtures, players, results, tickets, points,
-> venues and partners are fictional and labelled SAMPLE in the app. The 71
+> venues and partners are fictional and labelled SAMPLE in the app. The 74
 > photographs are AI-generated concept art. Working name, design and features
 > need club approval before any public use.
 
@@ -15,14 +15,14 @@ photography prompt library.
 | Path | What it is |
 | --- | --- |
 | `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
-| `photos/` | The 71 concept photographs as WebP (60 from the first library, 061 to 071 for Fan Moments on the big screen), plus `photos.json` (titles, alt text, where each is used, review flags) |
-| `tests/e2e.js` | 100 end-to-end checks; results in [TESTING.md](./TESTING.md) |
+| `photos/` | The 74 concept photographs as WebP (60 from the first library, 061 to 071 for Fan Moments on the big screen, 072 to 074 for the birthday story), plus `photos.json` (titles, alt text, where each is used, review flags) |
+| `tests/e2e.js` | 114 end-to-end checks; results in [TESTING.md](./TESTING.md) |
 | `brand/` | Club-supplied crest and kit photo, and club-branded versions of library photos in `brand/photos/`. **Not in git** (see below) |
 | `dist/` | Build output. **Not in git** (it embeds the brand files) |
 
 ## Opening it
 
-**`dist/Pirates_One.html`** is the whole app in one file (about 5.7 MB): all 71
+**`dist/Pirates_One.html`** is the whole app in one file (about 6.0 MB): all 74
 photos, the crest and kit, both fonts and the metadata for every image (title,
 alt text, where it is used, its generation prompt, camera and lens, size,
 source file and review flags) are embedded. It loads nothing from the internet.
@@ -30,7 +30,7 @@ source file and review flags) are embedded. It loads nothing from the internet.
 | Where | What happens |
 | --- | --- |
 | Android | Send the file on WhatsApp as a document. Tapping it opens it in Chrome, fully interactive, even offline. |
-| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 73 images. Buttons don’t respond. For the tappable app on iPhone, use a hosted link (below). |
+| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 76 images. Buttons don’t respond. For the tappable app on iPhone, use a hosted link (below). |
 | Computer | Open the file in any browser. On wide screens a side panel lists every screen. |
 
 **`dist/site/`** is the hosted version: upload the folder to any web host for a
@@ -50,6 +50,8 @@ python3 -I prepare_photos.py <masters_dir> --crest <crest.webp> --kit <kit.jpg>
 # 1b. Photos added after the first library (061 onwards): masters and their text are listed in fan_moments_library.json
 python3 -I add_photos.py <new_masters_dir>
 #     Photo 071 is photo 070 extended to a tall frame; make_tall_hero.py cuts the two extended pictures to the masters add_photos.py reads
+#     Photo 073 is the birthday greeting on the board: fix_board_line.py puts its small line of lettering back after the upscale,
+#     then make_board_twins.py clears the generated crest corner (the committed photo) and sets the supplied crest there (the club twin)
 # 2. Single file
 python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
 # 3. Hosted site (also writes the single file into site/ for the download button)
@@ -75,7 +77,9 @@ uses it in place of the unbranded photo of the same number and says so on the
 photo's review flag. Photos 070 and 071, the hand-painted question in the
 stands (071 is 070 extended to a tall frame for the Home screen), each have
 one: the committed version shows a plain black-and-white crowd, the branded one
-shows the supplied crest on a supporter's flag.
+shows the supplied crest on a supporter's flag. Photo 073, the birthday
+greeting on the big screen, has one too: the committed version has a clear
+corner on the board, the branded one carries the supplied crest there.
 
 The crest is used exactly as supplied (never redrawn). The kit photo is
 cropped to the jersey and shorts, with no face, and appears only in the shop.
@@ -123,7 +127,7 @@ cropped to the jersey and shorts, with no face, and appears only in the shop.
 - Passport: append-only ledger with idempotency keys, rule versions, reversals and audit; attendance stamps; membership shown only when confirmed
 - Fan Zone (no betting), community, TV and audio, shop and partner handoffs, Ask Pirates (routes money and safety to a person)
 - Home opens on a Fan Moment: a supporter's proposal, pictured edge to edge (Spoko asks Sindi; example names), then the stadium board with the question signed “From Spoko”, then the four key moments as large picture tiles, the proposal first
-- Fan Moments on the big screen: preview a moment on the stadium board, book it for a home match (birthday, proposal, anniversary, milestone, matric pass, baby on the way, branch, tribute), follow it from requested to approved to on screen, then watch and share the clip. Matchday photos stay private until reviewed, with a safeguarding route for minors
+- Fan Moments on the big screen: preview a moment on the stadium board, book it for a home match (birthday, proposal, anniversary, milestone, matric pass, baby on the way, branch, tribute), follow it from requested to approved to on screen, then watch and share the clip. A birthday is told as a story in three pictures (the stadium camera finds the supporter in the stand, the big screen wishes them well, their phone says they have won a ticket to the next home match); the booking takes their seat so the camera can find them, and when the moment runs the birthday supporter gets the ticket message. The ticket is the club's gift on the club's rule and is claimed through the official seller: the app never sells a ticket or shows an entry code. Matchday photos stay private until reviewed, with a safeguarding route for minors
 - Guest browsing; consent by channel and purpose, off by default, with a versioned record; data requests
 - Club console preview: roles, moderation with reasons, the big-screen queue (approve and schedule, decline, run), guardian permission, second-person publishing, aggregate-only partner reports, event log and audit trail
 - Offline banner, installable hosted build, no-JS reading
@@ -158,17 +162,22 @@ interfaces:
 
 ## Photo review flags
 
-`photos/photos.json` and the in-app asset library (tap any photo) flag 15
+`photos/photos.json` and the in-app asset library (tap any photo) flag 18
 images. Ten have brand details to fix before approval: 006 (a national-team
 style jersey); 015, 022, 028, 045 and 055 (stripes that resemble a sportswear
 mark); 010 and 053 (small chest or jacket logos); 051 (tonal stripes on boots);
 054 (sign-like lettering on a building). Three (018, 052 and 053) show
 children: AI images, but any real-person version needs the club's safeguarding
-check and guardian consent. Three of the Fan Moments photos carry notes: 066
+check and guardian consent. Six of the Fan Moments photos carry notes: 066
 (a matric-pass moment for a learner under 18 needs a guardian's consent), and
 070 and 071 (the lettering on the sheet is painted on purpose, the name is an
 example, and the crest version is kept out of this repository; 071 is 070
-extended to a tall frame, so its upper stand and foot are generated fill).
+extended to a tall frame, so its upper stand and foot are generated fill), and
+072 to 074, the birthday story (a broadcast camera and its operator in 072;
+lettering on the board in 073 and on the phone in 074 by design, with Sipho
+Mabope as an example name; 074 shows a sample message, not a ticket, and no
+code). 072 to 074 were made with GPT Image 2.6 from photo 063 as the likeness
+reference and enlarged with an upscale pass.
 
 ## Licences
 

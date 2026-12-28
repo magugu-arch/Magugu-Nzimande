@@ -1,7 +1,8 @@
 /* ======================================================================
    Fan Moments on the big screen.
    A supporter books a moment, the club approves it, it runs at a home
-   match and the clip comes back to the supporter.
+   match and the clip comes back to the supporter. A birthday also brings
+   the club's gift: a ticket to the next home match.
 
    The stadium screen is a photograph of a blank board (061 with supporters
    in the foreground, 062 wide). The moment is drawn onto the board as live
@@ -11,8 +12,9 @@ const BS_TYPES = [
   { id: 'proposal', label: 'Proposal', icon: 'heart', photo: '064', ask: 'Who are you asking?', eg: 'Sindi', from: 'Spoko',
     head: (n) => n, line: 'Will you marry me?', join: ', ',
     note: 'One proposal slot a match. A club host calls you before the match and walks you both down to the touchline, so the whole stadium sees the question. It is filmed for you.' },
-  { id: 'birthday', label: 'Birthday', icon: 'gift', photo: '063', ask: 'Who is the birthday for?', eg: 'Sipho Mabope',
-    head: (n) => `Happy Birthday ${n}`, line: 'amaBhakaniya wishes you a blessed day.', join: ', ' },
+  { id: 'birthday', label: 'Birthday', icon: 'gift', photo: '063', ask: 'Who is the birthday for?', eg: 'Sipho Mabope', seat: true,
+    head: (n) => `Happy Birthday ${n}`, line: 'amaBhakaniya wishes you a blessed day.', join: ', ',
+    note: 'The stadium camera finds them in the stand as the greeting runs. A birthday moment also brings the club’s gift: a ticket to the next home match for the birthday supporter.' },
   { id: 'anniversary', label: 'Anniversary', icon: 'star', photo: '065', ask: 'Who is celebrating?', eg: 'Ma and Pa Dlamini',
     head: (n) => `Happy anniversary ${n}`, line: 'Still side by side at Orlando.' },
   { id: 'milestone', label: 'Milestone', icon: 'passport', photo: '041', ask: 'Whose milestone is it?', eg: 'Mandla',
@@ -39,9 +41,9 @@ const FM_KEY = [
   { n: '01', type: 'proposal', photo: '064', rail: '064', title: 'Proposal and anniversary', short: 'Sindi, will you marry me?',
     eg: 'Sindi, will you marry me?', by: 'Spoko',
     d: 'One proposal slot a match, planned with the club and filmed for the couple. A moment no other gift can buy.', tag: ['One proposal a match', 'heart'] },
-  { n: '02', type: 'birthday', photo: '063', rail: '063', title: 'Birthday', short: 'Happy Birthday Sipho Mabope',
+  { n: '02', type: 'birthday', photo: '063', rail: '063', title: 'Birthday', short: 'Happy Birthday Sipho Mabope', story: ['birthdaystory', 'See Sipho’s birthday in three pictures'],
     eg: 'Happy Birthday Sipho Mabope, amaBhakaniya wishes you a blessed day.',
-    d: 'Booked by family, friends or a branch. A surprise the whole stadium shares.', tag: ['Children: guardian consent', 'shield'] },
+    d: 'Booked by family, friends or a branch. The camera finds them in the stand, the whole stadium shares the surprise, and they win a ticket to the next home match.', tag: ['Children: guardian consent', 'shield'] },
   { n: '03', type: 'milestone', photo: '066', rail: '066', title: 'First match and milestones', short: 'Well done Naledi. Matric passed.',
     eg: 'Well done Naledi. Matric passed.',
     d: 'First match, 10th match, 50th match, welcome home, graduation, a matric pass. Linked to the Buccaneer Passport, so loyalty is recognised in public.', tag: ['Included for members', 'passport'] },
@@ -53,6 +55,12 @@ const FM_MORE = [
   { type: 'anniversary', photo: '065', kicker: 'Anniversary', title: 'An anniversary in the stands', meta: 'Years together, most of them at Orlando' },
   { type: 'baby', photo: '067', kicker: 'Family', title: 'A baby on the way', meta: 'Tell the whole family at once' },
   { type: 'tribute', photo: '069', kicker: 'Tribute', title: 'A tribute, approved by the club', meta: 'Agreed with the family first' },
+];
+/* The birthday story, told in three pictures of the same supporter (Sipho is an example name). */
+const FM_BDAY = [
+  { photo: '072', t: 'The camera finds him', d: 'It is Sipho’s birthday. His friends booked the moment and gave his seat, so at half-time the stadium camera finds him in the stand.' },
+  { photo: '073', t: 'The whole stadium wishes him well', d: '“Happy Birthday Sipho Mabope, amaBhakaniya wishes you a blessed day.” His face and his name on the big screen, in front of everyone.' },
+  { photo: '074', t: 'He wins a ticket to the next home match', d: 'A minute later his phone tells him: because it is his birthday, he has won a ticket to the next home match.' },
 ];
 const BS_BANNED = /\b(bet|bets|betting|odds|casino|wager|jackpot)\b/i;
 
@@ -69,6 +77,9 @@ const bsSentence = (b) => {
   const said = t.join ? `${h}${t.join}${b.type === 'proposal' ? lowerFirst(b.line) : b.line}` : `${h}. ${b.line}`;
   return bsFrom(b) ? `${said} From ${bsFrom(b)}.` : said;
 };
+// The club's birthday gift is a ticket to the home match after the one the moment runs at.
+const bsGiftFx = (b) => { const h = bsHome(), i = h.findIndex((f) => f.id === b.fx); return i > -1 && h[i + 1] ? h[i + 1] : null; };
+const bsGiftWhen = (b) => { const f = bsGiftFx(b); return f ? `${fixtureTitle(f)}, ${dShort(f.ko)}` : ''; };
 const bsAll = () => [...S.bookings, ...S.bsQueue];
 const bsFind = (id) => bsAll().find((b) => b.id === id);
 
@@ -135,12 +146,21 @@ function bookingCard(b) {
       : `<p class="meta mt-12">${b.status === 'approved' ? `Be in your seat ten minutes before ${bsSlot(b.slot).toLowerCase()}.` : b.status === 'guardian' ? 'The club confirms the guardian’s consent before it can be approved.' : 'A moderator checks it against the community code.'}</p>
         <div class="btn-row mt-12">${b.status === 'guardian' ? '' : `<button class="btn ghost sm" type="button" data-act="bsDemo" data-id="${b.id}">Demo: skip to matchday</button>`}<a class="btn line sm" href="#console/bigscreen">Open the club console</a></div>
         <button class="textlink mt-12" type="button" data-act="bsWithdraw" data-id="${b.id}">Withdraw the request</button>`;
+  const gw = bsGiftWhen(b);
+  const gift = b.status === 'shown' && b.ticket ? `<div class="gift mt-16" id="gift-${b.id}">${ic('ticket')}<div>
+        <p class="kicker">Birthday ticket · won</p>
+        <p class="gift-h">Happy birthday, ${esc(b.name)}!</p>
+        <p class="body mt-6">You have won a ticket to our next home match${gw ? `: ${esc(gw)}` : ''}.</p>
+        ${b.ticket === 'claimed'
+    ? `<p class="gift-ok">${ic('check')}<span>Claim started with the official seller (demo). No ticket was issued.</span></p>`
+    : `<button class="btn sm mt-12" type="button" data-act="bsTicket" data-id="${b.id}">Claim your ticket</button>`}
+        <p class="meta mt-10">${b.child ? 'For a child, the club arranges the ticket with the guardian.' : `This message goes to ${esc(b.name)}’s Pirates One.`} In this demo it arrives on this phone.</p></div></div>` : '';
   return `<article class="card flush bk" id="bk-${b.id}">${bigscreen('wide', ledCard(b, 'on'), bsSentence(b))}
     <div class="card-body">
       <div class="flex between"><h3 class="h3">${esc(BS_TYPE[b.type].label)} · ${esc(b.name)}</h3>${BS_STATUS[b.status]()}</div>
-      <p class="meta mt-6">${esc(bsWhen(b))}</p>
+      <p class="meta mt-6">${esc(bsWhen(b))}${b.seat ? ` · ${esc(b.seat)}` : ''}</p>
       ${b.status === 'declined' ? '' : `<ol class="bk-track mt-16" aria-label="Progress">${BS_TRACK.map((l, i) => `<li class="${i < done ? 'done' : ''}"${i === done - 1 ? ' aria-current="step"' : ''}>${l}</li>`).join('')}</ol>`}
-      ${acts}
+      ${acts}${gift}
     </div></article>`;
 }
 function renderBookings() {
@@ -153,7 +173,7 @@ function renderBookings() {
 function bookSheet(el) {
   const preset = el && el.dataset ? el.dataset.type : '';
   if (!S.account) { needAccount('Booking a moment needs an account, so the club can reach you and send you the clip.', () => bookSheet(el)); return; }
-  const st = { type: BS_TYPE[preset] ? preset : 'birthday', name: '', line: '', from: S.account.name || '', fx: bsHome()[0].id, slot: 'half', photo: null, url: null, child: false };
+  const st = { type: BS_TYPE[preset] ? preset : 'birthday', name: '', line: '', from: S.account.name || '', seat: '', fx: bsHome()[0].id, slot: 'half', photo: null, url: null, child: false };
   const draft = () => ({ id: 'draft', type: st.type, name: st.name || BS_TYPE[st.type].eg, line: st.line || BS_TYPE[st.type].line, from: st.from, photo: st.photo || BS_TYPE[st.type].photo });
   const choice = (attr, items, on) => items.map(([v, l, i]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === on}">${i ? ic(i) : ''}${esc(l)}</button>`).join('');
   Sheet.open('Book a big-screen moment', `
@@ -163,6 +183,7 @@ function bookSheet(el) {
       <div id="bkNote"></div>
       <div class="field"><label for="bkName" id="bkNameLab"></label><input class="input" id="bkName" maxlength="26" autocomplete="off" enterkeyhint="next"></div>
       <div class="field" id="bkFromF" hidden><label for="bkFrom">Your name on the screen</label><input class="input" id="bkFrom" maxlength="14" autocomplete="off" enterkeyhint="next"><p class="meta">Shown under the question as “From …”, so they know who is asking.</p></div>
+      <div class="field" id="bkSeatF" hidden><label for="bkSeat">Where they sit <span class="opt">(optional)</span></label><input class="input" id="bkSeat" maxlength="32" autocomplete="off" enterkeyhint="next" placeholder="Block 12, row F, seat 21"><p class="meta">So the stadium camera can find them in the stand. You can add it later, once you have the tickets.</p></div>
       <div class="field"><label for="bkLine">Your message</label><textarea class="input" id="bkLine" maxlength="64" rows="2"></textarea><p class="meta"><span id="bkCount">0</span> of 64 characters. No betting, no abuse, no brand names.</p></div>
       <fieldset class="fs"><legend>Home match</legend><div class="choice mt-8">${choice('bkfx', bsHome().map((f) => [f.id, `${dShort(f.ko)} · ${OPP[f.opp].name}`]), st.fx)}</div><p class="meta mt-8">Slots are limited each match, and there is one proposal slot a match (sample fixtures).</p></fieldset>
       <fieldset class="fs"><legend>When it runs</legend><div class="choice mt-8">${choice('bkslot', BS_SLOTS.map((s) => [s.id, s.label]), st.slot)}</div></fieldset>
@@ -175,7 +196,7 @@ function bookSheet(el) {
       <p class="meta">Nothing runs without club approval. You can withdraw the request before the match.</p>
       <button class="btn block" type="submit">Send to the club for approval</button>
     </form>`, { onOpen: (b) => {
-    const led = $('#bkPrev .led', b), name = $('#bkName', b), line = $('#bkLine', b), from = $('#bkFrom', b);
+    const led = $('#bkPrev .led', b), name = $('#bkName', b), line = $('#bkLine', b), from = $('#bkFrom', b), seat = $('#bkSeat', b);
     from.value = st.from;
     const paint = () => { led.innerHTML = ledCard(draft(), 'on'); };
     const press = (attr, val) => $$(`[data-${attr}]`, b).forEach((x) => x.setAttribute('aria-pressed', x.dataset[attr] === val));
@@ -183,6 +204,7 @@ function bookSheet(el) {
       const t = BS_TYPE[st.type];
       $('#bkNameLab', b).textContent = t.ask; name.placeholder = t.eg; line.placeholder = t.line;
       $('#bkFromF', b).hidden = st.type !== 'proposal';
+      $('#bkSeatF', b).hidden = !t.seat;
       $('#bkNote', b).innerHTML = t.note ? `<div class="notice">${ic('info')}<div><p class="body">${esc(t.note)}</p></div></div>` : '';
       if (!st.photo || st.photo !== 'local') { if (st.photo) st.photo = t.photo; }
       paint();
@@ -193,6 +215,7 @@ function bookSheet(el) {
     // The board follows the keyboard, one for one.
     name.addEventListener('input', () => { st.name = name.value.trim(); paint(); });
     from.addEventListener('input', () => { st.from = from.value.trim(); paint(); });
+    seat.addEventListener('input', () => { st.seat = seat.value.trim(); });
     line.addEventListener('input', () => { st.line = line.value.trim(); $('#bkCount', b).textContent = line.value.length; paint(); });
     $('#bkFile', b).addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;
@@ -211,11 +234,11 @@ function bookSheet(el) {
     $('#bkForm', b).addEventListener('submit', (e) => {
       e.preventDefault();
       if (!st.name) { name.focus(); toast('Add the name for the screen.'); return; }
-      if (BS_BANNED.test(`${st.name} ${st.line} ${st.from}`)) { line.focus(); toast('Betting words can’t run on the big screen.'); return; }
+      if (BS_BANNED.test(`${st.name} ${st.line} ${st.from} ${st.seat}`)) { line.focus(); toast('Betting words can’t run on the big screen.'); return; }
       if (!st.photo) { toast('Choose a photo, or use a sample one.'); return; }
       if (!$('#bkOk', b).checked) { toast('Please confirm consent and photo rights.'); return; }
       if (st.child && !$('#bkGuard', b).checked) { toast('A guardian’s consent is needed for anyone under 18.'); return; }
-      const bk = { id: rid('BS', 4), type: st.type, name: st.name, line: st.line || BS_TYPE[st.type].line, from: st.type === 'proposal' ? st.from : '', fx: st.fx, slot: st.slot, photo: st.photo, child: st.child, status: st.child ? 'guardian' : 'pending', who: S.account.name, at: Date.now() };
+      const bk = { id: rid('BS', 4), type: st.type, name: st.name, line: st.line || BS_TYPE[st.type].line, from: st.type === 'proposal' ? st.from : '', seat: BS_TYPE[st.type].seat ? st.seat : '', fx: st.fx, slot: st.slot, photo: st.photo, child: st.child, status: st.child ? 'guardian' : 'pending', who: S.account.name, at: Date.now() };
       if (st.photo === 'local') LOCAL_URLS[bk.id] = st.url;
       S.bookings.unshift(bk); save(); track('big_screen_booked', { type: bk.type, child: bk.child });
       Sheet.close(); haptic(16); renderBookings(); renderBsQueue();
@@ -248,6 +271,23 @@ function bsShare(id) {
   else toast('Demo: this opens your share sheet with the clip.');
 }
 
+/* ---------- The birthday ticket ---------- */
+// The message says a ticket is won; the ticket itself is issued by the official seller, never by this app.
+function ticketSheet(id) {
+  const b = bsFind(id); if (!b || !b.ticket) return;
+  const gw = bsGiftWhen(b);
+  Sheet.open('Your birthday ticket', `
+    <div class="gift-card">${ic('ticket')}
+      <p class="gift-big">Happy birthday,<br>${esc(b.name)}!</p>
+      <p class="body mt-8">You have won a ticket to our next home match.</p></div>
+    <dl class="kv mt-16">${gw ? `<dt>Match</dt><dd>${esc(gw)}</dd>` : ''}<dt>Ticket</dt><dd>1 · sample</dd><dt>Price</dt><dd>The club’s gift</dd><dt>Issued by</dt><dd>The official seller</dd></dl>
+    ${b.ticket === 'claimed'
+    ? `<div class="notice mt-16">${ic('check')}<div><p class="body">Claim started with the official seller (demo). No ticket was issued.</p></div></div>`
+    : `<button class="btn block mt-20" type="button" data-act="bsClaim" data-id="${b.id}">${ic('ext')}Claim with the official seller (demo)</button>`}
+    <p class="meta mt-12">Pirates One never sells tickets and never shows an entry code. The seller issues the ticket to the supporter’s account with them. The club sets the rule for birthday tickets; this one is a sample.</p>`);
+  track('birthday_ticket_opened');
+}
+
 /* ---------- Club console: approve, schedule, run ---------- */
 function renderBsQueue() {
   const q = $('#bsQueue'); if (!q) return;
@@ -255,8 +295,8 @@ function renderBsQueue() {
   const item = (b) => `
     <div class="bsq-item">${bigscreen('wide', ledCard(b, 'on'), bsSentence(b))}
       <p class="h4 mt-12">${esc(bsSentence(b))}</p>
-      <div class="chips mt-8">${BS_STATUS[b.status]()}${chip(BS_TYPE[b.type].label, 'tbc', BS_TYPE[b.type].icon)}</div>
-      <p class="meta mt-8">${esc(b.who)} · ${esc(bsWhen(b))}${b.child ? ' · for a minor' : ''}</p>
+      <div class="chips mt-8">${BS_STATUS[b.status]()}${chip(BS_TYPE[b.type].label, 'tbc', BS_TYPE[b.type].icon)}${b.type === 'birthday' ? chip('Birthday ticket', 'tbc', 'ticket') : ''}</div>
+      <p class="meta mt-8">${esc(b.who)} · ${esc(bsWhen(b))}${b.seat ? ` · camera: ${esc(b.seat)}` : ''}${b.child ? ' · for a minor' : ''}</p>
       ${b.status === 'guardian' ? `<button class="btn ghost sm mt-12" type="button" data-act="bsGuardian" data-id="${b.id}" ${off}>Guardian consent confirmed (demo)</button>` : ''}
       ${b.status === 'approved'
     ? `<div class="btn-row mt-12"><button class="btn sm" type="button" data-act="bsRun" data-id="${b.id}" ${off}>${ic('tv')}Run on the big screen (demo)</button></div>`
@@ -292,6 +332,13 @@ function bsDecide(id, status) {
 function bsRun(b, how = '') {
   b.status = 'shown'; b.shownAt = Date.now();
   S.inbox.unshift({ id: rid('IN', 4), kind: 'service', title: 'Your big-screen clip is ready', body: `“${bsSentence(b)}” ran at ${bsSlot(b.slot).toLowerCase()}. Open Fan Moments to watch it and share it.`, by: 'Fan Moments (sample)', at: Date.now(), expires: Date.now() + 30 * 864e5 });
+  // A birthday brings the club's gift. The message goes to the supporter; the seller issues the ticket.
+  if (b.type === 'birthday') {
+    const gw = bsGiftWhen(b);
+    b.ticket = 'won';
+    S.inbox.unshift({ id: rid('IN', 4), kind: 'service', title: `Happy birthday, ${b.name}! You have won a ticket`, body: `Because it is your birthday, you have won a ticket to our next home match${gw ? `: ${gw}` : ''}. Open Fan Moments to claim it through the official seller.`, by: 'Fan Moments (sample)', at: Date.now() + 1, expires: Date.now() + 30 * 864e5 });
+    audit('Birthday ticket message sent', `${b.id} · next home match`); track('birthday_ticket_won');
+  }
   save(); audit('Big-screen moment shown, clip sent', `${b.id}${how}`); track('big_screen_shown');
   renderBsQueue(); renderBookings(); haptic(14);
   const dot = $('#bellDot'); if (dot) dot.hidden = false;
@@ -301,6 +348,13 @@ Object.assign(ACT, {
   bookMoment: bookSheet,
   bsShow: (el) => bsShow(+el.dataset.i, true),
   bsClip: (el) => clipSheet(el.dataset.id),
+  bsTicket: (el) => ticketSheet(el.dataset.id),
+  bsClaim: (el) => {
+    const b = bsFind(el.dataset.id); if (!b || !b.ticket) return;
+    b.ticket = 'claimed'; save(); track('birthday_ticket_claim', { fixture: (bsGiftFx(b) || {}).id || '' });
+    Sheet.close(); renderBookings(); haptic(12);
+    toast('Demo: this would open the official seller with the birthday ticket held. No ticket was issued.');
+  },
   bsShare: (el) => bsShare(el.dataset.id),
   bsWithdraw: (el) => {
     const b = S.bookings.find((x) => x.id === el.dataset.id); if (!b) return;
@@ -312,7 +366,7 @@ Object.assign(ACT, {
     const b = S.bookings.find((x) => x.id === el.dataset.id); if (!b || b.status === 'guardian') return;
     if (b.status === 'pending') { b.status = 'approved'; audit('Big-screen moment approved', `${b.id} · demo fast-forward`); track('big_screen_approved'); }
     bsRun(b, ' · demo fast-forward');
-    toast('Demo: the club approved it and it ran. Your clip is ready.');
+    toast(b.ticket ? 'Demo: it ran. The clip is ready, and a birthday ticket has been won.' : 'Demo: the club approved it and it ran. Your clip is ready.');
     setTimeout(() => clipSheet(b.id), 500);
   },
   bsGuardian: (el) => {
@@ -324,6 +378,6 @@ Object.assign(ACT, {
   bsDecline: (el) => bsDecide(el.dataset.id, 'declined'),
   bsRun: (el) => {
     const b = bsFind(el.dataset.id); if (!b || !canModerate() || b.status !== 'approved') return;
-    bsRun(b); toast(`Shown at ${bsSlot(b.slot).toLowerCase()} (demo). The clip is in the supporter’s Fan Moments.`);
+    bsRun(b); toast(`Shown at ${bsSlot(b.slot).toLowerCase()} (demo). The clip is in the supporter’s Fan Moments.${b.ticket ? ' The birthday ticket message is sent.' : ''}`);
   },
 });

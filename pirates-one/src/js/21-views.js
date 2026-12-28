@@ -117,8 +117,8 @@ function vMoments() {
     ['Choose the match and the message', 'Any home match, pre-match or at half-time.'],
     ['Add a photo', 'Of people who have agreed to be shown.'],
     ['The club approves it', 'A moderator checks every moment. A child’s moment needs a guardian’s consent.'],
-    ['It runs on the big screen', 'Your photo and message, with the whole stadium watching.'],
-    ['The clip comes to you', 'In the app, yours to keep and share.'],
+    ['It runs on the big screen', 'The camera finds you in the stand and your message runs, with the whole stadium watching.'],
+    ['The clip comes to you', 'In the app, yours to keep and share. A birthday also wins a ticket to the next home match.'],
   ];
   return `
   <div class="hero fm-hero">
@@ -139,11 +139,21 @@ function vMoments() {
       <button class="btn block mt-16" type="button" data-act="bookMoment" data-type="proposal">${ic('heart')}Plan a proposal</button></div>
   </section>
 
+  <section class="section" id="vs-birthdaystory" aria-labelledby="h-fmb">
+    <div class="wrap fmb-head"><p class="kicker">A birthday at the stadium <span class="hero-new">New</span></p><h2 class="h1 mt-8" id="h-fmb">The birthday the whole stadium shares</h2>
+      <p class="body mt-12">Sipho’s friends book his birthday in Pirates One. On matchday the camera finds him in the stand, the big screen wishes him well, and a ticket to the next home match lands on his phone.</p></div>
+    <ol class="fmb">${FM_BDAY.map((s, i) => `<li class="fmb-step" id="fmb-${i + 1}">
+      <div class="fmb-ph">${ph(s.photo, { ratio: false, cls: `fmb-img fmb-${s.photo}` })}<span class="fmb-n num" aria-hidden="true">${i + 1}</span></div>
+      <div class="fmb-body"><h3 class="fmb-t">${s.t}</h3><p class="body mt-6">${s.d}</p></div></li>`).join('')}</ol>
+    <div class="wrap fmb-foot"><button class="btn block" type="button" data-act="bookMoment" data-type="birthday">${ic('gift')}Book a birthday moment</button>
+      <p class="meta mt-12">The ticket is the club’s birthday gift and the club sets the rule for it. It is claimed through the official ticket seller: Pirates One never sells tickets or shows an entry code. Sipho Mabope is an example name.</p></div>
+  </section>
+
   <section class="section" aria-labelledby="h-fmt">
     ${sectionHead('Moments worth the big screen', '', '', 'h-fmt')}
     <div class="fmx-list">${FM_KEY.map((c) => `<article class="fmx" id="vs-${c.type}" aria-labelledby="fmx-${c.type}">
       <div class="fmx-ph">${ph(c.photo, { ratio: false, cls: `fmx-img fmx-${c.photo}` })}<div class="fmx-cap"><p class="fmx-n num">${c.n}</p><h3 class="fmx-t" id="fmx-${c.type}">${c.title}</h3></div></div>
-      <div class="fmx-body"><p class="fmc-eg">“${c.eg}”${c.by ? ` <span class="fmc-by">${c.by}</span>` : ''}</p><p class="meta mt-8">${c.d}</p><div class="chips mt-12">${chip(c.tag[0], 'priv', c.tag[1])}</div>
+      <div class="fmx-body"><p class="fmc-eg">“${c.eg}”${c.by ? ` <span class="fmc-by">${c.by}</span>` : ''}</p><p class="meta mt-8">${c.d}</p>${c.story ? `<p class="mt-12"><a class="textlink" href="#moments/${c.story[0]}">${c.story[1]}</a></p>` : ''}<div class="chips mt-12">${chip(c.tag[0], 'priv', c.tag[1])}</div>
         <button class="btn ghost block mt-16" type="button" data-act="bookMoment" data-type="${c.type}">Book this moment</button></div></article>`).join('')}</div>
   </section>
 
@@ -161,7 +171,7 @@ function vMoments() {
 
   <section class="section wrap" aria-labelledby="h-fmc">
     <div class="card"><h2 class="h3" id="h-fmc">What it costs</h2>
-      <dl class="kv mt-12"><dt>Member milestones</dt><dd>Included</dd><dt>Celebration slots</dt><dd>Paid · limited slots</dd><dt>Proposal</dt><dd>Paid · one a match</dd></dl>
+      <dl class="kv mt-12"><dt>Member milestones</dt><dd>Included</dd><dt>Celebration slots</dt><dd>Paid · limited slots</dd><dt>Proposal</dt><dd>Paid · one a match</dd><dt>Birthday ticket</dt><dd>The club’s gift</dd></dl>
       <p class="meta mt-12">Prices are set by the club. You pay only once the club approves your moment. This concept takes no payment.</p></div>
     <div class="notice mt-12">${ic('shield')}<div><p><b>Safe by design</b></p><p class="body mt-6">No moment runs without club approval. No children without a guardian’s consent. No betting, no abuse, no unapproved brands.</p></div></div>
   </section>

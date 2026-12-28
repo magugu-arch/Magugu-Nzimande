@@ -2,9 +2,9 @@
 
 Run on 2026-12-28 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
 
-**107 of 107 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+**114 of 114 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
 
-The 30 checks in the Big screen area cover Fan Moments on the big screen: Home opens on the proposal (Spoko asks Sindi) with the way in on the first screen, the key-moment pictures run edge to edge, a proposal is signed “From …” on the board, the message sits on the stadium board at every width, the preview follows typing, betting words are refused, a child's moment needs a guardian's consent, only a moderator can approve, and a moment that runs sends the clip and a notice back to the supporter.
+The 37 checks in the Big screen area cover Fan Moments on the big screen: Home opens on the proposal (Spoko asks Sindi) with the way in on the first screen, the key-moment pictures run edge to edge, a proposal is signed “From …” on the board, the message sits on the stadium board at every width, the preview follows typing, betting words are refused, a child's moment needs a guardian's consent, only a moderator can approve, and a moment that runs sends the clip and a notice back to the supporter. The birthday story is checked too: its three pictures (the camera finds him, the big screen wishes him well, he wins a ticket) show large and in order, a birthday booking takes the seat for the camera, and a birthday that runs sends the message that a ticket to the next home match is won, claimed through the official seller with no ticket issued and no entry code shown.
 
 Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 
@@ -21,7 +21,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Content | every visible photo has a loaded image | Pass |  |
 | Content | no page errors on start | Pass |  |
 | Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
-| Home | kick-off countdown ticks | Pass | 04:19:15:07 → 04:19:15:06 |
+| Home | kick-off countdown ticks | Pass | 04:17:33:07 → 04:17:33:06 |
 | Motion | opening moment plays and gets out of the way | Pass |  |
 | Motion | card and rail photos get a parallax layer | Pass | 25 layers on Home |
 | Motion | photos drift inside their frames as cards scroll | Pass | -0.70% → 0.85% |
@@ -61,7 +61,9 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | the key moments follow on Home as large pictures, the proposal first | Pass | 245px wide tiles |
 | Big screen | the Fan Moments screen opens on the stadium board with the proposal showing | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
 | Big screen | the question leads the Fan Moments screen, and Spoko and Sindi are named | Pass | vs-proposal vs-birthday vs-milestone vs-branch |
-| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×293, moments 390×487, 390×488, 390×488, 390×292 |
+| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×293, moments 390×488, 390×488, 390×488, 390×293 |
+| Big screen | the birthday story follows in three large pictures: the camera finds him, the big scree... | Pass | pictures 390×260, 390×351, 390×488 |
+| Big screen | the story says the ticket is the club’s gift, claimed through the official seller, and ... | Pass |  |
 | Big screen | the board moves to the next moment by itself | Pass | HAPPY BIRTHDAY SIPHO MABOPE amaBhakaniya wishes you a blessed day. |
 | Big screen | a moment you pick stays on the board | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
 | Big screen | the name is the biggest line, the question reads “Will you marry me?” and it is signed ... | Pass | 43px name, 19px question, 12.5px signature |
@@ -73,6 +75,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | a booking waits for club approval and nothing runs before it | Pass |  |
 | Big screen | a child’s moment needs a guardian’s consent and goes to a consent check | Pass |  |
 | Big screen | non-moderators cannot approve a moment (buttons disabled) | Pass |  |
+| Big screen | a birthday booking takes the seat, so the stadium camera can find them, and the club se... | Pass |  |
 | Big screen | a child’s moment cannot be approved before guardian consent is confirmed | Pass |  |
 | Big screen | an approved moment is scheduled, with the reason in the audit trail | Pass |  |
 | Big screen | a declined moment leaves the queue with a recorded reason | Pass |  |
@@ -82,6 +85,10 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | the clip plays the moment on the board and can be shared | Pass |  |
 | Big screen | the clip notice is in Notifications | Pass |  |
 | Big screen | bookings are kept on the device after a reload | Pass |  |
+| Big screen | a birthday that runs wins a ticket to the next home match; a proposal does not | Pass | BIRTHDAY TICKET · WON Happy birthday, Zinhle! You have won a ticket to our next home ma... |
+| Big screen | the birthday ticket is the club’s gift, claimed with the official seller: no entry code... | Pass |  |
+| Big screen | claiming hands over to the seller and issues nothing in the app | Pass |  |
+| Big screen | the birthday ticket message is in Notifications | Pass |  |
 | Big screen | Reduce Motion: the board does not change by itself | Pass |  |
 | Fan Moments | cannot submit without rights and consent confirmations | Pass |  |
 | Fan Moments | new submission is private and pending review, not in the public gallery | Pass |  |
@@ -101,19 +108,19 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | every visible button and link has a name | Pass |  |
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
-| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 35450 characters |
-| File | one self-contained file under 6 MB | Pass | 5.45 MB |
+| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 38299 characters |
+| File | one self-contained file under 6 MB | Pass | 5.73 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
-| File | metadata for all 71 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 71/71 complete |
+| File | metadata for all 74 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 74/74 complete |
 | File | brand files are embedded with notes | Pass |  |
-| File | all 71 photos are embedded as data | Pass | 71 embedded |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 35450 characters |
+| File | all 74 photos are embedded as data | Pass | 74 embedded |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 38299 characters |
 | Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): it opens on the Sindi pict... | Pass | 390×460px picture, then v-moments |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 73 images show and not... | Pass | 73 images |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 76 images show and not... | Pass | 76 images |
 | Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): the big screen shows one m... | Pass | 1 showing |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 35450 characters |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 38299 characters |
 | Static preview | Android WhatsApp document (WebView: JavaScript off): it opens on the Sindi picture, and... | Pass | 412×486px picture, then v-moments |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): all 73 images show and nothing scr... | Pass | 73 images |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): all 76 images show and nothing scr... | Pass | 76 images |
 | Static preview | Android WhatsApp document (WebView: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
 | Phones | Android Chrome (opened from WhatsApp): interactive app, all routes, photo metadata sheet | Pass |  |
 | Phones | iPhone Safari (hosted link): interactive app, all routes, photo metadata sheet | Pass |  |
@@ -124,13 +131,13 @@ Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone
 
 The hosted build (`site/`):
 
-- passes the same 107 checks, run on 2026-12-28 (its photos are files in `img/` rather than embedded)
+- passes the same 114 checks, run on 2026-12-28 (its photos are files in `img/` rather than embedded)
 
 Last checked on 2026-11-30, served over http://localhost on a Pixel 7 profile, and not run again since (the manifest and service worker have not changed):
 
 - serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
 - registers its service worker, which controls the page after the first reload
-- downloads the single app file from About (`Pirates_One.html`, now 5.7 MB)
+- downloads the single app file from About (`Pirates_One.html`, now 6.0 MB)
 - reloads with the network switched off: the app opens, the offline banner shows, and the photos load from the cache
 - has no page errors
 

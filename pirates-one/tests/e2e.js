@@ -12,7 +12,7 @@ const fs = require('fs');
 
 const file = path.resolve(process.argv[2]);
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
-const PHOTOS = 71; // 60 from the first library plus eleven for Fan Moments on the big screen
+const PHOTOS = 74; // 60 from the first library plus fourteen for Fan Moments on the big screen (three of them the birthday story)
 const ROUTES = ['home', 'match', 'live', 'matchday', 'planner', 'venue', 'passport', 'more', 'fanzone', 'moments', 'community', 'media', 'shop', 'partners', 'impact', 'help', 'profile', 'notifications', 'console', 'assets', 'about'];
 const results = [];
 const check = (area, name, ok, detail = '') => { results.push({ area, name, ok: !!ok, detail: String(detail) }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${area} · ${name}${detail ? ' · ' + detail : ''}`); };
@@ -270,6 +270,21 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     check('Big screen', 'the question leads the Fan Moments screen, and Spoko and Sindi are named', big.storyFirst && /Spoko/.test(big.text) && /Sindi/.test(big.text) && /^vs-proposal vs-birthday vs-milestone vs-branch$/.test(big.order), big.order);
     check('Big screen', 'every key-moment picture runs edge to edge and stands at least 280px tall', big.story[0] >= big.vw - 1 && big.story[1] >= 280 && big.pics.length === 4 && big.pics.every(([w, h]) => w >= big.vw - 1 && h >= 280) && big.more.every((w) => w >= big.vw * 0.6),
       `story ${big.story.join('×')}, moments ${big.pics.map((x) => x.join('×')).join(', ')}`);
+    const bday = await p.evaluate(() => {
+      const r = (e) => e.getBoundingClientRect(), v = document.querySelector('#v-moments'), s = v.querySelector('#vs-birthdaystory'), list = v.querySelector('.fmx-list');
+      const pics = [...s.querySelectorAll('.fmb-img')], one = (t) => t.replace(/\s+/g, ' ').trim();
+      return { after: !!(v.querySelector('#vs-question').compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING), before: !!(s.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING), vw: innerWidth,
+        ids: pics.map((e) => (e.className.match(/\bp(\d{3})\b/) || [])[1]).join(' '), shown: pics.every((e) => getComputedStyle(e).backgroundImage.startsWith('url(')),
+        sizes: pics.map((e) => [Math.round(r(e).width), Math.round(r(e).height)]), labels: pics.map((e) => e.getAttribute('aria-label') || '').join(' | '),
+        heads: [...s.querySelectorAll('.fmb-t')].map((e) => one(e.innerText)).join(' | '), text: one(s.innerText), book: !!s.querySelector('[data-act="bookMoment"][data-type="birthday"]'),
+        link: (v.querySelector('#vs-birthday a.textlink') || { getAttribute: () => '' }).getAttribute('href') };
+    });
+    check('Big screen', 'the birthday story follows in three large pictures: the camera finds him, the big screen wishes him well, he wins a ticket',
+      bday.after && bday.before && bday.ids === '072 073 074' && bday.shown && bday.sizes.every(([w, h]) => w >= bday.vw - 1 && h >= 250) && /^The camera finds him \| The whole stadium wishes him well \| He wins a ticket to the next home match$/.test(bday.heads)
+        && /camera operator films a supporter/.test(bday.labels) && /Happy Birthday Sipho Mabope/.test(bday.labels) && /You have won a ticket to our next home match/.test(bday.labels) && bday.book && bday.link === '#moments/birthdaystory',
+      `pictures ${bday.sizes.map((x) => x.join('×')).join(', ')}`);
+    check('Big screen', 'the story says the ticket is the club’s gift, claimed through the official seller, and that the name is an example',
+      /club’s birthday gift/.test(bday.text) && /club sets the rule/.test(bday.text) && /official ticket seller/.test(bday.text) && /never sells tickets or shows an entry code/.test(bday.text) && /Sipho Mabope is an example name/.test(bday.text));
     await wait(p, 4700);
     const second = await led(p);
     check('Big screen', 'the board moves to the next moment by itself', /HAPPY BIRTHDAY SIPHO MABOPE/i.test(second.text), second.text);
@@ -282,6 +297,7 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     check('Big screen', 'booking asks for an account first', await p.isVisible('#acctForm'));
     await p.fill('#acName', 'Sipho'); await p.click('#acctForm button[type="submit"]'); await wait(p, 1000);
     await p.click('[data-bktype="proposal"]'); await p.fill('#bkName', 'Sindi'); await wait(p, 150);
+    const seatOff = await p.$eval('#bkSeatF', (e) => e.hidden);
     const live = await led(p, '#bkPrev');
     check('Big screen', 'the preview board follows what you type', /SINDI\s*WILL YOU MARRY ME\?/i.test(live.text) && live.inside && live.fits, live.text);
     const signedAs = live.text;
@@ -300,6 +316,8 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
 
     await p.evaluate(() => window.scrollTo(0, 0)); await act(p, '.wrap > [data-act="bookMoment"]');
     await p.click('[data-bktype="birthday"]'); await p.fill('#bkName', 'Zinhle'); await p.click('#bkSample'); await p.check('#bkOk', { force: true });
+    const seatOn = !(await p.$eval('#bkSeatF', (e) => e.hidden)) && /ticket to the next home match/.test(await p.$eval('#bkNote', (e) => e.innerText));
+    await p.fill('#bkSeat', 'Block 12, row F');
     await p.click('[data-bkkid="yes"]'); await submit();
     const blocked = await p.isVisible('#bkForm');
     await p.check('#bkGuard', { force: true }); await submit(); await wait(p, 900);
@@ -312,6 +330,8 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     await p.selectOption('#roleSel', 'analyst'); await wait(p, 200);
     check('Big screen', 'non-moderators cannot approve a moment (buttons disabled)', await p.$$eval('#bsQueue [data-act="bsApprove"]', (b) => b.length > 0 && b.every((x) => x.getAttribute('aria-disabled') === 'true')));
     await p.selectOption('#roleSel', 'moderator'); await wait(p, 200);
+    check('Big screen', 'a birthday booking takes the seat, so the stadium camera can find them, and the club sees it', seatOff && seatOn && /Block 12, row F/.test(await p.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('pirates-one:v1')).bookings)))
+      && /camera: Block 12, row F/.test(await (await item(/Zinhle/)).innerText()) && /Birthday ticket/.test(await (await item(/Zinhle/)).innerText()));
     const kidLocked = await disabled(await item(/Zinhle/), 'bsApprove');
     await (await (await item(/Zinhle/)).$('[data-act="bsGuardian"]')).click(); await wait(p, 300);
     check('Big screen', 'a child’s moment cannot be approved before guardian consent is confirmed', kidLocked && !(await disabled(await item(/Zinhle/), 'bsApprove')));
@@ -335,6 +355,20 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     check('Big screen', 'the clip notice is in Notifications', /Your big-screen clip is ready/.test(await p.$eval('#notifList', (e) => e.innerText)));
     await p.reload(); await wait(p, 700); await go(p, 'moments');
     check('Big screen', 'bookings are kept on the device after a reload', /Clip ready/.test(await mine()) && /Guardian consent|Waiting for club approval/.test(await mine()));
+    // A birthday that runs brings the club's gift: a ticket to the next home match, issued by the official seller
+    await act(p, '#bsMine [data-act="bsDemo"]'); await wait(p, 1300); // the birthday is the only booking still waiting
+    await p.keyboard.press('Escape'); await wait(p, 500);
+    const gift = await p.evaluate(() => { const g = [...document.querySelectorAll('#bsMine .gift')], one = (t) => t.replace(/\s+/g, ' ').trim(); return { n: g.length, text: g.map((e) => one(e.innerText)).join(' '), card: g[0] ? one(g[0].closest('.bk').querySelector('h3').innerText) : '' }; });
+    check('Big screen', 'a birthday that runs wins a ticket to the next home match; a proposal does not', gift.n === 1 && /Birthday · Zinhle/.test(gift.card) && /Happy birthday, Zinhle!/.test(gift.text) && /You have won a ticket to our next home match/.test(gift.text)
+      && /the club arranges the ticket with the guardian/.test(gift.text) && !!(await p.$('#bsMine [data-act="bsTicket"]')), gift.text.slice(0, 96));
+    await act(p, '#bsMine [data-act="bsTicket"]');
+    const tk = await p.evaluate(() => { const b = document.querySelector('#sheetBody'); return { text: b.innerText.replace(/\s+/g, ' '), codes: b.querySelectorAll('canvas, img, input, .qr, .barcode').length }; });
+    check('Big screen', 'the birthday ticket is the club’s gift, claimed with the official seller: no entry code, no payment', /HAPPY BIRTHDAY,\s*ZINHLE!/i.test(tk.text) && /You have won a ticket to our next home match/.test(tk.text) && /The club’s gift/.test(tk.text)
+      && /never sells tickets and never shows an entry code/.test(tk.text) && tk.codes === 0 && !!(await p.$('#sheetBody [data-act="bsClaim"]')));
+    await p.click('#sheetBody [data-act="bsClaim"]'); await wait(p, 600);
+    check('Big screen', 'claiming hands over to the seller and issues nothing in the app', /No ticket was issued/.test(await p.$eval('#toast', (t) => t.innerText).catch(() => '')) && /Claim started with the official seller/.test(await mine()) && !(await p.$('#bsMine [data-act="bsTicket"]')));
+    await go(p, 'notifications');
+    check('Big screen', 'the birthday ticket message is in Notifications', /Happy birthday, Zinhle! You have won a ticket/.test(await p.$eval('#notifList', (e) => e.innerText)));
     await p.context().close();
     const rm = await phone({ reducedMotion: 'reduce' });
     await go(rm, 'moments'); await wait(rm, 4700);
