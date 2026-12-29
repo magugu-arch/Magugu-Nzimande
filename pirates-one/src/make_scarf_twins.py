@@ -20,9 +20,42 @@ def lum(a):
     return a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
 
 
+def scaled(m, k):
+    """A mark given in the library photo's pixels, for the same picture at k times that size (a master)."""
+    if k == 1:
+        return m
+    o = dict(m)
+    for key in ("cx", "cy", "d"):
+        if key in o:
+            o[key] = o[key] * k
+    for key in ("u", "v"):
+        if key in o:
+            o[key] = [x * k for x in o[key]]
+    o["blur"] = o.get("blur", 0.55) * k
+    o["_k"] = k
+    return o
+
+
+def stamp(im, marks, crest, seed=0, scale=1.0):
+    """Set the crest at every mark of one picture. scale is the picture's width over the library photo's."""
+    rng = np.random.default_rng(seed)
+    for m in marks:
+        place(im, crest, scaled(m, scale), rng)
+    return im
+
+
+def load_crest():
+    return Image.open(BRAND / "crest.png").convert("RGBA")
+
+
+def load_spec():
+    return json.loads((HERE / "scarf_crests.json").read_text("utf8"))["photos"]
+
+
 def place(im, crest, m, rng):
     """Paste the crest so that it follows the cloth under it: tone, folds, knit and focus."""
     W, H = im.size
+    k = m.get("_k", 1.0)
     cx, cy = m["cx"], m["cy"]
     if "u" in m:  # full-width and full-height vectors of the crest, for cloth seen at an angle
         ux, uy = m["u"]; vx, vy = m["v"]
@@ -32,7 +65,7 @@ def place(im, crest, m, rng):
         sx, sy = m.get("sx", 1.0), m.get("sy", 1.0)
         ux, uy = d * sx * math.cos(r), -d * sx * math.sin(r)
         vx, vy = d * sy * math.sin(r), d * sy * math.cos(r)
-    pad = 6
+    pad = int(round(6 * k))
     xs = [cx + a * ux / 2 + b * vx / 2 for a in (-1, 1) for b in (-1, 1)]
     ys = [cy + a * uy / 2 + b * vy / 2 for a in (-1, 1) for b in (-1, 1)]
     x0, y0 = int(min(xs)) - pad, int(min(ys)) - pad
@@ -79,7 +112,7 @@ def place(im, crest, m, rng):
     shade = m.get("shade", 1.0)
     fold = 1 + (ratio_s - 1) * shade
     # knit: the fine texture of the cloth, carried into the crest
-    Lb = np.asarray(Image.fromarray(np.clip(L, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))).astype(np.float32)
+    Lb = np.asarray(Image.fromarray(np.clip(L, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * k))).astype(np.float32)
     knit = np.clip(L - Lb, -14, 14) * m.get("knit", 0.55)
     out = dark_ref[None, None, :] + rgb * (white_ref - dark_ref)[None, None, :]
     out = out * fold[..., None] + knit[..., None]
@@ -97,16 +130,14 @@ def main():
     if "--preview" in args:
         i = args.index("--preview"); preview = pathlib.Path(args[i + 1]); del args[i:i + 2]
         preview.mkdir(parents=True, exist_ok=True)
-    spec = json.loads((HERE / "scarf_crests.json").read_text("utf8"))
-    crest = Image.open(BRAND / "crest.png").convert("RGBA")
+    spec = {"photos": load_spec()}
+    crest = load_crest()
     (BRAND / "photos").mkdir(parents=True, exist_ok=True)
     for pid, marks in spec["photos"].items():
         if args and pid not in args:
             continue
         im = Image.open(PHOTOS / f"{pid}.webp").convert("RGB")
-        rng = np.random.default_rng(int(pid))
-        for m in marks:
-            place(im, crest, m, rng)
+        stamp(im, marks, crest, seed=int(pid))
         im.save(BRAND / "photos" / f"{pid}.webp", "WEBP", quality=74, method=6)
         if preview:
             for k, m in enumerate(marks):

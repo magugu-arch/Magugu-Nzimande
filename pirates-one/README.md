@@ -103,11 +103,12 @@ shows the supplied crest on a supporter's flag. Photo 073, the birthday
 greeting on the big screen, has one too: the committed version has a clear
 corner on the board, the branded one carries the supplied crest there.
 
-The main photos of supporters in scarves have one as well (002, 004, 035, 036,
-037, 063, 065 to 069, 072 and 074): `make_scarf_twins.py` sets the supplied
-crest into the scarf, or the branch banner in 068, at the places listed in
-`scarf_crests.json`, shaded to follow the knit and the folds. The committed
-photos keep plain scarves.
+The main photos of supporters in scarves have one as well (002, 004, 014, 030,
+035, 036, 037, 063, 065 to 069, 072 and 074): `make_scarf_twins.py` sets the
+supplied crest into the scarf, or the branch banner in 068, at the places
+listed in `scarf_crests.json`, shaded to follow the knit and the folds. The
+committed photos keep plain scarves. Its `stamp()` takes a scale, so the same
+placements can be set into a larger copy of a photo (a print master, a slide).
 
 In a build with the crest, the crest also sits in the header of every screen,
 beside each fixture, on the ticket card, the Passport card, club notices,
