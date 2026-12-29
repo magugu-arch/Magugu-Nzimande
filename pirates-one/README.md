@@ -14,16 +14,19 @@ photography prompt library.
 
 | Path | What it is |
 | --- | --- |
-| `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
+| `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, the build script, and the two scripts that make the script-free tap-through (`static_crawl.js` records the running app, `static_app.js` writes it into the page) |
 | `photos/` | The 74 concept photographs as WebP (60 from the first library, 061 to 071 for Fan Moments on the big screen, 072 to 074 for the birthday story), plus `photos.json` (titles, alt text, where each is used, review flags) |
 | `tests/e2e.js` | 114 end-to-end checks; results in [TESTING.md](./TESTING.md) |
-| `tests/clickables.js` | Taps every link and button on every screen and in every sheet, as a file, inside a sandboxed frame, and with JavaScript off |
+| `tests/clickables.js` | Taps every link and button on every screen and in every sheet, as a file and inside a sandboxed frame |
+| `tests/static.js` | The same with JavaScript off: checks every recorded state of the tap-through and taps through it with a finger |
+| `tests/static_layout.js` | Compares the look of each screen with JavaScript off against the running app, piece of text by piece of text |
 | `brand/` | Club-supplied crest and kit photo, and club-branded versions of library photos in `brand/photos/`. **Not in git** (see below) |
 | `dist/` | Build output. **Not in git** (it embeds the brand files) |
 
 ## Opening it
 
-**`dist/Pirates_One.html`** is the whole app in one file (about 6.0 MB): all 74
+**`dist/Pirates_One.html`** is the whole app in one file (about 6.7 MB, under
+the 10 MB that sends comfortably as a WhatsApp document): all 74
 photos, the crest and kit, both fonts and the metadata for every image (title,
 alt text, where it is used, its generation prompt, camera and lens, size,
 source file and review flags) are embedded. It loads nothing from the internet.
@@ -31,7 +34,7 @@ source file and review flags) are embedded. It loads nothing from the internet.
 | Where | What happens |
 | --- | --- |
 | Android | Send the file on WhatsApp as a document. Tapping it opens it in Chrome, fully interactive, even offline. |
-| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 76 images. In-page links work (each lands on its screen or section); buttons need JavaScript, so they don’t respond there, and a note at the top says so. For the tappable app on iPhone, use a hosted link (below). |
+| iPhone | WhatsApp and the Files app open HTML with JavaScript switched off (Apple does that in its previews). The file carries a script-free tap-through of the app for that case: it opens on Home, the five tabs, the back button, links, buttons, sheets, filters, tick boxes and switches all answer a tap, and a booking can be sent and followed. Forms come with sample details filled in (typing needs scripts), the tap-through is signed in to a sample account, and after the first thing you do and keep on a screen, later steps start again from the screen as it first opened. A few taps deep in the demo tools open a short note that the step needs the full app. In Safari, or from a hosted link (below), it is the full app. |
 | Computer | Open the file in any browser. On wide screens a side panel lists every screen. |
 
 **`dist/site/`** is the hosted version: upload the folder to any web host for a
@@ -52,7 +55,7 @@ the Shop shows the crest on the kit tile.
 
 ## Building
 
-Requires Python 3 with Pillow, and Node with Playwright (for prerendering and tests).
+Requires Python 3 with Pillow, and Node with Playwright (for the tap-through and the tests).
 
 ```sh
 cd src
@@ -66,22 +69,48 @@ python3 -I add_photos.py <new_masters_dir>
 # 1c. The crest on scarves and banners: make_scarf_twins.py sets the supplied crest into the photos listed in scarf_crests.json
 #     and writes them to brand/photos/ (club twins, not in git)
 python3 -I make_scarf_twins.py
-# 2. Single file
-python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
-# 3. Hosted site (also writes the single file into site/ for the download button)
+# 2. Single file, then its script-free tap-through (records the running app: about two minutes)
+python3 -I build.py ../dist
+node static_app.js ../dist/Pirates_One.html --save-check ../dist/Pirates_One.states.json
+# 3. Hosted site (also writes the single file into site/ for the download button); run static_app.js on a page the same way
 python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/
-node prerender.js ../dist/site/index.html && node prerender.js ../dist/site/Pirates_One.html
-# Optional: --app-url <link> on the single-file build adds "open the app link" to its static preview
+# Optional: --app-url <link> on the single-file build offers "Share the link on WhatsApp" in About
 # Optional: --no-brand leaves the club artwork out even when brand/ is on disk; --no-kit leaves out only the kit product photo
-python3 -I build.py ../dist/artifact --no-kit --out-name index.html && node prerender.js ../dist/artifact/index.html
+python3 -I build.py ../dist/artifact --no-kit --out-name index.html
 # 4. Tests
 cd .. && node tests/e2e.js dist/Pirates_One.html
 # 5. Tap everything: every link and button on every screen and in every sheet has to answer
 node tests/clickables.js dist/Pirates_One.html            # as a file, phone-sized
-node tests/clickables.js dist/artifact/index.html --frame # inside a sandboxed frame under a strict content policy
-node tests/clickables.js dist/artifact/index.html --frame --desktop # the same, in a computer-sized window
-node tests/clickables.js dist/Pirates_One.html --static   # JavaScript off: every in-page link has somewhere to land
+node tests/clickables.js dist/Pirates_One.html --frame    # inside a sandboxed frame under a strict content policy
+node tests/clickables.js dist/Pirates_One.html --frame --desktop # the same, in a computer-sized window
+# 6. The same with JavaScript off: every state of the tap-through, then real taps through it
+node tests/static.js dist/Pirates_One.html dist/Pirates_One.states.json
+node tests/static_layout.js dist/Pirates_One.html dist/Pirates_One.states.json   # and it looks like the running app
 ```
+
+### How it works with JavaScript off
+
+iPhone's Files and WhatsApp previews show HTML without running scripts, and an
+app drawn by scripts would be a blank page there. So after the build,
+`static_app.js` opens the finished app in a browser, taps its way through it
+(`static_crawl.js`: every screen, sheet, filter, switch and booking, from a
+sample account, with the clock held still) and keeps what each tap led to. It
+then writes those screens into the page as plain HTML, folded together so that
+what two versions of a screen share is stored once.
+
+Nothing in it needs a script or a page address. Each recorded state has a
+hidden radio button, every control is a `<label>` for the state it leads to,
+and a short generated style sheet shows the parts that belong to the state
+whose button is on. Tick boxes, switches and one-of-a-set choices that change
+nothing else are real inputs the browser keeps by itself. When scripts do run,
+the app draws over all of it as it starts, so the two never meet.
+
+What it cannot do: typing (forms carry sample details and say so), anything
+the app only does once (the recording keeps the first thing done and kept on a
+screen, and what is new after it; past that, a tap does what it did from the
+screen as it first opened), and the countdown, which is left out because it
+cannot tick. A tap that was never recorded opens a note saying the step needs
+the full app; the build prints how many there are.
 
 ### Brand files stay out of this repository
 
@@ -149,8 +178,8 @@ cropped to the jersey and shorts, with no face, and appears only in the shop.
   ring), film grain and vignette on heroes, gradient display type, a lit
   primary button, glass secondary buttons and countdown, a floating glass tab
   bar, a sheen that travels across the match and membership cards, and a short
-  opening moment with the crest. In the static preview (JavaScript off) none
-  of the motion layers apply, so every screen still reads in full.
+  opening moment with the crest. In the script-free tap-through (JavaScript
+  off) none of the motion layers apply, so every screen still reads in full.
 
 ## Status
 

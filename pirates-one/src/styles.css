@@ -169,22 +169,54 @@ p { margin: 0; }
 /* ---------- Views ---------- */
 .view { display: none; padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 40px); }
 .view.on { display: block; }
-html:not(.js) .view { display: block; border-top: 1px solid var(--line); }
-html:not(.js) .tabbar, html:not(.js) .js-only { display: none !important; }
-/* Static preview (JavaScript off: iPhone Files and WhatsApp document previews) */
-.nojs-note { display: none; }
-.nojs-anchor { display: block; height: 0; }
-html:not(.js) .nojs-note { display: block; padding: 20px var(--pad); background: var(--ink-2); border-bottom: 1px solid var(--line); font-size: 16px; color: var(--text-2); }
-.nojs-toc { display: flex; flex-wrap: wrap; gap: 8px; }
-.nojs-toc a { padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text); text-decoration: none; font: 600 14px/1 var(--font-ui); }
-html:not(.js) .view { padding-bottom: 28px; }
-html:not(.js) .view::before { content: attr(aria-label); display: block; position: relative; z-index: 3; padding: 14px var(--pad); background: var(--white); color: var(--black); font: 800 22px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
-html:not(.js) .hero { margin-top: 0; }
-html:not(.js) .countdown, html:not(.js) .appbar .concept-pill + .iconbtn { display: none; }
-html:not(.js) .view:not(:last-child) .footnote { display: none; }
-html:not(.js) .appbar { position: relative; }
-html:not(.js) .seg .thumb { display: none; }
-html:not(.js) .seg button[aria-selected="true"] { background: var(--white); }
+/* ---------- Without scripts: the tap-through (iPhone Files, Mail and WhatsApp previews run none) ----------
+   static_app.js writes every recorded state of the app into the screens as plain HTML. A hidden radio
+   button stands for each state; every control is a <label> for the state it leads to. Nothing here needs
+   a script or a page address. With scripts on, the app draws over all of it as it starts. */
+html:not(.js) .js-only, html:not(.js) .app > .appbar, html:not(.js) .aside nav { display: none !important; }
+html:not(.js), html:not(.js) body { height: 100%; overflow: hidden; }
+html:not(.js) .stage { min-height: 0; height: 100%; }
+html:not(.js) .app { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+html:not(.js) .view { display: block; padding: 0; }
+.njr, .njn, .njt { display: none; }
+/* One scrolling surface for each screen, on show while one of its states is the chosen one */
+.njpane { display: none; position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 64px); }
+.njr:checked ~ .njpane { display: block; }
+.njpane > .appbar { background: var(--material); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.njpane .countdown, .njpane .seg .thumb, .njpane .scroll-cue { display: none; }
+.njpane .seg [aria-selected="true"], .njpane .seg .njt:checked + .njb { background: var(--white); }
+.njtabs { display: none; }
+.njr:checked ~ .njtabs { display: block; }
+.njtabs .tab[aria-current="page"] { background: rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+/* What stands in for a button or a link. The app's own rules for buttons are repeated for it by the build. */
+:where(.njb) { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+/* What a browser gives the tag by itself, at no weight, so any rule of the app's wins over it */
+:where(.njB) { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; text-align: center; }
+:where(.njC) { display: inline-block; box-sizing: border-box; text-align: center; align-content: center; }
+:where(.njL) { text-decoration: underline; }
+.njp { position: relative; }
+.njb[aria-disabled="true"] { opacity: .45; cursor: default; }
+.njl { display: none; position: absolute; inset: 0; z-index: 2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.njk { pointer-events: none; }
+label.iconbtn, label.tab, label.btn { cursor: pointer; }
+/* A part of a screen that only some of its versions have */
+.njv { display: none !important; }
+.stack > .njf { margin-top: 0 !important; }
+.njsel { margin-top: 8px; }
+.njhint { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--fill); }
+input[readonly], textarea[readonly] { cursor: default; }
+/* Sheets and messages */
+.njsh { display: none; position: fixed; inset: 0; z-index: 60; }
+.njsh .sheet-scrim { opacity: 1; z-index: 0; }
+.njsh .sheet { transform: translate(-50%, 0); animation: njUp .34s var(--ease-out) both; touch-action: auto; }
+@keyframes njUp { from { transform: translate(-50%, 36px); opacity: 0; } }
+.njx { display: none; }
+.njr:checked + .njx { display: block; animation: njSay 3.6s ease-out both; }
+@keyframes njSay { 0% { opacity: 0; transform: translate(-50%, 20px); } 8%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 0); } }
+.njnote { display: none; position: fixed; inset: 0; z-index: 85; place-items: center; background: rgba(0, 0, 0, .62); }
+.njn:checked + .njnote { display: grid; }
+.njnote-x { position: absolute; inset: 0; }
+.njnote-card { position: relative; width: min(88vw, 360px); padding: 22px; border-radius: 22px; background: var(--ink-1); border: 1px solid var(--line-2); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
 .view.enter-push { animation: pushIn .42s var(--ease-out) both; }
 .view.enter-pop { animation: popIn .42s var(--ease-out) both; }
 .view.enter-fade { animation: fadeIn .28s ease-out both; }
@@ -609,8 +641,8 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 /* ==========================================================================
    Premium finish: metallic edges, grain, glass, depth and motion layers.
-   Every motion rule is scoped to html.js, so the static preview (iPhone
-   Files, WhatsApp document previews) shows the plain, complete layout.
+   Every motion rule is scoped to html.js, so the script-free tap-through
+   (iPhone Files, WhatsApp document previews) shows the plain, complete layout.
    ========================================================================== */
 :root {
   /* Light catching the edge, like the chrome ring on the crest */
@@ -652,7 +684,6 @@ textarea.input { min-height: 96px; resize: vertical; }
 .scroll-cue { position: absolute; left: 50%; bottom: 18px; z-index: 2; width: 2px; height: 34px; margin-left: -1px; border-radius: 1px; background: rgba(255, 255, 255, .18); overflow: hidden; }
 .scroll-cue::after { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; border-radius: 1px; background: var(--white); animation: cue 1.8s var(--ease-out) infinite; }
 @keyframes cue { to { top: 100%; } }
-html:not(.js) .scroll-cue { display: none; }
 
 /* Buttons: a lit top edge on the primary, glass on the secondary */
 .btn { background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E2 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 12px 28px -14px rgba(255, 255, 255, .4); }

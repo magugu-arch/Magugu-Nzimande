@@ -13,13 +13,13 @@ add_photos.py) and
 ../brand/ (club-supplied crest and kit photo; kept out of git). Without
 brand files the app shows a labelled placeholder brand slot.
 
-Run prerender.js on the output afterwards so the page reads fully with
-JavaScript off (iPhone Files, WhatsApp document previews).
+Run static_app.js on the output afterwards: it records the running app and
+writes a script-free tap-through of it into the page, so links and buttons
+still answer where JavaScript is off (iPhone Files, WhatsApp document previews).
 """
 import argparse
 import base64
 import datetime as dt
-import html
 import io
 import json
 import pathlib
@@ -160,7 +160,6 @@ def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download:
             .replace("__PWA_LINKS__", '<link rel="manifest" href="manifest.webmanifest">' if site else "")
             .replace("__SITE_URL__", site_url)
             + "\n" + body.replace("__ASSET_MANIFEST__", manifest_json).replace("__BUILD__", build_json)
-            .replace("__APP_URL__", html.escape(app_url)).replace("__APP_LINK_HIDDEN__", "" if app_url else "hidden")
             .replace("__APP_JS__", js))
     if "example.com" in site_url:  # no hosting address given: drop web-address metadata rather than ship a placeholder
         page = re.sub(r'\n<link rel="canonical"[^>]*>', "", page)
@@ -182,7 +181,7 @@ def main():
     ap.add_argument("--site-url", default="https://example.com/pirates-one/", help="where the build is hosted (canonical and preview-image URLs)")
     ap.add_argument("--no-brand", action="store_true", help="leave the club-supplied crest, kit photo and club-branded photos out, even when brand/ is on disk")
     ap.add_argument("--no-kit", action="store_true", help="leave the kit product photo out and keep the crest (the photo shows sponsor marks)")
-    ap.add_argument("--app-url", default="", help="the shareable link to the hosted app, shown in the static preview and offered for sharing")
+    ap.add_argument("--app-url", default="", help="the shareable link to the hosted app, offered for sharing in About")
     a = ap.parse_args()
     out = pathlib.Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)

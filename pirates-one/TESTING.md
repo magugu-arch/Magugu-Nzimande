@@ -2,7 +2,7 @@
 
 Run on 2026-12-29 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
 
-**114 of 114 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
+**114 of 114 checks pass** on the single-file build (`Pirates_One.html`, 6.66 MB).
 
 The 37 checks in the Big screen area cover Fan Moments on the big screen: Home opens on the proposal (Spoko asks Sindi) with the way in on the first screen, the key-moment pictures run edge to edge, a proposal is signed “From …” on the board, the message sits on the stadium board at every width, the preview follows typing, betting words are refused, a child's moment needs a guardian's consent, only a moderator can approve, and a moment that runs sends the clip and a notice back to the supporter. The birthday story is checked too: its three pictures (the camera finds him, the big screen wishes him well, he wins a ticket) show large and in order, a birthday booking takes the seat for the camera, and a birthday that runs sends the message that a ticket to the next home match is won, claimed through the official seller with no ticket issued and no entry code shown.
 
@@ -21,7 +21,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Content | every visible photo has a loaded image | Pass |  |
 | Content | no page errors on start | Pass |  |
 | Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
-| Home | kick-off countdown ticks | Pass | 04:16:45:14 → 04:16:45:13 |
+| Home | kick-off countdown ticks | Pass | 03:23:59:32 → 03:23:59:31 |
 | Motion | opening moment plays and gets out of the way | Pass |  |
 | Motion | card and rail photos get a parallax layer | Pass | 25 layers on Home |
 | Motion | photos drift inside their frames as cards scroll | Pass | -0.70% → 0.85% |
@@ -61,7 +61,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | the key moments follow on Home as large pictures, the proposal first | Pass | 245px wide tiles |
 | Big screen | the Fan Moments screen opens on the stadium board with the proposal showing | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
 | Big screen | the question leads the Fan Moments screen, and Spoko and Sindi are named | Pass | vs-proposal vs-birthday vs-milestone vs-branch |
-| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×292, moments 390×488, 390×488, 390×488, 390×293 |
+| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×293, moments 390×487, 390×488, 390×488, 390×293 |
 | Big screen | the birthday story follows in three large pictures: the camera finds him, the big scree... | Pass | pictures 390×260, 390×351, 390×488 |
 | Big screen | the story says the ticket is the club’s gift, claimed through the official seller, and ... | Pass |  |
 | Big screen | the board moves to the next moment by itself | Pass | HAPPY BIRTHDAY SIPHO MABOPE amaBhakaniya wishes you a blessed day. |
@@ -80,12 +80,12 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | an approved moment is scheduled, with the reason in the audit trail | Pass |  |
 | Big screen | a declined moment leaves the queue with a recorded reason | Pass |  |
 | Big screen | when a moment runs the supporter is told (bell and notice) | Pass |  |
-| Big screen | the console counts big-screen bookings | Pass | 0 Marketing opt-ins 0 Big-screen bookings 2 Big-screen clips shared 0 |
+| Big screen | the console counts big-screen bookings | Pass |  0 Marketing opt-ins 0 Big-screen bookings 2 Big-screen clips shared 0 |
 | Big screen | after it runs the booking shows the clip is ready | Pass |  |
 | Big screen | the clip plays the moment on the board and can be shared | Pass |  |
 | Big screen | the clip notice is in Notifications | Pass |  |
 | Big screen | bookings are kept on the device after a reload | Pass |  |
-| Big screen | a birthday that runs wins a ticket to the next home match; a proposal does not | Pass | BIRTHDAY TICKET · WON Happy birthday, Zinhle! You have won a ticket to our next home ma... |
+| Big screen | a birthday that runs wins a ticket to the next home match; a proposal does not | Pass | BIRTHDAY TICKET · WON Happy birthday, Zinhle! You have won a ticket to our next home match: Pira |
 | Big screen | the birthday ticket is the club’s gift, claimed with the official seller: no entry code... | Pass |  |
 | Big screen | claiming hands over to the seller and issues nothing in the app | Pass |  |
 | Big screen | the birthday ticket message is in Notifications | Pass |  |
@@ -108,24 +108,49 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | every visible button and link has a name | Pass |  |
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
-| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 38260 characters |
-| File | one self-contained file under 6 MB | Pass | 5.71 MB |
+| No JavaScript | every screen is in the file with JavaScript off (the tap-through) | Pass | 270926 characters |
+| File | one self-contained file under 10 MB, small enough to send as a WhatsApp document | Pass | 6.66 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
 | File | metadata for all 74 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 74/74 complete |
 | File | brand files are embedded with notes | Pass |  |
 | File | all 74 photos are embedded as data | Pass | 74 embedded |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 38260 characters |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): it opens on the Sindi pict... | Pass | 390×460px picture, then v-moments |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 76 images show and not... | Pass | 76 images |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): the big screen shows one m... | Pass | 1 showing |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 38260 characters |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): it opens on the Sindi picture, and... | Pass | 412×486px picture, then v-moments |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): all 76 images show and nothing scr... | Pass | 76 images |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
+| Tap-through | iPhone (Files and WhatsApp preview: JavaScript off): it opens on Home, on the Sindi pic... | Pass | 390×460px picture, 5 tabs |
+| Tap-through | iPhone (Files and WhatsApp preview: JavaScript off): all 21 screens and all 76 images a... | Pass | 21 screens, 76 images |
+| Tap-through | iPhone (Files and WhatsApp preview: JavaScript off): tabs, buttons, a sheet, its close ... | Pass | 6 taps |
+| Tap-through | iPhone (Files and WhatsApp preview: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
+| Tap-through | Android WhatsApp document (WebView: JavaScript off): it opens on Home, on the Sindi pic... | Pass | 412×486px picture, 5 tabs |
+| Tap-through | Android WhatsApp document (WebView: JavaScript off): all 21 screens and all 76 images a... | Pass | 21 screens, 76 images |
+| Tap-through | Android WhatsApp document (WebView: JavaScript off): tabs, buttons, a sheet, its close ... | Pass | 6 taps |
+| Tap-through | Android WhatsApp document (WebView: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
 | Phones | Android Chrome (opened from WhatsApp): interactive app, all routes, photo metadata sheet | Pass |  |
 | Phones | iPhone Safari (hosted link): interactive app, all routes, photo metadata sheet | Pass |  |
 
-Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone and WhatsApp document previews are tested with JavaScript off, which is how Apple's Quick Look shows HTML.
+Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone and WhatsApp document previews are tested with JavaScript off, which is how Apple's Quick Look shows HTML. The nine checks in the No JavaScript and Tap-through areas are the short version; the next section is the full one.
+
+## With JavaScript off: the tap-through
+
+Run on 2026-12-29 with `tests/static.js`, on iPhone 13 and Pixel 7 profiles with JavaScript switched off. The file carries a script-free version of the app for previews that run no scripts (`src/static_app.js` records the running app and writes it in). **16 of 16 checks pass**, the same eight on each profile:
+
+| Check | Result |
+|---|---|
+| Opens on Home with its picture, the header and the five tabs | Pass |
+| The page itself does not scroll or slide; each screen scrolls inside the app | Pass |
+| All 882 recorded states show the right screen, sheet and message, word for word as the running app showed them | Pass |
+| Every control on show can be tapped: 15,922 tap targets, none dead, none covered by something else | Pass |
+| No screen scrolls sideways | Pass |
+| A finger tap on every control of all 21 screens as they first open (424 taps) lands where its label points | Pass |
+| A 400-tap walk through the app reached 122 different states and never missed | Pass |
+| The page address never changed (no link was followed, nothing reloaded) | Pass |
+
+What a tap leads to was recorded from the running app: 882 states (a screen, perhaps with a sheet or a message over it) on 21 screens. 21 of the 15,922 tap targets (0.1%) open a note that the step is not in the preview; they are six controls, all in the demo tools: three demo buttons in Passport and “Submit for approval” in the club console when pressed a second time, and one choice each in the console's role list and the planner's fixture list in some states. 731 are tick boxes, switches and one-of-a-set choices that the browser keeps by itself. 254 are links to a section further down the same screen, which use the page address and so depend on the preview following such links.
+
+`tests/static_layout.js` then compares the look: each of the 21 screens, as it first opens, laid out with JavaScript off and by the running app. 1,199 pieces of text were compared for position, size, colour, type, background, underline and alignment, and none differs. What is different on purpose is listed by the test: the ticking countdown is left out, a picker's choices show as chips, and forms carry a line saying the details are samples.
+
+Limits of the tap-through, by design: nothing can be typed (forms carry sample details), it is signed in to a sample account, and the recording keeps the first thing done and kept on a screen and what is new after it; past that, a tap does what it did from the screen as it first opened.
+
+Not tested, because it cannot be from here: the preview on a real iPhone (Files, WhatsApp, Mail). The checks above run in Chromium with scripts off. The parts used are plain HTML and CSS (labels, radio buttons and sibling selectors), with nothing that needs a recent browser except `:where()` (Safari 14 and later).
+
+Run it yourself: `node tests/static.js dist/Pirates_One.html dist/Pirates_One.states.json` and `node tests/static_layout.js dist/Pirates_One.html dist/Pirates_One.states.json`
 
 ## Every link and button
 
@@ -137,7 +162,7 @@ Run on 2026-12-29 with `tests/clickables.js`. It taps each link and button on al
 | Inside a sandboxed frame, phone-sized | 410 | 410 | 0 |
 | Inside a sandboxed frame, computer-sized window (with the side panel of screens) | 427 | 427 | 0 |
 
-The sandboxed frame is how a hosted viewer shows the page: saved storage is refused, script cannot open pop-ups, and a strict content policy lets nothing load from the internet. It was run on the build made with `--no-kit`: the crest and the club-branded photos, without the kit product photo.
+The sandboxed frame is how a hosted viewer shows the page: saved storage is refused, script cannot open pop-ups, and a strict content policy lets nothing load from the internet. This time it was run on the single app file itself.
 
 How the 410 answered, in the file run: 153 opened a sheet, 69 closed one, 118 changed the page, 51 went to another screen, 13 asked for a required field that was still empty, and 5 changed a setting. One of them, “Reset this device”, starts the page again on purpose.
 
@@ -145,23 +170,21 @@ Not tapped, and why: 4 links that leave the app (add to calendar, share on Whats
 
 Two cases are checked on their own. Where the phone's share sheet is refused, Share copies the message and says so. A link to a section inside a screen lands at the top of that section and leaves a plain address (`#moments`), the only kind every host passes on.
 
-With JavaScript off, which is how iPhone's Files and WhatsApp previews show HTML, all 69 in-page links have somewhere to land and both emergency numbers are links. The 213 buttons cannot respond there, and a note at the top of the preview says so.
+Run it yourself: `node tests/clickables.js dist/Pirates_One.html`, with `--frame` or `--frame --desktop` for the other rows.
 
-Run it yourself: `node tests/clickables.js dist/Pirates_One.html`, with `--frame`, `--frame --desktop` or `--static` for the other rows.
-
-Two other builds also pass the 114 checks above: the one with the crest and without the kit product photo (`--no-kit`), where the Shop shows the crest on the kit tile, and the one without any club artwork (`--no-brand`), with the labelled crest slot in place of the crest.
+Two other builds passed the suite as it stood before the tap-through replaced the read-only preview, and have not been built or run again since: the one with the crest and without the kit product photo (`--no-kit`), where the Shop shows the crest on the kit tile, and the one without any club artwork (`--no-brand`), with the labelled crest slot in place of the crest.
 
 ## Hosted site build
 
 The hosted build (`site/`):
 
-- passes the same 114 checks, run on 2026-12-29 (its photos are files in `img/` rather than embedded)
+- passed the 114 checks as they stood before the tap-through, on 2026-12-29 (its photos are files in `img/` rather than embedded); it has not been built or run again with the tap-through
 
 Last checked on 2026-11-30, served over http://localhost on a Pixel 7 profile, and not run again since (the manifest and service worker have not changed):
 
 - serves a web app manifest (standalone display, 3 icons), so it installs to the home screen
 - registers its service worker, which controls the page after the first reload
-- downloads the single app file from About (`Pirates_One.html`, now 6.0 MB)
+- downloads the single app file from About (`Pirates_One.html`, 6.0 MB at the time)
 - reloads with the network switched off: the app opens, the offline banner shows, and the photos load from the cache
 - has no page errors
 

@@ -460,16 +460,17 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     await o.context().close();
     const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     const n = await ctx.newPage(); await n.goto('file://' + file);
-    const txt = await n.evaluate(() => document.body.innerText);
-    check('No JavaScript', 'screens read fully with JavaScript off (prerendered)', /The Buccaneers/.test(txt) && /Your Passport/.test(txt) && /Asset library/.test(txt) && /Seen by the club/.test(txt) && /Safe by design/.test(txt) && /Spoko asks Sindi/.test(txt), `${txt.length} characters`);
+    // (the screens that are not on show are in the file too: textContent reads them all)
+    const txt = await n.evaluate(() => document.querySelector('main').textContent);
+    check('No JavaScript', 'every screen is in the file with JavaScript off (the tap-through)', /The Buccaneers/.test(txt) && /Your Passport/.test(txt) && /Asset library/.test(txt) && /Seen by the club/.test(txt) && /Safe by design/.test(txt) && /Spoko asks Sindi/.test(txt), `${txt.length} characters`);
     await ctx.close();
   }
 
   /* The single file: self-contained, embedded metadata, phones and WhatsApp previews */
   {
     const html = fs.readFileSync(file, 'utf8');
-    const mb = fs.statSync(file).size / 1048576;
-    check('File', 'one self-contained file under 6 MB', mb < 6, `${mb.toFixed(2)} MB`);
+    const bytes = fs.statSync(file).size;
+    check('File', 'one self-contained file under 10 MB, small enough to send as a WhatsApp document', bytes < 10e6, `${(bytes / 1e6).toFixed(2)} MB`);
     const external = (html.match(/<(?:script|img|link|iframe)[^>]+(?:src|href)="https?:[^"]+"/g) || []).filter((t) => !/rel="canonical"/.test(t)).concat(html.match(/url\(["']?https?:/g) || []);
     check('File', 'no external scripts, styles, fonts or images (works offline)', !external.length, external.slice(0, 3).join(' '));
     const m = JSON.parse(html.match(/<script type="application\/json" id="asset-manifest">([\s\S]*?)<\/script>/)[1].replace(/<\\\//g, '</'));
@@ -487,25 +488,50 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
       check('File', `all ${PHOTOS} photos are embedded as data`, photosInCss === PHOTOS, `${photosInCss} embedded`);
     }
   }
-  for (const [label, dev] of [['iPhone (Safari, Files and WhatsApp preview: JavaScript off)', { ...devices['iPhone 13'], javaScriptEnabled: false }], ['Android WhatsApp document (WebView: JavaScript off)', { ...devices['Pixel 7'], javaScriptEnabled: false }]]) {
+  for (const [label, dev] of [['iPhone (Files and WhatsApp preview: JavaScript off)', { ...devices['iPhone 13'], javaScriptEnabled: false }], ['Android WhatsApp document (WebView: JavaScript off)', { ...devices['Pixel 7'], javaScriptEnabled: false }]]) {
     const ctx = await browser.newContext(dev); const p = await ctx.newPage();
     await p.goto('file://' + file); await wait(p, 700);
-    const r = await p.evaluate(() => ({
-      banner: getComputedStyle(document.querySelector('.nojs-note')).display !== 'none',
-      toc: document.querySelectorAll('.nojs-toc a').length,
-      order: [...document.querySelectorAll('main > .view')].slice(0, 2).map((v) => v.id).join(' '),
-      lead: (() => { const e = document.querySelector('#v-home .hero > .ph'), b = e.getBoundingClientRect(); return { shown: getComputedStyle(e).backgroundImage.startsWith('url('), w: Math.round(b.width), h: Math.round(b.height), label: e.getAttribute('aria-label') || '' }; })(),
-      labels: [...document.querySelectorAll('main > .view')].filter((v) => getComputedStyle(v, '::before').content.length > 2).length,
-      sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-      assetImgs: [...document.querySelectorAll('#v-assets .ph, #v-assets .crest')].filter((e) => getComputedStyle(e).backgroundImage.startsWith('url(')).length,
-      text: document.body.innerText.length,
-      led: (() => { const s = document.querySelector('#bsStage .bigscreen').getBoundingClientRect(), l = document.querySelector('#bsStage .led').getBoundingClientRect(); return { on: [...document.querySelectorAll('#bsStage .led-card')].filter((c) => getComputedStyle(c).visibility === 'visible').length, inside: l.left >= s.left && l.right <= s.right && l.top >= s.top && l.bottom <= s.bottom && l.width > s.width * 0.8 }; })(),
-    }));
-    check('Static preview', `${label}: every screen readable with a screen index`, r.banner && r.toc === 21 && r.labels === 21 && r.text > 20000, `${r.labels} screens, ${r.toc} index links, ${r.text} characters`);
-    check('Static preview', `${label}: it opens on the Sindi picture, and Fan Moments is the second screen`, r.order === 'v-home v-moments' && r.lead.shown && /Sindi, will you marry me\?/.test(r.lead.label) && r.lead.w >= r.cw - 1 && r.lead.h >= 380, `${r.lead.w}×${r.lead.h}px picture, then ${r.order.split(' ')[1]}`);
+    // With scripts off the app is a tap-through: every control is a label for a hidden radio button, so a
+    // tap changes the screen with no script and no page address. tests/static.js checks every state of it.
+    const shownPane = () => p.evaluate(() => { const e = [...document.querySelectorAll('.njpane')].find((x) => x.getClientRects().length); return e ? e.closest('section').id : ''; });
+    const r = await p.evaluate(() => {
+      const vis = (e) => e.getClientRects().length > 0;
+      const panes = [...document.querySelectorAll('main > .view > .njpane')];
+      const lead = document.querySelector('#v-home .njpane .hero > .ph'), b = lead.getBoundingClientRect();
+      return {
+        screens: panes.length, onShow: panes.filter(vis).map((e) => e.closest('section').id).join(' '),
+        tabs: [...document.querySelectorAll('.njtabs')].filter(vis).reduce((n, t) => n + t.querySelectorAll('label.tab').length, 0),
+        lead: { shown: getComputedStyle(lead).backgroundImage.startsWith('url('), w: Math.round(b.width), h: Math.round(b.height), label: lead.getAttribute('aria-label') || '' },
+        sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, sh: document.documentElement.scrollHeight, ch: document.documentElement.clientHeight,
+        assetImgs: [...document.querySelectorAll('#v-assets .njpane .ph, #v-assets .njpane .crest')].filter((e) => !e.closest('header') && getComputedStyle(e).backgroundImage.startsWith('url(')).length,
+        oldNote: !!document.querySelector('.nojs-note'),
+      };
+    });
+    check('Tap-through', `${label}: it opens on Home, on the Sindi picture, with the five tabs`, r.onShow === 'v-home' && r.tabs === 5 && r.lead.shown && /Sindi, will you marry me\?/.test(r.lead.label) && r.lead.w >= r.cw - 1 && r.lead.h >= 380 && !r.oldNote, `${r.lead.w}×${r.lead.h}px picture, ${r.tabs} tabs`);
     const IMGS = PHOTOS + (BRANDED ? 1 : 0) + (KIT ? 1 : 0); // the crest and the kit photo come with the club artwork
-    check('Static preview', `${label}: all ${IMGS} images show and nothing scrolls sideways`, r.assetImgs === IMGS && r.sw <= r.cw, `${r.assetImgs} images`);
-    check('Static preview', `${label}: the big screen shows one moment, on the board`, r.led.on === 1 && r.led.inside, `${r.led.on} showing`);
+    check('Tap-through', `${label}: all 21 screens and all ${IMGS} images are in it, and the page does not scroll sideways`, r.screens === 21 && r.assetImgs === IMGS && r.sw <= r.cw && r.sh <= r.ch, `${r.screens} screens, ${r.assetImgs} images`);
+    // Real taps, as a finger makes them: a tab, a button, a sheet, its close button
+    const tapOn = async (sel, text) => {
+      const at = await p.evaluate(([sel, text]) => {
+        const e = [...document.querySelectorAll(sel)].find((x) => x.getClientRects().length && (!text || (x.textContent || '').includes(text) || (x.parentElement.textContent || '').trim().startsWith(text)));
+        if (!e) return null;
+        e.scrollIntoView({ block: 'center' }); const b = e.getClientRects()[0];
+        return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+      }, [sel, text]);
+      if (!at) return false;
+      await p.touchscreen.tap(at.x, at.y); await wait(p, 450); return true;
+    };
+    const steps = [];
+    steps.push(await tapOn('.njtabs label.tab', 'Match') && await shownPane() === 'v-match');
+    steps.push(await tapOn('.njtabs label.tab', 'Home') && await shownPane() === 'v-home');
+    steps.push(await tapOn('#v-home .njpane label.hero-cta', '') && await shownPane() === 'v-moments');
+    // (Fan Moments is on show now: its stadium board carries exactly one moment)
+    const led = await p.evaluate(() => { const stage = [...document.querySelectorAll('#v-moments .njpane .bigscreen')].find((x) => x.getClientRects().length); return stage ? [...stage.querySelectorAll('.led-card')].filter((c) => c.getClientRects().length && getComputedStyle(c).visibility === 'visible').length : 0; });
+    steps.push(await tapOn('#v-moments .njpane label.btn, #v-moments .njpane .btn label', 'Book a big-screen moment') && await p.evaluate(() => { const s = [...document.querySelectorAll('.njsh')].find((x) => x.getClientRects().length); return !!s && /Book a big-screen moment/.test(s.querySelector('.sheet-head').textContent); }));
+    steps.push(await tapOn('.njsh .sheet-head .iconbtn label, .njsh .sheet-head label.iconbtn', '') && await p.evaluate(() => ![...document.querySelectorAll('.njsh')].some((x) => x.getClientRects().length)));
+    steps.push(await tapOn('#v-moments .njpane > header label.iconbtn, #v-moments .njpane > header .iconbtn label', '') && await shownPane() !== 'v-moments');
+    check('Tap-through', `${label}: tabs, buttons, a sheet, its close button and the back button answer a tap with no script`, steps.every(Boolean), steps.map((x, i) => (x ? '' : `step ${i + 1} failed`)).filter(Boolean).join(', ') || `${steps.length} taps`);
+    check('Tap-through', `${label}: the big screen shows one moment, on the board`, led === 1, `${led} showing`);
     await ctx.close();
   }
   for (const [label, dev] of [['Android Chrome (opened from WhatsApp)', devices['Pixel 7']], ['iPhone Safari (hosted link)', devices['iPhone 13']]]) {

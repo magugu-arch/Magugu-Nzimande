@@ -6,7 +6,8 @@
 //                                                          strict content policy (how a hosted viewer shows it:
 //                                                          no storage, no pop-ups from script, nothing remote)
 //   node tests/clickables.js <Pirates_One.html> --static   JavaScript off (iPhone Files and WhatsApp previews):
-//                                                          every in-page link must have somewhere to land
+//                                                          runs tests/static.js, which taps through the script-free
+//                                                          version of the app, state by state
 //   add --desktop for a computer-sized window, --only home,profile for some screens, --verbose to list
 //   every tap and how it answered, --json <out.json> to save the result
 const { chromium } = require('playwright');
@@ -22,6 +23,14 @@ const ALL = ['home', 'moments', 'match', 'live', 'matchday', 'planner', 'venue',
 const VIEWS = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : ALL; // --only profile,console: just those screens
 const SEL = 'a[href], button, [data-act], [role="button"], [role="tab"], summary, input[type="checkbox"], input[type="radio"], select';
 const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'";
+
+if (STATIC) {
+  // With scripts off the app is a tap-through with its own test and its own list of states
+  const states = file.replace(/\.html$/, '.states.json');
+  if (!fs.existsSync(states)) { console.error(`no ${path.basename(states)} beside the file: build it with  node src/static_app.js <file> --save-check <states.json>`); process.exit(2); }
+  const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'static.js'), file, states], { stdio: 'inherit' });
+  process.exit(r.status === null ? 1 : r.status);
+}
 
 (async () => {
   const out = { mode: (STATIC ? 'static' : FRAME ? 'frame' : 'file') + (DESKTOP ? ', computer-sized window' : ', phone-sized'), tapped: 0, answered: 0, linksOut: 0, disabled: 0, native: 0, here: 0, how: {}, restarts: [], silent: [], blocked: [], errors: [], policy: [], dialogs: 0 };
@@ -46,22 +55,7 @@ const CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-i
   await page.waitForTimeout(FRAME ? 3200 : 2600);
   const f = FRAME ? page.frames().find((x) => x.url().endsWith('/app')) : page.mainFrame();
 
-  if (STATIC) {
-    const r = await f.evaluate(() => {
-      const vis = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
-      const links = [...document.querySelectorAll('a[href]')].filter(vis);
-      const inPage = links.filter((a) => a.getAttribute('href').startsWith('#'));
-      const lost = inPage.filter((a) => !document.getElementById(a.getAttribute('href').slice(1))).map((a) => a.getAttribute('href') + ' · ' + a.innerText.trim().slice(0, 40));
-      const outLinks = links.filter((a) => /^(https?:|tel:|mailto:)/.test(a.getAttribute('href')));
-      const y0 = scrollY; const probe = inPage.find((a) => a.getAttribute('href') === '#moments'); if (probe) probe.click();
-      return { links: links.length, inPage: inPage.length, lost, out: outLinks.length, outBad: outLinks.filter((a) => a.getAttribute('href').startsWith('http') && a.target !== '_blank').length,
-        buttons: [...document.querySelectorAll('button')].filter(vis).length, jumped: scrollY !== y0 || !probe, note: !!document.querySelector('.nojs-note') && /Buttons don’t respond/.test(document.querySelector('.nojs-note').innerText) };
-    });
-    Object.assign(out, r);
-    console.log(`static preview: ${r.inPage} in-page links, ${r.lost.length} with nowhere to land; ${r.out} links to other sites or phone numbers; ${r.buttons} buttons, which need JavaScript (the note at the top says so: ${r.note})`);
-    r.lost.slice(0, 20).forEach((x) => console.log('  NOWHERE TO LAND  ' + x));
-    out.ok = r.lost.length === 0 && r.jumped && r.outBad === 0 && r.note && out.errors.length === 0;
-  } else {
+  {
     // What counts as an answer: the page changes, a sheet opens or closes, the address changes, a tick box
     // or switch changes, an in-page link moves the page, or the browser asks for a required field.
     // Things that move on their own (the countdown, the live replay, a toast fading, the sheet sliding)

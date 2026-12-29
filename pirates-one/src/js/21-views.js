@@ -423,6 +423,6 @@ function shareCard() {
     ${BUILD.download ? `<a class="btn block mt-12" href="${esc(BUILD.download)}" download>${ic('download')}Download the app file (works offline)</a>` : ''}
     ${BUILD.appUrl ? `<a class="btn ghost block mt-8" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ic('share')}Share the link on WhatsApp</a>` : ''}
     <p class="meta mt-12">${BUILD.mode === 'single'
-    ? 'This page is the whole app in one file: every photo, font and the metadata are inside it. Send it on WhatsApp as a document. On Android it opens in Chrome and works fully, even offline. On iPhone, WhatsApp and Files show a static preview of every screen.'
+    ? 'This page is the whole app in one file: every photo, font and the metadata are inside it. Send it on WhatsApp as a document. On Android it opens in Chrome and works fully, even offline. On iPhone, WhatsApp and Files open it with scripts switched off: you can still tap through every screen, with sample details filled in.'
     : 'The app file holds every photo, font and the metadata, so it works offline once saved. Send it on WhatsApp as a document, or share the link.'}</p>`;
 }
