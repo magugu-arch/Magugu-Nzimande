@@ -6,7 +6,7 @@ function vPassport() {
     <div class="card flush">
       ${ph('033', { ratio: 'r21', alt: true })}
       <div class="card-body">
-        <p class="kicker">Balance</p>
+        <div class="flex between"><p class="kicker">Balance</p>${mark('sm')}</div>
         <div class="balance mt-8"><span class="num" id="ppBal">0</span><span class="h3" style="color:var(--text-2)">points</span></div>
         <p class="meta mt-6" id="ppBalNote"></p>
       </div>
@@ -197,7 +197,7 @@ function vCommunity() {
   </section>
   <section class="section wrap" aria-labelledby="h-br">
     <div class="flex between"><h2 class="h2" id="h-br">Branches</h2>${SAMPLE}</div>
-    <div class="list mt-12">${BRANCHES.map((b) => `<div class="row"><span class="row-ic">${ic('users')}</span><span class="row-main"><span class="h4">${b.name}</span><span class="meta" style="display:block">${b.region} · ${b.members}</span></span>${b.verified ? chip('Verified organiser', 'ok', 'check') : chip('Verification pending', 'tbc')}</div>`).join('')}</div>
+    <div class="list mt-12">${BRANCHES.map((b) => `<div class="row"><span class="row-ic">${mark('sm') || ic('users')}</span><span class="row-main"><span class="h4">${b.name}</span><span class="meta" style="display:block">${b.region} · ${b.members}</span></span>${b.verified ? chip('Verified organiser', 'ok', 'check') : chip('Verification pending', 'tbc')}</div>`).join('')}</div>
   </section>
   <section class="section" aria-labelledby="h-org">
     ${sectionHead('From the branches', '', '', 'h-org')}
@@ -217,7 +217,7 @@ function vMedia() {
   ${heroShort('049', 'Pirates TV and Audio', 'Watch and listen', 'Club-owned video and podcasts with captions on by default. Every item here is a placeholder until rights are cleared.', chip('Rights pending', 'dark', 'lock'))}
   <section class="section" aria-labelledby="h-vid">
     ${sectionHead('Video', '', '', 'h-vid')}
-    <div class="wrap stack">${MEDIA.video.map((v) => `<button class="story overlay press" style="width:100%" type="button" data-act="video" data-id="${v.id}">${ph(v.photo, { ratio: 'r169', alt: false, cls: 'scrim-b' })}<span class="story-body"><span class="chips">${chip(v.dur, 'dark', 'play')}${chip(v.kicker, 'dark')}</span><span class="h3 mt-8" style="display:block">${v.title}</span></span></button>`).join('')}</div>
+    <div class="wrap stack">${MEDIA.video.map((v) => `<button class="story overlay press" style="width:100%" type="button" data-act="video" data-id="${v.id}">${ph(v.photo, { ratio: 'r169', alt: false, cls: 'scrim-b' })}${mark('bug')}<span class="story-body"><span class="chips">${chip(v.dur, 'dark', 'play')}${chip(v.kicker, 'dark')}</span><span class="h3 mt-8" style="display:block">${v.title}</span></span></button>`).join('')}</div>
   </section>
   <section class="section wrap" aria-labelledby="h-aud">
     <h2 class="h2" id="h-aud">Pirates Audio</h2>
@@ -235,8 +235,8 @@ function vShop() {
   <section class="section" aria-labelledby="h-prod">
     ${sectionHead('Featured', '', '', 'h-prod')}
     <div class="tiles">
-      <button class="tile press" style="min-height:250px;background:#fff" type="button" data-act="product" data-id="kit">
-        <span class="ph pkit" role="img" aria-label="The current away jersey and shorts: black with grey chevrons and gold trim (club product photo)" style="position:absolute;inset:0;background-size:cover;background-position:center top"></span>
+      <button class="tile press" style="min-height:250px;background:${BRAND.kit ? '#fff' : 'var(--ink-1)'}" type="button" data-act="product" data-id="kit">
+        ${BRAND.kit ? '<span class="ph pkit" role="img" aria-label="The current away jersey and shorts: black with grey chevrons and gold trim (club product photo)" style="position:absolute;inset:0;background-size:cover;background-position:center top"></span>' : `<span class="kit-slot">${crest('lg')}</span>`}
         <span class="tile-body"><span class="h3">Away kit</span><span class="meta" style="display:block">Price on the official store</span></span>
       </button>
       ${`<button class="tile press" style="min-height:250px" type="button" data-act="product" data-id="scarf">${ph('036', { ratio: false, alt: false })}<span class="tile-body"><span class="h3">Supporter scarf</span><span class="meta" style="display:block">Price on the official store</span></span></button>`}
@@ -393,7 +393,7 @@ function vConsole() {
 function vAssets() {
   const flagged = MANIFEST.photos.filter((p) => p.flag).length;
   return `
-  ${pageHead('Concept assets', 'Asset library', `${MANIFEST.photos.length} AI-generated concept photographs from the Pirates One photography prompt library, plus the club-supplied crest and kit photo.`, `<div class="chips mt-12">${chip(`${MANIFEST.photos.length + (BRAND.crest ? 1 : 0) + (BRAND.kit ? 1 : 0)} assets`, 'tbc', 'image')}${chip(`${flagged} flagged for review`, 'warn', 'alert')}</div>`)}
+  ${pageHead('Concept assets', 'Asset library', `${MANIFEST.photos.length} AI-generated concept photographs from the Pirates One photography prompt library${BRAND.kit ? ', plus the club-supplied crest and kit photo' : BRAND.crest ? ', plus the club-supplied crest' : ''}.`, `<div class="chips mt-12">${chip(`${MANIFEST.photos.length + (BRAND.crest ? 1 : 0) + (BRAND.kit ? 1 : 0)} assets`, 'tbc', 'image')}${chip(`${flagged} flagged for review`, 'warn', 'alert')}</div>`)}
   <p class="meta wrap mt-12">${esc(MANIFEST.model)}. ${esc(MANIFEST.status)} Tap a photo for its prompt, camera settings and review notes.</p>
   <div class="assets mt-16">
     ${BRAND.crest ? `<div class="asset"><span class="ph contain dark" style="background-image:none;display:grid;place-items:center"><span class="crest" style="width:80%;height:80%" role="img" aria-label="Orlando Pirates crest"></span></span><div class="a-body"><span class="kicker">Brand · supplied</span><span class="h4">Club crest</span><span class="meta">Used as supplied. Not redrawn. Confirm approval with the club.</span></div></div>` : ''}

@@ -130,7 +130,7 @@ function vHome() {
 
   <section class="section" aria-labelledby="h-tv">
     ${sectionHead('Pirates TV and Audio', '#media', 'See all', 'h-tv')}
-    <div class="rail w86">${MEDIA.video.slice(0, 3).map((v) => `<button class="story overlay press" type="button" data-act="video" data-id="${v.id}">${ph(v.photo, { ratio: 'r169', alt: false, cls: 'scrim-b' })}<span class="story-body"><span class="chips">${chip(v.dur, 'dark', 'play')}${chip('Rights pending', 'dark')}</span><span class="h3 mt-8" style="display:block">${v.title}</span></span></button>`).join('')}</div>
+    <div class="rail w86">${MEDIA.video.slice(0, 3).map((v) => `<button class="story overlay press" type="button" data-act="video" data-id="${v.id}">${ph(v.photo, { ratio: 'r169', alt: false, cls: 'scrim-b' })}${mark('bug')}<span class="story-body"><span class="chips">${chip(v.dur, 'dark', 'play')}${chip('Rights pending', 'dark')}</span><span class="h3 mt-8" style="display:block">${v.title}</span></span></button>`).join('')}</div>
   </section>
 
   <section class="section" aria-labelledby="h-more-stories">
@@ -180,12 +180,12 @@ function renderMcList() {
   <div class="list">${items.map((f) => mcTab === 'fixtures' ? `
     <button class="fx" type="button" data-act="fixture" data-id="${f.id}">
       <span class="date"><span>${dDay(f.ko)}</span><b>${dNum(f.ko)}</b><span>${dMon(f.ko)}</span></span>
-      <span><span class="h4" style="display:block">${esc(fixtureTitle(f))}</span><span class="meta" style="display:block">${f.comp} (sample) · ${hm(f.ko)} ${f.koState.toLowerCase()} · ${f.home ? 'Home' : 'Away'}</span></span>
+      <span><span class="h4" style="display:block">${mark('xs')}${esc(fixtureTitle(f))}</span><span class="meta" style="display:block">${f.comp} (sample) · ${hm(f.ko)} ${f.koState.toLowerCase()} · ${f.home ? 'Home' : 'Away'}</span></span>
       ${ic('chev', 'i chev')}
     </button>` : `
     <${f.replay ? 'a href="#live"' : 'div'} class="fx" ${f.replay ? '' : ''}>
       <span class="date"><span>${dDay(f.at)}</span><b>${dNum(f.at)}</b><span>${dMon(f.at)}</span></span>
-      <span><span class="h4" style="display:block">${esc(f.home ? `${CLUB.short} v ${OPP[f.opp].name}` : `${OPP[f.opp].name} v ${CLUB.short}`)}</span><span class="meta" style="display:block">${f.comp} (sample)${f.replay ? ' · Sample replay available' : ''}</span></span>
+      <span><span class="h4" style="display:block">${mark('xs')}${esc(f.home ? `${CLUB.short} v ${OPP[f.opp].name}` : `${OPP[f.opp].name} v ${CLUB.short}`)}</span><span class="meta" style="display:block">${f.comp} (sample)${f.replay ? ' · Sample replay available' : ''}</span></span>
       <span class="flex" style="gap:8px"><span class="score">${f.home ? `${f.us}–${f.them}` : `${f.them}–${f.us}`}</span>${resultBadge(f)}</span>
     </${f.replay ? 'a' : 'div'}>`).join('')}</div>${freshness()}`;
 }
@@ -235,7 +235,7 @@ function vMatchday() {
     <div class="card flush">
       ${ph('019', { alt: true, ratio: 'r32' })}
       <div class="card-body">
-        <div class="flex between"><h2 class="h2" id="h-tix">Tickets</h2>${chip(NEXT.tickets, 'tbc')}</div>
+        <div class="flex between"><h2 class="h2" id="h-tix">${mark('xs')}Tickets</h2>${chip(NEXT.tickets, 'tbc')}</div>
         <p class="body mt-8">${esc(fixtureTitle(NEXT))} (sample). Tickets come from the club’s official seller. Pirates One never sells tickets or shows an entry code.</p>
         <div class="btn-row mt-16"><button class="btn" type="button" data-act="tickets">${ic('ext')}Get tickets</button></div>
         <div id="linkedTicket" class="mt-16"></div>
@@ -282,7 +282,7 @@ function vMatchday() {
   ${CONCEPT_NOTE}`;
 }
 function noticeCard(n) {
-  return `<div class="notice ${n.kind === 'service' ? '' : 'warn'}" style="margin-bottom:10px">${ic(n.kind === 'alert' ? 'alert' : 'info')}<div><p><b>${esc(n.title)}</b></p><p class="body mt-6">${esc(n.body)}</p><p class="meta mt-6">${esc(n.by)} · ${stamp(n.at)} · expires ${stamp(n.expires)}</p></div></div>`;
+  return `<div class="notice ${n.kind === 'service' ? '' : 'warn'}" style="margin-bottom:10px">${ic(n.kind === 'alert' ? 'alert' : 'info')}<div><p><b>${esc(n.title)}</b></p><p class="body mt-6">${esc(n.body)}</p><p class="meta mt-6">${mark('xs')}${esc(n.by)} · ${stamp(n.at)} · expires ${stamp(n.expires)}</p></div></div>`;
 }
 
 /* ---------------- Planner ---------------- */

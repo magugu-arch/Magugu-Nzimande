@@ -57,6 +57,8 @@ function ph(id, { cls = '', ratio = true, alt = true, tag = '', style = '' } = {
   return `<span class="ph p${id} ${r} ${cls}"${style ? ` style="${style}"` : ''} ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${tag ? `<span class="ph-tag">${esc(tag)}</span>` : ''}</span>`;
 }
 const BRAND = MANIFEST.brand || {};
+/* The crest as a quiet mark beside club content: only when the club artwork is in the build, and silent to screen readers. */
+const mark = (cls = '') => (BRAND.crest ? `<span class="crest ${cls}" aria-hidden="true"></span>` : '');
 const crest = (cls = '') => (BRAND.crest
   ? `<span class="crest ${cls}" role="img" aria-label="Orlando Pirates crest"></span>`
   : `<span class="crest placeholder ${cls}" role="img" aria-label="Club crest goes here (supplied artwork)"></span>`);

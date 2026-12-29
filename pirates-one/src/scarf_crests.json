@@ -1,0 +1,18 @@
+{
+  "note": "Where the supplied crest sits on scarves and banners, in each library photo's own pixels. Used by make_scarf_twins.py. d is the crest's width, rot turns it anticlockwise in degrees; u and v are its full width and height as vectors, for cloth seen at an angle.",
+  "photos": {
+    "002": [{"cx": 186, "cy": 583, "d": 62, "rot": -4}],
+    "004": [{"cx": 527, "cy": 427, "d": 72, "rot": 2}],
+    "035": [{"cx": 603, "cy": 606, "d": 52, "rot": -34}],
+    "036": [{"cx": 384, "cy": 562, "u": [180, 76], "v": [-118, 109]}],
+    "037": [{"cx": 650, "cy": 372, "u": [84, -27], "v": [24, 74]}],
+    "063": [{"cx": 250, "cy": 548, "d": 92, "rot": -4}],
+    "065": [{"cx": 225, "cy": 632, "d": 104, "rot": 30}, {"cx": 655, "cy": 500, "d": 70, "rot": -10}],
+    "066": [{"cx": 270, "cy": 607, "d": 80, "rot": 0}],
+    "067": [{"cx": 462, "cy": 522, "d": 74, "rot": -8}],
+    "068": [{"cx": 495, "cy": 540, "d": 150, "rot": 0}],
+    "069": [{"cx": 428, "cy": 546, "d": 74, "rot": 0}],
+    "072": [{"cx": 386, "cy": 508, "d": 62, "rot": -6}],
+    "074": [{"cx": 905, "cy": 418, "d": 80, "rot": 15, "blur": 1.0}]
+  }
+}

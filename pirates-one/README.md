@@ -44,8 +44,11 @@ stays `noindex` until the club approves a public release.
 page in a sandboxed frame): publish the single file as the page. It is built
 for that: the address only ever holds a plain screen name (`#moments`), links
 to other sites are plain links, Share falls back to copying when the share
-sheet is refused, and nothing depends on saved storage. Build it with
-`--no-brand` so no club artwork goes to a host the club has not approved.
+sheet is refused, and nothing depends on saved storage. Which club artwork
+goes to that host is a choice made at build time: `--no-brand` leaves all of
+it out, `--no-kit` keeps the crest and the club-branded photos and leaves out
+only the kit product photo (which shows sponsor marks). Without the kit photo
+the Shop shows the crest on the kit tile.
 
 ## Building
 
@@ -60,14 +63,17 @@ python3 -I add_photos.py <new_masters_dir>
 #     Photo 071 is photo 070 extended to a tall frame; make_tall_hero.py cuts the two extended pictures to the masters add_photos.py reads
 #     Photo 073 is the birthday greeting on the board: fix_board_line.py puts its small line of lettering back after the upscale,
 #     then make_board_twins.py clears the generated crest corner (the committed photo) and sets the supplied crest there (the club twin)
+# 1c. The crest on scarves and banners: make_scarf_twins.py sets the supplied crest into the photos listed in scarf_crests.json
+#     and writes them to brand/photos/ (club twins, not in git)
+python3 -I make_scarf_twins.py
 # 2. Single file
 python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
 # 3. Hosted site (also writes the single file into site/ for the download button)
 python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/
 node prerender.js ../dist/site/index.html && node prerender.js ../dist/site/Pirates_One.html
 # Optional: --app-url <link> on the single-file build adds "open the app link" to its static preview
-# Optional: --no-brand leaves the club artwork out even when brand/ is on disk (a page for a host the club has not approved)
-python3 -I build.py ../dist/artifact --no-brand --out-name index.html && node prerender.js ../dist/artifact/index.html
+# Optional: --no-brand leaves the club artwork out even when brand/ is on disk; --no-kit leaves out only the kit product photo
+python3 -I build.py ../dist/artifact --no-kit --out-name index.html && node prerender.js ../dist/artifact/index.html
 # 4. Tests
 cd .. && node tests/e2e.js dist/Pirates_One.html
 # 5. Tap everything: every link and button on every screen and in every sheet has to answer
@@ -84,7 +90,8 @@ This repository is public. The Orlando Pirates crest and the kit product photo
 says not to publish club marks without approval. So `brand/` and `dist/` are
 git-ignored. Put the supplied files in place with `prepare_photos.py --crest
 --kit` before building. Without them the app shows a labelled placeholder
-brand slot, and the kit tile and asset entries disappear.
+brand slot, the kit tile in the Shop shows that slot in place of the product
+photo, and the brand entries leave the asset library.
 
 A library photo can have a club-branded version in `brand/photos/NNN.webp`
 (`add_photos.py` writes one when a master has a `_CLUB.png` twin). The build
@@ -95,6 +102,17 @@ one: the committed version shows a plain black-and-white crowd, the branded one
 shows the supplied crest on a supporter's flag. Photo 073, the birthday
 greeting on the big screen, has one too: the committed version has a clear
 corner on the board, the branded one carries the supplied crest there.
+
+The main photos of supporters in scarves have one as well (002, 004, 035, 036,
+037, 063, 065 to 069, 072 and 074): `make_scarf_twins.py` sets the supplied
+crest into the scarf, or the branch banner in 068, at the places listed in
+`scarf_crests.json`, shaded to follow the knit and the folds. The committed
+photos keep plain scarves.
+
+In a build with the crest, the crest also sits in the header of every screen,
+beside each fixture, on the ticket card, the Passport card, club notices,
+video tiles and verified branches (`mark()` in `js/00-core.js`). Those marks
+are left out of a build without the crest.
 
 The crest is used exactly as supplied (never redrawn). The kit photo is
 cropped to the jersey and shorts, with no face, and appears only in the shop.

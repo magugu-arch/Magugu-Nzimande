@@ -51,7 +51,7 @@ function setHeader(id) {
   $('#backBtn').hidden = !v.parent;
   $('#hdrTitle').innerHTML = id === 'home'
     ? `${crest()}<span class="wordmark">Pirates One</span>`
-    : `${v.parent ? '' : crest()}<span class="h4">${esc(v.title)}</span>`;
+    : `${v.parent ? mark() : crest()}<span class="h4">${esc(v.title)}</span>`;
   document.title = `${id === 'home' ? 'Pirates One' : `${v.title} · Pirates One`} (concept)`;
 }
 const hasHero = () => { const v = $('.view.on'); return !!(v && v.firstElementChild && v.firstElementChild.classList.contains('hero')); };

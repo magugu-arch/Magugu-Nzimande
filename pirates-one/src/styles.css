@@ -344,6 +344,12 @@ button.row:active, a.row:active { background: var(--fill); }
   font: 800 22px/1 var(--font-display); letter-spacing: .02em; color: var(--paper);
 }
 .badge-opp.sm, .crest.sm { width: 34px; height: 34px; font-size: 13px; }
+.crest.xs { width: 20px; height: 20px; margin-right: 8px; vertical-align: -4px; }
+.crest.lg { width: 104px; height: 104px; }
+.crest.bug { position: absolute; top: 12px; right: 12px; z-index: 2; width: 30px; height: 30px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55)); }
+.row-ic .crest.sm { width: 28px; height: 28px; }
+.kit-slot { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 44px; background: radial-gradient(120% 90% at 50% 30%, #23262b 0%, #0c0d0f 70%); }
+.kit-slot.sheet { position: relative; inset: auto; aspect-ratio: 4 / 5; padding: 0; border-radius: var(--r-m); }
 .vs { font: 800 40px/1 var(--font-display); letter-spacing: .01em; text-align: center; }
 .vs small { display: block; font: 650 13px/1.3 var(--font-ui); letter-spacing: .06em; color: var(--text-3); text-transform: uppercase; margin-top: 6px; }
 .countdown { display: flex; justify-content: center; gap: 6px; margin: 6px 0 16px; }

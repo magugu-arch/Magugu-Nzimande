@@ -550,7 +550,7 @@ const ACT = {
   },
   product: (el) => {
     const id = el.dataset.id;
-    const P = { kit: ['Away kit', '<span class="ph pkit" role="img" aria-label="Away jersey and shorts" style="display:block;aspect-ratio:4/5;background-color:#fff;background-size:cover;background-position:center top"></span>', 'Club product photo supplied for the concept. Sizes, price and stock come from the official store.'],
+    const P = { kit: ['Away kit', BRAND.kit ? '<span class="ph pkit" role="img" aria-label="Away jersey and shorts" style="display:block;aspect-ratio:4/5;background-color:#fff;background-size:cover;background-position:center top"></span>' : `<span class="kit-slot sheet">${crest('lg')}</span>`, BRAND.kit ? 'Club product photo supplied for the concept. Sizes, price and stock come from the official store.' : 'The store’s own product photo goes here. Sizes, price and stock come from the official store.'],
       scarf: ['Supporter scarf', ph('036', { ratio: 'r11' }), 'Sample product. Price and stock come from the official store.'],
       range: ['Official store', ph('037', { ratio: 'r169' }), 'The full range lives on the club’s official store.'] }[id];
     Sheet.open('Official Shop', `<div style="border-radius:18px;overflow:hidden">${P[1]}</div><h3 class="h2 mt-16">${P[0]}</h3><p class="body mt-8">${P[2]}</p><button class="btn block mt-16" type="button" data-act="shopGo">${ic('ext')}Continue to the official store (demo)</button><p class="meta mt-12">Pirates One never takes payment. Passport points are added after the store confirms the order.</p>`);

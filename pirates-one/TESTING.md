@@ -109,7 +109,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
 | No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 38260 characters |
-| File | one self-contained file under 6 MB | Pass | 5.73 MB |
+| File | one self-contained file under 6 MB | Pass | 5.71 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
 | File | metadata for all 74 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 74/74 complete |
 | File | brand files are embedded with notes | Pass |  |
@@ -137,7 +137,7 @@ Run on 2026-12-29 with `tests/clickables.js`. It taps each link and button on al
 | Inside a sandboxed frame, phone-sized | 410 | 410 | 0 |
 | Inside a sandboxed frame, computer-sized window (with the side panel of screens) | 427 | 427 | 0 |
 
-The sandboxed frame is how a hosted viewer shows the page: saved storage is refused, script cannot open pop-ups, and a strict content policy lets nothing load from the internet. It was run on the build made with `--no-brand`.
+The sandboxed frame is how a hosted viewer shows the page: saved storage is refused, script cannot open pop-ups, and a strict content policy lets nothing load from the internet. It was run on the build made with `--no-kit`: the crest and the club-branded photos, without the kit product photo.
 
 How the 410 answered, in the file run: 153 opened a sheet, 69 closed one, 118 changed the page, 51 went to another screen, 13 asked for a required field that was still empty, and 5 changed a setting. One of them, “Reset this device”, starts the page again on purpose.
 
@@ -149,7 +149,7 @@ With JavaScript off, which is how iPhone's Files and WhatsApp previews show HTML
 
 Run it yourself: `node tests/clickables.js dist/Pirates_One.html`, with `--frame`, `--frame --desktop` or `--static` for the other rows.
 
-The build without club artwork (`--no-brand`) also passes the 114 checks above, with the labelled crest slot in place of the crest.
+Two other builds also pass the 114 checks above: the one with the crest and without the kit product photo (`--no-kit`), where the Shop shows the crest on the kit tile, and the one without any club artwork (`--no-brand`), with the labelled crest slot in place of the crest.
 
 ## Hosted site build
 

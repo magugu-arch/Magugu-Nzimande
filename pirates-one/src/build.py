@@ -74,7 +74,7 @@ def og_image(out: pathlib.Path, crest):
     og.save(out / "og-image.jpg", "JPEG", quality=84, optimize=True, progressive=True)
 
 
-def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download: str, use_brand: bool = True):
+def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download: str, use_brand: bool = True, use_kit: bool = True):
     """Return (page, brand, crest_img). In site mode, copies images into out/img/."""
     meta = json.loads((PHOTOS / "photos.json").read_text("utf8"))
     photos = meta["photos"]
@@ -102,7 +102,7 @@ def render(out: pathlib.Path, site: bool, site_url: str, app_url: str, download:
             src = BRAND / "photos" / src.name
             club_photos.append(p["id"])
         css.append(f".p{p['id']}{{--img:url({url_for(src, 'img/' + p['id'] + '.webp', 'image/webp')})}}")
-    brand = {"crest": use_brand and crest_file.exists(), "kit": use_brand and kit_file.exists()}
+    brand = {"crest": use_brand and crest_file.exists(), "kit": use_brand and use_kit and kit_file.exists()}
     if brand["crest"]:
         css.append(f".crest{{background-image:url({url_for(crest_file, 'img/crest.webp', 'image/webp')})}}")
     if brand["kit"]:
@@ -181,6 +181,7 @@ def main():
     ap.add_argument("--out-name", default=None)
     ap.add_argument("--site-url", default="https://example.com/pirates-one/", help="where the build is hosted (canonical and preview-image URLs)")
     ap.add_argument("--no-brand", action="store_true", help="leave the club-supplied crest, kit photo and club-branded photos out, even when brand/ is on disk")
+    ap.add_argument("--no-kit", action="store_true", help="leave the kit product photo out and keep the crest (the photo shows sponsor marks)")
     ap.add_argument("--app-url", default="", help="the shareable link to the hosted app, shown in the static preview and offered for sharing")
     a = ap.parse_args()
     out = pathlib.Path(a.out_dir)
@@ -190,12 +191,12 @@ def main():
     single = "Pirates_One.html"
     if a.site:
         # The hosted build also carries the single file, so supporters can download it from the app.
-        page, brand, crest_img = render(out, False, site_url, app_url, "", not a.no_brand)
+        page, brand, crest_img = render(out, False, site_url, app_url, "", not a.no_brand, not a.no_kit)
         (out / single).write_text(page, "utf8")
-        page, brand, crest_img = render(out, True, site_url, app_url, single, not a.no_brand)
+        page, brand, crest_img = render(out, True, site_url, app_url, single, not a.no_brand, not a.no_kit)
         name = a.out_name or "index.html"
     else:
-        page, brand, crest_img = render(out, False, site_url, app_url, "", not a.no_brand)
+        page, brand, crest_img = render(out, False, site_url, app_url, "", not a.no_brand, not a.no_kit)
         name = a.out_name or single
     (out / name).write_text(page, "utf8")
     og_image(out, crest_img)
