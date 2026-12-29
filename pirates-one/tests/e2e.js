@@ -12,6 +12,7 @@ const fs = require('fs');
 
 const file = path.resolve(process.argv[2]);
 const jsonOut = process.argv.includes('--json') ? process.argv[process.argv.indexOf('--json') + 1] : null;
+const BRANDED = /\.crest\{background-image:url\(/.test(fs.readFileSync(file, 'utf8')); // false for a build made with --no-brand (no club artwork)
 const PHOTOS = 74; // 60 from the first library plus fourteen for Fan Moments on the big screen (three of them the birthday story)
 const ROUTES = ['home', 'match', 'live', 'matchday', 'planner', 'venue', 'passport', 'more', 'fanzone', 'moments', 'community', 'media', 'shop', 'partners', 'impact', 'help', 'profile', 'notifications', 'console', 'assets', 'about'];
 const results = [];
@@ -60,7 +61,8 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     check('Navigation', 'back button returns from Fan Zone to More', back && (await p.evaluate(() => location.hash)) === '#more');
     await go(p, 'match');
     check('Navigation', 'Match tab is marked current on Match Centre', await p.$eval('.tab[data-tab="match"]', (t) => t.getAttribute('aria-current') === 'page'));
-    check('Brand', 'supplied crest is shown in the header', await p.$eval('.appbar .crest', (c) => getComputedStyle(c).backgroundImage.startsWith('url(')));
+    if (BRANDED) check('Brand', 'supplied crest is shown in the header', await p.$eval('.appbar .crest', (c) => getComputedStyle(c).backgroundImage.startsWith('url(')));
+    else check('Brand', 'no club artwork in this build: the header shows the labelled crest slot', await p.$eval('.appbar .crest', (c) => c.classList.contains('placeholder') && !getComputedStyle(c).backgroundImage.startsWith('url(')));
     check('Content', 'every visible photo has a loaded image', await p.$$eval('.view.on .ph', (els) => els.every((e) => getComputedStyle(e).backgroundImage.startsWith('url(') || getComputedStyle(e).getPropertyValue('--img').includes('url('))));
     check('Content', 'no page errors on start', !p.errors.length, p.errors.join(' '));
     await p.context().close();
@@ -478,7 +480,8 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
       check('File', `hosted build: ${PHOTOS} photos plus crest and kit sit beside the page`, files === PHOTOS + 2, `${files} files in img/`);
       check('File', 'hosted build: the single app file is there to download', fs.existsSync(path.join(dir, 'Pirates_One.html')) && /download/.test(html));
     } else {
-      check('File', 'brand files are embedded with notes', (m.brandFiles || []).length >= 2 && /\.crest\{background-image:url\(data:image\/webp/.test(html) && /\.pkit\{--img:url\(data:image\/webp/.test(html));
+      if (BRANDED) check('File', 'brand files are embedded with notes', (m.brandFiles || []).length >= 2 && /\.crest\{background-image:url\(data:image\/webp/.test(html) && /\.pkit\{--img:url\(data:image\/webp/.test(html));
+      else check('File', 'no club artwork is embedded in this build', !(m.brandFiles || []).length && !/\.pkit\{--img:url\(/.test(html) && !(m.photos || []).some((x) => /club-branded|club’s own crest is shown/i.test(x.flag || '') && /this build/i.test(x.flag || '')));
       const photosInCss = (html.match(/\.p\d{3}\{--img:url\(data:image\/webp;base64,/g) || []).length;
       check('File', `all ${PHOTOS} photos are embedded as data`, photosInCss === PHOTOS, `${photosInCss} embedded`);
     }
@@ -499,7 +502,8 @@ const settle = async (p, sel) => { await p.$eval(sel, (e) => e.scrollIntoView({ 
     }));
     check('Static preview', `${label}: every screen readable with a screen index`, r.banner && r.toc === 21 && r.labels === 21 && r.text > 20000, `${r.labels} screens, ${r.toc} index links, ${r.text} characters`);
     check('Static preview', `${label}: it opens on the Sindi picture, and Fan Moments is the second screen`, r.order === 'v-home v-moments' && r.lead.shown && /Sindi, will you marry me\?/.test(r.lead.label) && r.lead.w >= r.cw - 1 && r.lead.h >= 380, `${r.lead.w}×${r.lead.h}px picture, then ${r.order.split(' ')[1]}`);
-    check('Static preview', `${label}: all ${PHOTOS + 2} images show and nothing scrolls sideways`, r.assetImgs === PHOTOS + 2 && r.sw <= r.cw, `${r.assetImgs} images`);
+    const IMGS = PHOTOS + (BRANDED ? 2 : 0); // the crest and the kit photo come with the club artwork
+    check('Static preview', `${label}: all ${IMGS} images show and nothing scrolls sideways`, r.assetImgs === IMGS && r.sw <= r.cw, `${r.assetImgs} images`);
     check('Static preview', `${label}: the big screen shows one moment, on the board`, r.led.on === 1 && r.led.inside, `${r.led.on} showing`);
     await ctx.close();
   }

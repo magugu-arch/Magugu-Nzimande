@@ -70,11 +70,17 @@ window.addEventListener('scroll', onScroll, { passive: true });
 const scrollMem = {};
 let current = null;
 const moveTab = slider($('#tabs'), $('#tabInd'), '.tab');
+// A link to a section inside a screen (#view/section) or with a choice (#view?team=women) hands those
+// over here, so the address stays a plain #view: the only kind of address every host of this page passes on.
+let pendingSub = null;
 function parseHash() {
   const raw = (location.hash || '#home').slice(1);
   const [path, query = ''] = raw.split('?');
-  const [view, sub] = path.split('/');
-  return { view: VIEWS[view] ? view : 'home', sub, q: new URLSearchParams(query) };
+  const [name, sub] = path.split('/');
+  const view = VIEWS[name] ? name : 'home';
+  const carried = pendingSub && pendingSub.view === view ? pendingSub : {};
+  pendingSub = null;
+  return { view, sub: carried.sub || sub, q: new URLSearchParams(carried.query || query) };
 }
 function route() {
   const { view, sub, q } = parseHash();
@@ -143,11 +149,21 @@ window.addEventListener('offline', updateOffline);
 
 /* ---------- Delegated events ---------- */
 document.addEventListener('click', (e) => {
+  const sect = e.target.closest('a[href^="#"]');
+  if (sect && /[/?]/.test(sect.getAttribute('href'))) {
+    const [path, query = ''] = sect.getAttribute('href').slice(1).split('?');
+    const [view, sub] = path.split('/');
+    if (VIEWS[view]) {
+      e.preventDefault(); pendingSub = { view, sub, query };
+      if (location.hash === `#${view}`) route(); else location.hash = `#${view}`;
+    }
+  }
   const el = e.target.closest('[data-act]');
   if (el && el.tagName !== 'INPUT') {
     if (el.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
     const fn = ACT[el.dataset.act];
-    if (fn) { e.preventDefault(); fn(el); }
+    // A link that opens another site carries on as a link; the action only notes the tap
+    if (fn) { if (!(el.tagName === 'A' && el.target === '_blank')) e.preventDefault(); fn(el); }
   }
   const team = e.target.closest('[data-team]');
   if (team) { setTeam(team.dataset.team); haptic(6); }
@@ -212,6 +228,11 @@ window.addEventListener('resize', () => { moveTab($('.tab[aria-current="page"]')
 Motion.splash();
 renderAll();
 route();
+// Hosted as a Claude artifact, a new version reloads the page for everyone who has it open:
+// hand the state over, and take it back, so nothing a visitor did is lost.
+const HOT = window.claude && window.claude.hot;
+if (HOT && HOT.snapshot) HOT.snapshot(() => ({ state: S }));
+if (HOT && HOT.ready) HOT.ready((d) => { if (d && d.state) { Object.assign(S, d.state); save(); renderAll(); route(); renderAccountBits(); } });
 updateOffline();
 setInterval(tickCountdown, 1000);
 track('app_open');

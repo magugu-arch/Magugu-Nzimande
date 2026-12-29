@@ -6,7 +6,7 @@ const needAccount = (why, then) => {
   Sheet.open('Create a demo account', `
     <p class="body">${esc(why)}</p>
     <form class="stack mt-16" id="acctForm" style="--gap:14px">
-      <div class="field"><label for="acName">First name</label><input class="input" id="acName" autocomplete="given-name" required autofocus></div>
+      <div class="field"><label for="acName">First name</label><input class="input" id="acName" autocomplete="given-name" required data-autofocus></div>
       <div class="field"><label for="acEmail">Email (optional)</label><input class="input" id="acEmail" type="email" autocomplete="email"></div>
       <p class="meta">Demo only. Nothing leaves this device. In production, sign-in uses the club’s approved identity provider.</p>
       <button class="btn block" type="submit">Create account</button>
@@ -422,6 +422,11 @@ onTrack = () => { if (location.hash.startsWith('#console')) renderConsoleLogs();
 /* ======================================================================
    One delegated click handler for every [data-act].
    ====================================================================== */
+/** A calendar link for a fixture: a plain link, so it opens outside the app on every device. */
+function calUrl(f) {
+  const d = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(fixtureTitle(f) + ' (sample, provisional)')}&dates=${d(f.ko)}/${d(f.ko + 2 * 36e5)}&details=${encodeURIComponent('Sample fixture from the Pirates One concept. Kick-off time is not confirmed.')}`;
+}
 const ACT = {
   tickets: ticketsSheet,
   handoff: () => { track('ticket_handoff', { fixture: NEXT.id }); Sheet.close(); toast('Demo: this would open the official seller. Nothing was bought.'); },
@@ -435,8 +440,7 @@ const ACT = {
   doShare: (el) => {
     const text = el.dataset.text;
     track('plan_shared');
-    if (navigator.share) navigator.share({ text }).catch(() => {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied to the clipboard.'), () => toast('Copy not available here.'));
+    shareOut(text);
   },
   'crew-': () => { plan().crew = clamp(plan().crew - 1, 1, 12); $('#plCrew').textContent = plan().crew; },
   'crew+': () => { plan().crew = clamp(plan().crew + 1, 1, 12); $('#plCrew').textContent = plan().crew; },
@@ -462,14 +466,9 @@ const ACT = {
       <h3 class="h2 mt-12">${esc(fixtureTitle(f))}</h3>
       <dl class="kv mt-16"><dt>Date</dt><dd>${dLong(f.ko)}</dd><dt>Kick-off</dt><dd>${hm(f.ko)} ${chip(f.koState, 'tbc')}</dd><dt>Venue</dt><dd>${esc(VENUES[f.venue].name)} ${chip(VENUES[f.venue].status, 'tbc')}</dd><dt>Tickets</dt><dd>${esc(f.tickets)}</dd></dl>
       ${freshness()}
-      <div class="btn-row mt-16">${f.id === NEXT.id ? `<button class="btn" type="button" data-act="tickets">Get tickets</button>` : ''}<button class="btn ghost" type="button" data-act="addCal" data-id="${f.id}">${ic('cal')}Add to calendar</button></div>`);
+      <div class="btn-row mt-16">${f.id === NEXT.id ? `<button class="btn" type="button" data-act="tickets">Get tickets</button>` : ''}<a class="btn ghost" href="${esc(calUrl(f))}" target="_blank" rel="noopener" data-act="addCal">${ic('cal')}Add to calendar</a></div>`);
   },
-  addCal: (el) => {
-    const f = [...FIXTURES.men, ...FIXTURES.women, ...FIXTURES.academy].find((x) => x.id === el.dataset.id);
-    const d = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(fixtureTitle(f) + ' (sample, provisional)')}&dates=${d(f.ko)}/${d(f.ko + 2 * 36e5)}&details=${encodeURIComponent('Sample fixture from the Pirates One concept. Kick-off time is not confirmed.')}`;
-    window.open(url, '_blank', 'noopener');
-  },
+  addCal: () => track('calendar_add'), // the link itself opens the calendar
   lvPlay: () => (LV.playing ? lvPause() : lvPlay()),
   lvRestart: () => { lvPause(); LV.i = -1; LV.shown = -1; LV.at = 0; lvRender(true); },
   ppAttend: () => {

@@ -76,6 +76,29 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
 }
 /** Haptics only for meaningful moments (commit, success, snap), fired with the visual change. */
+/** Hand text to the system share sheet; where the browser refuses, copy it; where that is refused too, say so. */
+function shareOut(text) {
+  const byHand = () => toast('Sharing is not available here. Press and hold the message to copy it.');
+  const legacy = () => {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    t.remove();
+    return ok;
+  };
+  const copy = () => {
+    const done = () => toast('Copied. Paste it into WhatsApp or a message.');
+    const fallback = () => (legacy() ? done() : byHand());
+    // A frame whose host has switched the clipboard off says so up front: go straight to the older way there
+    const fp = document.featurePolicy;
+    const barred = !!(fp && fp.allowsFeature && !fp.allowsFeature('clipboard-write'));
+    if (!barred && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  };
+  if (navigator.share) navigator.share({ text }).catch((e) => { if (!e || e.name !== 'AbortError') copy(); });
+  else copy();
+}
 const haptic = (p = 12) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { /* unsupported */ } };
 
 /* ======================================================================
@@ -150,7 +173,7 @@ const Sheet = (() => {
     if (!isOpen) sp.set(H);
     isOpen = true;
     sp.to(0, { damping: 1, response: 0.38 });
-    setTimeout(() => { const f = body.querySelector('[autofocus]') || el.querySelector('[data-close]'); f && f.focus({ preventScroll: true }); }, 60);
+    setTimeout(() => { const f = body.querySelector('[data-autofocus]') || el.querySelector('[data-close]'); f && f.focus({ preventScroll: true }); }, 60);
     if (opts.onOpen) opts.onOpen(body);
   }
   function close(velocity = 0) {

@@ -267,8 +267,7 @@ function bsShare(id) {
   const b = bsFind(id); if (!b) return;
   const text = `“${bsSentence(b)}” On the big screen with Pirates One (concept, sample).`;
   track('big_screen_clip_shared');
-  if (navigator.share) navigator.share({ text }).catch(() => { /* closed without sharing */ });
-  else toast('Demo: this opens your share sheet with the clip.');
+  shareOut(text);
 }
 
 /* ---------- The birthday ticket ---------- */

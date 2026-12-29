@@ -1,6 +1,6 @@
 # Test record
 
-Run on 2026-12-28 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
+Run on 2026-12-29 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
 
 **114 of 114 checks pass** on the single-file build (`Pirates_One.html`). The same suite also passes on the hosted site build (`site/index.html`).
 
@@ -21,7 +21,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Content | every visible photo has a loaded image | Pass |  |
 | Content | no page errors on start | Pass |  |
 | Home | next match is labelled SAMPLE with provisional kick-off and unconfirmed venue | Pass |  |
-| Home | kick-off countdown ticks | Pass | 04:17:33:07 → 04:17:33:06 |
+| Home | kick-off countdown ticks | Pass | 04:16:45:14 → 04:16:45:13 |
 | Motion | opening moment plays and gets out of the way | Pass |  |
 | Motion | card and rail photos get a parallax layer | Pass | 25 layers on Home |
 | Motion | photos drift inside their frames as cards scroll | Pass | -0.70% → 0.85% |
@@ -61,7 +61,7 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Big screen | the key moments follow on Home as large pictures, the proposal first | Pass | 245px wide tiles |
 | Big screen | the Fan Moments screen opens on the stadium board with the proposal showing | Pass | SINDI WILL YOU MARRY ME? FROM SPOKO |
 | Big screen | the question leads the Fan Moments screen, and Spoko and Sindi are named | Pass | vs-proposal vs-birthday vs-milestone vs-branch |
-| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×293, moments 390×488, 390×488, 390×488, 390×293 |
+| Big screen | every key-moment picture runs edge to edge and stands at least 280px tall | Pass | story 390×292, moments 390×488, 390×488, 390×488, 390×293 |
 | Big screen | the birthday story follows in three large pictures: the camera finds him, the big scree... | Pass | pictures 390×260, 390×351, 390×488 |
 | Big screen | the story says the ticket is the club’s gift, claimed through the official seller, and ... | Pass |  |
 | Big screen | the board moves to the next moment by itself | Pass | HAPPY BIRTHDAY SIPHO MABOPE amaBhakaniya wishes you a blessed day. |
@@ -108,17 +108,17 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | every visible button and link has a name | Pass |  |
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
-| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 38299 characters |
+| No JavaScript | screens read fully with JavaScript off (prerendered) | Pass | 38260 characters |
 | File | one self-contained file under 6 MB | Pass | 5.73 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
 | File | metadata for all 74 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 74/74 complete |
 | File | brand files are embedded with notes | Pass |  |
 | File | all 74 photos are embedded as data | Pass | 74 embedded |
-| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 38299 characters |
+| Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): every screen readable with... | Pass | 21 screens, 21 index links, 38260 characters |
 | Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): it opens on the Sindi pict... | Pass | 390×460px picture, then v-moments |
 | Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): all 76 images show and not... | Pass | 76 images |
 | Static preview | iPhone (Safari, Files and WhatsApp preview: JavaScript off): the big screen shows one m... | Pass | 1 showing |
-| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 38299 characters |
+| Static preview | Android WhatsApp document (WebView: JavaScript off): every screen readable with a scree... | Pass | 21 screens, 21 index links, 38260 characters |
 | Static preview | Android WhatsApp document (WebView: JavaScript off): it opens on the Sindi picture, and... | Pass | 412×486px picture, then v-moments |
 | Static preview | Android WhatsApp document (WebView: JavaScript off): all 76 images show and nothing scr... | Pass | 76 images |
 | Static preview | Android WhatsApp document (WebView: JavaScript off): the big screen shows one moment, o... | Pass | 1 showing |
@@ -127,11 +127,35 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 
 Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone and WhatsApp document previews are tested with JavaScript off, which is how Apple's Quick Look shows HTML.
 
+## Every link and button
+
+Run on 2026-12-29 with `tests/clickables.js`. It taps each link and button on all 21 screens, and inside every sheet a screen opens, the way a finger would, and records how each one answered. Anything that moves by itself (the kick-off countdown) is learnt first and never counted as an answer.
+
+| Where | Tapped | Answered | Page errors |
+|---|---|---|---|
+| The app file, phone-sized | 410 | 410 | 0 |
+| Inside a sandboxed frame, phone-sized | 410 | 410 | 0 |
+| Inside a sandboxed frame, computer-sized window (with the side panel of screens) | 427 | 427 | 0 |
+
+The sandboxed frame is how a hosted viewer shows the page: saved storage is refused, script cannot open pop-ups, and a strict content policy lets nothing load from the internet. It was run on the build made with `--no-brand`.
+
+How the 410 answered, in the file run: 153 opened a sheet, 69 closed one, 118 changed the page, 51 went to another screen, 13 asked for a required field that was still empty, and 5 changed a setting. One of them, “Reset this device”, starts the page again on purpose.
+
+Not tapped, and why: 4 links that leave the app (add to calendar, share on WhatsApp, and the two emergency numbers), which were checked to be plain links that open outside it; 3 buttons the acting role is not allowed to use, which are switched off; 3 pickers, which open the phone's own list; and 1 link to the screen already open.
+
+Two cases are checked on their own. Where the phone's share sheet is refused, Share copies the message and says so. A link to a section inside a screen lands at the top of that section and leaves a plain address (`#moments`), the only kind every host passes on.
+
+With JavaScript off, which is how iPhone's Files and WhatsApp previews show HTML, all 69 in-page links have somewhere to land and both emergency numbers are links. The 213 buttons cannot respond there, and a note at the top of the preview says so.
+
+Run it yourself: `node tests/clickables.js dist/Pirates_One.html`, with `--frame`, `--frame --desktop` or `--static` for the other rows.
+
+The build without club artwork (`--no-brand`) also passes the 114 checks above, with the labelled crest slot in place of the crest.
+
 ## Hosted site build
 
 The hosted build (`site/`):
 
-- passes the same 114 checks, run on 2026-12-28 (its photos are files in `img/` rather than embedded)
+- passes the same 114 checks, run on 2026-12-29 (its photos are files in `img/` rather than embedded)
 
 Last checked on 2026-11-30, served over http://localhost on a Pixel 7 profile, and not run again since (the manifest and service worker have not changed):
 

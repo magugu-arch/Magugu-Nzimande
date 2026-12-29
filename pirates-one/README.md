@@ -17,6 +17,7 @@ photography prompt library.
 | `src/` | The app: `head.html`, `body.html`, `styles.css`, `js/*.js`, build and prerender scripts |
 | `photos/` | The 74 concept photographs as WebP (60 from the first library, 061 to 071 for Fan Moments on the big screen, 072 to 074 for the birthday story), plus `photos.json` (titles, alt text, where each is used, review flags) |
 | `tests/e2e.js` | 114 end-to-end checks; results in [TESTING.md](./TESTING.md) |
+| `tests/clickables.js` | Taps every link and button on every screen and in every sheet, as a file, inside a sandboxed frame, and with JavaScript off |
 | `brand/` | Club-supplied crest and kit photo, and club-branded versions of library photos in `brand/photos/`. **Not in git** (see below) |
 | `dist/` | Build output. **Not in git** (it embeds the brand files) |
 
@@ -30,7 +31,7 @@ source file and review flags) are embedded. It loads nothing from the internet.
 | Where | What happens |
 | --- | --- |
 | Android | Send the file on WhatsApp as a document. Tapping it opens it in Chrome, fully interactive, even offline. |
-| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 76 images. Buttons don’t respond. For the tappable app on iPhone, use a hosted link (below). |
+| iPhone | WhatsApp and the Files app open HTML as a static preview (Apple turns JavaScript off there). Every screen shows, top to bottom, with a screen index at the top and all 76 images. In-page links work (each lands on its screen or section); buttons need JavaScript, so they don’t respond there, and a note at the top says so. For the tappable app on iPhone, use a hosted link (below). |
 | Computer | Open the file in any browser. On wide screens a side panel lists every screen. |
 
 **`dist/site/`** is the hosted version: upload the folder to any web host for a
@@ -38,6 +39,13 @@ link that opens on any phone, installs to the home screen and keeps working
 offline (web app manifest and service worker). It also carries
 `Pirates_One.html`, offered by a **Download the app file** button in About. It
 stays `noindex` until the club approves a public release.
+
+**A hosted page in a frame** (a Claude artifact, or any viewer that shows the
+page in a sandboxed frame): publish the single file as the page. It is built
+for that: the address only ever holds a plain screen name (`#moments`), links
+to other sites are plain links, Share falls back to copying when the share
+sheet is refused, and nothing depends on saved storage. Build it with
+`--no-brand` so no club artwork goes to a host the club has not approved.
 
 ## Building
 
@@ -58,8 +66,15 @@ python3 -I build.py ../dist && node prerender.js ../dist/Pirates_One.html
 python3 -I build.py ../dist/site --site --site-url https://your-host/pirates-one/
 node prerender.js ../dist/site/index.html && node prerender.js ../dist/site/Pirates_One.html
 # Optional: --app-url <link> on the single-file build adds "open the app link" to its static preview
+# Optional: --no-brand leaves the club artwork out even when brand/ is on disk (a page for a host the club has not approved)
+python3 -I build.py ../dist/artifact --no-brand --out-name index.html && node prerender.js ../dist/artifact/index.html
 # 4. Tests
 cd .. && node tests/e2e.js dist/Pirates_One.html
+# 5. Tap everything: every link and button on every screen and in every sheet has to answer
+node tests/clickables.js dist/Pirates_One.html            # as a file, phone-sized
+node tests/clickables.js dist/artifact/index.html --frame # inside a sandboxed frame under a strict content policy
+node tests/clickables.js dist/artifact/index.html --frame --desktop # the same, in a computer-sized window
+node tests/clickables.js dist/Pirates_One.html --static   # JavaScript off: every in-page link has somewhere to land
 ```
 
 ### Brand files stay out of this repository

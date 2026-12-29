@@ -26,7 +26,13 @@ const file = path.resolve(process.argv[2]);
     const re = new RegExp(`(<section class="view" id="${id}"[^>]*>)(</section>)`);
     if (!re.test(html)) { console.error('empty container not found:', id); process.exit(1); }
     // Strip live-only bits: countdown digits and inline transforms are meaningless in a static read.
-    const clean = inner.replace(/ style="transform:[^"]*"/g, '');
+    // With JavaScript off there is no router, so give every in-page link somewhere to land: an anchor named
+    // after the screen at its top (#moments), section links (#moments/birthday) pointed at the section's id,
+    // and links that carry a choice (#match?team=women) pointed at their screen.
+    // The app re-renders each screen at start-up, so none of this reaches the running app.
+    const view = id.replace(/^v-/, '');
+    const clean = `<span class="nojs-anchor" id="${view}"></span>` + inner.replace(/ style="transform:[^"]*"/g, '')
+      .replace(/href="#[a-z]+\/([a-z0-9-]+)"/g, 'href="#vs-$1"').replace(/href="#([a-z]+)\?[^"]*"/g, 'href="#$1"');
     html = html.replace(re, (m, open, close) => open + clean + close);
   }
   fs.writeFileSync(file, html);
