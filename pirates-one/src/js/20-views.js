@@ -4,6 +4,11 @@
    ====================================================================== */
 const oppBadge = (abbr, cls = '') => `<span class="badge-opp ${cls}" aria-hidden="true">${esc(abbr)}</span>`;
 const fixtureTitle = (f) => (f.home ? `${CLUB.short} v ${OPP[f.opp].name}` : `${OPP[f.opp].name} v ${CLUB.short}`);
+/** The same for a row in a list: the crest stands beside Pirates' own name, home or away. */
+const fixtureMarked = (f) => {
+  const us = `<span class="fx-us">${mark('xs')}${esc(CLUB.short)}</span>`, them = esc(OPP[f.opp].name);
+  return f.home ? `${us} v ${them}` : `${them} v ${us}`;
+};
 const sectionHead = (title, link = '', linkText = 'See all', id = '') =>
   `<div class="section-head"><h2 class="h2"${id ? ` id="${id}"` : ''}>${title}</h2>${link ? `<a class="link" href="${link}">${linkText}${ic('chev', 'i i-s')}</a>` : ''}</div>`;
 const pageHead = (kicker, title, lede = '', extra = '') =>
@@ -82,7 +87,7 @@ function vHome() {
   <div class="section quick" role="list" aria-label="Quick actions">
     <button type="button" role="listitem" data-act="tickets"><span class="qi">${ic('ticket')}</span>Tickets</button>
     <a role="listitem" href="#planner"><span class="qi">${ic('cal')}</span>Planner</a>
-    <a role="listitem" href="#live"><span class="qi">${ic('ball')}</span>Match Centre</a>
+    <a role="listitem" href="#live"><span class="qi">${ic('ball')}</span>Live match</a>
     <a role="listitem" href="#venue"><span class="qi">${ic('pin')}</span>Venue guide</a>
   </div>
 
@@ -114,8 +119,8 @@ function vHome() {
   <section class="section wrap" aria-labelledby="h-pp">
     <a class="card press" href="#passport" style="display:block;text-decoration:none;color:inherit" aria-labelledby="h-pp">
       <div class="flex between"><p class="kicker">Buccaneer Passport</p>${SAMPLE}</div>
-      <div class="flex mt-12" style="align-items:flex-end"><div class="grow"><h2 class="h2" id="h-pp">Earned at the gate, not in the inbox</h2><p class="meta mt-8"><span id="homeStamps"></span> verified attendances this season</p></div><span class="num" style="font-size:52px;line-height:.9" id="homeBal"></span></div>
-      <p class="meta mt-8">points · <span class="textlink">Open your Passport</span></p>
+      <div class="flex mt-12" style="align-items:flex-end"><div class="grow"><h2 class="h2" id="h-pp">Earned at the gate, not in the inbox</h2><p class="meta mt-8"><span id="homeStamps"></span> verified attendances this season</p></div><span style="text-align:right"><span class="num" style="display:block;font-size:52px;line-height:.9" id="homeBal"></span><span class="meta">points</span></span></div>
+      <p class="meta mt-8"><span class="textlink">Open your Passport</span></p>
     </a>
   </section>
 
@@ -180,12 +185,12 @@ function renderMcList() {
   <div class="list">${items.map((f) => mcTab === 'fixtures' ? `
     <button class="fx" type="button" data-act="fixture" data-id="${f.id}">
       <span class="date"><span>${dDay(f.ko)}</span><b>${dNum(f.ko)}</b><span>${dMon(f.ko)}</span></span>
-      <span><span class="h4" style="display:block">${mark('xs')}${esc(fixtureTitle(f))}</span><span class="meta" style="display:block">${f.comp} (sample) · ${hm(f.ko)} ${f.koState.toLowerCase()} · ${f.home ? 'Home' : 'Away'}</span></span>
+      <span><span class="h4" style="display:block">${fixtureMarked(f)}</span><span class="meta" style="display:block">${f.comp} (sample) · ${hm(f.ko)} ${f.koState.toLowerCase()} · ${f.home ? 'Home' : 'Away'}</span></span>
       ${ic('chev', 'i chev')}
     </button>` : `
     <${f.replay ? 'a href="#live"' : 'div'} class="fx" ${f.replay ? '' : ''}>
       <span class="date"><span>${dDay(f.at)}</span><b>${dNum(f.at)}</b><span>${dMon(f.at)}</span></span>
-      <span><span class="h4" style="display:block">${mark('xs')}${esc(f.home ? `${CLUB.short} v ${OPP[f.opp].name}` : `${OPP[f.opp].name} v ${CLUB.short}`)}</span><span class="meta" style="display:block">${f.comp} (sample)${f.replay ? ' · Sample replay available' : ''}</span></span>
+      <span><span class="h4" style="display:block">${fixtureMarked(f)}</span><span class="meta" style="display:block">${f.comp} (sample)${f.replay ? ' · Sample replay available' : ''}</span></span>
       <span class="flex" style="gap:8px"><span class="score">${f.home ? `${f.us}–${f.them}` : `${f.them}–${f.us}`}</span>${resultBadge(f)}</span>
     </${f.replay ? 'a' : 'div'}>`).join('')}</div>${freshness()}`;
 }
@@ -222,13 +227,21 @@ function vLive() {
 
 /* ---------------- Matchday ---------------- */
 const STEPS = [
-  { t: 'Fixture announced', d: 'Fixture page, ticket route and first-match guide.', state: 'done' },
-  { t: 'Weeks before', d: 'Plan your crew and travel; first-timer guide.', state: 'now' },
+  { t: 'Fixture announced', d: 'Fixture page, ticket route and first-match guide.' },
+  { t: 'The build-up', d: 'Plan your crew and travel; first-timer guide.' },
   { t: 'Day before and match morning', d: 'Confirmed venue notices, kick-off reminder and your checklist.' },
   { t: 'At the venue', d: 'Your ticket in the seller’s app, the approved venue map and help.' },
   { t: 'After full-time', d: 'Official result, a Passport stamp once attendance is verified, and your next match.' },
 ];
+/** The step today falls on, from the days left to the match (counted in South African time). */
+function stepNow(ko, now = Date.now()) {
+  const day = (t) => Math.floor((t + 2 * 36e5) / 864e5);
+  if (day(ko) - day(now) > 1) return 1;
+  if (now < ko - 2 * 36e5) return 2;
+  return now < ko + 2 * 36e5 ? 3 : 4;
+}
 function vMatchday() {
+  const at = stepNow(NEXT.ko);
   return `
   ${pageHead(`Next home fixture · ${dShort(NEXT.ko)}`, 'Matchday', 'Tickets through the official seller, a plan for your crew, and the venue guide, all for the fixture you choose.', `<div class="chips mt-12">${SAMPLE}${chip(`Kick-off ${hm(NEXT.ko)} ${NEXT.koState.toLowerCase()}`, 'tbc', 'clock')}${chip('Venue not confirmed', 'tbc', 'pin')}</div>`)}
   <section class="section wrap" aria-labelledby="h-tix">
@@ -261,7 +274,7 @@ function vMatchday() {
   </section>
   <section class="section" aria-labelledby="h-steps">
     ${sectionHead('Your matchday', '', '', 'h-steps')}
-    <ol class="steps" style="list-style:none;margin:0">${STEPS.map((s) => `<li class="step ${s.state || ''}"><span class="dotm" aria-hidden="true"></span><div><p class="h4">${s.t}${s.state === 'now' ? ' <span class="chip tbc" style="margin-left:6px">You are here</span>' : ''}</p><p class="meta mt-6">${s.d}</p></div></li>`).join('')}</ol>
+    <ol class="steps" style="list-style:none;margin:0">${STEPS.map((s, i) => `<li class="step ${i < at ? 'done' : i === at ? 'now' : ''}"><span class="dotm" aria-hidden="true"></span><div><p class="h4">${s.t}${i === at ? ' <span class="chip tbc" style="margin-left:6px">You are here</span>' : ''}</p><p class="meta mt-6">${s.d}</p></div></li>`).join('')}</ol>
   </section>
   <section class="section wrap" aria-labelledby="h-get">
     <h2 class="h2" id="h-get">Getting there and help</h2>
@@ -281,8 +294,10 @@ function vMatchday() {
   </section>
   ${CONCEPT_NOTE}`;
 }
+/** Facts that stand in one line, each in a piece of its own. */
+const pieces = (list, by = ' · ') => list.filter(Boolean).map((x) => `<bdi>${esc(x)}</bdi>`).join(by);
 function noticeCard(n) {
-  return `<div class="notice ${n.kind === 'service' ? '' : 'warn'}" style="margin-bottom:10px">${ic(n.kind === 'alert' ? 'alert' : 'info')}<div><p><b>${esc(n.title)}</b></p><p class="body mt-6">${esc(n.body)}</p><p class="meta mt-6">${mark('xs')}${esc(n.by)} · ${stamp(n.at)} · expires ${stamp(n.expires)}</p></div></div>`;
+  return `<div class="notice ${n.kind === 'service' ? '' : 'warn'}"${n.id ? ` data-k="${n.id}"` : ''} style="margin-bottom:10px">${ic(n.kind === 'alert' ? 'alert' : 'info')}<div><p><b>${esc(n.title)}</b></p><p class="body mt-6">${pieces(n.body.replace(/([.!?”]) (?=[A-Z“])/g, '$1\n').split('\n'), ' ')}</p><p class="meta mt-6">${mark('xs')}${esc(n.by)} · ${stamp(n.at)} · expires ${stamp(n.expires)}</p></div></div>`;
 }
 
 /* ---------------- Planner ---------------- */
@@ -332,14 +347,14 @@ const FACILITIES = [
   { id: 'help', label: 'Help point', icon: 'help' },
 ];
 const MAP_MARKS = [
-  ['gate', 50, 6, 'A'], ['gate', 94, 50, 'B'], ['gate', 50, 94, 'C'], ['gate', 6, 50, 'D'],
+  ['gate', 50, 6, 'A'], ['gate', 94, 50, 'B'], ['gate', 50, 91, 'C'], ['gate', 6, 50, 'D'],
   ['food', 25, 18, ''], ['food', 75, 82, ''], ['aid', 80, 20, '+'], ['access', 20, 80, ''], ['help', 70, 12, '?'], ['help', 30, 88, '?'],
 ];
 function venueMap() {
   const sym = { gate: 'door', food: 'cup', aid: 'aid', access: 'access', help: 'help' };
   return `<div class="vmap" role="img" aria-label="Illustrative stadium map with four entry points, food and drink, first aid, an accessible route and help points. Not a real venue plan.">
     <div class="warn-band">ILLUSTRATIVE MAP · NOT A REAL VENUE PLAN</div>
-    <svg viewBox="0 0 100 100" aria-hidden="true" style="padding-top:22px">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
       <rect x="4" y="10" width="92" height="84" rx="38" fill="#1c1d21" stroke="rgba(255,255,255,.16)" stroke-width=".6"/>
       <rect x="15" y="22" width="70" height="60" rx="24" fill="#202125" stroke="rgba(255,255,255,.12)" stroke-width=".5"/>
       <rect x="29" y="33" width="42" height="38" rx="2" fill="#1d2a20" stroke="rgba(255,255,255,.35)" stroke-width=".5"/>

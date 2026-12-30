@@ -27,6 +27,7 @@ const VIEWS = {
 const depth = (v) => (VIEWS[v].parent ? 1 : 0);
 
 function renderAll() {
+  $$('#main > :not(.view)').forEach((n) => n.remove()); // the script-free tap-through's own parts (static_app.js)
   Object.entries(VIEWS).forEach(([id, v]) => { $(`#v-${id}`).innerHTML = v.render(); });
   renderHomeDyn(); tickCountdown();
   segmented($('#mcSeg'), (val) => { mcTab = val; renderMcList(); })(mcTab, false);
@@ -46,9 +47,11 @@ function renderNotificationsPreview() { // notifications render (and mark read) 
 
 /* ---------- Header ---------- */
 const appbar = $('#appbar');
+appbar.classList.toggle('nocrest', !BRAND.crest); // no mark before the name, so "Concept" lines up further left
 function setHeader(id) {
   const v = VIEWS[id];
   $('#backBtn').hidden = !v.parent;
+  appbar.classList.toggle('named', id !== 'home'); appbar.classList.toggle('sub', !!v.parent);
   $('#hdrTitle').innerHTML = id === 'home'
     ? `${crest()}<span class="wordmark">Pirates One</span>`
     : `${v.parent ? mark() : crest()}<span class="h4">${esc(v.title)}</span>`;
@@ -112,7 +115,7 @@ function route() {
   // Scroll: a section deep link, the remembered position for tab roots, or the top
   const target = sub && $(`#vs-${sub}`);
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }));
-  else window.scrollTo(0, !VIEWS[view].parent && prev && VIEWS[prev].tab !== VIEWS[view].tab ? (scrollMem[view] || 0) : 0);
+  else window.scrollTo(0, !VIEWS[view].parent && prev && (VIEWS[prev].tab !== VIEWS[view].tab || VIEWS[prev].parent === view) ? (scrollMem[view] || 0) : 0);
   if (prev && prev !== view) $('#main').focus({ preventScroll: true });
   onScroll(); Motion.bind(el, prev !== view);
   // Sliding thumbs measure on the visible view
@@ -195,7 +198,7 @@ document.addEventListener('change', (e) => {
     renderConsentLogOnly();
     toast(t.checked ? 'Saved. You can turn it off any time.' : 'Turned off. It takes effect immediately.');
   } else if (t.matches('[data-team-follow]')) {
-    S.teams[t.dataset.teamFollow] = t.checked; save(); toast(t.checked ? 'Following. Their fixtures show first.' : 'Unfollowed.');
+    S.teams[t.dataset.teamFollow] = t.checked; save(); toast(t.checked ? 'Following.' : 'Unfollowed.');
   } else if (t.dataset.act === 'quiet') { S.quietHours = t.checked; save(); }
   else if (t.dataset.act === 'simDelay') {
     S.simDelay = t.checked; save();
@@ -225,6 +228,8 @@ function renderConsentLogOnly() {
 window.addEventListener('resize', () => { moveTab($('.tab[aria-current="page"]')); $$('.view.on .seg').forEach(resyncSeg); });
 
 /* ---------- Start ---------- */
+// The build records the app to make the script-free tap-through (src/static_crawl.js). It asks for the app's state here.
+if (window.P1_RECORD) window.P1_RECORD({ S, QZ, LV, BSR, EVENTS, TICKS, ROLES, plan, renderPrediction, renderNotifications, renderPassport, renderMoments, renderBookings, renderBsQueue, renderModQueue, renderDrafts, renderConsoleLogs, match: () => [mcTeam, mcTab] });
 Motion.splash();
 renderAll();
 route();

@@ -1,7 +1,10 @@
 /* ======================================================================
    Behaviour: dynamic renders, sheets and actions.
    ====================================================================== */
-const audit = (action, detail) => { S.audit.unshift({ at: Date.now(), who: (ROLES.find((r) => r.id === S.role) || {}).label || 'System', action, detail }); S.audit = S.audit.slice(0, 80); save(); renderConsoleLogs(); };
+/** One phone, one supporter: signing out and in again is not a new one, so nothing pays its points twice. */
+const supporterId = () => S.supId || (S.supId = S.account ? S.account.id : rid('SUP', 5));
+// (`who`: what a supporter asks for is theirs, whichever role the console is set to)
+const audit = (action, detail, who) => { S.audit.unshift({ at: Date.now(), who: who || (ROLES.find((r) => r.id === S.role) || {}).label || 'System', action, detail }); S.audit = S.audit.slice(0, 80); save(); renderConsoleLogs(); };
 const needAccount = (why, then) => {
   Sheet.open('Create a demo account', `
     <p class="body">${esc(why)}</p>
@@ -15,7 +18,7 @@ const needAccount = (why, then) => {
       e.preventDefault();
       const name = $('#acName', b).value.trim();
       if (!name) { $('#acName', b).focus(); toast('Please add a first name.'); return; }
-      S.account = { name, email: $('#acEmail', b).value.trim(), id: rid('SUP', 5), created: Date.now() };
+      S.account = { name, email: $('#acEmail', b).value.trim(), id: supporterId(), created: Date.now() };
       save(); track('account_created'); renderAccountBits(); Sheet.close(); haptic(14);
       toast(`Welcome, ${name}.`);
       if (then) setTimeout(then, 380);
@@ -113,7 +116,7 @@ function lvStep() {
   if (t.ht || t.ft) { lvPause(); if (t.ht && current === 'live') toast('Half-time in the sample replay. Press Resume for the second half.'); }
 }
 function lvPlay() {
-  if (LV.i >= TICKS.length - 1) { LV.i = -1; LV.shown = -1; }
+  if (LV.i >= TICKS.length - 1) { LV.i = -1; LV.shown = -1; LV.at = 0; }
   LV.playing = true; track('fixture_view', { replay: true });
   clearInterval(LV.timer);
   LV.timer = setInterval(lvStep, reduced() ? 400 : 220);
@@ -152,21 +155,23 @@ function renderPlanner() {
   $$('[data-arrive]', f).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.arrive === p.arrive)));
   $('#plTravel').value = p.travel; $('#plFood').value = p.food;
   $$('[data-check]', f).forEach((c) => { c.checked = p.checks.includes(+c.dataset.check); });
-  $('#plSaved').innerHTML = p.saved ? `${ic('lock')}<span>Saved privately on this device · ${stamp(p.saved)} · ${p.checks.length}/${CHECKLIST.length} checklist items done</span>` : `${ic('lock')}<span>Not saved yet. Plans are private by default.</span>`;
+  $('#plSaved').innerHTML = p.saved ? `${ic('lock')}<span>Saved privately on this device · ${stamp(p.saved)}</span>` : `${ic('lock')}<span>Not saved yet. Plans are private by default.</span>`;
 }
-function shareText(kind) {
+// Sentence by sentence, each with a name, so a preview can show one sentence change without the others
+function shareParts(kind) {
   const p = plan(); const fx = FIXTURES.men.find((x) => x.id === p.fixture) || NEXT;
-  const modes = p.modes.map((m) => MODES.find((x) => x.id === m).label).join(', ');
-  return kind === 'crew'
-    ? `Join my crew for ${fixtureTitle(fx)} on ${dShort(fx.ko)} (sample fixture). Let’s plan it together in Pirates One (concept app).`
-    : `Matchday plan: ${fixtureTitle(fx)}, ${dShort(fx.ko)} (sample fixture). Crew of ${p.crew}.${modes ? ` Getting there: ${modes}.` : ''} Meet ${p.arrive} min before kick-off. Planned with Pirates One (concept app).`;
+  const modes = MODES.filter((m) => p.modes.includes(m.id)).map((m) => m.label).join(', ');
+  return (kind === 'crew'
+    ? [['fx', `Join my crew for ${fixtureTitle(fx)} on ${dShort(fx.ko)} (sample fixture).`], ['end', 'Let’s plan it together in Pirates One (concept app).']]
+    : [['fx', `Matchday plan: ${fixtureTitle(fx)}, ${dShort(fx.ko)} (sample fixture).`], ['crew', `Crew of ${p.crew}.`], ['modes', modes && `Getting there: ${modes}.`], ['meet', `Meet ${p.arrive} min before kick-off.`], ['end', 'Planned with Pirates One (concept app).']])
+    .filter(([, t]) => t);
 }
 function shareSheet(kind) {
-  const text = shareText(kind);
+  const parts = shareParts(kind), text = parts.map(([, t]) => t).join(' ');
   Sheet.open(kind === 'crew' ? 'Invite your crew' : 'Share your plan', `
     ${kind === 'crew' ? `<div style="border-radius:18px;overflow:hidden">${ph('021', { ratio: 'r169' })}</div>` : ''}
     <p class="kicker ${kind === 'crew' ? 'mt-16' : ''}">Preview</p>
-    <div class="card raised mt-8"><p class="body" style="color:var(--text)">${esc(text)}</p></div>
+    <div class="card raised mt-8"><p class="body" style="color:var(--text)">${parts.map(([k, t]) => `<span data-k="${k}">${esc(t)}</span>`).join(' ')}</p></div>
     <div class="notice mt-12">${ic('eyeoff')}<div><p><b>Left out on purpose</b></p><p class="body mt-6">Tickets, seats, entry codes, your location and your budgets.</p></div></div>
     ${kind === 'crew' ? '<p class="meta mt-12">Bring-a-friend points come only after your friend’s attendance is verified at the gate, never for an invite or a sign-up.</p>' : ''}
     <div class="btn-row mt-16"><button class="btn" type="button" data-act="doShare" data-text="${esc(text)}">${ic('share')}Share</button><a class="btn ghost" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a></div>`);
@@ -183,7 +188,7 @@ function renderPassport() {
   const b = $('#ppBal'); if (!b) return;
   const bal = balance();
   countTo(b, bal);
-  $('#ppBalNote').textContent = S.account ? `${S.account.name}’s Passport · ${S.ledger.length} transactions` : 'You’re viewing a sample supporter’s Passport. Create an account (demo) to start your own.';
+  $('#ppBalNote').innerHTML = S.account ? `<span data-k="me">${esc(S.account.name)}’s Passport · ${S.ledger.length} transactions</span>` : '<span data-k="guest">You’re viewing a sample supporter’s Passport. Create an account (demo) to start your own.</span>';
   $('#ppStamps').innerHTML = Array.from({ length: 15 }, (_, i) => {
     const got = i < S.attended.length;
     return `<span class="stamp ${got ? 'got' : ''} ${got && i === S.attended.length - 1 && S._justStamped ? 'just' : ''}" ${got ? 'aria-label="Verified attendance"' : `aria-label="Home match ${i + 1}, not attended yet"`}>${got ? ic('check') : i + 1}</span>`;
@@ -220,7 +225,7 @@ const QZ = { i: 0, score: 0, picked: null };
 function renderQuiz() {
   const box = $('#quizBox'); if (!box) return;
   if (QZ.i >= QUIZ.length) {
-    box.innerHTML = `<div class="flex between"><h2 class="h2" id="h-quiz">Quiz complete</h2>${SAMPLE}</div><p class="num mt-12" style="font-size:56px">${QZ.score}/${QUIZ.length}</p><p class="meta mt-6">${S.quizBest !== null ? `Best on this device: ${S.quizBest}/${QUIZ.length}. ` : ''}In production the server checks completion before any Passport points.</p><button class="btn ghost block mt-16" type="button" data-act="quizAgain">Play again</button>`;
+    box.innerHTML = `<div class="flex between"><h2 class="h2" id="h-quiz">Quiz complete</h2>${SAMPLE}</div><p class="num mt-12" style="font-size:56px">${QZ.score}/${QUIZ.length}</p><p class="meta mt-6">${S.quizBest > QZ.score ? `Best on this device: ${S.quizBest}/${QUIZ.length}. ` : ''}In production the server checks completion before any Passport points.</p><button class="btn ghost block mt-16" type="button" data-act="quizAgain">Play again</button>`;
     return;
   }
   const q = QUIZ[QZ.i];
@@ -264,14 +269,14 @@ function renderMoments() {
   const mine = $('#myMoments');
   if (mine) {
     const list = S.moments.filter((m) => m.status !== 'removed');
-    mine.innerHTML = list.length ? `<div class="moments">${list.map((m) => `<div class="moment">${momentPhoto(m)}${STATUS[m.status]()}<div class="m-body"><p style="color:var(--text)">${esc(m.caption || 'No caption')}</p>${m.reason ? `<p class="mt-6">Reason: ${esc(m.reason)}</p>` : ''}<button class="textlink mt-8" type="button" data-act="removeMoment" data-id="${m.id}">Remove</button></div></div>`).join('')}</div>`
+    mine.innerHTML = list.length ? `<div class="moments">${list.map((m) => `<div class="moment" data-k="m-${m.id}">${momentPhoto(m)}${STATUS[m.status]()}<div class="m-body"><p style="color:var(--text)">${esc(m.caption || 'No caption')}</p>${m.reason ? `<p class="mt-6">Reason: ${esc(m.reason)}</p>` : ''}<button class="textlink mt-8" type="button" data-act="removeMoment" data-id="${m.id}">Remove</button></div></div>`).join('')}</div>`
       : `<div class="wrap"><div class="empty card">${ic('camera')}<p>Nothing shared yet. Your submissions appear here, private to you, with their review status.</p></div></div>`;
   }
   const gal = $('#gallery');
   if (gal) {
     const samples = [['014', 'Scarves up for the second goal'], ['005', 'First match together'], ['021', 'The crew is here'], ['055', 'Branch day out']];
     const approved = [...S.moments, ...S.queue].filter((m) => m.status === 'approved');
-    gal.innerHTML = approved.map((m) => `<div class="moment">${m.photo === 'local' ? momentPhoto(m) : ph(m.photo, { ratio: 'r45' })}${chip('Approved', 'ok', 'check')}<div class="m-body">${esc(m.caption)}</div></div>`).join('')
+    gal.innerHTML = approved.map((m) => `<div class="moment" data-k="g-${m.id}">${m.photo === 'local' ? momentPhoto(m) : ph(m.photo, { ratio: 'r45' })}${chip('Approved', 'ok', 'check')}<div class="m-body">${esc(m.caption)}</div></div>`).join('')
       + samples.map(([p, c]) => `<div class="moment">${ph(p, { ratio: 'r45' })}${SAMPLE}<div class="m-body">${esc(c)} <button class="textlink" type="button" data-act="report" aria-label="Report this moment">Report</button></div></div>`).join('');
   }
 }
@@ -286,7 +291,7 @@ function uploadSheet() {
       <div class="field"><label for="upCap">Caption</label><input class="input" id="upCap" maxlength="120" placeholder="Where were you, what happened?"></div>
       <label class="check"><input type="checkbox" id="upOwn"><span>I took this photo, or I have permission to share it.</span></label>
       <label class="check"><input type="checkbox" id="upAgree"><span>Everyone recognisable in it agreed to be shared.</span></label>
-      <fieldset style="border:0;padding:0;margin:0"><legend class="lab" style="font-weight:600">Does it show anyone under 18?</legend>
+      <fieldset class="fs"><legend>Does it show anyone under 18?</legend>
         <div class="choice mt-8"><button type="button" data-kid="no" aria-pressed="true">No</button><button type="button" data-kid="yes" aria-pressed="false">Yes</button></div></fieldset>
       <div id="upKid"></div>
       <p class="meta">Private to you until a club moderator reviews it. In this concept your photo stays on your device.</p>
@@ -358,8 +363,8 @@ function renderAccountBits() {
   if (av) av.innerHTML = S.account ? esc(S.account.name[0].toUpperCase()) : ic('user', 'i i-s');
   const a = $('#pfAccount'); if (!a) return;
   a.innerHTML = S.account
-    ? `<div class="card flush">${ph('031', { alt: true, ratio: 'r169' })}<div class="card-body"><div class="flex"><span class="avatar" style="width:48px;height:48px;font-size:20px">${esc(S.account.name[0].toUpperCase())}</span><div class="grow"><p class="h3">${esc(S.account.name)}</p><p class="meta">Supporter ID ${esc(S.account.id)} (demo)</p></div></div>${S.account.email ? `<p class="meta mt-12">${esc(S.account.email)}</p>` : ''}<button class="btn line block mt-16" type="button" data-act="signOut">Sign out</button></div></div>`
-    : `<div class="card flush">${ph('031', { alt: true, ratio: 'r169' })}<div class="card-body"><p class="h3">You’re browsing as a guest</p><p class="meta mt-6">Fixtures, stories, the venue guide and the Fan Zone work without an account. You’ll need one to link tickets or membership, collect points, share Fan Moments or choose marketing messages.</p><button class="btn block mt-16" type="button" data-act="signIn">Create an account (demo)</button></div></div>`;
+    ? `<div class="card flush">${ph('031', { alt: true, ratio: 'r169', cls: 'ph-face' })}<div class="card-body"><div class="flex"><span class="avatar" style="width:48px;height:48px;font-size:20px">${esc(S.account.name[0].toUpperCase())}</span><div class="grow"><p class="h3">${esc(S.account.name)}</p><p class="meta">Supporter ID ${esc(S.account.id)} (demo)</p></div></div>${S.account.email ? `<p class="meta mt-12">${esc(S.account.email)}</p>` : ''}<button class="btn line block mt-16" type="button" data-act="signOut">Sign out</button></div></div>`
+    : `<div class="card flush">${ph('031', { alt: true, ratio: 'r169', cls: 'ph-face' })}<div class="card-body"><p class="h3">You’re browsing as a guest</p><p class="meta mt-6">Fixtures, stories, the venue guide and the Fan Zone work without an account. You’ll need one to link tickets or membership, collect points, share Fan Moments or choose marketing messages.</p><button class="btn block mt-16" type="button" data-act="signIn">Create an account (demo)</button></div></div>`;
 }
 function renderConsent() {
   const box = $('#consentBox'); if (!box) return;
@@ -379,7 +384,7 @@ function renderNotifications() {
   const marketing = Object.keys(S.consents).filter((k) => S.consents[k] && k.endsWith(':news')).length > 0;
   el.innerHTML = `<p class="kicker">Service notices</p><div class="mt-12">${[...S.inbox, ...S.published, ...NOTICES].map(noticeCard).join('')}</div>
     <p class="kicker mt-24">Marketing</p><div class="mt-12">${marketing
-    ? noticeCard({ kind: 'service', title: 'Club news (sample)', body: 'You chose club news. A sample story lands here, sent within your quiet hours and frequency cap.', by: 'Campaign manager (sample)', at: Date.now() - 2 * 36e5, expires: Date.now() + 7 * 864e5 })
+    ? noticeCard({ kind: 'service', title: 'Club news (sample)', body: 'You chose club news. A sample story lands here, sent outside your quiet hours and within the frequency cap.', by: 'Campaign manager (sample)', at: sast(-1, 17, 0), expires: Date.now() + 7 * 864e5 })
     : `<div class="empty card">${ic('bell')}<p>Marketing messages are off. <a class="textlink" href="#profile">Choose what you’d like</a>.</p></div>`}</div>`;
   const dot = $('#bellDot'); if (dot) dot.hidden = true;
   S.seenNotices = Date.now(); save();
@@ -391,13 +396,13 @@ function renderModQueue() {
   const q = $('#modQueue'); if (!q) return;
   const items = [...S.moments, ...S.queue].filter((m) => m.status === 'pending' || m.status === 'safeguarding');
   q.innerHTML = items.length ? items.map((m) => `
-    <div class="queue-item">${m.photo === 'local' ? momentPhoto(m) : ph(m.photo, { ratio: false })}
+    <div class="queue-item" data-k="w-${m.id}">${m.photo === 'local' ? momentPhoto(m) : ph(m.photo, { ratio: false })}
       <div><p class="h4">${esc(m.caption || 'No caption')}</p><div class="chips mt-6">${STATUS[m.status]()}</div>
       <p class="meta mt-6">${esc(m.who)} · ${stamp(m.at)}${m.child ? ' · shows a minor' : ''}</p>
       ${m.child && !m.guardian ? `<button class="btn ghost sm mt-8" type="button" data-act="guardian" data-id="${m.id}" ${canModerate() ? '' : 'aria-disabled="true"'}>Guardian permission received (demo)</button>` : ''}
       <div class="btn-row mt-8"><button class="btn sm" type="button" data-act="approve" data-id="${m.id}" ${canModerate() && (!m.child || m.guardian) ? '' : 'aria-disabled="true"'}>Approve</button><button class="btn line sm" type="button" data-act="reject" data-id="${m.id}" ${canModerate() ? '' : 'aria-disabled="true"'}>Reject</button></div>
-      </div></div>`).join('') + (canModerate() ? '' : `<p class="meta" style="padding:0 16px 16px">Only community moderators can decide. Switch “Acting as” above. In production this is enforced on the server.</p>`)
-    : `<div class="empty">${ic('check')}<p>Queue clear.</p></div>`;
+      </div></div>`).join('') : `<div class="empty" data-k="none">${ic('check')}<p>Queue clear.</p></div>`;
+  if (!canModerate()) q.innerHTML += '<p class="meta" style="padding:0 16px 16px">Only community moderators can decide. Switch “Acting as” above. In production this is enforced on the server.</p>';
 }
 function renderDrafts() {
   const d = $('#ntDrafts'); if (!d) return;
@@ -405,14 +410,13 @@ function renderDrafts() {
 }
 function renderConsoleLogs() {
   const a = $('#auditLog');
-  if (a) a.innerHTML = S.audit.length ? S.audit.slice(0, 30).map((x) => `<div>${iso(x.at)} · ${esc(x.who)} · ${esc(x.action)} · ${esc(x.detail)}</div>`).join('') : '<div>No entries yet.</div>';
+  if (a) a.innerHTML = S.audit.length ? S.audit.slice(0, 30).map((x) => `<div data-k="${esc(x.action + ' ' + x.detail.split(' ')[0])}">${iso(x.at)} · ${esc(x.who)} · ${esc(x.action)} · ${esc(x.detail)}</div>`).join('') : '<div>No entries yet.</div>';
   const e = $('#eventLog');
   if (e) e.innerHTML = EVENTS.length ? EVENTS.slice(0, 30).map((x) => `<div>${iso(x.at)} · ${esc(x.name)}${Object.keys(x.props).length ? ' · ' + esc(JSON.stringify(x.props)) : ''}</div>`).join('') : '<div>No events yet. Use the app and come back.</div>';
   const k = $('#kpis');
   if (k) {
     const n = (name) => EVENTS.filter((x) => x.name === name).length;
-    const opt = S.consentLog.filter((x) => x.action === 'opt-in').length;
-    const vals = [['Fixture views', n('fixture_view')], ['Ticket handoffs (clicks, not sales)', n('ticket_handoff')], ['Fan Moments submitted', n('fan_moment_submitted')], ['Marketing opt-ins', opt], ['Big-screen bookings', n('big_screen_booked')], ['Big-screen clips shared', n('big_screen_clip_shared')]];
+    const vals = [['Fixture views', n('fixture_view')], ['Ticket handoffs (clicks, not sales)', n('ticket_handoff')], ['Fan Moments submitted', n('fan_moment_submitted')], ['Marketing opt-ins', n('consent_opt_in')], ['Big-screen bookings', n('big_screen_booked')], ['Big-screen clips shared', n('big_screen_clip_shared')]];
     const partner = S.role === 'partner';
     k.innerHTML = vals.map(([l, v]) => `<div class="kpi"><span class="meta">${l}</span><span class="num">${partner && v < 10 ? 'Hidden' : v}</span>${partner && v < 10 ? '<span class="meta">Group under 10</span>' : ''}</div>`).join('');
   }
@@ -461,7 +465,7 @@ const ACT = {
     const all = [...FIXTURES.men, ...FIXTURES.women, ...FIXTURES.academy];
     const f = all.find((x) => x.id === el.dataset.id);
     track('fixture_view', { fixture: f.id });
-    Sheet.open('Fixture', `<div style="border-radius:18px;overflow:hidden">${ph('011', { ratio: 'r169' })}</div>
+    Sheet.open('Fixture', `<div style="border-radius:18px;overflow:hidden">${ph(FIXTURES.women.includes(f) ? '017' : '011', { ratio: 'r169' })}</div>
       <div class="chips mt-16">${SAMPLE}${chip(f.comp, 'tbc')}</div>
       <h3 class="h2 mt-12">${esc(fixtureTitle(f))}</h3>
       <dl class="kv mt-16"><dt>Date</dt><dd>${dLong(f.ko)}</dd><dt>Kick-off</dt><dd>${hm(f.ko)} ${chip(f.koState, 'tbc')}</dd><dt>Venue</dt><dd>${esc(VENUES[f.venue].name)} ${chip(VENUES[f.venue].status, 'tbc')}</dd><dt>Tickets</dt><dd>${esc(f.tickets)}</dd></dl>
@@ -472,7 +476,7 @@ const ACT = {
   lvPlay: () => (LV.playing ? lvPause() : lvPlay()),
   lvRestart: () => { lvPause(); LV.i = -1; LV.shown = -1; LV.at = 0; lvRender(true); },
   ppAttend: () => {
-    const t = addTx({ type: 'earn', pts: 100, label: 'Verified attendance', src: `Gate scan callback · fixture ${NEXT.id}`, key: `att:${NEXT.id}:${S.account ? S.account.id : 'SUP-SAMPLE'}` });
+    const t = addTx({ type: 'earn', pts: 100, label: 'Verified attendance', src: `Gate scan callback · fixture ${NEXT.id}`, key: `att:${NEXT.id}:${supporterId()}` });
     if (!t) { toast('Already awarded for this fixture. Same idempotency key, so nothing was added.'); return; }
     S.attended.push(NEXT.id); S._justStamped = true; save(); haptic([12, 40, 18]);
     track('attendance_verified', { fixture: NEXT.id }); track('passport_earned', { pts: 100 });
@@ -480,7 +484,7 @@ const ACT = {
   },
   ppQuiz: () => {
     const wk = Math.floor(Date.now() / 6048e5);
-    const t = addTx({ type: 'earn', pts: 40, label: 'Club quiz completed', src: 'Server-validated quiz (mock)', key: `quiz:w${wk}:${S.account ? S.account.id : 'SUP-SAMPLE'}` });
+    const t = addTx({ type: 'earn', pts: 40, label: 'Club quiz completed', src: 'Server-validated quiz (mock)', key: `quiz:w${wk}:${supporterId()}` });
     if (!t) { toast('This week’s quiz has already paid out. Once per week.'); return; }
     track('passport_earned', { pts: 40 }); renderPassport(); renderHomeDyn(); haptic(12); toast('+40 points for this week’s quiz.');
   },
@@ -534,7 +538,7 @@ const ACT = {
     <div class="field mt-16"><label for="repTx">Details (optional)</label><textarea class="input" id="repTx"></textarea></div>
     <button class="btn block mt-16" type="button" data-act="repSend">Send report</button>
     <p class="meta mt-12">If someone is in danger, speak to a steward or call 112.</p>`, { onOpen: (b) => $$('[data-rep]', b).forEach((x) => x.addEventListener('click', () => $$('[data-rep]', b).forEach((y) => y.setAttribute('aria-pressed', y === x)))) }),
-  repSend: () => { const r = rid('RPT', 4); Sheet.close(); audit('Report received', r); toast(`Report ${r} received (demo). A moderator will review it.`); },
+  repSend: () => { const r = rid('RPT', 4); Sheet.close(); audit('Report received', r, 'Supporter'); toast(`Report ${r} received (demo). A moderator will review it.`); },
   video: (el) => {
     const v = MEDIA.video.find((x) => x.id === el.dataset.id);
     track('content_view', { video: v.id });
@@ -571,8 +575,8 @@ const ACT = {
   askChip: (el) => { $('#askQ').value = el.dataset.q; answer(el.dataset.q); },
   route: (el) => { const r = ROUTES[el.dataset.r]; track('help_route', { route: el.dataset.r }); Sheet.open(r[0], `<p class="body">${r[1]}</p><div class="notice mt-16">${ic('info')}<div><p><b>Not confirmed in this concept</b></p><p class="body mt-6">Phone numbers, emails and opening hours are supplied by the club. We don’t invent them.</p></div></div><p class="meta mt-16">Emergency: call 112 from a mobile, or 10111 for the police.</p>`); },
   signIn: () => needAccount('Create a demo account to try the features that need one. Browsing stays open to guests.'),
-  signOut: () => { S.account = null; save(); renderAccountBits(); renderPassport(); toast('Signed out. You can keep browsing as a guest.'); },
-  dataReq: (el) => { if (!S.account) { needAccount('Data requests need an account so the club can verify it’s you.'); return; } const r = rid('DSR', 4); audit('Data request logged', `${el.dataset.k} · ${r}`); toast(`Request ${r} logged (demo). The club responds under its privacy policy.`); },
+  signOut: () => { supporterId(); S.account = null; save(); renderAccountBits(); renderPassport(); toast('Signed out. You can keep browsing as a guest.'); },
+  dataReq: (el) => { if (!S.account) { needAccount('Data requests need an account so the club can verify it’s you.'); return; } const r = rid('DSR', 4); audit('Data request logged', `${el.dataset.k} · ${r}`, 'Supporter'); toast(`Request ${r} logged (demo). The club responds under its privacy policy.`); },
   resetDemo: () => Sheet.open('Reset the demo?', `<p class="body">This clears your demo account, plans, points, moments and consent record from this device. It can’t be undone.</p><button class="btn red block mt-16" type="button" data-act="resetGo">Reset this device</button><button class="btn ghost block mt-8" type="button" data-close>Keep everything</button>`),
   resetGo: () => { try { localStorage.removeItem(KEY); } catch (_) { /* nothing stored */ } location.hash = '#home'; location.reload(); },
   guardian: (el) => { const m = [...S.moments, ...S.queue].find((x) => x.id === el.dataset.id); if (!m || !canModerate()) return; m.guardian = true; save(); audit('Guardian permission recorded', `${m.id} (demo)`); renderModQueue(); },

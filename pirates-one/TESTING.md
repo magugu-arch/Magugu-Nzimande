@@ -1,8 +1,8 @@
 # Test record
 
-Run on 2026-12-29 with Playwright in Chromium (desktop and phone emulation with touch). WebKit, the engine behind Safari, is not installed here, so iPhone behaviour is emulated in Chromium. Check once on a real iPhone and Android phone before a pitch.
+Run on 2026-12-30 with Playwright in Chromium (desktop and phone emulation with touch), and in WebKit, the engine behind Safari and the viewers in WhatsApp, Mail and Files on an iPhone (WebKitGTK 2.52.6 on Linux). That is the same engine, not the same phone: check once on a real iPhone and Android phone before a pitch.
 
-**114 of 114 checks pass** on the single-file build (`Pirates_One.html`, 6.66 MB).
+**114 of 114 checks pass** on the single-file build (`Pirates_One.html`, 6.88 MB).
 
 The 37 checks in the Big screen area cover Fan Moments on the big screen: Home opens on the proposal (Spoko asks Sindi) with the way in on the first screen, the key-moment pictures run edge to edge, a proposal is signed “From …” on the board, the message sits on the stadium board at every width, the preview follows typing, betting words are refused, a child's moment needs a guardian's consent, only a moderator can approve, and a moment that runs sends the clip and a notice back to the supporter. The birthday story is checked too: its three pictures (the camera finds him, the big screen wishes him well, he wins a ticket) show large and in order, a birthday booking takes the seat for the camera, and a birthday that runs sends the message that a ticket to the next home match is won, claimed through the official seller with no ticket issued and no entry code shown.
 
@@ -108,8 +108,8 @@ Run it yourself: `node tests/e2e.js dist/Pirates_One.html`
 | Accessibility | every visible button and link has a name | Pass |  |
 | Accessibility | no text smaller than 11.5px on Home | Pass |  |
 | Offline | offline banner explains cached information is not live | Pass |  |
-| No JavaScript | every screen is in the file with JavaScript off (the tap-through) | Pass | 270926 characters |
-| File | one self-contained file under 10 MB, small enough to send as a WhatsApp document | Pass | 6.66 MB |
+| No JavaScript | every screen is in the file with JavaScript off (the tap-through) | Pass | 305585 characters |
+| File | one self-contained file under 10 MB, small enough to send as a WhatsApp document | Pass | 6.88 MB |
 | File | no external scripts, styles, fonts or images (works offline) | Pass |  |
 | File | metadata for all 74 photos is embedded (title, alt text, use, prompt, camera, size, sou... | Pass | 74/74 complete |
 | File | brand files are embedded with notes | Pass |  |
@@ -129,32 +129,41 @@ Phones are emulated with Playwright's iPhone 13 and Pixel 7 profiles. The iPhone
 
 ## With JavaScript off: the tap-through
 
-Run on 2026-12-29 with `tests/static.js`, on iPhone 13 and Pixel 7 profiles with JavaScript switched off. The file carries a script-free version of the app for previews that run no scripts (`src/static_app.js` records the running app and writes it in). **16 of 16 checks pass**, the same eight on each profile:
+The file carries a script-free version of the app for viewers that run no scripts. `src/static_crawl.js` records the running app and `src/static_app.js` writes it in; the README says how it works.
+
+**In five places** (`tests/static.js`, 2026-12-30): WebKit as WhatsApp's viewer on an iPhone opens the file (a line of its own above the page, so the page is read by a browser's older rules; no scripts; the page's own fonts refused), WebKit with JavaScript off, Chromium on an iPhone 13 profile both ways, and Chromium on a Pixel 7 profile. 71 of 71 checks pass (14 in each place, and one more with Reduce Motion on). In each place:
 
 | Check | Result |
 |---|---|
 | Opens on Home with its picture, the header and the five tabs | Pass |
 | The page itself does not scroll or slide; each screen scrolls inside the app | Pass |
-| All 882 recorded states show the right screen, sheet and message, word for word as the running app showed them | Pass |
-| Every control on show can be tapped: 15,922 tap targets, none dead, none covered by something else | Pass |
-| No screen scrolls sideways | Pass |
-| A finger tap on every control of all 21 screens as they first open (424 taps) lands where its label points | Pass |
-| A 400-tap walk through the app reached 122 different states and never missed | Pass |
+| All 1,683 recorded states show the right screens and sheets, word for word as the running app showed them | Pass |
+| All 303 messages appear when they should | Pass |
+| Every control on show can be tapped: 24,066 tap targets in 1,396 versions of the screens and sheets, none dead, none covered by something else | Pass |
+| No screen scrolls sideways, no two versions of one thing show at once | Pass |
+| A finger tap on every control of all 21 screens as they first open (432 taps) does what it says | Pass |
+| Every switch in Profile goes on and off again and leaves the others alone | Pass |
+| A 400-tap walk through the app never missed | Pass |
+| A screen or a sheet that is opened again starts at its top; a link to a section lands there, twice running | Pass |
 | The page address never changed (no link was followed, nothing reloaded) | Pass |
 
-What a tap leads to was recorded from the running app: 882 states (a screen, perhaps with a sheet or a message over it) on 21 screens. 21 of the 15,922 tap targets (0.1%) open a note that the step is not in the preview; they are six controls, all in the demo tools: three demo buttons in Passport and “Submit for approval” in the club console when pressed a second time, and one choice each in the console's role list and the planner's fixture list in some states. 731 are tick boxes, switches and one-of-a-set choices that the browser keeps by itself. 254 are links to a section further down the same screen, which use the page address and so depend on the preview following such links.
+**Beside the running app** (`tests/lockstep.js --walks 210 --steps 80 --seed 7`): the same random taps in the tap-through and in the running app, comparing every word, every control and what is chosen or switched on after each one. 16,478 taps in 210 walks, on 125 different screens and sheets and 633 different controls: no difference. What it allows for is listed at the top of the test.
 
-`tests/static_layout.js` then compares the look: each of the 21 screens, as it first opens, laid out with JavaScript off and by the running app. 1,199 pieces of text were compared for position, size, colour, type, background, underline and alignment, and none differs. What is different on purpose is listed by the test: the ticking countdown is left out, a picker's choices show as chips, and forms carry a line saying the details are samples.
+**The look** (`tests/static_layout.js`): 129,154 pieces of text, pictures, icons, switches and boxes, and 2,832 chips, in 1,461 versions of the screens and sheets: none differs. Position, size, colour, type, background, lines and underlines are compared. What is different on purpose is listed by the test: the countdown is left out, a picker's choices show as chips, and forms carry a line saying the details are samples.
 
-Limits of the tap-through, by design: nothing can be typed (forms carry sample details), it is signed in to a sample account, and the recording keeps the first thing done and kept on a screen and what is new after it; past that, a tap does what it did from the screen as it first opened.
+**A line above the page** (`tests/quirks.js`): 245,950 boxes on 1,396 screens and sheets keep their look, place and width when the page is read by the older rules, in both engines. One known difference is allowed for: a line that holds only small labels comes out a few pixels shorter.
 
-Not tested, because it cannot be from here: the preview on a real iPhone (Files, WhatsApp, Mail). The checks above run in Chromium with scripts off. The parts used are plain HTML and CSS (labels, radio buttons and sibling selectors), with nothing that needs a recent browser except `:where()` (Safari 14 and later).
+Found by hand and by review on the way, and now covered by these tests: in the club console, a reason chosen in one decision could be recorded for another; the words in a chosen pill jumped to its top edge; the first answer of a vote or a quiz lost its top line; and points were paid a second time to someone who signed out and made another account.
 
-Run it yourself: `node tests/static.js dist/Pirates_One.html dist/Pirates_One.states.json` and `node tests/static_layout.js dist/Pirates_One.html dist/Pirates_One.states.json`
+Limits, by design: nothing can be typed (forms carry sample details), it is signed in to a sample account, and it follows one booking, one photo and one notice at a time, one redemption and one reversal. Asked for more, it says so in a message. Choices in a form stay as they were left, Back from a second screen in a row may land on Home, and several messages in quick succession stand one above the other until they fade.
+
+On an iPhone older than iOS 18.2, a link to a section opens the right screen at its top with a message to scroll, and a screen or sheet opened again starts where it was last scrolled to. This was seen on an altered copy of the file with those parts taken out, not on such a phone.
+
+Run it yourself: `node tests/static.js dist/Pirates_One.html dist/Pirates_One.states.json` (`--only webkit-whatsapp` for one place), and the others the same way; `tests/static_layout.js` also takes the recording that `src/static_app.js --save-map` keeps.
 
 ## Every link and button
 
-Run on 2026-12-29 with `tests/clickables.js`. It taps each link and button on all 21 screens, and inside every sheet a screen opens, the way a finger would, and records how each one answered. Anything that moves by itself (the kick-off countdown) is learnt first and never counted as an answer.
+Run on 2026-12-30 with `tests/clickables.js`. It taps each link and button on all 21 screens, and inside every sheet a screen opens, the way a finger would, and records how each one answered. Anything that moves by itself (the kick-off countdown) is learnt first and never counted as an answer.
 
 | Where | Tapped | Answered | Page errors |
 |---|---|---|---|
@@ -190,6 +199,6 @@ Last checked on 2026-11-30, served over http://localhost on a Pixel 7 profile, a
 
 ## Not tested here
 
-- Real devices (iPhone Safari, Android Chrome), VoiceOver and TalkBack
-- Safari (WebKit) and Firefox engines
+- Real devices: an iPhone (Safari, WhatsApp, Files, Mail), an Android phone, VoiceOver and TalkBack. What WhatsApp's viewer does to the page was read off a screenshot from an iPhone and copied in `tests/viewers.js`
+- The Firefox engine, and the running app (scripts on) in WebKit
 - Load, peak traffic and security scans: these belong to the production build, which has a backend

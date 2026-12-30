@@ -185,6 +185,7 @@ const ROLES = [
 /* ---------- State: this device only (concept). Production keeps it server-side. ---------- */
 const S = Object.assign({
   account: null,                 // null = guest
+  supId: '',                     // this phone's sample supporter number, once there is one
   consents: {},                  // `${channel}:${purpose}` -> true
   consentLog: [],
   teams: { men: true, women: false, academy: false },

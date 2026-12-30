@@ -33,7 +33,7 @@ const BS_TYPES = [
 const BS_TYPE = Object.fromEntries(BS_TYPES.map((t) => [t.id, t]));
 // The moments the stage cycles through, the proposal first. Names are examples: Spoko is asking Sindi.
 const BS_SAMPLES = BS_TYPES.map((t) => ({ id: `s-${t.id}`, type: t.id, name: t.eg, line: t.line, photo: t.photo, from: t.from || '' }));
-const BS_SLOTS = [{ id: 'pre', label: 'Pre-match' }, { id: 'half', label: 'Half-time' }];
+const BS_SLOTS = [{ id: 'pre', label: 'Pre-match', start: 'the pre-match show', ran: 'before the match' }, { id: 'half', label: 'Half-time', start: 'half-time', ran: 'at half-time' }];
 
 /* The four key moments (shown large on Home and on the Fan Moments screen) and the ones supporters also ask for.
    `rail` is the portrait photo used where the card is a tall tile. */
@@ -66,8 +66,8 @@ const BS_BANNED = /\b(bet|bets|betting|odds|casino|wager|jackpot)\b/i;
 
 const bsHome = () => FIXTURES.men.filter((f) => f.home);
 const bsFixture = (id) => bsHome().find((f) => f.id === id) || bsHome()[0];
-const bsSlot = (id) => (BS_SLOTS.find((s) => s.id === id) || BS_SLOTS[1]).label;
-const bsWhen = (b) => { const f = bsFixture(b.fx); return `${fixtureTitle(f)} · ${dShort(f.ko)} · ${bsSlot(b.slot)}`; };
+const bsSlot = (id, say = 'label') => (BS_SLOTS.find((s) => s.id === id) || BS_SLOTS[1])[say];
+const bsWhen = (b) => { const f = bsFixture(b.fx); return [`${fixtureTitle(f)} · ${dShort(f.ko)}`, bsSlot(b.slot)]; };
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 // Who is asking. Only a proposal is signed on the board: its two lines are short, so the name always fits.
 const bsFrom = (b) => (b.type === 'proposal' && b.from ? String(b.from).trim() : '');
@@ -142,8 +142,8 @@ function bookingCard(b) {
   const acts = b.status === 'shown'
     ? `<div class="btn-row mt-16"><button class="btn" type="button" data-act="bsClip" data-id="${b.id}">${ic('play')}Watch your clip</button><button class="btn ghost" type="button" data-act="bsShare" data-id="${b.id}">${ic('share')}Share</button></div>`
     : b.status === 'declined'
-      ? `<p class="meta mt-12">Reason: ${esc(b.reason || 'Not given')}. You have not been charged.</p><button class="textlink mt-8" type="button" data-act="bsWithdraw" data-id="${b.id}">Remove</button>`
-      : `<p class="meta mt-12">${b.status === 'approved' ? `Be in your seat ten minutes before ${bsSlot(b.slot).toLowerCase()}.` : b.status === 'guardian' ? 'The club confirms the guardian’s consent before it can be approved.' : 'A moderator checks it against the community code.'}</p>
+      ? `<p class="meta mt-12" data-k="why">Reason: <bdi>${esc(b.reason || 'Not given')}</bdi>. You have not been charged.</p><button class="textlink mt-8" type="button" data-act="bsWithdraw" data-id="${b.id}">Remove</button>`
+      : `<p class="meta mt-12">${b.status === 'approved' ? `Be in your seat ten minutes before <bdi>${esc(bsSlot(b.slot, 'start'))}</bdi>.` : b.status === 'guardian' ? 'The club confirms the guardian’s consent before it can be approved.' : 'A moderator checks it against the community code.'}</p>
         <div class="btn-row mt-12">${b.status === 'guardian' ? '' : `<button class="btn ghost sm" type="button" data-act="bsDemo" data-id="${b.id}">Demo: skip to matchday</button>`}<a class="btn line sm" href="#console/bigscreen">Open the club console</a></div>
         <button class="textlink mt-12" type="button" data-act="bsWithdraw" data-id="${b.id}">Withdraw the request</button>`;
   const gw = bsGiftWhen(b);
@@ -158,7 +158,7 @@ function bookingCard(b) {
   return `<article class="card flush bk" id="bk-${b.id}">${bigscreen('wide', ledCard(b, 'on'), bsSentence(b))}
     <div class="card-body">
       <div class="flex between"><h3 class="h3">${esc(BS_TYPE[b.type].label)} · ${esc(b.name)}</h3>${BS_STATUS[b.status]()}</div>
-      <p class="meta mt-6">${esc(bsWhen(b))}${b.seat ? ` · ${esc(b.seat)}` : ''}</p>
+      <p class="meta mt-6">${pieces([...bsWhen(b), b.seat])}</p>
       ${b.status === 'declined' ? '' : `<ol class="bk-track mt-16" aria-label="Progress">${BS_TRACK.map((l, i) => `<li class="${i < done ? 'done' : ''}"${i === done - 1 ? ' aria-current="step"' : ''}>${l}</li>`).join('')}</ol>`}
       ${acts}${gift}
     </div></article>`;
@@ -228,8 +228,9 @@ function bookSheet(el) {
     $$('[data-bkkid]', b).forEach((x) => x.addEventListener('click', () => {
       st.child = x.dataset.bkkid === 'yes'; press('bkkid', x.dataset.bkkid);
       $('#bkKid', b).innerHTML = st.child ? `<div class="notice warn">${ic('shield')}<div><p><b>Guardian consent</b></p><p class="body mt-6">A child’s moment runs only with a parent or guardian’s consent. The club confirms it before the moment can be approved.</p></div></div>
-        <label class="check"><input type="checkbox" id="bkGuard"><span>I am the parent or guardian, or I hold their written consent.</span></label>` : '';
+        <label class="check"><input type="checkbox" id="bkGuard" ${st.guard ? 'checked' : ''}><span>I am the parent or guardian, or I hold their written consent.</span></label>` : '';
     }));
+    $('#bkKid', b).addEventListener('change', (e) => { if (e.target.id === 'bkGuard') st.guard = e.target.checked; });
     setType();
     $('#bkForm', b).addEventListener('submit', (e) => {
       e.preventDefault();
@@ -242,7 +243,7 @@ function bookSheet(el) {
       if (st.photo === 'local') LOCAL_URLS[bk.id] = st.url;
       S.bookings.unshift(bk); save(); track('big_screen_booked', { type: bk.type, child: bk.child });
       Sheet.close(); haptic(16); renderBookings(); renderBsQueue();
-      toast(bk.child ? 'Sent. The club confirms guardian consent first.' : 'Sent. The club reviews it before it can run.');
+      toast(`${bk.child ? 'Sent. The club confirms guardian consent first.' : 'Sent. The club reviews it before it can run.'} It is under Your bookings, further down this screen.`);
       setTimeout(() => { const c = $(`#bk-${bk.id}`); if (c) c.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); }, 420);
     });
   } });
@@ -254,7 +255,7 @@ function clipSheet(id) {
   Sheet.open('Your big-screen clip', `
     <div class="clip" id="clip">${bigscreen('tall', ledCard(b, 'on'), bsSentence(b))}<span class="chip live clip-tag">Clip</span><span class="clip-bar" aria-hidden="true"><span></span></span></div>
     <p class="h3 mt-16">“${esc(bsSentence(b))}”</p>
-    <p class="meta mt-6">${esc(bsWhen(b))} · sample</p>
+    <p class="meta mt-6">${pieces(bsWhen(b))} · sample</p>
     <div class="btn-row mt-16"><button class="btn" type="button" data-act="bsShare" data-id="${b.id}">${ic('share')}Share the clip</button><button class="btn ghost" type="button" id="clipAgain">${ic('refresh')}Play again</button></div>
     <p class="meta mt-12">In this concept the clip is a preview drawn onto a sample photo. In production it is the venue’s recording of the screen and the stand, delivered to your Fan Moments.</p>`, { onOpen: (body) => {
     const clip = $('#clip', body);
@@ -292,10 +293,10 @@ function renderBsQueue() {
   const q = $('#bsQueue'); if (!q) return;
   const can = canModerate(), off = can ? '' : 'aria-disabled="true"';
   const item = (b) => `
-    <div class="bsq-item">${bigscreen('wide', ledCard(b, 'on'), bsSentence(b))}
+    <div class="bsq-item" data-k="${b.status === 'approved' ? 's' : 'w'}-${b.id}">${bigscreen('wide', ledCard(b, 'on'), bsSentence(b))}
       <p class="h4 mt-12">${esc(bsSentence(b))}</p>
       <div class="chips mt-8">${BS_STATUS[b.status]()}${chip(BS_TYPE[b.type].label, 'tbc', BS_TYPE[b.type].icon)}${b.type === 'birthday' ? chip('Birthday ticket', 'tbc', 'ticket') : ''}</div>
-      <p class="meta mt-8">${esc(b.who)} · ${esc(bsWhen(b))}${b.seat ? ` · camera: ${esc(b.seat)}` : ''}${b.child ? ' · for a minor' : ''}</p>
+      <p class="meta mt-8">${pieces([b.who, ...bsWhen(b), b.seat && `camera: ${b.seat}`, b.child && 'for a minor'])}</p>
       ${b.status === 'guardian' ? `<button class="btn ghost sm mt-12" type="button" data-act="bsGuardian" data-id="${b.id}" ${off}>Guardian consent confirmed (demo)</button>` : ''}
       ${b.status === 'approved'
     ? `<div class="btn-row mt-12"><button class="btn sm" type="button" data-act="bsRun" data-id="${b.id}" ${off}>${ic('tv')}Run on the big screen (demo)</button></div>`
@@ -303,8 +304,8 @@ function renderBsQueue() {
     </div>`;
   const wait = bsAll().filter((b) => b.status === 'pending' || b.status === 'guardian');
   const sched = bsAll().filter((b) => b.status === 'approved');
-  q.innerHTML = (wait.length ? wait.map(item).join('') : `<div class="empty">${ic('check')}<p>No bookings waiting.</p></div>`)
-    + (sched.length ? `<p class="kicker bsq-h">Approved · on the matchday playlist</p>${sched.map(item).join('')}` : '')
+  q.innerHTML = (wait.length ? wait.map(item).join('') : `<div class="empty" data-k="none">${ic('check')}<p>No bookings waiting.</p></div>`)
+    + (sched.length ? `<p class="kicker bsq-h" data-k="h">Approved · on the matchday playlist</p>${sched.map(item).join('')}` : '')
     + (can ? '' : '<p class="meta" style="padding:0 16px 16px">Only community moderators can decide. Switch “Acting as” above. In production this is enforced on the server.</p>');
 }
 function bsDecide(id, status) {
@@ -323,19 +324,19 @@ function bsDecide(id, status) {
       audit(ok ? 'Big-screen moment approved' : 'Big-screen moment declined', `${b.id} · ${reason}`);
       if (ok) track('big_screen_approved');
       Sheet.close(); renderBsQueue(); renderBookings(); haptic(12);
-      toast(ok ? `Approved. Scheduled for ${bsSlot(b.slot).toLowerCase()}.` : 'Declined with a reason. The supporter sees the reason.');
+      toast(ok ? 'Approved. It is on the matchday playlist.' : 'Declined with a reason. The supporter sees the reason.');
     });
   } });
 }
 // The matchday operator plays the moment; the venue's recording comes back as the supporter's clip.
 function bsRun(b, how = '') {
   b.status = 'shown'; b.shownAt = Date.now();
-  S.inbox.unshift({ id: rid('IN', 4), kind: 'service', title: 'Your big-screen clip is ready', body: `“${bsSentence(b)}” ran at ${bsSlot(b.slot).toLowerCase()}. Open Fan Moments to watch it and share it.`, by: 'Fan Moments (sample)', at: Date.now(), expires: Date.now() + 30 * 864e5 });
+  S.inbox.unshift({ id: `clip-${b.id}`, kind: 'service', title: 'Your big-screen clip is ready', body: `“${bsSentence(b)}” It ran ${bsSlot(b.slot, 'ran')}. Open Fan Moments to watch it and share it.`, by: 'Fan Moments (sample)', at: Date.now(), expires: Date.now() + 30 * 864e5 });
   // A birthday brings the club's gift. The message goes to the supporter; the seller issues the ticket.
   if (b.type === 'birthday') {
     const gw = bsGiftWhen(b);
     b.ticket = 'won';
-    S.inbox.unshift({ id: rid('IN', 4), kind: 'service', title: `Happy birthday, ${b.name}! You have won a ticket`, body: `Because it is your birthday, you have won a ticket to our next home match${gw ? `: ${gw}` : ''}. Open Fan Moments to claim it through the official seller.`, by: 'Fan Moments (sample)', at: Date.now() + 1, expires: Date.now() + 30 * 864e5 });
+    S.inbox.unshift({ id: `gift-${b.id}`, kind: 'service', title: `Happy birthday, ${b.name}! You have won a ticket`, body: `Because it is your birthday, you have won a ticket to our next home match${gw ? `: ${gw}` : ''}. Open Fan Moments to claim it through the official seller.`, by: 'Fan Moments (sample)', at: Date.now() + 1, expires: Date.now() + 30 * 864e5 });
     audit('Birthday ticket message sent', `${b.id} · next home match`); track('birthday_ticket_won');
   }
   save(); audit('Big-screen moment shown, clip sent', `${b.id}${how}`); track('big_screen_shown');
@@ -377,6 +378,6 @@ Object.assign(ACT, {
   bsDecline: (el) => bsDecide(el.dataset.id, 'declined'),
   bsRun: (el) => {
     const b = bsFind(el.dataset.id); if (!b || !canModerate() || b.status !== 'approved') return;
-    bsRun(b); toast(`Shown at ${bsSlot(b.slot).toLowerCase()} (demo). The clip is in the supporter’s Fan Moments.${b.ticket ? ' The birthday ticket message is sent.' : ''}`);
+    bsRun(b); toast(`Shown on the big screen (demo). The clip is in the supporter’s Fan Moments.${b.ticket ? ' The birthday ticket message is sent.' : ''}`);
   },
 });

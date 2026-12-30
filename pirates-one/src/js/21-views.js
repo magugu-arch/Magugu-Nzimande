@@ -378,7 +378,7 @@ function vConsole() {
   </section>
   <section class="section wrap" aria-labelledby="h-events">
     <h2 class="h2" id="h-events">Event log (this device)</h2>
-    <p class="meta mt-6">Analytics events from the brief’s taxonomy, recorded as you use the demo. Clicks are never counted as purchases or attendance.</p>
+    <p class="meta mt-6">Analytics events from the brief’s taxonomy. The full app records them as you use it; the tap-through preview counts only shared photos and bookings. Clicks are never counted as purchases or attendance.</p>
     <div class="card mt-12 audit" id="eventLog"></div>
   </section>
   <section class="section wrap" aria-labelledby="h-audit">

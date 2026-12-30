@@ -77,7 +77,6 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
 }
-/** Haptics only for meaningful moments (commit, success, snap), fired with the visual change. */
 /** Hand text to the system share sheet; where the browser refuses, copy it; where that is refused too, say so. */
 function shareOut(text) {
   const byHand = () => toast('Sharing is not available here. Press and hold the message to copy it.');
@@ -101,6 +100,7 @@ function shareOut(text) {
   if (navigator.share) navigator.share({ text }).catch((e) => { if (!e || e.name !== 'AbortError') copy(); });
   else copy();
 }
+/** Haptics only for meaningful moments (commit, success, snap), fired with the visual change. */
 const haptic = (p = 12) => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) { /* unsupported */ } };
 
 /* ======================================================================
@@ -167,9 +167,9 @@ const Sheet = (() => {
     onClose = opts.onClose || null;
     $('#sheetTitle').textContent = title;
     body.innerHTML = html;
-    body.scrollTop = 0;
     el.hidden = false;
     root.classList.add('open');
+    body.scrollTop = 0; // once it is laid out: a hidden box keeps the place the last sheet was left at
     document.body.style.overflow = 'hidden';
     H = el.getBoundingClientRect().height || 600;
     if (!isOpen) sp.set(H);
